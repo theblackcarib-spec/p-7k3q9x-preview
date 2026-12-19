@@ -137,8 +137,12 @@ footer p{max-width:70ch;margin:0}
 <footer><div class="wrap"><b>Dashboarding.ai</b><nav class="fnav" aria-label="Footer"><a href="movement.html">The Movement</a><a href="hearing.html">The Hearing</a><a href="shape.html">Shape the platform</a><a href="index.html#pricing">Pricing</a><a href="seat.html?mode=signin">Sign in</a></nav><p>Software that supports the work of qualified professionals. Outputs are prepared for review. Nothing becomes a decision until a person with authority reviews and signs it. Review build (rendition 4): wording and prices are draft, and nothing here is connected to a live account.</p></div></footer>
 <style>
 #kayo{position:fixed;right:max(8px,env(safe-area-inset-right,0px));bottom:max(8px,env(safe-area-inset-bottom,0px));z-index:40;width:120px;height:176px;touch-action:none;display:none}
-#kayo.aside{transform:translateX(100%)}#kayo.aside::before{content:'';position:absolute;z-index:2;left:0;top:30%;width:8px;height:40%;border-radius:8px 0 0 8px;background:var(--cu);opacity:.8;pointer-events:auto;cursor:pointer}#kayo.aside #kbar{display:none}
+#kayo.aside{transform:translateX(100%)}#kayo.aside #kbar{display:none}
 @media (prefers-reduced-motion:no-preference){#kayo{transition:transform .35s ease}}
+#khandle{position:fixed;right:max(2px,env(safe-area-inset-right,0px));bottom:calc(max(16px,env(safe-area-inset-bottom,0px)) + 40px);z-index:41;width:14px;height:64px;padding:0;border:0;border-radius:8px 0 0 8px;background:var(--cu);opacity:.85;cursor:pointer}#khandle::after{content:"";position:absolute;inset:-6px -2px}#khandle:focus-visible{outline:3px solid var(--ink);outline-offset:2px;opacity:1}
+.khead{display:flex;align-items:center;justify-content:space-between;gap:8px}#kclose{border:1px solid var(--line);background:var(--bg2);border-radius:999px;padding:4px 10px;font-size:12px;font-weight:600;min-height:32px}@media (pointer:coarse){#kclose{min-height:44px;min-width:64px;font-size:13px}}
+/* docked conversation panel: makes room at the bottom of the page instead of covering it */
+#kaskp.docked{position:fixed;left:0;right:0;bottom:0;top:auto;width:auto;max-height:45vh;overflow:auto;border-radius:16px 16px 0 0;padding:12px max(16px,env(safe-area-inset-right,0px)) max(12px,env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));z-index:45;background:var(--solid,var(--bg));backdrop-filter:none}
 #kayo.small{width:84px;height:124px}
 #kayo canvas{width:100%;height:100%;display:block;cursor:grab}
 #kayo.drag canvas{cursor:grabbing}
@@ -171,7 +175,7 @@ footer p{max-width:70ch;margin:0}
 <div class="knote" id="knote" role="status" aria-live="polite"></div>
 <div id="kayo" aria-label="KAYO, your assistant">
   <div id="kcap" role="status" aria-live="polite"></div>
-  <div id="kaskp" hidden><label for="kq">Ask KAYO</label>
+  <div id="kaskp" hidden><div class="khead"><label for="kq">Ask KAYO</label><button type="button" id="kclose" aria-label="Close Ask KAYO">Close</button></div>
     <p class="khint" id="khint">Leave out client names, shipment details and confidential information. Example: "How does a sample case work?"</p><form id="kform"><input id="kq" autocomplete="off" placeholder="Type a question" aria-describedby="khint"><button type="submit">Ask</button></form>
     <div class="krow"><button type="button" id="ktalk" aria-label="Talk to KAYO (turns on your microphone)">🎙 Talk</button><label style="font-size:12.5px;letter-spacing:0;text-transform:none;font-weight:500"><input type="checkbox" id="kvoice"> Read answers aloud</label></div>
     <p class="note" style="margin:6px 0 0">Preview answers. The microphone turns on only when you press Talk.</p>
@@ -180,6 +184,7 @@ footer p{max-width:70ch;margin:0}
   <div id="kbar"><span id="kstate"><i></i><span>Ready</span></span><button type="button" id="kask" aria-expanded="false">Ask KAYO</button><button type="button" id="ksize" aria-label="Make KAYO smaller">−</button><button type="button" id="khide" aria-label="Turn KAYO off" title="Turn KAYO off">Off</button></div>
 </div>
 <button id="kback" type="button">Bring KAYO back</button>
+<button id="khandle" type="button" aria-label="Ask KAYO" title="Ask KAYO" hidden></button>
 <script type="importmap">{"imports":{"three":"./vendor/three/build/three.module.js","three/addons/":"./vendor/three/examples/jsm/"}}</script>
 <script type="module" src="kayo.js"></script>
 
