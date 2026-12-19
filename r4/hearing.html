@@ -64,6 +64,8 @@ footer p{max-width:70ch;margin:0}
 @media (prefers-reduced-motion:reduce){*,::view-transition-old(root),::view-transition-new(root){animation:none!important;transition:none!important}}
 [hidden]{display:none!important}
 
+.fnav{display:flex;flex-wrap:wrap;gap:4px 14px}.fnav a{color:inherit;padding:6px 0;min-height:32px}
+
 .retp{margin:0 0 18px}.sub{padding:clamp(36px,7vw,90px) 0 20px}.sub .wrap{max-width:820px}
 .sub h1{font-family:Spectral,serif;font-weight:500;font-size:clamp(36px,5.4vw,60px);line-height:1.05;margin:6px 0 18px}
 .sub .lead{font-size:clamp(18px,1.8vw,21px);color:var(--soft);max-width:58ch}
@@ -132,7 +134,7 @@ footer p{max-width:70ch;margin:0}
 <p>Each sample case shows a Hearing step: who was asked, what they said, and what the professional did with it.</p>
 <div class="act"><a class="btn pri" href="index.html?try=1#panel">Try a sample case</a><a class="btn" href="seat.html">Take a seat</a></div>
 </div></main>
-<footer><div class="wrap"><b>Dashboarding.ai</b><p>Software that supports the work of qualified professionals. Outputs are prepared for review. Nothing becomes a decision until a person with authority reviews and signs it. Review build (rendition 4): wording and prices are draft, and nothing here is connected to a live account.</p></div></footer>
+<footer><div class="wrap"><b>Dashboarding.ai</b><nav class="fnav" aria-label="Footer"><a href="movement.html">The Movement</a><a href="hearing.html">The Hearing</a><a href="shape.html">Shape the platform</a><a href="index.html#pricing">Pricing</a><a href="seat.html?mode=signin">Sign in</a></nav><p>Software that supports the work of qualified professionals. Outputs are prepared for review. Nothing becomes a decision until a person with authority reviews and signs it. Review build (rendition 4): wording and prices are draft, and nothing here is connected to a live account.</p></div></footer>
 <style>
 #kayo{position:fixed;right:max(8px,env(safe-area-inset-right,0px));bottom:max(8px,env(safe-area-inset-bottom,0px));z-index:40;width:120px;height:176px;touch-action:none;display:none}
 #kayo.small{width:84px;height:124px}

@@ -64,6 +64,8 @@ footer p{max-width:70ch;margin:0}
 @media (prefers-reduced-motion:reduce){*,::view-transition-old(root),::view-transition-new(root){animation:none!important;transition:none!important}}
 [hidden]{display:none!important}
 
+.fnav{display:flex;flex-wrap:wrap;gap:4px 14px}.fnav a{color:inherit;padding:6px 0;min-height:32px}
+
 .hero{padding:clamp(28px,6vw,72px) 0 24px}
 .hgrid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,.65fr);gap:clamp(20px,4vw,56px);align-items:start}
 .typed{font-family:Spectral,Georgia,serif;font-weight:500;font-size:clamp(34px,5.4vw,70px);line-height:1.06;letter-spacing:-.015em;margin:0;min-height:2.15em;max-width:22ch}
@@ -158,6 +160,14 @@ footer p{max-width:70ch;margin:0}
 .close h2{font-size:clamp(24px,2.6vw,34px);max-width:none}
 @media (max-width:900px){.hgrid,.cols,.ev{grid-template-columns:minmax(0,1fr)}.viz{display:none}.packs{grid-template-columns:repeat(2,minmax(0,1fr))}.mv{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:560px){.ind ul{grid-template-columns:minmax(0,1fr)}.handoff{grid-template-columns:minmax(0,1fr)}.packs{grid-template-columns:minmax(0,1fr)}.typed{min-height:3.2em}}
+
+.intr{margin:18px 0 6px;padding:18px 20px;border:1px solid var(--line);border-radius:16px;background:var(--solid)}
+.intr .im{font-family:Spectral,serif;font-size:clamp(20px,2.2vw,26px);line-height:1.25;margin:4px 0 14px}
+.intr .ib{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.intr .ib div{border-top:2px solid var(--line);padding-top:8px;font-size:15px}
+.intr .ib .you{border-top-color:var(--cu)}
+.intr .ib .note{display:block;margin-bottom:2px}
+@media (max-width:700px){.intr .ib{grid-template-columns:minmax(0,1fr)}}
 </style></head><body>
 <a class="skip" href="#main">Skip to content</a>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -281,7 +291,7 @@ footer p{max-width:70ch;margin:0}
 </div></section>
 </main>
 
-<footer><div class="wrap"><b>Dashboarding.ai</b><p>Software that supports the work of qualified professionals. Outputs are prepared for review. Nothing becomes a decision until a person with authority reviews and signs it. Review build (rendition 4): wording and prices are draft, and nothing here is connected to a live account.</p></div></footer>
+<footer><div class="wrap"><b>Dashboarding.ai</b><nav class="fnav" aria-label="Footer"><a href="movement.html">The Movement</a><a href="hearing.html">The Hearing</a><a href="shape.html">Shape the platform</a><a href="index.html#pricing">Pricing</a><a href="seat.html?mode=signin">Sign in</a></nav><p>Software that supports the work of qualified professionals. Outputs are prepared for review. Nothing becomes a decision until a person with authority reviews and signs it. Review build (rendition 4): wording and prices are draft, and nothing here is connected to a live account.</p></div></footer>
 <style>
 #kayo{position:fixed;right:max(8px,env(safe-area-inset-right,0px));bottom:max(8px,env(safe-area-inset-bottom,0px));z-index:40;width:120px;height:176px;touch-action:none;display:none}
 #kayo.small{width:84px;height:124px}
@@ -482,6 +492,13 @@ function readURL(){const q=new URLSearchParams(location.search);st.who=q.get('wh
 function writeURL(push){const q=new URLSearchParams();if(st.who==='we')q.set('who','we');if(st.field)q.set('field',st.field);if(st.field==='gt'){q.set('role',st.role);if(st.ck)q.set('case',st.ck);if(st.demo)q.set('demo','1')}const u=location.pathname+(q.toString()?'?'+q:'');(push?history.pushState:history.replaceState).call(history,{},'',u)}
 const fieldName=f=>f==='gt'?'Global Trade':(NAICS.find(n=>n[0]===f)||[])[1]||'your field';
 function renderChooser(){$('#wI').setAttribute('aria-pressed',st.who==='i');$('#wWe').setAttribute('aria-pressed',st.who==='we');$('#blank').textContent=fieldName(st.field);$('#gtTile').setAttribute('aria-pressed',st.field==='gt');$$('#indl button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.f===st.field))}
+const INT={
+broker:{m:'"Can we file this entry today?"',r:'The invoice and packing list are read line by line, and a heading is proposed for each line with its source.',x:'Country of origin for two lines, and the supplier\'s mill certificate.',d:'File now with two lines on hold, or wait for the certificate.'},
+forwarder:{m:'"The bill of lading doesn\'t match the invoice, and cutoff is at 5 pm."',r:'The mismatch is found (weight and consignee), and a corrected draft is ready.',x:'The shipper\'s confirmation of the right consignee.',d:'Amend and make cutoff, or roll to the next vessel.'},
+consultant:{m:'"What will the new tariff cost us next quarter?"',r:'The affected product lines are matched to the change, each rate with its source.',x:'Next quarter\'s volumes by line, from the client.',d:'The range you put your name to, and what you say about the unknowns.'},
+attorney:{m:'"A notice came in. The response is due 30 days from the date printed on it."',r:'The deadline runs from the printed date, and each question is mapped to its entries.',x:'Entry documents for three of the entries named.',d:'What to concede, what to contest, and whether to ask for more time.'},
+inhouse:{m:'"Which of our shipments are exposed, and who owns each one?"',r:'Open shipments are matched to the change, each with its owner.',x:'Two suppliers haven\'t confirmed origin.',d:'Which shipments to hold, and who signs off.'}};
+function interrupt(r){const i=INT[r];if(!i)return'';return `<div class="intr" aria-label="An example of what comes in"><p class="note">It's Tuesday. This just came in.</p><p class="im">${i.m}</p><div class="ib"><div><span class="note">Ready</span>${i.r}</div><div><span class="note">Missing</span>${i.x}</div><div class="you"><span class="note">Only you decide</span>${i.d}</div></div><p class="note">Fictional example. Nothing goes out until you decide.</p></div>`}
 function priceLine(){return '<span class="price">Practise free · then <b>1 case for $25</b> or 3 for $50 · <a href="#pricing">See pricing</a></span>'}
 function renderPanel(){const P=$('#panel');
  if(!st.field){P.innerHTML='';return}
@@ -494,6 +511,7 @@ function renderPanel(){const P=$('#panel');
  const work=WORK[st.role].map(([s,items])=>`<div class="stage"><b>${s}</b><ul>${items.map(i=>`<li><span>${i}</span></li>`).join('')}</ul></div>`).join('');
  P.innerHTML=`<div class="pv"><div class="pvh"><h2>${st.who==='we'?'We':'I'} work in Global Trade</h2><span class="tag open">Open now</span></div>
   ${st.who==='i'?`<div class="roles" role="tablist" aria-label="Your role">${roles.map(r=>`<button class="role" role="tab" type="button" data-r="${r}" aria-selected="${r===st.role}">${ROLES[r]}</button>`).join('')}</div>`:`<div class="handoff" aria-label="How your team's work moves"><div><span class="note">Prepares</span><b>Specialists you name</b>classification, valuation, origin</div><div><span class="note">Reviews</span><b>Your trade lead</b>sees every finding and source</div><div><span class="note">Approves</span><b>Only who you choose</b>titles don't grant authority</div></div>`}
+  ${interrupt(st.role)}
   <div class="cols"><div class="col"><h3>What you can do here</h3>${work}<p class="note">The platform is in build. The sample shows how this work runs today.</p></div>
   <div class="col"><h3>Try it on a sample case</h3><div class="case"><span class="note">Sample case · built on a real pattern</span>
    <div class="cpick" role="group" aria-label="Choose a sample">${cs.map(x=>`<button type="button" data-c="${x.k}" aria-pressed="${x.k===st.ck}">${x.label}</button>`).join('')}</div>
