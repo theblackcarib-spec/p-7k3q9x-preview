@@ -268,7 +268,8 @@ footer p{max-width:70ch;margin:0}
 
 <section class="sec" id="pricing" aria-labelledby="pH"><div class="wrap">
   <p class="label">Pricing</p>
-  <h2 id="pH">Practice for free. When you're ready for client work, buy one case or a pack.</h2>
+  <h2 id="pH">Practice for free. When you're ready for client work, pick how many cases you need.</h2>
+  <p class="prod" style="margin:0 0 14px">Every pack gets the same case workflow. One case credit covers one client matter: KAYO prepares the work with its sources, you review, challenge and approve it, and the record stays with the case.</p>
   <div class="packs">
     <div class="pack"><span>Single</span><b>1 case · $25 USD</b><span>Try one real case</span></div>
     <div class="pack"><span>Starter</span><b>3 cases · $50 USD</b><span>One time, to begin</span></div>
@@ -276,8 +277,8 @@ footer p{max-width:70ch;margin:0}
     <div class="pack"><span>Busy</span><b>20 cases · $360 USD</b><span>For a full practice</span></div>
     <div class="pack"><span>Heavy</span><b>50 cases · $750 USD</b><span>For high volume</span></div>
   </div>
-  <div class="pnote"><span>No subscription.</span><span>Unused cases carry over for 12 months.</span><span>You bill your clients directly.</span><span>Teams: <a href="seat.html?team=1">talk to us</a>.</span></div>
-  <p class="note" style="margin-top:8px">Nothing can be bought on this preview yet.</p>
+  <div class="pnote"><span>No subscription.</span><span>Unused cases carry over for 12 months.</span><span>Your clients pay you directly; you set and bill your own fees.</span><span>Teams: <a href="seat.html?team=1">talk to us</a>.</span></div>
+  <div class="act" style="margin-top:14px"><button class="btn pri" type="button" id="priceTry">Try a sample case</button><span class="note">Purchases aren't available yet.</span></div>
 </div></section>
 
 <section class="wrap"><div class="mv">
@@ -577,7 +578,7 @@ $('#indl').onclick=e=>{const b=e.target.closest('button[data-f]');if(b)pick(b.da
 addEventListener('popstate',e=>{if(!e.state||!('dbai' in e.state))return;/* plain #anchor entries keep the current choices */readState(e.state);render()});
 /* every fresh load (refresh, reopened tab, restored session, pasted link) starts clean: ignore the URL query and any restored history entry */readState(null);history.replaceState({dbai:null},'',location.pathname+(location.hash||''));if(st.field&&st.field!=='gt')$('#ind').hidden=false;render();
 /* closing action: opens Global Trade's sample in place of the chooser panel (user asked) */
-$('#evTry').onclick=()=>$('#closeTry').onclick();
+$('#evTry').onclick=()=>$('#closeTry').onclick();$('#priceTry').onclick=()=>$('#closeTry').onclick();
 $('#closeTry').onclick=()=>{if(!st.field)st.field='gt';render();$('#panel').scrollIntoView({behavior:reduced?'auto':'smooth',block:'start'})};
 /* sample draft: open any source, decide */
 })();
