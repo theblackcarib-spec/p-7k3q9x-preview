@@ -261,15 +261,7 @@ footer p{max-width:70ch;margin:0}
   <h2 id="evH">See the evidence behind the draft. You decide what goes out.</h2>
   <div class="ev">
     <p class="prod" style="margin:0">KAYO reads the request, checks the rules and drafts the work with the sources beside it. Then it stops. You open any source, change what you disagree with, and choose what goes to your client. <span class="note">KAYO means Knowledge Activates Your Ownership.</span></p>
-    <div class="draft" aria-label="Sample draft">
-      <span class="l">Sample draft · for illustration</span>
-      <p>The wool Northfield supplies to its factory is an assist. Its cost and freight belong in the declared value of every entry.</p>
-      <button type="button" class="chip" aria-expanded="false" data-s="s1">19 U.S.C. 1401a(h)(1)(A)</button><button type="button" class="chip" aria-expanded="false" data-s="s2">Trek Leather (Fed. Cir. 2014)</button>
-      <div class="src" id="s1">Statute defining an assist: materials supplied free or at reduced cost for use in producing the imported goods. <a href="https://www.law.cornell.edu/uscode/text/19/1401a" target="_blank" rel="noopener">Read the text</a></div>
-      <div class="src" id="s2">United States v. Trek Leather, Inc., 767 F.3d 1288 (Fed. Cir. 2014): an importer's president was held personally liable for undeclared assists. <a href="https://www.courtlistener.com/?q=%22Trek+Leather%22+767+F.3d+1288" target="_blank" rel="noopener">Find the decision</a></div>
-      <p class="note" style="margin:0 0 8px">Missing: the wool and freight invoices from Lanificio Bello.</p>
-      <div class="dec"><span class="note" style="flex:1 1 100%">Prepared for review. A human with authority makes the decision.</span><button class="btn" type="button" data-d="Kept as a draft. Nothing was sent.">Keep as draft</button><button class="btn" type="button" data-d="You asked for changes. KAYO will show what it would edit.">Ask for changes</button><span class="note" id="decmsg" role="status"></span></div>
-    </div>
+    <div class="draft tryev"><button class="btn pri" type="button" id="evTry">Try a sample case, step by step</button></div>
   </div>
 </div></section>
 
@@ -583,10 +575,9 @@ $('#indl').onclick=e=>{const b=e.target.closest('button[data-f]');if(b)pick(b.da
 addEventListener('popstate',e=>{if(!e.state||!('dbai' in e.state))return;/* plain #anchor entries keep the current choices */readState(e.state);render()});
 /* every fresh load (refresh, reopened tab, restored session, pasted link) starts clean: ignore the URL query and any restored history entry */readState(null);history.replaceState({dbai:null},'',location.pathname+(location.hash||''));if(st.field&&st.field!=='gt')$('#ind').hidden=false;render();
 /* closing action: opens Global Trade's sample in place of the chooser panel (user asked) */
+$('#evTry').onclick=()=>$('#closeTry').onclick();
 $('#closeTry').onclick=()=>{if(!st.field)st.field='gt';render();$('#panel').scrollIntoView({behavior:reduced?'auto':'smooth',block:'start'})};
 /* sample draft: open any source, decide */
-$$('.chip').forEach(c=>c.onclick=()=>{const o=c.getAttribute('aria-expanded')!=='true';c.setAttribute('aria-expanded',o);$('#'+c.dataset.s).classList.toggle('on',o)});
-$$('.dec [data-d]').forEach(b=>b.onclick=()=>{$('#decmsg').textContent=b.dataset.d});
 })();
 </script>
 </body></html>
