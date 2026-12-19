@@ -124,8 +124,8 @@ function say(text,voice){if(hidden)return;setState('think');setTimeout(()=>{if(h
 function notice(title,text,crit){if(hidden)return;const n=$('#knote');n.className='knote on'+(crit?' crit':'');n.innerHTML=`<button type="button" aria-label="Dismiss">×</button><b>${title}</b><span>${text}</span>`;n.querySelector('button').onclick=()=>n.className='knote';nod=1;if(!crit)setTimeout(()=>{n.className='knote'},9000)}
 /* ---------- Ask KAYO: type or talk; nothing listens until Talk is pressed ---------- */
 const ask=$('#kask'),askp=$('#kaskp');let rec=null;
-function openAsk(){calm=false;userPlaced=true;box.classList.remove('aside');askp.hidden=false;ask.setAttribute('aria-expanded','true');$('#kq').focus();lookYou=2;tgt.pitch=-.06}
-function closeAsk(){askp.hidden=true;ask.setAttribute('aria-expanded','false');try{rec&&rec.abort()}catch(e){};if(state==='listen')setState('idle')}
+function openAsk(){calm=false;box.classList.remove('aside');askp.hidden=false;ask.setAttribute('aria-expanded','true');$('#kq').focus();lookYou=2;tgt.pitch=-.06}
+function closeAsk(){askp.hidden=true;ask.setAttribute('aria-expanded','false');setTimeout(()=>typeof yieldCheck==='function'&&yieldCheck(),60);try{rec&&rec.abort()}catch(e){};if(state==='listen')setState('idle')}
 ask.onclick=()=>askp.hidden?openAsk():closeAsk();
 const ANS=[[/price|cost|pay|pack|\$/i,'Practise for free. When you\'re ready for client work, a starter pack is 3 cases for $50, and unused cases carry over for 12 months. You bill your clients directly.'],
  [/sample|demo|try|case/i,'Pick Global Trade, choose your role, then press Try this sample case. It runs in place, and nothing is sent anywhere.'],
@@ -142,7 +142,7 @@ let drag=null;
 cv.addEventListener('pointerdown',e=>{if(busy)return;drag={x:e.clientX,y:e.clientY,r:box.getBoundingClientRect(),moved:false};cv.setPointerCapture(e.pointerId)});
 cv.addEventListener('pointermove',e=>{if(!drag)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;if(Math.hypot(dx,dy)>5)drag.moved=true;if(!drag.moved)return;box.classList.add('drag');
  box.style.left=Math.max(0,Math.min(innerWidth-drag.r.width,drag.r.left+dx))+'px';box.style.top=Math.max(0,Math.min(innerHeight-drag.r.height,drag.r.top+dy))+'px';box.style.right='auto';box.style.bottom='auto'});
-cv.addEventListener('pointerup',()=>{const was=drag&&drag.moved;if(was)userPlaced=true;box.classList.toggle('side-l',box.getBoundingClientRect().left+box.offsetWidth/2<innerWidth/2);drag=null;box.classList.remove('drag');if(!was&&!hidden)openAsk()});
+cv.addEventListener('pointerup',()=>{const was=drag&&drag.moved;if(was){holdYield=false;setTimeout(yieldCheck,60)}box.classList.toggle('side-l',box.getBoundingClientRect().left+box.offsetWidth/2<innerWidth/2);drag=null;box.classList.remove('drag');if(!was&&!hidden)openAsk()});
 addEventListener('keydown',e=>{if(e.target.closest&&e.target.closest('input,textarea'))lookYou=1.5});
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&walk){const d=walk.done;walk=null;if(hidden)finishOff();else{d&&d();root&&root.position.set(0,0,0);root&&(root.rotation.y=0)}}});
 
@@ -196,9 +196,17 @@ frame();
 addEventListener('modechange',()=>{if(hemi)hemi.intensity=document.documentElement.dataset.mode==='night'?1.1:1.5});
 /* phones: KAYO yields to the opening content instead of the text shrinking */
 const HERO='#typedH,.prod,.sent,#gtTile,#browse,.tctl,#main a,#main button,#main input,#main select,#main textarea,#main iframe,.ind li,header a,header button';let userPlaced=false;
-function yieldCheck(){if(hidden||box.style.display==='none'||userPlaced||walk)return;const k={left:box.offsetLeft,top:box.offsetTop,right:box.offsetLeft+box.offsetWidth,bottom:box.offsetTop+box.offsetHeight+12};let hit=false;
- document.querySelectorAll(HERO).forEach(el=>{const r=el.getBoundingClientRect();if(r.bottom>0&&r.top<innerHeight&&r.right>k.left&&r.left<k.right&&r.bottom>k.top&&r.top<k.bottom)hit=true});
- box.classList.toggle('aside',hit)}
-addEventListener('scroll',yieldCheck,{passive:true});new MutationObserver(()=>requestAnimationFrame(yieldCheck)).observe(document.getElementById('main')||document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['hidden','aria-expanded','aria-pressed']});addEventListener('resize',yieldCheck);setTimeout(yieldCheck,300);
-box.addEventListener('pointerdown',e=>{if(box.classList.contains('aside')){e.stopPropagation();e.preventDefault();box.classList.remove('aside');calm=false;userPlaced=true}},true);
+let holdYield=false;
+function kRect(){/* the whole widget: KAYO, his control bar, his caption and the Ask panel when open */
+ const els=[box,document.getElementById('kbar'),document.getElementById('kcap'),askp&&!askp.hidden?askp:null].filter(Boolean);
+ let L=1e9,T=1e9,R=-1e9,B=-1e9;const tx=box.classList.contains('aside')?box.offsetWidth:0;
+ els.forEach(e=>{const r=e.getBoundingClientRect();if(!r.width||!r.height)return;L=Math.min(L,r.left-tx);T=Math.min(T,r.top);R=Math.max(R,r.right-tx);B=Math.max(B,r.bottom)});
+ return {left:L-4,top:T-4,right:R+4,bottom:B+4}}
+function dockHome(){/* a dragged KAYO goes back to his corner before he yields */
+ if(box.style.left||box.style.top){box.style.left='';box.style.top='';box.style.right='';box.style.bottom='';box.style.width='';box.classList.remove('side-l')}}
+function yieldCheck(){if(hidden||box.style.display==='none'||walk||(typeof drag!=='undefined'&&drag)||holdYield||(askp&&!askp.hidden))return;
+ const test=k=>{let hit=false;document.querySelectorAll(HERO).forEach(el=>{if(box.contains(el))return;const r=el.getBoundingClientRect();if(r.width&&r.bottom>0&&r.top<innerHeight&&r.right>k.left&&r.left<k.right&&r.bottom>k.top&&r.top<k.bottom)hit=true});return hit};
+ if(test(kRect())){dockHome();box.classList.add('aside')}else{const was=box.classList.contains('aside');if(was){box.classList.remove('aside');if(test(kRect()))box.classList.add('aside')}}}
+addEventListener('scroll',()=>{holdYield=false;yieldCheck()},{passive:true});new MutationObserver(()=>requestAnimationFrame(yieldCheck)).observe(document.getElementById('main')||document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['hidden','aria-expanded','aria-pressed']});addEventListener('resize',yieldCheck);setTimeout(yieldCheck,300);
+box.addEventListener('pointerdown',e=>{if(box.classList.contains('aside')){e.stopPropagation();e.preventDefault();box.classList.remove('aside');calm=false;holdYield=true}},true);
 window.KAYO={gesture(){if(!calm)gest=1},notice,say:t=>say(t,false),off,on};
