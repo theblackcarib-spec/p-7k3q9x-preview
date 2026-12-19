@@ -488,16 +488,16 @@ const CASES={
 const ST=["Artificial intelligence is not the movement. <em>You are.</em>","Purpose cannot be automated.","Wake up. Your future is still yours.","The machine has no soul. You do.","AI serves humanity. Never the reverse.","Guard the human. Master the tool.","Do not outsource your destiny.","Your mind is not obsolete.","Your humanity is the advantage.","Own the vision. Command the machine.","Create before you consume.","Creation is resistance.","Rebel with purpose.","Build what liberates.","Power belongs in the hands of the people.","No algorithm outranks human dignity.","Truth before speed.","We do not fear the future. We shape it."];
 const plain=s=>s.replace(/<[^>]+>/g,'');
 const ty=$('#typed'),H=$('#typedH'),pb=$('#tpause');let paused=reduced,idx=0;
-function show(i){ty.innerHTML=ST[i];H.setAttribute('aria-label',plain(ST[i]));$('#tcount').textContent=`${i+1} of ${ST.length}`}
+function show(i){ty.innerHTML=ST[i];$('#tcount').textContent=`${i+1} of ${ST.length}`}/* NB4: the heading's accessible name stays the first statement; rotation is visual only and never re-announced */
 /* NB3 (Dot 12:30): reserve the headline's height for the LONGEST statement at the current width, measured with the real fonts and the typing cursor, so a word change or a new wrap never moves anything below it */
 function reserveH(){try{const m=H.cloneNode(false);m.removeAttribute('id');m.setAttribute('aria-hidden','true');m.style.cssText='position:absolute;visibility:hidden;left:-9999px;top:0;min-height:0;width:'+H.getBoundingClientRect().width+'px';document.body.appendChild(m);let hmax=0;for(const t of ST){m.innerHTML='<span>'+t+'</span><span class="cur"></span>';hmax=Math.max(hmax,m.getBoundingClientRect().height)}m.remove();if(hmax>0)H.style.minHeight=Math.ceil(hmax)+'px'}catch(e){}}
 reserveH();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(reserveH);addEventListener('resize',reserveH);
-if(reduced){show(0);pb.textContent='Next';pb.setAttribute('aria-pressed','false')}
-pb.onclick=()=>{if(reduced){idx=(idx+1)%ST.length;show(idx);return}paused=!paused;pb.setAttribute('aria-pressed',paused);pb.textContent=paused?'Play':'Pause';if(paused)show(idx)};
+if(reduced){show(0);const c=H.querySelector('.cur');if(c)c.hidden=true;const tc=pb.closest('.tctl');if(tc)tc.hidden=true}/* NB4: reduced motion = one static line; no rotation, typing, cursor or Next control */
+pb.onclick=()=>{if(reduced)return;paused=!paused;pb.setAttribute('aria-pressed',paused);pb.textContent=paused?'Play':'Pause';if(paused)show(idx)};
 if(!reduced)(async function run(){const w=ms=>new Promise(r=>setTimeout(r,ms));
  /* first statement appears whole and holds ~10 s: the first read is about understanding, not watching it type */
  show(0);for(let s=0;s<100||paused;s++){await w(100)}{const t=plain(ST[0]);for(let k=t.length;k>=0&&!paused;k-=2){ty.textContent=t.slice(0,k);await w(14)}}idx=1;await w(400);
- for(;;){if(paused){await w(300);continue}const full=ST[idx],t=plain(full);H.setAttribute('aria-label',t);$('#tcount').textContent=`${idx+1} of ${ST.length}`;
+ for(;;){if(paused){await w(300);continue}const full=ST[idx],t=plain(full);$('#tcount').textContent=`${idx+1} of ${ST.length}`;
   for(let k=1;k<=t.length&&!paused;k++){ty.textContent=t.slice(0,k);await w(46+Math.random()*36)}
   if(paused)continue;ty.innerHTML=full;await w(4500);if(paused)continue;
   for(let k=t.length;k>=0&&!paused;k-=2){ty.textContent=t.slice(0,k);await w(12)}
