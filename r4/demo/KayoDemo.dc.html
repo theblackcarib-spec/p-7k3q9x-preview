@@ -446,7 +446,7 @@ const CASES = [
   loc() { const l = (this.props && this.props.locale) || "en"; return this.UIS[l] ? l : "en"; }
   LD() { const l = this.loc(); this._LD = this._LD || {}; if (this._LD[l]) return this._LD[l]; const T = this.TR[l] || {}; const tr = (x) => (typeof x === "string" && T[x]) || x; const deep = (o) => Array.isArray(o) ? o.map(deep) : (o && typeof o === "object") ? Object.fromEntries(Object.entries(o).map(([k, v]) => [k, (k === "k" || k === "key" || k === "role" || k === "tone" || k === "status" || k === "rate" || k === "st" || k === "s") ? v : deep(v)])) : tr(o); return (this._LD[l] = { ROLES: deep(this.D.ROLES), CASES: deep(this.D.CASES), tr }); }
   cur() { return this.D.CASES.find((x) => x.key === this.state.key) || this.D.CASES[0]; }
-  componentDidMount() { this.applyRole(); }
+  componentDidMount() { if (!/[?&]role=/.test(location.search)) this.applyRole(); }
   componentDidUpdate(pp, ps) { if (pp && pp.role !== this.props.role) this.applyRole(); if (ps && ps.n !== this.state.n) this.scrollNewest(); }
   applyRole() { const r = this.props && this.props.role; if (r && r !== this.state.role && this.D.CASES.some((x) => x.role === r)) { const first = this.D.CASES.find((x) => x.role === r); clearTimeout(this._t); this.setState({ role: r, key: first.key, n: 0, typing: false }); } }
   setFeed = (el) => { this._feed = el; };

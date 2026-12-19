@@ -19,7 +19,7 @@ function on(){if(!hidden)return;hidden=false;setHiddenUI(false);if(reduced||!rea
 $('#khide').onclick=off;back.onclick=on;
 const boxCenter=()=>{const r=box.getBoundingClientRect();return r.left+r.width/2};
 /* size: Default / Smaller, remembered */
-function setSize(s){box.classList.toggle('small',s==='small');$('#ksize').textContent=s==='small'?'Larger':'Smaller';$('#ksize').setAttribute('aria-label',s==='small'?'Make KAYO larger':'Make KAYO smaller');store.set('kayo-size',s);size()}
+function setSize(s){box.classList.toggle('small',s==='small');$('#ksize').textContent=s==='small'?'+':'−';$('#ksize').setAttribute('aria-label',s==='small'?'Make KAYO larger':'Make KAYO smaller');store.set('kayo-size',s);size()}
 $('#ksize').onclick=()=>setSize(box.classList.contains('small')?'default':'small');
 /* ---------- 3D ---------- */
 let ready=false,R,S,cam,hemi,root,mesh,bones={},rest={},U,face,fctx,ftex,doorG,doorPanel,occ;
@@ -140,7 +140,7 @@ let drag=null;
 cv.addEventListener('pointerdown',e=>{if(busy)return;drag={x:e.clientX,y:e.clientY,r:box.getBoundingClientRect(),moved:false};cv.setPointerCapture(e.pointerId)});
 cv.addEventListener('pointermove',e=>{if(!drag)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;if(Math.hypot(dx,dy)>5)drag.moved=true;if(!drag.moved)return;box.classList.add('drag');
  box.style.left=Math.max(0,Math.min(innerWidth-drag.r.width,drag.r.left+dx))+'px';box.style.top=Math.max(0,Math.min(innerHeight-drag.r.height,drag.r.top+dy))+'px';box.style.right='auto';box.style.bottom='auto'});
-cv.addEventListener('pointerup',()=>{const was=drag&&drag.moved;drag=null;box.classList.remove('drag');if(!was&&!hidden)openAsk()});
+cv.addEventListener('pointerup',()=>{const was=drag&&drag.moved;box.classList.toggle('side-l',box.getBoundingClientRect().left+box.offsetWidth/2<innerWidth/2);drag=null;box.classList.remove('drag');if(!was&&!hidden)openAsk()});
 addEventListener('keydown',e=>{if(e.target.closest&&e.target.closest('input,textarea'))lookYou=1.5});
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&walk){const d=walk.done;walk=null;if(hidden)finishOff();else{d&&d();root&&root.position.set(0,0,0);root&&(root.rotation.y=0)}}});
 

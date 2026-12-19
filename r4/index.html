@@ -259,7 +259,7 @@ footer p{max-width:70ch;margin:0}
 
 <section class="sec" id="pricing" aria-labelledby="pH"><div class="wrap">
   <p class="label">Pricing</p>
-  <h2 id="pH">Practise for free. When you're ready for client work, buy a case pack.</h2>
+  <h2 id="pH">Practise for free. When you're ready for client work, buy one case or a pack.</h2>
   <div class="packs">
     <div class="pack"><span>Single</span><b>1 case · $25</b><span>Try one real case</span></div>
     <div class="pack"><span>Starter</span><b>3 cases · $50</b><span>One time, to begin</span></div>
@@ -288,10 +288,11 @@ footer p{max-width:70ch;margin:0}
 #kayo canvas{width:100%;height:100%;display:block;cursor:grab}
 #kayo.drag canvas{cursor:grabbing}
 #kayo.walking #kbar,#kayo.walking #kaskp{display:none}
-#kbar{position:absolute;left:50%;bottom:-6px;transform:translateX(-50%);display:flex;gap:3px;align-items:center;background:var(--glass);backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:999px;padding:2px 3px 2px 8px;box-shadow:0 6px 18px var(--shadow);white-space:nowrap}
+#kbar{position:absolute;right:0;bottom:-6px;display:flex;gap:3px;align-items:center;background:var(--glass);backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:999px;padding:2px 3px 2px 8px;box-shadow:0 6px 18px var(--shadow);white-space:nowrap}
 #kstate{display:flex;align-items:center;gap:5px;font-size:11px;font-weight:600}
 #kstate i{width:7px;height:7px;border-radius:50%;background:var(--sc,#d7a54a);box-shadow:0 0 8px var(--sc,#d7a54a)}
-#kbar button{border:0;background:var(--bg2);border-radius:999px;font-size:11px;font-weight:600;padding:4px 7px}
+#kayo.side-l #kbar{right:auto;left:0}
+#kbar button{min-width:22px;border:0;background:var(--bg2);border-radius:999px;font-size:11px;font-weight:600;padding:4px 7px}
 #kcap{position:absolute;right:92%;bottom:80px;width:min(250px,calc(100vw - 150px));background:var(--glass);backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:14px 14px 4px 14px;padding:9px 11px;font-size:13.5px;box-shadow:0 10px 26px var(--shadow);opacity:0;transform:translateY(6px);transition:opacity .3s,transform .3s;pointer-events:none}
 #kcap.on{opacity:1;transform:none}
 #kaskp{position:absolute;right:92%;bottom:30px;width:min(280px,calc(100vw - 120px));background:var(--glass);backdrop-filter:blur(16px);border:1px solid var(--line);border-radius:14px;padding:10px;box-shadow:0 14px 34px var(--shadow)}
@@ -319,7 +320,7 @@ footer p{max-width:70ch;margin:0}
     <p class="note" style="margin:6px 0 0">Preview answers. The microphone turns on only when you press Talk.</p>
   </div>
   <canvas id="kc" aria-hidden="true"></canvas>
-  <div id="kbar"><span id="kstate"><i></i><span>Ready</span></span><button type="button" id="kask" aria-expanded="false">Ask KAYO</button><button type="button" id="ksize">Smaller</button><button type="button" id="khide" aria-label="Turn KAYO off">Off</button></div>
+  <div id="kbar"><span id="kstate"><i></i><span>Ready</span></span><button type="button" id="kask" aria-expanded="false">Ask KAYO</button><button type="button" id="ksize" aria-label="Make KAYO smaller">−</button><button type="button" id="khide" aria-label="Turn KAYO off" title="Turn KAYO off">Off</button></div>
 </div>
 <button id="kback" type="button">Bring KAYO back</button>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>

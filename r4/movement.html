@@ -71,7 +71,7 @@ footer p{max-width:70ch;margin:0}
 .sub p{max-width:66ch}.card{background:var(--solid);border:1px solid var(--line);border-radius:16px;padding:20px 22px;margin:14px 0}
 .grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}@media (max-width:700px){.grid2{grid-template-columns:minmax(0,1fr)}}
 .act{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0}.fld{display:grid;gap:6px;margin:12px 0}.fld input,.fld select,.fld textarea{border:1px solid var(--line);border-radius:10px;padding:11px 12px;background:var(--bg);font:inherit;color:inherit}
-.fld label{font-size:14px;font-weight:600}.ok{display:none;border-left:3px solid var(--cu);padding:10px 14px;background:var(--bg2);border-radius:0 10px 10px 0}.err{color:#b4372b;font-size:13px}.mv p{font-family:Spectral,serif;font-size:clamp(19px,1.9vw,22px);line-height:1.6}.mv h1{font-size:clamp(32px,4.6vw,52px)}
+.fld label{font-size:14px;font-weight:600}.ok{display:none;border-left:3px solid var(--cu);padding:10px 14px;background:var(--bg2);border-radius:0 10px 10px 0}.err{color:#b4372b;font-size:13px}.mv p.label{font-family:Archivo,sans-serif;font-size:13px;line-height:1.5}.mv p{font-family:Spectral,serif;font-size:clamp(19px,1.9vw,22px);line-height:1.6}.mv h1{font-size:clamp(32px,4.6vw,52px)}
 .mv .big{font-size:clamp(24px,2.6vw,32px);line-height:1.25;margin:26px 0}.mv .big em{color:var(--cu);font-style:normal}
 .mv blockquote{margin:40px 0;padding:26px 0;border-block:1px solid var(--line);font-family:Spectral,serif;font-size:clamp(26px,3.2vw,40px);line-height:1.2}.mv blockquote span{display:block}.mv blockquote span+span{color:var(--cu)}
 .mv .meaning{font-size:clamp(22px,2.4vw,28px)}.mv .meaning b{color:var(--cu)}.shoulds{font-family:Spectral,serif;font-size:clamp(19px,1.9vw,22px);line-height:1.6;padding-left:22px}
@@ -142,10 +142,11 @@ footer p{max-width:70ch;margin:0}
 #kayo canvas{width:100%;height:100%;display:block;cursor:grab}
 #kayo.drag canvas{cursor:grabbing}
 #kayo.walking #kbar,#kayo.walking #kaskp{display:none}
-#kbar{position:absolute;left:50%;bottom:-6px;transform:translateX(-50%);display:flex;gap:3px;align-items:center;background:var(--glass);backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:999px;padding:2px 3px 2px 8px;box-shadow:0 6px 18px var(--shadow);white-space:nowrap}
+#kbar{position:absolute;right:0;bottom:-6px;display:flex;gap:3px;align-items:center;background:var(--glass);backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:999px;padding:2px 3px 2px 8px;box-shadow:0 6px 18px var(--shadow);white-space:nowrap}
 #kstate{display:flex;align-items:center;gap:5px;font-size:11px;font-weight:600}
 #kstate i{width:7px;height:7px;border-radius:50%;background:var(--sc,#d7a54a);box-shadow:0 0 8px var(--sc,#d7a54a)}
-#kbar button{border:0;background:var(--bg2);border-radius:999px;font-size:11px;font-weight:600;padding:4px 7px}
+#kayo.side-l #kbar{right:auto;left:0}
+#kbar button{min-width:22px;border:0;background:var(--bg2);border-radius:999px;font-size:11px;font-weight:600;padding:4px 7px}
 #kcap{position:absolute;right:92%;bottom:80px;width:min(250px,calc(100vw - 150px));background:var(--glass);backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:14px 14px 4px 14px;padding:9px 11px;font-size:13.5px;box-shadow:0 10px 26px var(--shadow);opacity:0;transform:translateY(6px);transition:opacity .3s,transform .3s;pointer-events:none}
 #kcap.on{opacity:1;transform:none}
 #kaskp{position:absolute;right:92%;bottom:30px;width:min(280px,calc(100vw - 120px));background:var(--glass);backdrop-filter:blur(16px);border:1px solid var(--line);border-radius:14px;padding:10px;box-shadow:0 14px 34px var(--shadow)}
@@ -173,7 +174,7 @@ footer p{max-width:70ch;margin:0}
     <p class="note" style="margin:6px 0 0">Preview answers. The microphone turns on only when you press Talk.</p>
   </div>
   <canvas id="kc" aria-hidden="true"></canvas>
-  <div id="kbar"><span id="kstate"><i></i><span>Ready</span></span><button type="button" id="kask" aria-expanded="false">Ask KAYO</button><button type="button" id="ksize">Smaller</button><button type="button" id="khide" aria-label="Turn KAYO off">Off</button></div>
+  <div id="kbar"><span id="kstate"><i></i><span>Ready</span></span><button type="button" id="kask" aria-expanded="false">Ask KAYO</button><button type="button" id="ksize" aria-label="Make KAYO smaller">−</button><button type="button" id="khide" aria-label="Turn KAYO off" title="Turn KAYO off">Off</button></div>
 </div>
 <button id="kback" type="button">Bring KAYO back</button>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
