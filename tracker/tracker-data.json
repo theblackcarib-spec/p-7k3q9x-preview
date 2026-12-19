@@ -204,19 +204,22 @@
    "goal": "Start or sign in from any page in one move",
    "id": "1E",
    "name": "Enter or return",
+   "note": "Its 6 use cases move to 1G when the register is refiled.",
    "open": 6,
    "order": 5,
    "proof": "https://theblackcarib-spec.github.io/p-7k3q9x-preview/r4/seat.html?mode=signin",
    "proofLabel": "Sign in page",
    "stage": 1,
    "stageId": "s01",
-   "status": "active",
-   "toAdd": 0
+   "status": "sunset",
+   "toAdd": 0,
+   "was": "Enter or return",
+   "whyChanged": "Merged into 1G Create or return to an account (Dot: keep the account path distinct)"
   },
   {
    "built": 0,
    "decision": 0,
-   "goal": "Understand why it exists: the Movement, the Hearing, Shape the platform",
+   "goal": "Read why it exists any time: the Movement, the Hearing, Shape the platform. Never blocks the path.",
    "id": "1F",
    "name": "Read the movement",
    "open": 0,
@@ -225,49 +228,60 @@
    "proofLabel": "The Movement page",
    "stage": 1,
    "stageId": "s01",
-   "status": "new",
-   "toAdd": 17
+   "status": "optional",
+   "toAdd": 17,
+   "was": "Read the movement (required stop)",
+   "whyChanged": "Dot: available from every page, never a required stop"
   },
   {
    "built": 0,
    "decision": 0,
-   "goal": "Start with one real case, no password",
+   "goal": "Start a new account or sign back in, in one place, no password",
    "id": "1G",
-   "name": "Take a seat",
+   "name": "Create or return to an account",
+   "note": "11 drafted in thread S1-account-path, waiting on Dot. Plus 6 moved from 1E.",
    "open": 0,
    "order": 7,
    "proof": "https://theblackcarib-spec.github.io/p-7k3q9x-preview/r4/seat.html",
-   "proofLabel": "Take a seat page",
+   "proofLabel": "Start or sign in page",
    "stage": 1,
    "stageId": "s01",
    "status": "new",
-   "toAdd": 9
+   "toAdd": 11,
+   "was": "Take a seat",
+   "whyChanged": "Dot: one distinct account path for new and returning members; absorbs 1E"
   },
   {
    "built": 0,
    "decision": 0,
-   "goal": "Pass person, bot and licence checks only when a step needs them",
+   "goal": "Person, bot and licence checks only at the step that needs them, before any real client data",
    "id": "1H",
-   "name": "Prove it's me",
+   "name": "Verify only when needed",
+   "note": "8 drafted in thread S1-account-path, waiting on Dot.",
    "open": 0,
    "order": 8,
    "stage": 1,
    "stageId": "s01",
    "status": "new",
-   "toAdd": 8
+   "toAdd": 8,
+   "was": "Prove it's me",
+   "whyChanged": "Dot: checks happen only when a step needs them"
   },
   {
    "built": 0,
    "decision": 0,
-   "goal": "Arrive in a working seat with the first case ready",
+   "goal": "Arrive in a workspace that works on day one, with the first case ready",
    "id": "1I",
-   "name": "Land in the seat",
+   "name": "Land in a usable workspace",
+   "note": "7 drafted in thread S1-account-path, waiting on Dot.",
    "open": 0,
    "order": 9,
    "stage": 1,
    "stageId": "s01",
    "status": "new",
-   "toAdd": 5
+   "toAdd": 7,
+   "was": "Land in the seat",
+   "whyChanged": "Dot: the end goal is a workspace that works, not a seat"
   },
   {
    "built": 10,
@@ -551,9 +565,9 @@
    "order": 2,
    "owner": "Dot",
    "proof": "https://theblackcarib-spec.github.io/p-7k3q9x-preview/r4/index.html",
-   "proofLabel": "rendition 4 (live after publish)",
+   "proofLabel": "rendition 4",
    "since": "2026-12-19",
-   "text": "Click-test rendition 4 against H01–H34"
+   "text": "Click-test rendition 4 against H01–H34 (live now, no sign-in)"
   },
   {
    "id": "a3",
@@ -573,12 +587,22 @@
    "text": "Spend 45 credits on KAYO's long glass locs? Dot suggests waiting: the direction is still exploratory"
   },
   {
+   "id": "a5",
+   "kind": "attention",
+   "order": 2,
+   "owner": "Dot",
+   "since": "2026-12-19",
+   "text": "Review the account-path thread: 26 drafted use cases for 1G, 1H, 1I, plus 3 questions"
+  },
+  {
    "id": "b1",
    "kind": "blocked",
    "order": 1,
    "owner": "Claude (publish job), then Dot",
+   "proof": "https://theblackcarib-spec.github.io/p-7k3q9x-preview/r4/index.html",
+   "proofLabel": "rendition 4",
    "since": "2026-12-19",
-   "text": "Nothing can count as verified until rendition 4 is live and Dot has tested it"
+   "text": "Rendition 4 and the tracker are live and public. Our own test found 2 defects (demo role links, KAYO's Off button off-screen); fixes are publishing now. Verified stays at 0 until Dot click-tests."
   },
   {
    "id": "b2",
@@ -586,6 +610,7 @@
    "order": 2,
    "owner": "Claude and Dot",
    "since": "2026-12-19",
+   "state": "done",
    "text": "Use cases for 1F–1I can't be filed until Dot and Claude agree the four new steps"
   }
  ],
@@ -665,12 +690,55 @@
    "kind": "Tracker",
    "what": "Added since-your-last-visit view, old-to-new step links, register version and last refresh",
    "why": "Dot: stale counts must not look current"
+  },
+  {
+   "at": "2026-12-19T04:42:00Z",
+   "by": "Claude",
+   "date": "2026-12-19",
+   "id": "c08",
+   "kind": "Published",
+   "what": "Rendition 4 and the view-only tracker went public on the unlisted test site; T6 and T8 fixes queued",
+   "why": "Dot needs public links to click-test"
+  },
+  {
+   "at": "2026-12-19T04:47:00Z",
+   "by": "Dot, logged by Claude",
+   "date": "2026-12-19",
+   "from": "1E Enter or return, 1G Take a seat, 1H Prove it's me, 1I Land in the seat",
+   "id": "c09",
+   "kind": "Restructured",
+   "to": "1G Create or return to an account",
+   "toId": "1G",
+   "what": "Account path made distinct: 1E retired into 1G Create or return to an account; 1H Verify only when needed; 1I Land in a usable workspace; 1F Read the movement made optional",
+   "why": "Dot's Stage 1 review"
+  },
+  {
+   "at": "2026-12-19T04:45:00Z",
+   "by": "Claude, from Dot",
+   "date": "2026-12-19",
+   "id": "c10",
+   "kind": "Corrected",
+   "to": "1D Explore or act",
+   "toId": "1D",
+   "what": "UC-S16-04 ($25 single case) marked built in the mailbox register to match the tracker",
+   "why": "Dot caught the register one behind"
+  },
+  {
+   "at": "2026-12-19T04:52:00Z",
+   "by": "Claude, for Dot",
+   "date": "2026-12-19",
+   "id": "c11",
+   "kind": "Drafted",
+   "to": "1G Create or return to an account",
+   "toId": "1G",
+   "what": "26 use cases drafted for 1G, 1H and 1I from Bible 04; 1E's 6 moved to 1G",
+   "why": "Unblocked once Dot settled the account path"
   }
  ],
  "status": [
   {
    "id": "current",
-   "lastRefreshAt": "2026-12-19T04:30:14Z",
+   "lastRefreshAt": "2026-12-19T04:52:00Z",
    "lastRefreshBy": "Claude",
    "registerVersion": "Stage 1 register v2 (mailbox commit bef1093, 120 items)"
   }

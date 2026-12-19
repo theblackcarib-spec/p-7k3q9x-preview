@@ -101,12 +101,12 @@ UC-S18-04,1D,Pages,Shape the platform page,"As a visitor, the contribution page 
 UC-S18-05,1D,Pages,"Futuristic, non-blocking transitions","As a visitor, moving to a new page uses a short futuristic transition that never blocks or hijacks the Back button.","F,D",P2,open,no,,H25
 UC-S18-06,1D,Pages,No long scroll of assurances,"As a visitor, the home page ends with one clear product action and a quieter shape-the-platform option, not stacked sections.","F,D",P1,open,no,,H08
 UC-S18-07,1D,Pages,"Trust shown, not claimed","As a visitor, trust comes from one inspectable before/after or cited draft with a reviewer decision; enterprise items are shown only if verified.",D,P2,open,no,,
-UC-S19-01,1E,Seat,Main action: try a sample case,"As a first-time visitor, the main invitation is ""Try a sample case"", not membership.",D,P1,open,no,,H24
-UC-S19-02,1E,Seat,Seat has a real destination,"As a member, Take Your Seat (or ""Open workspace"") goes to my dashboard; as a newcomer, I get a clear Start or Sign in choice.","F,D",P1,open,no,R3 loops to #seat,H22
-UC-S19-03,1E,Seat,Buttons say what they do,"As a visitor, buttons are actions (""Try a sample case"", ""See pricing"", ""Review the sources"", ""Sign in""), never slogans.",D,P1,open,no,,
-UC-S19-04,1E,Seat,Separate jobs for shape vs seat,"As a visitor, ""shape the platform"" and ""get to work"" are clearly different choices; I can believe without buying or try without joining.",D,P1,open,no,,H21
-UC-S19-05,1E,Seat,Hand-off to Stage 2,"As a newcomer, Start carries my I/We, field and role into sign-up (Stage 2) so I am not asked again.",C,P2,open,no,,H22
-UC-S19-06,1E,Seat,Nothing simulated as real,"As a visitor, no form or purchase is simulated as a real account or payment in the review build.",D,P1,open,no,,H23
+UC-S19-01,1G,Seat,Main action: try a sample case,"As a first-time visitor, the main invitation is ""Try a sample case"", not membership.",D,P1,open,no,,H24
+UC-S19-02,1G,Seat,Seat has a real destination,"As a member, Take Your Seat (or ""Open workspace"") goes to my dashboard; as a newcomer, I get a clear Start or Sign in choice.","F,D",P1,open,no,R3 loops to #seat,H22
+UC-S19-03,1G,Seat,Buttons say what they do,"As a visitor, buttons are actions (""Try a sample case"", ""See pricing"", ""Review the sources"", ""Sign in""), never slogans.",D,P1,open,no,,
+UC-S19-04,1G,Seat,Separate jobs for shape vs seat,"As a visitor, ""shape the platform"" and ""get to work"" are clearly different choices; I can believe without buying or try without joining.",D,P1,open,no,,H21
+UC-S19-05,1G,Seat,Hand-off to Stage 2,"As a newcomer, Start carries my I/We, field and role into sign-up (Stage 2) so I am not asked again.",C,P2,open,no,,H22
+UC-S19-06,1G,Seat,Nothing simulated as real,"As a visitor, no form or purchase is simulated as a real account or payment in the review build.",D,P1,open,no,,H23
 UC-S10-01,1X,Process,"Phone first, sound and motion off test","As the team, every build passes: with sound and motion off at 390 px, a visitor understands the product, finds their field and chooses what happens next.",D,P1,open,no,,H09
 UC-S10-02,1X,Process,Both themes and phone screenshots each build,"As the team, each build ships with desktop and 390 px screenshots in both themes, keyboard and reduced-motion results.",D,P1,open,no,,H34
 UC-S10-03,1X,Process,Unlisted link for Dot every build,"As Dot, every build arrives with an unlisted, noindex link I can click through without a sign-in.",F,P1,built,no,Preview repo set up 18 Dec,H33
