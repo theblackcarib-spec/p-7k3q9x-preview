@@ -68,6 +68,7 @@ footer p{max-width:70ch;margin:0}
 
 .hero{padding:clamp(28px,6vw,72px) 0 24px}
 .hgrid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,.65fr);gap:clamp(20px,4vw,56px);align-items:start}
+.hgrid.demo-open{grid-template-columns:minmax(0,1fr)}.hgrid.demo-open .viz{display:none}
 .typed{font-family:Spectral,Georgia,serif;font-weight:500;font-size:clamp(34px,5.4vw,70px);line-height:1.06;letter-spacing:-.015em;margin:0;min-height:3.2em;max-width:22ch}
 .typed .cur{display:inline-block;width:3px;height:.9em;background:var(--cu);vertical-align:-.08em;margin-left:3px;animation:bl 1s steps(1) infinite}
 @keyframes bl{50%{opacity:0}}
@@ -525,7 +526,7 @@ imp:{c:'The business relies on every affected shipment having an owner.',m:'"Whi
 exp:{c:'The business relies on nothing shipping without its checks.',m:'"Which export orders need a license check before they ship, and who owns each one?"',r:'Open export orders are screened against the control lists and restricted parties, each with its owner.',x:'End-use statements from two buyers.',d:'Which orders ship, which wait, and who signs off.'}};
 function interrupt(r){const i=(r==='inhouse'&&INT_SC[st.sc])||INT[r];if(!i)return'';return `<div class="intr" aria-label="An example of what comes in"><p class="note"><span class="rl">${RL(r)}</span> · It's Tuesday. This just came in.</p><p class="im">${i.m}</p><div class="ib"><div><span class="note">Ready</span>${i.r}</div><div><span class="note">Missing</span>${i.x}</div><div class="you"><span class="note">Only you decide</span>${i.d}<span class="rely">${i.c}</span></div></div><p class="note">Fictional example. Nothing goes out until you decide.</p></div>`}
 function priceLine(){return '<span class="price">Try a free sample, no account needed · <a href="#pricing">Pricing</a></span>'}
-function renderPanel(){const P=$('#panel');
+function renderPanel(){const P=$('#panel');document.querySelector('.hgrid').classList.remove('demo-open');
  if(!st.field){P.innerHTML='';return}
  if(st.field!=='gt'){const n=fieldName(st.field);P.innerHTML=`<div class="pv"><div class="pvh"><h2>${st.who==='we'?'We':'I'} work in ${n}</h2><span class="tag dev">In development</span></div>
   <p class="prod" style="margin-top:8px">${n} isn't open yet. Help us understand which decisions take the most time in your work.</p>
@@ -545,10 +546,11 @@ function renderPanel(){const P=$('#panel');
    <div class="act"><button class="btn pri" type="button" id="tryc">Try this sample case</button>${priceLine()}</div></div></div></div>
   <div id="demoBox"></div></div>`;
  if(st.demo)openDemo(false)}
-function openDemo(push){st.demo=1;writeURL(push);window.__dbaiSample={role:st.role,ck:st.ck};const B=$('#demoBox');if(!B)return;
+function openDemo(push){st.demo=1;writeURL(push);document.querySelector('.hgrid').classList.add('demo-open');window.__dbaiSample={role:st.role,ck:st.ck};const B=$('#demoBox');if(!B)return;
  B.innerHTML=`<div class="demo"><div class="bar"><span><b>Sample case:</b> ${((CASES[st.role]||[]).find(x=>x.k===st.ck)||{}).title||''} · <span class="note">a simulation built on a real pattern, not live work</span></span><button class="btn" type="button" id="closeDemo" style="min-height:36px">Back to ${st.who==='we'?'the team view':'roles'}</button></div>
  <iframe title="Sample case demo" src="demo/KayoDemo.dc.html" loading="lazy"></iframe><div class="after" hidden><p>That was one sample case. Real cases like it are <b>1 for $25 USD</b>, or <b>3 for $50 USD</b>. Unused cases carry over for 12 months, and you bill your clients directly.</p><div class="act"><a class="btn pri" href="seat.html">Start with one real case</a><a class="btn" href="#pricing">See all packs</a><button class="btn" type="button" id="backSvc">Back to services</button></div></div></div>`;
- const shut=()=>{st.demo=0;writeURL(true);B.innerHTML='';$('#tryc')&&$('#tryc').focus()};$('#closeDemo').onclick=shut;$('#backSvc').onclick=shut;
+ if(push)requestAnimationFrame(()=>B.scrollIntoView({block:'start',behavior:reduced?'auto':'smooth'}));
+ const shut=()=>{st.demo=0;writeURL(true);B.innerHTML='';document.querySelector('.hgrid').classList.remove('demo-open');$('#tryc')&&$('#tryc').focus()};$('#closeDemo').onclick=shut;$('#backSvc').onclick=shut;
  /* the price offer appears only when the sample case is finished, never when it opens */
  const fr=B.querySelector('iframe'),af=B.querySelector('.after');
  fr.addEventListener('load',()=>{let d;try{d=fr.contentDocument}catch(e){return}if(!d)return;
