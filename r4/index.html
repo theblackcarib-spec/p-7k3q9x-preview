@@ -63,6 +63,7 @@ footer p{max-width:70ch;margin:0}
 @keyframes vtout{to{opacity:0;filter:blur(6px);transform:translateY(-6px)}}
 @keyframes vtin{from{opacity:0;filter:blur(8px);transform:translateY(8px)}}
 @media (prefers-reduced-motion:reduce){*,::view-transition-old(root),::view-transition-new(root){animation:none!important;transition:none!important}}
+[hidden]{display:none!important}
 
 .hero{padding:clamp(28px,6vw,72px) 0 24px}
 .hgrid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,.65fr);gap:clamp(20px,4vw,56px);align-items:start}
@@ -365,6 +366,16 @@ if(lang){const ul=lang.querySelector('ul'),inp=lang.querySelector('input'),btn=l
   if(l[4]){n.style.display='none';return}n.style.display='block';n.innerHTML=`<span lang="${l[0]}">${l[1]}</span> is in preparation. It opens when the whole journey works in it and a native speaker has checked it. The page stays in English until then.`}}
 /* phone menu */
 const bg=$('#burger');if(bg)bg.onclick=()=>{const o=$('#nav').classList.toggle('open');bg.setAttribute('aria-expanded',o)};
+/* return path: remember where the visitor was before opening an optional page, and bring them back to it */
+const ss={get(k){try{return sessionStorage.getItem(k)}catch(e){return null}},set(k,v){try{sessionStorage.setItem(k,v)}catch(e){}},del(k){try{sessionStorage.removeItem(k)}catch(e){}}};
+const OPT=/(movement|hearing|shape)\.html/;
+document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href]');if(!a)return;const h=a.getAttribute('href');
+ if(OPT.test(h)&&!OPT.test(location.pathname))ss.set('dbai-return',JSON.stringify({url:location.href,y:Math.round(scrollY)}));
+ if(a.id==='retback')ss.set('dbai-restore',ss.get('dbai-return')||'')});
+const rb=document.getElementById('retback');let ret=null;try{ret=JSON.parse(ss.get('dbai-return')||'null')}catch(e){}
+if(rb&&ret&&ret.url&&new URL(ret.url).origin===location.origin){rb.href=ret.url;rb.hidden=false}
+let rs=null;try{rs=JSON.parse(ss.get('dbai-restore')||'null')}catch(e){}
+if(rs&&rs.url===location.href){ss.del('dbai-restore');const go=()=>scrollTo(0,rs.y);requestAnimationFrame(()=>requestAnimationFrame(go));setTimeout(go,400)}
 })();
 </script>
 <script>(()=>{
