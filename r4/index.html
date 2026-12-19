@@ -301,7 +301,7 @@ footer p{max-width:70ch;margin:0}
 #kayo{position:fixed;right:max(8px,env(safe-area-inset-right,0px));bottom:max(8px,env(safe-area-inset-bottom,0px));z-index:40;width:120px;height:176px;touch-action:none;display:none}
 #kayo.aside{transform:translateX(100%)}#kayo.aside #kbar{display:none}
 @media (prefers-reduced-motion:no-preference){#kayo{transition:transform .35s ease}}
-#khandle{position:fixed;right:max(2px,env(safe-area-inset-right,0px));bottom:calc(max(16px,env(safe-area-inset-bottom,0px)) + 40px);z-index:41;width:14px;height:64px;padding:0;border:0;border-radius:8px 0 0 8px;background:var(--cu);opacity:.85;cursor:pointer}#khandle::after{content:"";position:absolute;inset:-6px -2px}#khandle:focus-visible{outline:3px solid var(--ink);outline-offset:2px;opacity:1}
+#khandle{position:fixed;right:max(1px,env(safe-area-inset-right,0px));bottom:calc(max(16px,env(safe-area-inset-bottom,0px)) + 40px);z-index:41;width:13px;height:64px;padding:0;border:0;border-radius:8px 0 0 8px;background:var(--cu);opacity:.85;cursor:pointer}#khandle::after{content:"";position:absolute;inset:-6px 0}#khandle:focus-visible{outline:3px solid var(--ink);outline-offset:2px;opacity:1}
 .khead{display:flex;align-items:center;justify-content:space-between;gap:8px}#kclose{border:1px solid var(--line);background:var(--bg2);border-radius:999px;padding:4px 10px;font-size:12px;font-weight:600;min-height:32px}@media (pointer:coarse){#kclose{min-height:44px;min-width:64px;font-size:13px}}
 /* docked conversation panel: makes room at the bottom of the page instead of covering it */
 #kaskp.docked{position:fixed;left:0;right:0;bottom:0;top:auto;width:auto;max-height:45vh;overflow:auto;border-radius:16px 16px 0 0;padding:12px max(16px,env(safe-area-inset-right,0px)) max(12px,env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));z-index:45;background:var(--solid,var(--bg));backdrop-filter:none}
@@ -312,7 +312,7 @@ footer p{max-width:70ch;margin:0}
 #kbar{position:absolute;right:0;bottom:-6px;display:flex;gap:3px;align-items:center;background:var(--glass);backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:999px;padding:2px 3px 2px 8px;box-shadow:0 6px 18px var(--shadow);white-space:nowrap}
 #kstate{display:flex;align-items:center;gap:5px;font-size:11px;font-weight:600}
 #kstate i{width:7px;height:7px;border-radius:50%;background:var(--sc,#d7a54a);box-shadow:0 0 8px var(--sc,#d7a54a)}
-#kayo.side-l #kbar{right:auto;left:0}
+#kc{touch-action:none}#kayo.side-l #kbar{right:auto;left:0}#kayo.side-l #kaskp{right:auto;left:92%}
 #kbar button{min-width:28px;border:0;background:var(--bg2);border-radius:999px;font-size:11px;font-weight:600;padding:4px 7px}
 @media (pointer:coarse){#kbar button{min-width:44px;min-height:36px;font-size:13px}}
 #kcap{position:absolute;right:92%;bottom:80px;width:min(250px,calc(100vw - 150px));background:var(--glass);backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:14px 14px 4px 14px;padding:9px 11px;font-size:13.5px;box-shadow:0 10px 26px var(--shadow);opacity:0;transform:translateY(6px);transition:opacity .3s,transform .3s;pointer-events:none}
@@ -397,7 +397,10 @@ document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest
 const rb=document.getElementById('retback');let ret=null;try{ret=JSON.parse(ss.get('dbai-return')||'null')}catch(e){}
 if(rb&&ret&&ret.url&&new URL(ret.url).origin===location.origin){rb.href=ret.url;rb.hidden=false}
 let rs=null;try{rs=JSON.parse(ss.get('dbai-restore')||'null')}catch(e){}
-if(rs&&rs.url===location.href){ss.del('dbai-restore');const go=()=>scrollTo(0,rs.y);requestAnimationFrame(()=>requestAnimationFrame(go));setTimeout(go,400)}
+const sel=document.getElementById('wI');if(sel&&'scrollRestoration' in history)history.scrollRestoration='manual';/* choices restart on the home page, so never land the visitor below the selector */
+if(rs&&new URL(rs.url,location.href).pathname===location.pathname){ss.del('dbai-restore');
+ const go=sel?()=>{const t=sel.closest('section,.who,.pick')||sel;t.scrollIntoView({block:'start',behavior:'instant'});sel.focus({preventScroll:true})}:()=>scrollTo(0,rs.y);
+ requestAnimationFrame(()=>requestAnimationFrame(go));setTimeout(go,400)}
 })();
 </script>
 <script>(()=>{
@@ -497,7 +500,7 @@ const NAICS=[['11','Agriculture, Forestry & Fishing','farming farm forestry fish
 const ROLES={consultant:'Trade consultant',broker:'Customs broker',forwarder:'Freight forwarder',attorney:'Trade attorney',inhouse:'In-house trade team'};
 const ROLES_WE={inhouse:'In-house trade team',broker:'Brokerage',forwarder:'Forwarding team',consultant:'Consulting firm',attorney:'Trade law firm'};
 const RL=r=>(st.who==='we'?ROLES_WE:ROLES)[r];
-const mem={get(){try{return sessionStorage.getItem('dbai-gtrole')}catch(e){return null}},set(v){try{sessionStorage.setItem('dbai-gtrole',v)}catch(e){}}};
+let memRole=null;const mem={get(){return memRole},set(v){memRole=v}};/* no anonymous saving: choices live only in this open page (Kayode, 2026-12-19) */
 const WORK={
  consultant:[['Take in the request',['Client questions from email or upload','Facts proposed beside the words they came from']],['Research',['Tariff and origin exposure across a product line','Rulings and cases that bear on the question']],['Prepare',['Client brief in plain language, sources attached','Valuation, assist and origin reviews']],['Deliver',['Proposals and invoices under your business name','Test your advice in The Hearing first']],['Keep watch',['Rule changes matched to your clients']]],
  broker:[['Take in the request',['Invoices and packing lists read line by line','Missing entry facts named once, in one request']],['Research',['Classification heading by heading, with notes and rulings','Every additional duty checked against its source']],['Prepare',['Entry readiness check before filing','Answers to CBP Form 28 and 29 requests, drafted']],['Deliver',['You review and file; nothing is filed for you']],['Keep watch',['Deadlines and liquidation dates on one clock']]],
@@ -505,8 +508,9 @@ const WORK={
  attorney:[['Take in the request',['Notices and evidence put in date order','Privileged matters kept out of AI reading unless you switch it on']],['Research',['Statutes, regulations, rulings and cases compared','The other side argued first, in The Hearing']],['Prepare',['Research memos and response drafts with pinpoint citations','Disclosure and protest timelines laid out']],['Deliver',['Your judgment, your signature']],['Keep watch',['Deadlines that cannot be snoozed']]],
  inhouse:[['Take in the request',['Requests from engineering, sales and logistics in one queue']],['Research',['Classification, valuation and origin by specialist','Export control checks on technology and drawings']],['Prepare',['Findings with citations, ready for the trade lead']],['Review',['Send back with a reason, approve, or take it to The Hearing']],['Keep watch',['Notices matched to your products','Every change on the record']]]};
 let st={who:'i',field:'',role:'consultant',ck:'',demo:0,sc:'both'};
-function readURL(){const q=new URLSearchParams(location.search);st.who=q.get('who')==='we'?'we':'i';st.field=q.get('field')||'';st.role=ROLES[q.get('role')]?q.get('role'):(mem.get()&&ROLES[mem.get()]?mem.get():(st.who==='we'?'inhouse':'consultant'));st.ck=q.get('case')||'';st.demo=q.get('demo')==='1'?1:0;st.sc=['imp','exp'].includes(q.get('sc'))?q.get('sc'):'both'}
-function writeURL(push){const q=new URLSearchParams();if(st.who==='we')q.set('who','we');if(st.field)q.set('field',st.field);if(st.field==='gt'){q.set('role',st.role);if(st.ck)q.set('case',st.ck);if(st.demo)q.set('demo','1');if(st.who==='we'&&st.sc!=='both')q.set('sc',st.sc)}const u=location.pathname+(q.toString()?'?'+q:'');(push?history.pushState:history.replaceState).call(history,{},'',u)}
+const DEF=()=>({who:'i',field:'',role:'consultant',ck:'',demo:0,sc:'both'});
+function readState(h){const d=DEF();const v=(h&&h.dbai)||{};st.who=v.who==='we'?'we':'i';st.field=typeof v.field==='string'?v.field:'';st.role=ROLES[v.role]?v.role:(st.who==='we'?'inhouse':d.role);st.ck=typeof v.ck==='string'?v.ck:'';st.demo=v.demo?1:0;st.sc=['imp','exp'].includes(v.sc)?v.sc:'both'}
+function writeURL(push){/* the address stays bare: choices go into this tab's in-page history entry only, never the URL or storage */const v={who:st.who,field:st.field,role:st.role,ck:st.ck,demo:st.demo,sc:st.sc};(push?history.pushState:history.replaceState).call(history,{dbai:v},'',location.pathname)}
 const fieldName=f=>f==='gt'?'Global Trade':(NAICS.find(n=>n[0]===f)||[])[1]||'your field';
 function renderChooser(){$('#wI').setAttribute('aria-pressed',st.who==='i');$('#wWe').setAttribute('aria-pressed',st.who==='we');$('#blank').textContent=fieldName(st.field);$('#gtTile').setAttribute('aria-pressed',st.field==='gt');$$('#indl button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.f===st.field))}
 const INT={
@@ -525,7 +529,7 @@ function renderPanel(){const P=$('#panel');
  if(st.field!=='gt'){const n=fieldName(st.field);P.innerHTML=`<div class="pv"><div class="pvh"><h2>${st.who==='we'?'We':'I'} work in ${n}</h2><span class="tag dev">In development</span></div>
   <p class="prod" style="margin-top:8px">${n} isn't open yet. Help us understand which decisions take the most time in your work.</p>
   <p class="note">We shape each field with the people who work in it. There's no launch date until it's ready.</p>
-  <div class="act"><a class="btn pri" href="shape.html?field=${st.field}">Help shape ${n}</a><a class="btn" href="shape.html?field=${st.field}&notify=1">Tell me when it opens</a></div>
+  <div class="act"><a class="btn pri" href="shape.html">Help shape ${n}</a><a class="btn" href="shape.html?notify=1">Tell me when it opens</a></div>
 </div>`;return}
  const roles=st.who==='we'?['inhouse','broker','forwarder','consultant','attorney']:['consultant','broker','forwarder','attorney'];if(!roles.includes(st.role))st.role=roles[0];mem.set(st.role);
  const cs=CASES[st.role]||[];if(!cs.find(c=>c.k===st.ck))st.ck=(st.role==='inhouse'&&st.sc==='imp')?'i2':(cs[0]?cs[0].k:'');const c=cs.find(x=>x.k===st.ck)||{};
@@ -540,9 +544,9 @@ function renderPanel(){const P=$('#panel');
    <div class="act"><button class="btn pri" type="button" id="tryc">Try this sample case</button>${priceLine()}</div></div></div></div>
   <div id="demoBox"></div></div>`;
  if(st.demo)openDemo(false)}
-function openDemo(push){st.demo=1;writeURL(push);const B=$('#demoBox');if(!B)return;
+function openDemo(push){st.demo=1;writeURL(push);window.__dbaiSample={role:st.role,ck:st.ck};const B=$('#demoBox');if(!B)return;
  B.innerHTML=`<div class="demo"><div class="bar"><span><b>Sample case:</b> ${((CASES[st.role]||[]).find(x=>x.k===st.ck)||{}).title||''} · <span class="note">a simulation built on a real pattern, not live work</span></span><button class="btn" type="button" id="closeDemo" style="min-height:36px">Back to ${st.who==='we'?'the team view':'roles'}</button></div>
- <iframe title="Sample case demo" src="demo/KayoDemo.dc.html?role=${st.role}&case=${st.ck}" loading="lazy"></iframe><div class="after" hidden><p>That was one sample case. Real cases like it are <b>1 for $25</b>, or <b>3 for $50</b>. Unused cases carry over for 12 months, and you bill your clients directly.</p><div class="act"><a class="btn pri" href="seat.html?role=${st.role}">Start with one real case</a><a class="btn" href="#pricing">See all packs</a><button class="btn" type="button" id="backSvc">Back to services</button></div></div></div>`;
+ <iframe title="Sample case demo" src="demo/KayoDemo.dc.html" loading="lazy"></iframe><div class="after" hidden><p>That was one sample case. Real cases like it are <b>1 for $25</b>, or <b>3 for $50</b>. Unused cases carry over for 12 months, and you bill your clients directly.</p><div class="act"><a class="btn pri" href="seat.html">Start with one real case</a><a class="btn" href="#pricing">See all packs</a><button class="btn" type="button" id="backSvc">Back to services</button></div></div></div>`;
  const shut=()=>{st.demo=0;writeURL(true);B.innerHTML='';$('#tryc')&&$('#tryc').focus()};$('#closeDemo').onclick=shut;$('#backSvc').onclick=shut;
  /* the price offer appears only when the sample case is finished, never when it opens */
  const fr=B.querySelector('iframe'),af=B.querySelector('.after');
@@ -564,10 +568,11 @@ function renderInd(q){q=fold(q||'');const m=NAICS.filter(n=>!q||fold(n[1]+' '+n[
  $('#indl').innerHTML=m.map(n=>`<li><button type="button" data-f="${n[0]}" aria-pressed="${n[0]===st.field}"><span>${n[1]}</span><span class="tag dev">In development</span></button></li>`).join('')||'<li class="note" style="padding:8px">No match. Try another word, or <a href="shape.html">tell us your field</a>.</li>'}
 renderInd('');
 $('#browse').onclick=()=>{const o=$('#ind').hidden;$('#ind').hidden=!o;$('#browse').setAttribute('aria-expanded',o);if(o)$('#indq').focus()};
+$('#ind').addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#ind').hidden){e.stopPropagation();$('#ind').hidden=true;$('#browse').setAttribute('aria-expanded','false');$('#browse').focus({preventScroll:true})}});/* Browse: focus moves into search on open (intentional), Escape closes and returns focus to Browse (Dot 08:04) */
 $('#indq').oninput=e=>renderInd(e.target.value);
 $('#indl').onclick=e=>{const b=e.target.closest('button[data-f]');if(b)pick(b.dataset.f)};
-addEventListener('popstate',()=>{readURL();render()});
-readURL();if(st.field&&st.field!=='gt')$('#ind').hidden=false;render();
+addEventListener('popstate',e=>{if(!e.state||!('dbai' in e.state))return;/* plain #anchor entries keep the current choices */readState(e.state);render()});
+/* every fresh load (refresh, reopened tab, restored session, pasted link) starts clean: ignore the URL query and any restored history entry */readState(null);history.replaceState({dbai:null},'',location.pathname+(location.hash||''));if(st.field&&st.field!=='gt')$('#ind').hidden=false;render();
 /* closing action: opens Global Trade's sample in place of the chooser panel (user asked) */
 $('#closeTry').onclick=()=>{if(!st.field)st.field='gt';render();$('#panel').scrollIntoView({behavior:reduced?'auto':'smooth',block:'start'})};
 /* sample draft: open any source, decide */

@@ -5,14 +5,13 @@
 <meta name="robots" content="noindex,nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>KAYO live demo</title>
+<script>/* self-hosted: same files as unpkg (verified against the sha384 integrity hashes in support.js) */window.__resources=Object.assign(window.__resources||{},{"https://unpkg.com/react@18.3.1/umd/react.production.min.js":"../vendor/react/react.production.min.js","https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js":"../vendor/react/react-dom.production.min.js"});</script>
 <script src="./support.js"></script>
 </head>
 <body>
 <x-dc>
 <helmet>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Spectral:wght@400;500;600&family=Archivo:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="../vendor/fonts.css" rel="stylesheet">
 <style>
   * { box-sizing: border-box; min-width: 0; }
   html, body { margin: 0; padding: 0; background: #F1ECE1; color: #12171A; }
@@ -199,7 +198,7 @@
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":1100},"embedded":{"editor":"boolean","default":false,"tsType":"boolean","section":"Layout"},"role":{"editor":null,"default":"consultant","tsType":"string"},"locale":{"editor":null,"default":"en","tsType":"string"}}'>
 class Component extends DCLogic {
-  state = (()=>{ let r='consultant', k='c1'; try { const q=new URLSearchParams(location.search); const R={consultant:['c1','c2'],broker:['b1','b2'],forwarder:['f1','f2'],inhouse:['i1','i2'],attorney:['l1','l2']}; if (R[q.get('role')]) { r=q.get('role'); k=R[r].includes(q.get('case'))?q.get('case'):R[r][0]; } } catch(e){} return { role: r, key: k, n: 0, typing: false, playing: false, phase: 'scene', speed: 1 }; })();
+  state = (()=>{ let r='consultant', k='c1'; try { const P=(window.parent&&window.parent!==window&&window.parent.__dbaiSample)||{};const q=new Map([['role',P.role],['case',P.ck]]);/* the choice comes from the page in memory, never from this frame's URL */ const R={consultant:['c1','c2'],broker:['b1','b2'],forwarder:['f1','f2'],inhouse:['i1','i2'],attorney:['l1','l2']}; if (R[q.get('role')]) { r=q.get('role'); k=R[r].includes(q.get('case'))?q.get('case'):R[r][0]; } } catch(e){} return { role: r, key: k, n: 0, typing: false, playing: false, phase: 'scene', speed: 1 }; })();
   get D() { if (!this._D) { this._D = (() => { const ROLES = [
  { key:'consultant', label:'Trade consultant' },
  { key:'broker', label:'Customs broker' },
@@ -446,7 +445,7 @@ const CASES = [
   loc() { const l = (this.props && this.props.locale) || "en"; return this.UIS[l] ? l : "en"; }
   LD() { const l = this.loc(); this._LD = this._LD || {}; if (this._LD[l]) return this._LD[l]; const T = this.TR[l] || {}; const tr = (x) => (typeof x === "string" && T[x]) || x; const deep = (o) => Array.isArray(o) ? o.map(deep) : (o && typeof o === "object") ? Object.fromEntries(Object.entries(o).map(([k, v]) => [k, (k === "k" || k === "key" || k === "role" || k === "tone" || k === "status" || k === "rate" || k === "st" || k === "s") ? v : deep(v)])) : tr(o); return (this._LD[l] = { ROLES: deep(this.D.ROLES), CASES: deep(this.D.CASES), tr }); }
   cur() { return this.D.CASES.find((x) => x.key === this.state.key) || this.D.CASES[0]; }
-  componentDidMount() { if (!/[?&]role=/.test(location.search)) this.applyRole(); }
+  componentDidMount() { if (!(window.parent&&window.parent!==window&&window.parent.__dbaiSample&&window.parent.__dbaiSample.role)) this.applyRole(); }
   componentDidUpdate(pp, ps) { if (pp && pp.role !== this.props.role) this.applyRole(); if (ps && ps.n !== this.state.n) this.scrollNewest(); }
   applyRole() { const r = this.props && this.props.role; if (r && r !== this.state.role && this.D.CASES.some((x) => x.role === r)) { const first = this.D.CASES.find((x) => x.role === r); clearTimeout(this._t); this.setState({ role: r, key: first.key, n: 0, typing: false }); } }
   setFeed = (el) => { this._feed = el; };
@@ -470,7 +469,7 @@ const CASES = [
   next = () => { clearTimeout(this._t); const steps = this.cur().steps; this.setState({ phase: 'on', playing: false, typing: false, n: Math.min(this.state.n + 1, steps.length) }); };
   back = () => { clearTimeout(this._t); this.setState({ phase: 'on', playing: false, typing: false, n: Math.max(0, this.state.n - 1) }); };
   goStage = (j) => () => { clearTimeout(this._t); const steps = this.cur().steps; let i = steps.findIndex((x) => x.s >= j); if (i < 0) i = steps.length - 1; this.setState({ phase: 'on', playing: false, typing: false, n: Math.min(steps.length, i + 1) }); };
-  toSeat = () => { try { window.dispatchEvent(new CustomEvent('kayo-demo-seat', { detail: { role: this.state.role } })); } catch (e) {} try { (window.top||window).location.href = new URL('../seat.html?role='+this.state.role, location.href).href; } catch (e) {} };
+  toSeat = () => { try { window.dispatchEvent(new CustomEvent('kayo-demo-seat', { detail: { role: this.state.role } })); } catch (e) {} try { (window.top||window).location.href = new URL('../seat.html', location.href).href; } catch (e) {} };
   otherCase = () => { const list = this.D.CASES.filter((x) => x.role === this.state.role); const nx = list.find((x) => x.key !== this.state.key); if (nx) this.pickCase(nx.key)(); };
   restart = () => { clearTimeout(this._t); this.setState({ n: 0, typing: false }, () => { if (this.state.phase === 'on') this.play(); }); };
   faster = () => this.setState({ speed: this.state.speed === 1 ? 2 : 1 });

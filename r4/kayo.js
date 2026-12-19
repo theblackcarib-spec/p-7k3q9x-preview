@@ -9,7 +9,7 @@ const store=window.DBS||{get(){return null},set(){}};
 /* ---------- the parts of the page that must work even with no 3D ---------- */
 let hidden=store.get('kayo-off')==='1',side='right',busy=false;
 function stopVoice(){try{speechSynthesis.cancel()}catch(e){}speaking=false}
-function setHiddenUI(h){box.style.display=h?'none':'block';back.style.display=h?'inline-flex':'none';store.set('kayo-off',h?'1':'0')}
+function setHiddenUI(h){box.style.display=h?'none':'block';{const kh=document.getElementById('khandle');if(kh)kh.hidden=h}back.style.display=h?'inline-flex':'none';store.set('kayo-off',h?'1':'0')}
 function off(){if(hidden)return;hidden=true;stopVoice();closeAsk();cap.classList.remove('on');setState('idle');
  const fallback=setTimeout(()=>{finishOff()},reduced||!ready?0:4200);
  if(reduced||!ready){return}
@@ -124,7 +124,7 @@ function say(text,voice){if(hidden)return;setState('think');setTimeout(()=>{if(h
 function notice(title,text,crit){if(hidden)return;const n=$('#knote');n.className='knote on'+(crit?' crit':'');n.innerHTML=`<button type="button" aria-label="Dismiss">×</button><b>${title}</b><span>${text}</span>`;n.querySelector('button').onclick=()=>n.className='knote';nod=1;if(!crit)setTimeout(()=>{n.className='knote'},9000)}
 /* ---------- Ask KAYO: type or talk; nothing listens until Talk is pressed ---------- */
 const ask=$('#kask'),askp=$('#kaskp');
-function openAsk(){calm=false;box.classList.remove('aside');askp.hidden=false;ask.setAttribute('aria-expanded','true');$('#kq').focus();lookYou=2;tgt.pitch=-.06;requestAnimationFrame(makeRoom)}
+function openAsk(){calm=false;box.classList.remove('aside');{const r=box.getBoundingClientRect();box.classList.toggle('side-l',r.left+r.width/2<innerWidth/2)}askp.hidden=false;ask.setAttribute('aria-expanded','true');$('#kq').focus();lookYou=2;tgt.pitch=-.06;requestAnimationFrame(makeRoom)}
 /* the open conversation is part of KAYO: the page gains room below so nothing ends up stuck under the panel */
 function makeRoom(){if(docked||askp.hidden)return;const r=askp.getBoundingClientRect(),b=box.getBoundingClientRect();const top=Math.min(r.top,b.top);document.body.style.paddingBottom=Math.max(0,Math.ceil(innerHeight-top)+8)+'px'}
 function closeAsk(){if(docked){closeDocked();return}askp.hidden=true;document.body.style.paddingBottom='';holdYield=false;ask.setAttribute('aria-expanded','false');setTimeout(()=>typeof yieldCheck==='function'&&yieldCheck(),60);;if(state==='listen')setState('idle')}
@@ -142,8 +142,8 @@ let drag=null;
 cv.addEventListener('pointerdown',e=>{if(busy)return;drag={x:e.clientX,y:e.clientY,r:box.getBoundingClientRect(),moved:false};cv.setPointerCapture(e.pointerId)});
 cv.addEventListener('pointermove',e=>{if(!drag)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;if(Math.hypot(dx,dy)>5)drag.moved=true;if(!drag.moved)return;box.classList.add('drag');
  box.style.left=Math.max(0,Math.min(innerWidth-drag.r.width,drag.r.left+dx))+'px';box.style.top=Math.max(0,Math.min(innerHeight-drag.r.height,drag.r.top+dy))+'px';box.style.right='auto';box.style.bottom='auto'});
-cv.addEventListener('pointerup',()=>{const was=drag&&drag.moved;if(was){holdYield=false;setTimeout(yieldCheck,60)}box.classList.toggle('side-l',box.getBoundingClientRect().left+box.offsetWidth/2<innerWidth/2);drag=null;box.classList.remove('drag');if(!was&&!hidden)openAsk()});
-addEventListener('keydown',e=>{if(e.target.closest&&e.target.closest('input,textarea'))lookYou=1.5;if(e.key==='Escape'&&docked){closeDocked();return}if(e.key==='Escape'&&!askp.hidden){closeAsk();setTimeout(()=>{if(!handle.hidden)handle.focus();else ask.focus()},120)}});
+cv.addEventListener('pointercancel',()=>{if(drag){drag=null;box.classList.remove('drag');setTimeout(yieldCheck,60)}});cv.addEventListener('pointerup',()=>{const was=drag&&drag.moved;if(was){holdYield=false;setTimeout(yieldCheck,60)}box.classList.toggle('side-l',box.getBoundingClientRect().left+box.offsetWidth/2<innerWidth/2);drag=null;box.classList.remove('drag');if(!was&&!hidden)openAsk()});
+addEventListener('keydown',e=>{if(e.target.closest&&e.target.closest('input,textarea'))lookYou=1.5;if(e.key==='Escape'&&docked){closeDocked();return}if(e.key==='Escape'&&!askp.hidden){closeAsk();(handle.hidden?ask:handle).focus({preventScroll:true})}});
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&walk){const d=walk.done;walk=null;if(hidden)finishOff();else{d&&d();root&&root.position.set(0,0,0);root&&(root.rotation.y=0)}}});
 
 /* ---------- frame loop ---------- */
@@ -195,7 +195,7 @@ function stepWalk(dt){const w=walk;w.t+=dt;const T0=w.t,dir=Math.sign(w.dx);
 frame();
 addEventListener('modechange',()=>{if(hemi)hemi.intensity=document.documentElement.dataset.mode==='night'?1.1:1.5});
 /* phones: KAYO yields to the opening content instead of the text shrinking */
-const HERO='#typedH,.prod,.sent,#gtTile,#browse,.tctl,#main a,#main button,#main input,#main select,#main textarea,#main iframe,.ind li,header a,header button';let userPlaced=false;
+const HERO='#typedH,.prod,.sent,#gtTile,#browse,.tctl,#main a,#main button,#main input,#main select,#main textarea,#main iframe,.ind li,header a,header button,footer a,footer button,footer input,footer select';let userPlaced=false;
 let holdYield=false;
 function kRect(){/* the whole widget: KAYO, his control bar, his caption and the Ask panel when open */
  const els=[box,document.getElementById('kbar'),document.getElementById('kcap'),askp&&!askp.hidden?askp:null].filter(Boolean);
@@ -207,7 +207,7 @@ function dockHome(){/* a dragged KAYO goes back to his corner before he yields *
 function yieldCheck(){if(hidden||box.style.display==='none'||walk||(typeof drag!=='undefined'&&drag)||holdYield||(askp&&!askp.hidden))return;
  const test=k=>{let hit=false;document.querySelectorAll(HERO).forEach(el=>{if(box.contains(el))return;const r=el.getBoundingClientRect();if(r.width&&r.bottom>0&&r.top<innerHeight&&r.right>k.left&&r.left<k.right&&r.bottom>k.top&&r.top<k.bottom)hit=true});return hit};
  if(test(kRect())){dockHome();box.classList.add('aside')}else{const was=box.classList.contains('aside');if(was){box.classList.remove('aside');if(test(kRect()))box.classList.add('aside')}}
- handle.hidden=!box.classList.contains('aside')}
+ handle.hidden=!!hidden;if(box.classList.contains('aside')&&box.contains(document.activeElement))handle.focus({preventScroll:true})}
 function hitsControls(){const k=kRect();let hit=false;document.querySelectorAll(HERO).forEach(el=>{if(box.contains(el))return;const r=el.getBoundingClientRect();if(r.width&&r.bottom>0&&r.top<innerHeight&&r.right>k.left&&r.left<k.right&&r.bottom>k.top&&r.top<k.bottom)hit=true});return hit}
 function placeClear(){/* bring KAYO back somewhere that covers no control: try his corner, then the other corners */
  const w=box.offsetWidth,h=box.offsetHeight,hdr=(document.querySelector('header')||{getBoundingClientRect:()=>({bottom:0})}).getBoundingClientRect().bottom,m=10;
@@ -218,11 +218,10 @@ function placeClear(){/* bring KAYO back somewhere that covers no control: try h
 let docked=false,dockHolder=null;
 function openDocked(){/* no clear spot: KAYO stays at the edge; the conversation docks at the bottom and the page makes room for it */
  docked=true;dockHolder=askp.parentNode;document.body.appendChild(askp);askp.classList.add('docked');askp.hidden=false;ask.setAttribute('aria-expanded','true');
- requestAnimationFrame(()=>{document.body.style.paddingBottom=askp.offsetHeight+'px'});$('#kq').focus()}
-function closeDocked(){if(!docked)return;docked=false;askp.classList.remove('docked');askp.hidden=true;document.body.style.paddingBottom='';if(dockHolder)dockHolder.appendChild(askp);ask.setAttribute('aria-expanded','false');handle.hidden=!box.classList.contains('aside');(handle.hidden?ask:handle).focus()}
-handle.addEventListener('click',()=>{calm=false;box.classList.remove('aside');holdYield=true;
- if(placeClear()){handle.hidden=true;openAsk()}else{box.classList.add('aside');holdYield=false;openDocked()}});/* if no spot is clear, KAYO opens at his corner because the visitor asked for him; closing Ask (Close or Escape) sends him back to the edge */
-addEventListener('scroll',()=>{holdYield=false;yieldCheck()},{passive:true});new MutationObserver(()=>requestAnimationFrame(yieldCheck)).observe(document.getElementById('main')||document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['hidden','aria-expanded','aria-pressed']});addEventListener('resize',()=>{yieldCheck();makeRoom()});setTimeout(yieldCheck,300);
+ requestAnimationFrame(()=>{document.body.style.paddingBottom=askp.offsetHeight+'px';handle.style.bottom=(askp.offsetHeight+12)+'px'});$('#kq').focus()}
+function closeDocked(){if(!docked)return;docked=false;handle.style.bottom='';askp.classList.remove('docked');askp.hidden=true;document.body.style.paddingBottom='';if(dockHolder)dockHolder.appendChild(askp);ask.setAttribute('aria-expanded','false');setTimeout(yieldCheck,0);handle.hidden=!!hidden;(hidden?ask:handle).focus({preventScroll:true})}
+handle.addEventListener('click',()=>{if(!askp.hidden&&!docked){askp.hidden=true;ask.setAttribute('aria-expanded','false');document.body.style.paddingBottom=''}if(docked){$('#kq').focus();return}calm=false;box.classList.add('aside');holdYield=false;openDocked()});/* Ask from the edge always opens the docked panel, at every width (Dot 08:03); the handle stays put outside the panel and is where focus returns */
+addEventListener('scroll',()=>{holdYield=false;yieldCheck()},{passive:true});new MutationObserver(()=>requestAnimationFrame(yieldCheck)).observe(document.getElementById('main')||document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['hidden','aria-expanded','aria-pressed']});addEventListener('resize',()=>{yieldCheck();makeRoom()});handle.hidden=!!hidden;setTimeout(yieldCheck,300);
 
 window.KAYO={gesture(){if(!calm)gest=1},notice,say:t=>say(t,false),off,on};
 
