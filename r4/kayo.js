@@ -132,7 +132,7 @@ function openAsk(){calm=false;box.classList.remove('aside');{const r=box.getBoun
 function makeRoom(){if(docked||askp.hidden)return;const r=askp.getBoundingClientRect(),b=box.getBoundingClientRect();const top=Math.min(r.top,b.top);document.body.style.paddingBottom=Math.max(0,Math.ceil(innerHeight-top)+8)+'px'}
 function closeAsk(){if(docked){closeDocked();return}askp.hidden=true;document.body.style.paddingBottom='';holdYield=false;ask.setAttribute('aria-expanded','false');setTimeout(()=>typeof yieldCheck==='function'&&yieldCheck(),60);;if(state==='listen')setState('idle')}
 ask.onclick=()=>{if(askp.hidden){opener=ask;openAsk()}else{closeAsk();refocus()}};
-const ANS=[[/price|cost|pay|pack|\$/i,'Practise for free. When you\'re ready for client work, a starter pack is 3 cases for $50, and unused cases carry over for 12 months. You bill your clients directly.'],
+const ANS=[[/price|cost|pay|pack|\$/i,'Practice for free. When you\'re ready for client work, a starter pack is 3 cases for $50, and unused cases carry over for 12 months. You bill your clients directly.'],
  [/sample|demo|try|case/i,'Pick Global Trade, choose your role, then press Try this sample case. It runs in place, and nothing is sent anywhere.'],
  [/field|industr|health|bank|legal|construct/i,'Global Trade is open now. For other industries, open Browse all industries. Fields still in development let you help shape them.'],
  [/who|what are you|kayo/i,'I\'m KAYO: Knowledge Activates Your Ownership. I read the rules, prepare the work and show every source. Then I stop, and you decide.'],
