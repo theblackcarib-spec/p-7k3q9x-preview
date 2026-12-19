@@ -8,7 +8,7 @@ const CARAMEL=new T.Color('#d49a5f');
 const store=window.DBS||{get(){return null},set(){}};
 /* ---------- the parts of the page that must work even with no 3D ---------- */
 let hidden=store.get('kayo-off')==='1',side='right',busy=false;
-function stopVoice(){try{speechSynthesis.cancel()}catch(e){}try{rec&&rec.abort()}catch(e){}speaking=false}
+function stopVoice(){try{speechSynthesis.cancel()}catch(e){}speaking=false}
 function setHiddenUI(h){box.style.display=h?'none':'block';back.style.display=h?'inline-flex':'none';store.set('kayo-off',h?'1':'0')}
 function off(){if(hidden)return;hidden=true;stopVoice();closeAsk();cap.classList.remove('on');setState('idle');
  const fallback=setTimeout(()=>{finishOff()},reduced||!ready?0:4200);
@@ -123,22 +123,20 @@ function say(text,voice){if(hidden)return;setState('think');setTimeout(()=>{if(h
  if(voice&&'speechSynthesis'in window){speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.onend=end;u.onerror=end;speechSynthesis.speak(u)}else setTimeout(end,Math.max(2200,text.length*55))},700)}
 function notice(title,text,crit){if(hidden)return;const n=$('#knote');n.className='knote on'+(crit?' crit':'');n.innerHTML=`<button type="button" aria-label="Dismiss">×</button><b>${title}</b><span>${text}</span>`;n.querySelector('button').onclick=()=>n.className='knote';nod=1;if(!crit)setTimeout(()=>{n.className='knote'},9000)}
 /* ---------- Ask KAYO: type or talk; nothing listens until Talk is pressed ---------- */
-const ask=$('#kask'),askp=$('#kaskp');let rec=null;
+const ask=$('#kask'),askp=$('#kaskp');
 function openAsk(){calm=false;box.classList.remove('aside');askp.hidden=false;ask.setAttribute('aria-expanded','true');$('#kq').focus();lookYou=2;tgt.pitch=-.06;requestAnimationFrame(makeRoom)}
 /* the open conversation is part of KAYO: the page gains room below so nothing ends up stuck under the panel */
 function makeRoom(){if(docked||askp.hidden)return;const r=askp.getBoundingClientRect(),b=box.getBoundingClientRect();const top=Math.min(r.top,b.top);document.body.style.paddingBottom=Math.max(0,Math.ceil(innerHeight-top)+8)+'px'}
-function closeAsk(){if(docked){closeDocked();return}askp.hidden=true;document.body.style.paddingBottom='';holdYield=false;ask.setAttribute('aria-expanded','false');setTimeout(()=>typeof yieldCheck==='function'&&yieldCheck(),60);try{rec&&rec.abort()}catch(e){};if(state==='listen')setState('idle')}
+function closeAsk(){if(docked){closeDocked();return}askp.hidden=true;document.body.style.paddingBottom='';holdYield=false;ask.setAttribute('aria-expanded','false');setTimeout(()=>typeof yieldCheck==='function'&&yieldCheck(),60);;if(state==='listen')setState('idle')}
 ask.onclick=()=>askp.hidden?openAsk():closeAsk();
 const ANS=[[/price|cost|pay|pack|\$/i,'Practise for free. When you\'re ready for client work, a starter pack is 3 cases for $50, and unused cases carry over for 12 months. You bill your clients directly.'],
  [/sample|demo|try|case/i,'Pick Global Trade, choose your role, then press Try this sample case. It runs in place, and nothing is sent anywhere.'],
  [/field|industr|health|bank|legal|construct/i,'Global Trade is open now. For other industries, open Browse all industries. Fields still in development let you help shape them.'],
  [/who|what are you|kayo/i,'I\'m KAYO: Knowledge Activates Your Ownership. I read the rules, prepare the work and show every source. Then I stop, and you decide.'],
  [/sign|account|seat|join/i,'Take Your Seat lets you start or sign in. Shape the platform is for helping decide what we build next.']];
-function answer(q){const a=(ANS.find(([r])=>r.test(q))||[0,'In this preview I can point you around the page: pricing, the sample case, fields, or how to start. Ask me one of those.'])[1];closeAsk();say(a,$('#kvoice').checked)}
+function answer(q){const a=(ANS.find(([r])=>r.test(q))||[0,'In this preview I can point you around the page: pricing, the sample case, fields, or how to start. Ask me one of those.'])[1];closeAsk();say(a,false)/* public read-aloud OFF: unverified whether answer text leaves the device (Dot 07:48) */}
 $('#kform').onsubmit=e=>{e.preventDefault();const q=$('#kq').value.trim();if(q){$('#kq').value='';answer(q)}};
-const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
-if(!SR)$('#ktalk').hidden=true;
-$('#ktalk').onclick=()=>{if(!SR)return;try{rec=new SR();rec.lang='en-US';rec.interimResults=false;rec.onresult=ev=>answer(ev.results[0][0].transcript);rec.onend=()=>{if(state==='listen')setState('idle')};rec.onerror=()=>{setState('idle');caption('I couldn\'t hear that. You can type instead.',4000)};setState('listen');rec.start()}catch(e){caption('Talking isn\'t available here. You can type instead.',4000)}};
+/* public Ask KAYO is text only: no microphone, no speech recognition (Dot, 07:43). Voice, if it comes later, is signed-in only, off by default, with who processes the audio shown beside the mic before it starts. */
 /* ---------- drag; keyboard users use the Smaller and Off buttons instead ---------- */
 let drag=null;
 cv.addEventListener('pointerdown',e=>{if(busy)return;drag={x:e.clientX,y:e.clientY,r:box.getBoundingClientRect(),moved:false};cv.setPointerCapture(e.pointerId)});
