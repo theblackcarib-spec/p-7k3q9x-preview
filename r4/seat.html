@@ -120,20 +120,20 @@ footer p{max-width:70ch;margin:0}
 </div><p id="langnote" role="status"></p></header>
 <main id="main" class="sub"><div class="wrap">
 <p class="label">Take a seat</p>
-<h1 id="stH">Start with one real case.</h1>
-<p class="lead" id="stL">Practice free on sample cases. When you take a real case, buy one case for $25 USD or a pack from 3 cases for $50 USD, and unused cases carry over for 12 months.</p>
-<div class="seg" role="tablist" aria-label="Start or sign in"><button type="button" role="tab" id="tStart" aria-selected="true">Start</button><button type="button" role="tab" id="tSign" aria-selected="false">Sign in</button></div>
-<p class="note" id="notOpen" role="note"><b>Sign-up isn't open yet.</b> Nothing you type here is saved or sent.</p>
- <form class="card" id="stf" novalidate>
+<h1 id="stH">Practice free first.</h1>
+<p class="lead" id="stL">Try a sample case with no account. When you're ready for client work, cases start at $25 USD for one, or $50 USD for three, and unused cases carry over for 12 months.</p>
+<div class="seg" role="tablist" aria-label="Start or sign in" hidden><button type="button" role="tab" id="tStart" aria-selected="true">Start</button><button type="button" role="tab" id="tSign" aria-selected="false">Sign in</button></div>
+<div class="card" id="notOpen"><p style="margin:0 0 10px"><b>Sign-up isn't open yet.</b> You can try a sample case now, with no account.</p><div class="act" style="margin:0"><a class="btn pri" href="index.html">Try a sample case</a></div><p class="note" style="margin:10px 0 0">When sign-up opens: create a passkey and sign in with your device unlock or a security key. No password to remember.</p></div>
+ <form class="card" id="stf" novalidate hidden>
  <div id="startF"><div class="fld"><label for="s_name">Your name</label><input id="s_name" autocomplete="name"></div>
  <div class="fld"><label for="s_role">Your role</label><select id="s_role"><option value="consultant">Trade consultant</option><option value="broker">Customs broker</option><option value="forwarder">Freight forwarder</option><option value="attorney">Trade attorney</option><option value="inhouse">In-house trade team</option></select></div>
  <div class="fld" id="teamF" hidden><label for="s_team">Team size</label><select id="s_team"><option>2–5</option><option>6–20</option><option>21–100</option><option>More than 100</option></select></div></div>
  <div class="fld"><label for="s_mail">Work email</label><input id="s_mail" type="email" autocomplete="email"><span class="err" id="s_err" role="alert"></span></div>
- <p class="note" id="pkNote">No password. You sign in with a passkey or a one-time link. We ask for licenses and identity only when a step needs them, before any real client data.</p>
+ <p class="note" id="pkNote">No password. You create a passkey and sign in with your device unlock or a security key. We ask for licenses and identity only when a step needs them, before any real client data.</p>
  <div class="act"><button class="btn pri" type="submit" id="s_go">Continue</button></div>
  <p class="ok" id="s_ok" role="status">Sign-up isn't connected yet, so no account was made and nothing was sent.</p>
 </form>
-<p class="note">By continuing you will be shown the terms before anything is created. Prepared for review. A human with authority makes the decision on every regulated matter.</p>
+<p class="note" hidden id="termsNote">By continuing you will be shown the terms before anything is created.</p><p class="note">Prepared for review. A human with authority makes the decision on every regulated matter.</p>
 </div></main>
 <footer><div class="wrap"><b>Dashboarding.ai</b><nav class="fnav" aria-label="Footer"><a href="movement.html">The Movement</a><a href="hearing.html">The Hearing</a><a href="shape.html">Shape the platform</a><a href="index.html#pricing">Pricing</a><a href="seat.html?mode=signin">Sign in</a></nav><p>Software that supports the work of qualified professionals. Outputs are prepared for review. Nothing becomes a decision until a person with authority reviews and signs it. Preview site: nothing here is connected to a live account.</p></div></footer>
 <style>
@@ -245,7 +245,7 @@ if(rs&&new URL(rs.url,location.href).pathname===location.pathname){ss.del('dbai-
 <script>const q=new URLSearchParams(location.search),$=i=>document.getElementById(i);
 if(q.get('role'))$('s_role').value=q.get('role');
 if(q.get('team')){$('teamF').hidden=false;$('s_role').value='inhouse';$('stH').textContent='Bring your team.';$('stL').textContent='Tell us your team size and we will set up seats, roles and approvals with you. Titles do not grant authority: each person gets the permissions their work needs.'}
-function mode(sign){$('tStart').setAttribute('aria-selected',!sign);$('tSign').setAttribute('aria-selected',sign);$('startF').hidden=sign;$('s_go').textContent=sign?'Send my sign-in link':'Continue';if(sign){$('stH').textContent='Welcome back.';}}
+function mode(sign){$('tStart').setAttribute('aria-selected',!sign);$('tSign').setAttribute('aria-selected',sign);$('startF').hidden=sign;$('s_go').textContent=sign?'Sign in with a passkey':'Continue';if(sign){$('stH').textContent='Welcome back.';}}
 $('tStart').onclick=()=>mode(false);$('tSign').onclick=()=>mode(true);if(q.get('mode')==='signin')mode(true);
 $('stf').onsubmit=e=>{e.preventDefault();if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test($('s_mail').value)){$('s_err').textContent='Enter your work email.';$('s_mail').focus();return}$('s_err').textContent='';$('s_ok').style.display='block'};
 $('s_mail').oninput=()=>$('s_err').textContent='';</script>
