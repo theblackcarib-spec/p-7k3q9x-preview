@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,300;0,400;0,500;0,600;1,400;1,500&family=Archivo:wght@400;500;600;700&display=swap" rel="stylesheet">
+<meta name="theme-color" content="#12171A">
+<script src="./kayo-orb.js"></script>
+<script src="./movement-i18n.js"></script>
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: #F1ECE1; color: #12171A; }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'Archivo', system-ui, 'Segoe UI', 'Noto Sans', 'Noto Sans Arabic', 'Noto Sans Devanagari', 'Noto Sans Bengali', 'Noto Sans CJK SC', 'Noto Sans JP', 'Noto Sans KR', 'Noto Sans Thai', sans-serif; -webkit-font-smoothing: antialiased; }
+  a { color: #4C6B4F; text-decoration: none; transition: color .2s, border-color .2s, background .2s; }
+  a:hover { color: #C2984A; }
+  ::selection { background: #C2984A; color: #F4F1EA; }
+  .ser { font-family: 'Spectral', Georgia, 'Noto Serif', 'Noto Naskh Arabic', 'Noto Serif Devanagari', 'Noto Serif CJK SC', 'Noto Serif JP', serif; }
+  .letter p { font-family: 'Spectral', Georgia, 'Noto Serif', 'Noto Naskh Arabic', 'Noto Serif Devanagari', 'Noto Serif CJK SC', 'Noto Serif JP', serif; font-size: clamp(17px,1.62vw,20px); line-height: 1.74; color: #262c2b; margin: 0 0 1.15em; text-wrap: pretty; }
+  .letter p.tight { margin-bottom: .3em; }
+  .letter p.strong { color: #12171A; font-weight: 500; }
+  .pull { font-family: 'Spectral', Georgia, serif; font-weight: 600; letter-spacing: -.012em; line-height: 1.12; color: #12171A; font-size: clamp(26px,4vw,46px); margin: clamp(50px,9vh,96px) 0 clamp(24px,4vh,40px); text-wrap: balance; }
+  .say { font-family: 'Spectral', Georgia, serif; font-weight: 500; line-height: 1.14; letter-spacing: -.01em; color: #12171A; font-size: clamp(23px,3.4vw,38px); margin: clamp(34px,6vh,60px) 0; text-wrap: balance; }
+  @keyframes mvRise { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+  @keyframes kayoIn { from { opacity: 0; transform: translateY(14px) scale(.98); } to { opacity: 1; transform: none; } }
+  @keyframes eqPulse { 0%,100% { transform: scaleY(.35); } 50% { transform: scaleY(1); } }
+  @keyframes micPulse { 0%,100% { opacity: .55; } 50% { opacity: 1; } }
+  .mic.on { animation: micPulse 1.3s ease-in-out infinite; }
+  .uf { opacity: 0; transform: translateY(14px); }
+  .uf.uf-in { opacity: 1; transform: none; transition: opacity 1.1s cubic-bezier(.2,.7,.2,1), transform 1.1s cubic-bezier(.2,.7,.2,1); }
+  .introorb.uf { opacity: 0; transform: scale(.975); }
+  .introorb.uf.uf-in { opacity: 1; transform: none; transition: opacity .9s ease, transform .9s ease; }
+  @keyframes chSettle { from { opacity: 0; transform: translateY(3px); } to { opacity: 1; transform: none; } }
+  .tch { opacity: 0; }
+  .tch.on { opacity: 1; transition: opacity .26s ease; }
+  .mv-emb { min-height: 0 !important; background: transparent !important; }
+  .mv-emb > header { display: none !important; }
+  .mv-emb > main { padding: 0 !important; }
+  .mv-emb .kayo-panel { display: none !important; }
+  .mv-rise { opacity: 0; animation: mvRise 1s cubic-bezier(.2,.7,.2,1) forwards; }
+  .kayo-panel { animation: kayoIn .34s cubic-bezier(.2,.8,.2,1) both; }
+  .eqbar { transform-origin: 50% 100%; }
+  .eqbar.on { animation: eqPulse .9s ease-in-out infinite; }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .mv-rise, .kayo-panel { opacity: 1 !important; transform: none !important; animation: none !important; }
+    .uf, .uf.uf-in, .introorb.uf { opacity: 1 !important; transform: none !important; transition: none !important; }
+    .tch { animation: none !important; opacity: 1 !important; transform: none !important; }
+    .eqbar.on { animation: none !important; }
+  }
+</style>
+</helmet>
+
+<div dir="{{ t.dir }}" class="{{ rootCls }}" style="min-height:100vh; width:100%; overflow-x:clip; position:relative; background:radial-gradient(58% 46% at 16% 8%, rgba(150,120,66,0.05), transparent 60%), radial-gradient(54% 46% at 90% 92%, rgba(120,92,52,0.045), transparent 62%), #F1ECE1;">
+
+  <!-- ===================== GLOBAL HEADER ===================== -->
+  <header style="display:flex; align-items:center; justify-content:space-between; gap:20px; flex-wrap:wrap; row-gap:14px; padding:22px clamp(20px,4vw,52px);">
+    <div style="display:flex; align-items:center; gap:20px; min-width:0;">
+      <a href="{{ homeUrl }}" aria-label="Dashboarding.ai home" style="display:flex; align-items:center; gap:14px; color:#12171A;">
+        <span style="width:52px; height:52px; flex:0 0 auto; display:block;">
+          <dc-import name="LiveWorldClockLogo" speed="{{ 46 }}" hint-size="52px,52px"></dc-import>
+        </span>
+        <span style="display:flex; flex-direction:column; line-height:1.05;">
+          <span class="ser" style="font-size:23px; font-weight:600; letter-spacing:.01em;">Dashboarding<span style="color:#C2984A;">.ai</span></span>
+          <span style="font-size:10.5px; letter-spacing:.24em; text-transform:uppercase; color:#4C6B4F; margin-top:5px;">{{ t.tagline }}</span>
+        </span>
+      </a>
+      <!-- LANGUAGE SELECTOR (shared persistence: dbai_locale) -->
+      <div style="position:relative;">
+        <button onClick="{{ toggleLang }}" onKeyDown="{{ onLangKey }}" aria-haspopup="listbox" aria-expanded="{{ langOpen }}" aria-label="{{ t.langLabel }}" style="display:inline-flex; align-items:center; gap:8px; background:#12171A0d; border:1px solid rgba(18,23,26,.16); border-radius:999px; padding:8px 13px; cursor:pointer; font-family:inherit; color:#12171A;" style-focus="outline:2px solid #4C6B4F; outline-offset:3px;">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#4C6B4F" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3c2.5 2.7 2.5 15.3 0 18M12 3c-2.5 2.7-2.5 15.3 0 18"></path></svg>
+          <span style="font-size:12.5px; font-weight:600; letter-spacing:.02em;">{{ currentLangName }}</span>
+          <span aria-hidden="true" style="font-size:9px; color:#4C6B4F;">&#9662;</span>
+        </button>
+        <sc-if value="{{ langOpen }}" hint-placeholder-val="{{ false }}">
+          <ul role="listbox" aria-label="{{ t.langLabel }}" style="position:absolute; inset-inline-start:0; top:calc(100% + 8px); z-index:80; list-style:none; margin:0; padding:6px; min-width:220px; max-height:min(62vh,440px); overflow:auto; background:#FBF9F3; border:1px solid rgba(18,23,26,.14); border-radius:12px; box-shadow:0 18px 40px -18px rgba(18,23,26,.5);">
+            <sc-for list="{{ langItems }}" as="L" hint-placeholder-count="2">
+              <li style="margin:1px 0;">
+                <button onClick="{{ L.select }}" role="option" aria-selected="{{ L.current }}" disabled="{{ L.disabled }}" style="{{ L.style }}"><span>{{ L.name }}</span><sc-if value="{{ L.current }}" hint-placeholder-val="{{ false }}"><span aria-hidden="true" style="color:#4C6B4F;">&#10003;</span></sc-if><sc-if value="{{ L.stagedShow }}" hint-placeholder-val="{{ false }}"><span aria-hidden="true" style="font-size:9px; letter-spacing:.1em; text-transform:uppercase; color:#a08b52; font-weight:700; white-space:nowrap;">{{ L.staged }}</span></sc-if></button>
+              </li>
+            </sc-for>
+          </ul>
+        </sc-if>
+      </div>
+    </div>
+    <nav aria-label="Primary" style="display:flex; align-items:center; gap:clamp(16px,2vw,30px); flex-wrap:wrap; row-gap:12px;">
+      <a href="TheMovement.dc.html" aria-current="page" style="font-size:12.5px; font-weight:600; letter-spacing:.14em; text-transform:uppercase; color:#12171A;">{{ t.navMovement }}</a>
+      <a href="{{ buildUrl }}" style="font-size:12.5px; font-weight:600; letter-spacing:.14em; text-transform:uppercase; color:#3a4a3c;" style-hover="color:#C2984A;">{{ t.navBuild }}</a>
+      <a href="{{ signInUrl }}" style="display:inline-flex; align-items:center; padding:11px 22px; border-radius:999px; background:#12171A; color:#F4F1EA; font-size:12px; font-weight:700; letter-spacing:.16em; text-transform:uppercase;" style-hover="background:#4C6B4F; color:#F4F1EA;" style-focus="outline:2px solid #4C6B4F; outline-offset:3px;">{{ t.navSeat }}</a>
+      <button type="button" onClick="{{ openKayo }}" aria-label="{{ t.navTalk }}" aria-pressed="{{ kayoPressed }}" style="display:inline-flex; align-items:center; gap:9px; padding:9px 18px 9px 12px; border-radius:999px; border:1px solid rgba(18,23,26,.2); background:none; cursor:pointer; font-family:inherit; color:#12171A; font-size:12px; font-weight:600; letter-spacing:.14em; text-transform:uppercase;" style-hover="border-color:#4C6B4F; color:#4C6B4F;" style-focus="outline:2px solid #4C6B4F; outline-offset:3px;">
+        <span style="width:20px; height:20px; flex:0 0 auto; display:block;"><dc-import name="LiveWorldClockLogo" speed="{{ 60 }}" hint-size="20px,20px"></dc-import></span>
+        {{ t.navTalk }}
+      </button>
+    </nav>
+  </header>
+
+  <main id="top" style="padding:clamp(36px,7vh,84px) clamp(20px,4vw,52px) clamp(90px,16vh,190px);">
+    <article ref="{{ setArticle }}" class="mv-rise letter" style="max-width:660px; margin:0 auto;">
+
+      <header data-screen-label="Masthead" style="text-align:center; margin-bottom:clamp(40px,7vh,72px);">
+        <div style="width:clamp(104px,14vw,148px); height:clamp(104px,14vw,148px); margin:0 auto clamp(24px,4vh,36px);">
+          <dc-import name="LiveWorldClockLogo" speed="{{ 40 }}" hint-size="148px,148px"></dc-import>
+        </div>
+        <p style="margin:0 0 14px; font-size:12.5px; font-weight:600; letter-spacing:.3em; text-transform:uppercase; color:#4C6B4F;">{{ t.pageLabel }}</p>
+        <h1 class="ser" style="margin:0; font-weight:500; letter-spacing:-.015em; line-height:1.02; color:#12171A; font-size:clamp(40px,6.6vw,80px);">{{ t.title }}</h1>
+        <p class="ser" style="margin:clamp(18px,3vh,26px) 0 0; font-style:italic; font-size:clamp(16px,1.9vw,21px); color:#3a4a3c; letter-spacing:.01em;">{{ t.founderLabel }}</p>
+      </header>
+
+      <section data-screen-label="The letter — opening">
+        <p class="strong">{{ t.o1 }}</p>
+        <p>{{ t.o2 }}</p>
+        <p>{{ t.o3 }}</p>
+        <p class="tight strong">{{ t.o4 }}</p>
+        <p class="tight">{{ t.o5 }}</p>
+        <p>{{ t.o6 }}</p>
+        <p>{{ t.o7 }}</p>
+        <p>{{ t.o8 }}</p>
+        <p class="strong">{{ t.o9 }}</p>
+      </section>
+
+      <section data-screen-label="Your data is your value">
+        <h2 class="pull">{{ t.dataHeading }}</h2>
+        <p class="strong">{{ t.d1 }}</p>
+        <p>{{ t.d2 }}</p>
+        <p>{{ t.d3 }}</p>
+        <p>{{ t.d4 }}</p>
+        <p class="tight">{{ t.d5 }}</p>
+        <p>{{ t.d6 }}</p>
+        <p>{{ t.d7 }}</p>
+        <p class="say" style="margin-bottom:.16em;">{{ t.burden1 }}</p>
+        <p class="say" style="margin-top:0; color:#12171A;"><strong>{{ t.burden2 }}</strong></p>
+      </section>
+
+      <section data-screen-label="KAYO introduced" style="text-align:center; margin:clamp(56px,10vh,104px) 0 clamp(8px,2vh,20px);">
+        <sc-if value="{{ showOrb }}" hint-placeholder-val="{{ true }}">
+          <div class="introorb" style="width:clamp(140px,22vw,220px); height:clamp(140px,22vw,220px); margin:0 auto clamp(26px,4vh,40px);">
+            <canvas ref="{{ setOrb }}" width="440" height="440" style="width:100%; height:100%; display:block;"></canvas>
+          </div>
+        </sc-if>
+        <p class="ser" style="margin:0 auto; max-width:30ch; font-size:clamp(19px,2.5vw,28px); line-height:1.4; color:#12171A; text-wrap:pretty;">{{ t.kayoIntroA }}<strong style="font-weight:600;">KAYO</strong>{{ t.kayoIntroB }}</p>
+      </section>
+
+      <section data-screen-label="Knowledge Activates Your Ownership">
+        <h2 class="pull" style="text-align:center; margin-top:clamp(20px,4vh,36px);">{{ t.kayoMeaning }}</h2>
+        <p>{{ t.k1 }}</p>
+        <p>{{ t.k2 }}</p>
+        <p>{{ t.k3 }}</p>
+        <p class="tight">{{ t.k4 }}</p>
+        <p class="tight">{{ t.k5 }}</p>
+        <p class="tight">{{ t.k6 }}</p>
+        <p class="tight">{{ t.k7 }}</p>
+        <p>{{ t.k8 }}</p>
+        <p>{{ t.k9 }}</p>
+        <p class="tight">{{ t.k10 }}</p>
+        <p class="strong">{{ t.k11 }}</p>
+      </section>
+
+      <section data-screen-label="What I have seen">
+        <p>{{ t.s1 }}</p>
+        <p>{{ t.s2 }}</p>
+        <p class="strong">{{ t.s3 }}</p>
+        <p class="tight">{{ t.s4 }}</p>
+        <p class="tight">{{ t.s5 }}</p>
+        <p>{{ t.s6 }}</p>
+      </section>
+
+      <section data-screen-label="This movement is for">
+        <p class="tight">{{ t.f1 }}</p>
+        <p class="tight">{{ t.f2 }}</p>
+        <p>{{ t.f3 }}</p>
+        <p class="tight">{{ t.f4 }}</p>
+        <p class="strong">{{ t.f5 }}</p>
+        <p>{{ t.f6 }}</p>
+        <p class="tight">{{ t.f7 }}</p>
+        <p class="strong">{{ t.f8 }}</p>
+      </section>
+
+      <section data-screen-label="Know. Act. Own." style="margin-top:clamp(50px,9vh,90px);">
+        <div style="display:flex; flex-direction:column; gap:clamp(6px,1.2vh,12px);">
+          <p class="ser" style="margin:0; font-weight:600; letter-spacing:-.01em; line-height:1.06; font-size:clamp(28px,4.6vw,52px); color:#2f8f86;">{{ t.close1 }}</p>
+          <p class="ser" style="margin:0; font-weight:600; letter-spacing:-.01em; line-height:1.06; font-size:clamp(28px,4.6vw,52px); color:#b7802f;">{{ t.close2 }}</p>
+          <p class="ser" style="margin:0; font-weight:600; letter-spacing:-.01em; line-height:1.06; font-size:clamp(28px,4.6vw,52px); color:#12171A;">{{ t.close3 }}</p>
+        </div>
+        <p style="margin:clamp(34px,6vh,56px) 0 0;">{{ t.placeLine }}</p>
+        <p class="say" style="margin:clamp(14px,2.4vh,22px) 0 .1em;">{{ t.takeSeatLine }}</p>
+        <p class="say" style="margin:0; color:#8a4a2c;">{{ t.command }}</p>
+      </section>
+
+      <div style="margin-top:clamp(40px,7vh,64px); padding-top:clamp(24px,4vh,36px); border-top:1px solid rgba(18,23,26,.14);">
+        <p class="ser" style="margin:0; font-size:clamp(20px,2.4vw,26px); font-weight:600; color:#12171A; display:flex; align-items:center; gap:12px;"><svg width="24" height="24" viewBox="0 0 24 24" fill="#D6293A" aria-hidden="true" style="flex:0 0 auto; filter:drop-shadow(0 1px 2px rgba(150,20,34,.35));"><path d="M12 21s-7.5-4.6-10-9.2C.4 8.6 1.9 5.2 5.2 5.2c2 0 3.4 1.2 4.3 2.6l.5.8.5-.8c.9-1.4 2.3-2.6 4.3-2.6 3.3 0 4.8 3.4 3.2 6.6C19.5 16.4 12 21 12 21z"></path></svg><span>{{ t.sigName }}</span></p>
+        <p style="margin:6px 0 0; font-family:'Archivo',sans-serif; font-size:13px; letter-spacing:.04em; color:rgba(18,23,26,.6);">{{ t.sigTitle }}</p>
+      </div>
+
+      <div style="margin:clamp(44px,8vh,72px) 0 0; display:flex; align-items:center; gap:16px 26px; flex-wrap:wrap;">
+        <a href="{{ signInUrl }}" onClick="{{ onSeat }}" aria-label="{{ t.ctaSeatAria }}" style="display:inline-flex; align-items:center; gap:11px; padding:17px 40px; border-radius:999px; background:#12171A; color:#F4F1EA; font-size:13.5px; font-weight:700; letter-spacing:.18em; text-transform:uppercase;" style-hover="background:#4C6B4F;" style-focus="outline:2px solid #4C6B4F; outline-offset:3px;">{{ t.ctaSeat }}<span aria-hidden="true" style="font-size:15px;">&#8594;</span></a>
+        <a href="{{ homeUrl }}" onClick="{{ onExplore }}" aria-label="{{ t.ctaExploreAria }}" style="display:inline-flex; align-items:center; font-size:12.5px; font-weight:600; letter-spacing:.15em; text-transform:uppercase; color:#4C6B4F; border-bottom:1px solid transparent; padding-bottom:3px;" style-hover="border-bottom-color:#4C6B4F;" style-focus="outline:2px solid #4C6B4F; outline-offset:4px;">{{ t.ctaExplore }}</a>
+      </div>
+
+    </article>
+  </main>
+
+  <!-- ===================== PERSISTENT KAYO LAYER (in-place; reuses the shared orb engine) ===================== -->
+  <sc-if value="{{ kayoOpen }}" hint-placeholder-val="{{ false }}">
+    <div class="kayo-panel" role="dialog" aria-label="{{ t.kPanelTitle }}" aria-modal="false" style="position:fixed; inset-inline-end:clamp(14px,3vw,30px); bottom:clamp(14px,3vw,30px); z-index:120; width:min(340px, calc(100vw - 28px)); background:#FBF9F3; border:1px solid rgba(18,23,26,.14); border-radius:20px; box-shadow:0 26px 60px -22px rgba(18,23,26,.55); padding:16px; font-family:'Archivo',sans-serif;">
+      <div style="display:flex; align-items:center; gap:12px;">
+        <span style="width:52px; height:52px; flex:0 0 auto; display:block;"><canvas ref="{{ setKayoOrb }}" width="120" height="120" style="width:100%; height:100%; display:block;"></canvas></span>
+        <div style="flex:1; min-width:0;">
+          <div class="ser" style="font-size:16px; font-weight:600; color:#12171A;">{{ t.kPanelTitle }}</div>
+          <div style="font-size:10.5px; letter-spacing:.16em; text-transform:uppercase; color:#4C6B4F;">{{ t.kayoMeaning }}</div>
+        </div>
+        <button type="button" onClick="{{ minimizeKayo }}" aria-label="{{ t.kMinimize }}" style="background:none; border:none; cursor:pointer; color:#3a4a3c; font-size:20px; line-height:1; padding:4px 8px; border-radius:8px;" style-hover="color:#12171A;" style-focus="outline:2px solid #4C6B4F; outline-offset:2px;">&#8211;</button>
+        <button type="button" onClick="{{ closeKayo }}" aria-label="{{ t.kClose }}" style="background:none; border:none; cursor:pointer; color:#3a4a3c; font-size:17px; line-height:1; padding:4px 8px; border-radius:8px;" style-hover="color:#12171A;" style-focus="outline:2px solid #4C6B4F; outline-offset:2px;">&#10005;</button>
+      </div>
+
+      <sc-if value="{{ eqOn }}" hint-placeholder-val="{{ false }}">
+        <div aria-hidden="true" style="display:flex; align-items:flex-end; justify-content:center; gap:5px; height:34px; margin:14px 0 2px;">
+          <span class="eqbar {{ eqActiveClass }}" style="width:5px; height:100%; border-radius:3px; background:#2f8f86; animation-delay:0s;"></span>
+          <span class="eqbar {{ eqActiveClass }}" style="width:5px; height:100%; border-radius:3px; background:#4C6B4F; animation-delay:.12s;"></span>
+          <span class="eqbar {{ eqActiveClass }}" style="width:5px; height:100%; border-radius:3px; background:#C2984A; animation-delay:.24s;"></span>
+          <span class="eqbar {{ eqActiveClass }}" style="width:5px; height:100%; border-radius:3px; background:#b7802f; animation-delay:.36s;"></span>
+          <span class="eqbar {{ eqActiveClass }}" style="width:5px; height:100%; border-radius:3px; background:#8a4a2c; animation-delay:.48s;"></span>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{ captionsOn }}" hint-placeholder-val="{{ true }}">
+        <p role="status" aria-live="polite" style="margin:14px 0 4px; font-size:13.5px; line-height:1.5; color:#262c2b; min-height:2.6em; font-family:'Spectral',Georgia,serif;">{{ caption }}</p>
+      </sc-if>
+
+      <div style="display:flex; flex-wrap:wrap; gap:8px; margin-top:12px;">
+        <button type="button" onClick="{{ toggleSpeaks }}" aria-pressed="{{ speaks }}" aria-label="{{ t.kSpeaks }}" style="{{ speakStyle }}"><span aria-hidden="true">{{ speakIcon }}</span>{{ t.kSpeaks }}</button>
+        <button type="button" onClick="{{ toggleListen }}" aria-pressed="{{ listening }}" aria-label="{{ t.kListens }}" title="{{ micStateText }}" style="{{ listenStyle }}"><span aria-hidden="true" class="mic {{ micPulseClass }}" style="display:inline-flex; align-items:center; color:{{ micColor }};"><svg width="14" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2.5" width="6" height="10" rx="3"></rect><line x1="9.7" y1="6" x2="14.3" y2="6"></line><line x1="9.7" y1="8.4" x2="14.3" y2="8.4"></line><path d="M6 11a6 6 0 0 0 12 0"></path><line x1="12" y1="17" x2="12" y2="20.2"></line><line x1="8.6" y1="20.6" x2="15.4" y2="20.6"></line></svg></span>{{ listenLabel }}</button>
+        <button type="button" onClick="{{ toggleCaptions }}" aria-pressed="{{ captionsOn }}" aria-label="{{ t.kCaptions }}" style="{{ capStyle }}"><span aria-hidden="true">&#9744;</span>{{ t.kCaptions }}</button>
+        <button type="button" onClick="{{ toggleEq }}" aria-pressed="{{ eqOn }}" aria-label="{{ t.kEqualizer }}" style="{{ eqStyle }}"><span aria-hidden="true">&#9776;</span>{{ t.kEqualizer }}</button>
+      </div>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{ kayoMin }}" hint-placeholder-val="{{ false }}">
+    <button type="button" onClick="{{ openKayo }}" aria-label="{{ t.kExpand }}" style="position:fixed; inset-inline-end:clamp(14px,3vw,30px); bottom:clamp(14px,3vw,30px); z-index:120; display:inline-flex; align-items:center; gap:10px; padding:9px 16px 9px 9px; border-radius:999px; border:1px solid rgba(18,23,26,.16); background:#FBF9F3; box-shadow:0 16px 34px -16px rgba(18,23,26,.5); cursor:pointer; font-family:inherit; color:#12171A; font-size:12px; font-weight:600; letter-spacing:.12em; text-transform:uppercase;" style-hover="border-color:#4C6B4F;" style-focus="outline:2px solid #4C6B4F; outline-offset:3px;">
+      <span style="width:34px; height:34px; flex:0 0 auto; display:block;"><canvas ref="{{ setKayoOrb }}" width="80" height="80" style="width:100%; height:100%; display:block;"></canvas></span>
+      {{ t.kPanelTitle }}
+    </button>
+  </sc-if>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:1280,&quot;height&quot;:940},&quot;embedded&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:false,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Layout&quot;},&quot;showOrb&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Layout&quot;},&quot;signInUrl&quot;:{&quot;editor&quot;:null,&quot;default&quot;:&quot;Dashboarding.dc.html?view=signin&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Routing&quot;},&quot;homeUrl&quot;:{&quot;editor&quot;:null,&quot;default&quot;:&quot;Dashboarding.dc.html&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Routing&quot;},&quot;buildUrl&quot;:{&quot;editor&quot;:null,&quot;default&quot;:&quot;Dashboarding.dc.html?view=build&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Routing&quot;}}">
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.langs = [
+      { code: 'en', name: 'English' }, { code: 'es', name: 'Espa\u00f1ol' }, { code: 'fr', name: 'Fran\u00e7ais' }, { code: 'pt', name: 'Portugu\u00eas' },
+      { code: 'de', name: 'Deutsch' }, { code: 'it', name: 'Italiano' }, { code: 'nl', name: 'Nederlands' }, { code: 'ar', name: '\u0627\u0644\u0639\u0631\u0628\u064a\u0629', dir: 'rtl' },
+      { code: 'zh', name: '\u4e2d\u6587' }, { code: 'ja', name: '\u65e5\u672c\u8a9e' }, { code: 'ko', name: '\ud55c\uad6d\uc5b4' }, { code: 'hi', name: '\u0939\u093f\u0928\u094d\u0926\u0940' },
+      { code: 'bn', name: '\u09ac\u09be\u0982\u09b2\u09be' }, { code: 'ur', name: '\u0627\u0631\u062f\u0648', dir: 'rtl' }, { code: 'tr', name: 'T\u00fcrk\u00e7e' }, { code: 'ru', name: '\u0420\u0443\u0441\u0441\u043a\u0438\u0439' },
+      { code: 'pl', name: 'Polski' }, { code: 'sw', name: 'Kiswahili' }, { code: 'ht', name: 'Krey\u00f2l Ayisyen' }, { code: 'vi', name: 'Ti\u1ebfng Vi\u1ec7t' },
+      { code: 'id', name: 'Bahasa Indonesia' }, { code: 'th', name: '\u0e44\u0e17\u0e22' }
+    ];
+    this.live = ['en', 'es'];
+    this.names = this.langs.reduce((m, l) => { m[l.code] = l.name; return m; }, {});
+    let loc = 'en';
+    try { const s = localStorage.getItem('dbai_locale'); if (s) loc = s; } catch (e) {}
+    if (this.live.indexOf(loc) < 0) loc = 'en'; // fall back to English for non-translated locales
+    let sp = false, cap = true;
+    try { sp = (localStorage.getItem('kayo_voice') === 'on'); } catch (e) {}
+    try { const c = sessionStorage.getItem('kayo_captions'); if (c !== null) cap = (c === '1'); } catch (e) {}
+    this.reduced = (typeof window !== 'undefined' && window.matchMedia) ? window.matchMedia('(prefers-reduced-motion: reduce)').matches : false;
+    this.state = { locale: loc, langOpen: false, kayoOpen: false, kayoMin: false, speaks: sp, listening: false, micDenied: false, captionsOn: cap, eqOn: true, speaking: false, caption: '' };
+  }
+
+  dict() { const D = (typeof window !== 'undefined' && window.MOVEMENT_I18N) ? window.MOVEMENT_I18N : { en: {} }; const en = D.en || {}; return Object.assign({}, en, D[this.state.locale] || {}); }
+
+  componentDidMount() {
+    this._applyDoc();
+    this._ensureVoices();
+    if (this.props.embedded) return; // embedded in the homepage stage: the homepage owns KAYO, shake-summon, doc chrome
+    // Global mouse-shake summon — same gesture as the homepage; reveals KAYO in place, never navigates.
+    this._shakePts = [];
+    this._onMove = (e) => {
+      const now = performance.now(); this._shakePts.push({ x: e.clientX, t: now });
+      this._shakePts = this._shakePts.filter(p => now - p.t < 500);
+      let rev = 0; for (let i = 2; i < this._shakePts.length; i++) { const a = this._shakePts[i - 1].x - this._shakePts[i - 2].x, b = this._shakePts[i].x - this._shakePts[i - 1].x; if (a * b < 0 && Math.abs(b) > 6) rev++; }
+      if (rev >= 4 && !this.state.kayoOpen) { this._shakePts = []; this.openKayo(); }
+    };
+    window.addEventListener('mousemove', this._onMove);
+  }
+  componentWillUnmount() {
+    try { this._orb && this._orb.destroy(); this._kayoOrb && this._kayoOrb.destroy(); } catch (e) {}
+    try { this._rec && this._rec.stop(); } catch (e) {}
+    try { window.speechSynthesis && window.speechSynthesis.cancel(); } catch (e) {}
+    try { window.removeEventListener('mousemove', this._onMove); } catch (e) {}
+    try { this._teardownReveal && this._teardownReveal(); } catch (e) {}
+  }
+  _applyDoc() {
+    if (this.props.embedded) return; // host page owns the document title / direction
+    const t = this.dict();
+    try { document.title = t.docTitle || 'The Movement'; } catch (e) {}
+    try { document.documentElement.setAttribute('lang', t.htmlLang || 'en'); document.documentElement.setAttribute('dir', t.dir || 'ltr'); } catch (e) {}
+  }
+
+  // ---------- language ----------
+  toggleLang = (e) => { if (e) e.preventDefault(); this.setState(s => ({ langOpen: !s.langOpen })); };
+  onLangKey = (e) => { if (e.key === 'Escape') this.setState({ langOpen: false }); };
+  setLocale = (code) => {
+    if (this.live.indexOf(code) < 0) return;
+    this._revealAll(); // reveal everything so the message re-renders complete in the new language
+    try { localStorage.setItem('dbai_locale', code); } catch (e) {}
+    this.setState({ locale: code, langOpen: false }, () => { this._applyDoc(); if (this.state.caption) this.setState({ caption: this.dict().kCaptionIdle }); });
+  };
+
+  // ---------- Movement typewriter (types once per session, top\u2192bottom; skippable; reduced-motion + return-visit bypass) ----------
+  setArticle = (el) => { if (!el || this._artInit) return; this._artInit = 1; this.articleEl = el; const b = () => { if (!el.querySelector || !el.querySelector('section p') || !(el.querySelector('section p').textContent || '').trim()) return setTimeout(b, 50); this._startReveal(); }; setTimeout(b, 90); };
+  _orbReveal() { try { const w = this.articleEl && this.articleEl.querySelector('.introorb'); if (w) w.classList.add('uf-in'); } catch (e) {} }
+  _scrollRoot(el) { let n = el && el.parentElement; while (n && n.nodeType === 1) { try { const s = getComputedStyle(n); if (/(auto|scroll)/.test(s.overflowY) && n.scrollHeight > n.clientHeight + 4) return n; } catch (e) {} n = n.parentElement; } return null; }
+  _revealAll() { try { (this._revBlocks || []).forEach(b => b.classList.add('uf-in')); } catch (e) {} this._orbReveal(); this._teardownReveal && this._teardownReveal(); }
+  // Scroll-controlled reveal: each block fades gently in once it rises past the lower-middle of the reading area; revealed blocks stay visible; the visitor controls the pace (no auto-scroll); completion is remembered. Position-based so it works in the viewport and inside the embedded (overflow:auto) stage.
+  _startReveal() {
+    if (this._revInit) return; this._revInit = true;
+    const root = this.articleEl; if (!root) return;
+    const blocks = [].slice.call(root.querySelectorAll('header h1, header p, section h2, section p')).filter(el => (el.textContent || '').trim().length);
+    this._revBlocks = blocks; this._introSec = root.querySelector('section[data-screen-label="KAYO introduced"]');
+    if (this.reduced) { this._orbReveal(); return; } // the gentle reveal plays on every visit (founder, 16 Dec); only reduced motion shows it all at once // full message already visible (no .uf applied)
+    const orbWrap = root.querySelector('.introorb'); if (orbWrap) orbWrap.classList.add('uf');
+    blocks.forEach(b => b.classList.add('uf'));
+    const scroller = this._scrollRoot(root); this._scroller = scroller;
+    const check = () => {
+      const vh = scroller ? scroller.clientHeight : window.innerHeight;
+      const topOf = scroller ? scroller.getBoundingClientRect().top : 0;
+      const line = vh * 0.72; let pending = 0;
+      this._revBlocks.forEach(b => {
+        if (!b.classList.contains('uf-in')) {
+          const rTop = b.getBoundingClientRect().top - topOf;
+          if (rTop < line) { b.classList.add('uf-in'); if (this._introSec && this._introSec.contains(b)) this._orbReveal(); }
+        }
+        if (!b.classList.contains('uf-in')) pending++;
+      });
+      if (pending === 0) { this._teardownReveal && this._teardownReveal(); }
+    };
+    const target = scroller || window;
+    this._teardownReveal = () => { try { target.removeEventListener('scroll', check); document.removeEventListener('scroll', check, true); window.removeEventListener('resize', check); } catch (e) {} };
+    target.addEventListener('scroll', check, { passive: true });
+    document.addEventListener('scroll', check, { capture: true, passive: true }); // catches the scroll of whichever container holds the page
+    window.addEventListener('resize', check);
+    check(); setTimeout(check, 120); setTimeout(check, 420);
+  }
+
+  // ---------- KAYO orb (shared engine) ----------
+  setOrb = (el) => { if (!el || el._init) return; el._init = 1; const b = () => { if (!window.KayoOrb) return setTimeout(b, 60); this._orb = new window.KayoOrb(el, { bright: 0.9 }); }; b(); };
+  setKayoOrb = (el) => { if (!el || el._k) return; el._k = 1; const b = () => { if (!window.KayoOrb) return setTimeout(b, 60); try { this._kayoOrb && this._kayoOrb.destroy(); } catch (e) {} this._kayoOrb = new window.KayoOrb(el, { bright: 1.0 }); this._syncOrb(); }; b(); };
+  _syncOrb() { if (!this._kayoOrb) return; this._kayoOrb.setBright(this.state.speaking ? 1.3 : (this.state.listening ? 1.15 : 1.0)); }
+
+  // ---------- KAYO summon ----------
+  openKayo = (e) => { if (e && e.preventDefault) e.preventDefault(); if (this.props.embedded) return; const t = this.dict(); this.setState({ kayoOpen: true, kayoMin: false, caption: this.state.caption || t.kCaptionIdle }); };
+  minimizeKayo = () => { this.setState({ kayoOpen: false, kayoMin: true }); };
+  closeKayo = () => { try { this._rec && this._rec.stop(); } catch (e) {} try { window.speechSynthesis && window.speechSynthesis.cancel(); } catch (e) {} this.setState({ kayoOpen: false, kayoMin: false, listening: false, speaking: false }); };
+
+  // ---------- KAYO Speaks ----------
+  toggleSpeaks = () => {
+    const on = !this.state.speaks; const t = this.dict();
+    try { localStorage.setItem('kayo_voice', on ? 'on' : 'off'); } catch (e) {}
+    this.setState({ speaks: on, caption: on ? t.kGreeting : t.kSpeakOff });
+    if (on) this._speak(t.kGreeting); else { try { window.speechSynthesis && window.speechSynthesis.cancel(); } catch (e) {} this.setState({ speaking: false }); }
+  };
+  _ensureVoices() { try { if ('speechSynthesis' in window) { window.speechSynthesis.getVoices(); window.speechSynthesis.onvoiceschanged = () => {}; } } catch (e) {} }
+  // One shared voice policy across the site: prefer the same deep/neutral voice the homepage uses; never a female fallback.
+  _pickVoice() {
+    try {
+      const vs = (window.speechSynthesis.getVoices() || []); const loc = this.state.locale;
+      const byLang = vs.filter(v => v.lang && v.lang.slice(0, 2) === loc); const pool = byLang.length ? byLang : vs;
+      const female = /(female|samantha|victoria|karen|zira|susan|allison|ava|zoe|amelie|am\u00e9lie|marie|monica|m\u00f3nica|paulina|hazel|fiona|tessa|nicky|serena|google.*female|woman|mujer)/i;
+      const deep = ['daniel', 'google uk english male', 'microsoft david', 'microsoft guy', 'david', 'rishi', 'arthur', 'thomas', 'fred', 'alex', 'oliver', 'james', 'jorge', 'diego', 'carlos', 'pablo'];
+      for (let d = 0; d < deep.length; d++) { const v = pool.find(x => x.name && x.name.toLowerCase().indexOf(deep[d]) >= 0 && !female.test(x.name)); if (v) return v; }
+      return pool.find(v => !female.test(v.name)) || pool[0] || null;
+    } catch (e) { return null; }
+  }
+  _speak(txt) {
+    if (!this.state.speaks || this.reduced) return;
+    try {
+      if (!('speechSynthesis' in window)) return;
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(String(txt).replace(/kayo/gi, 'Kah yo'));
+      u.lang = ({ en: 'en-US', es: 'es-ES' })[this.state.locale] || 'en-US';
+      const v = this._pickVoice(); if (v) u.voice = v;
+      u.rate = 0.98; u.pitch = 0.92;
+      u.onstart = () => { this.setState({ speaking: true }, () => this._syncOrb()); };
+      u.onend = () => { this.setState({ speaking: false }, () => this._syncOrb()); };
+      u.onerror = () => { this.setState({ speaking: false }); };
+      window.speechSynthesis.speak(u);
+    } catch (e) {}
+  }
+
+  // ---------- KAYO Listens ----------
+  toggleListen = () => {
+    if (this.state.listening) { try { this._rec && this._rec.stop(); } catch (e) {} this.setState({ listening: false }); return; }
+    const t = this.dict();
+    const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if (SR) {
+      try {
+        const r = new SR(); this._rec = r; r.lang = ({ en: 'en-US', es: 'es-ES' })[this.state.locale] || 'en-US'; r.interimResults = true; r.continuous = false;
+        r.onresult = (ev) => { let s = ''; for (let i = 0; i < ev.results.length; i++) s += ev.results[i][0].transcript; this.setState({ caption: s || t.kListening }); };
+        r.onerror = (ev) => { if (ev && (ev.error === 'not-allowed' || ev.error === 'service-not-allowed')) this.setState({ micDenied: true, listening: false, caption: t.kMicDenied }); else this.setState({ listening: false }); };
+        r.onend = () => { this.setState({ listening: false }, () => this._syncOrb()); };
+        r.start(); this.setState({ listening: true, micDenied: false, caption: t.kListening }, () => this._syncOrb());
+      } catch (e) { this._fallbackMic(t); }
+    } else { this._fallbackMic(t); }
+  };
+  _fallbackMic(t) {
+    if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
+      navigator.mediaDevices.getUserMedia({ audio: true }).then((stream) => {
+        this.setState({ listening: true, micDenied: false, caption: t.kListening }, () => this._syncOrb());
+        this._stream = stream;
+      }).catch(() => { this.setState({ micDenied: true, listening: false, caption: t.kMicDenied }); });
+    } else { this.setState({ micDenied: true, caption: t.kMicDenied }); }
+  };
+
+  // ---------- Captions / Equalizer ----------
+  toggleCaptions = () => { const on = !this.state.captionsOn; try { sessionStorage.setItem('kayo_captions', on ? '1' : '0'); } catch (e) {} this.setState({ captionsOn: on }); };
+  toggleEq = () => this.setState(s => ({ eqOn: !s.eqOn }));
+
+  renderVals() {
+    const t = this.dict(), S = this.state;
+    const pill = (active, accent) => 'display:inline-flex; align-items:center; gap:7px; padding:8px 13px; border-radius:999px; cursor:pointer; font-family:inherit; font-size:11px; font-weight:600; letter-spacing:.1em; text-transform:uppercase; border:1px solid ' + (active ? (accent || '#4C6B4F') : 'rgba(18,23,26,.2)') + '; background:' + (active ? (accent || '#4C6B4F') : 'transparent') + '; color:' + (active ? '#F4F1EA' : '#12171A') + ';';
+    const langItems = this.langs.map(l => { const isLive = this.live.indexOf(l.code) >= 0; const cur = (S.locale === l.code); return {
+      code: l.code, name: l.name, current: cur ? 'true' : 'false',
+      disabled: isLive ? null : true, stagedShow: !isLive, staged: t.staged || '',
+      style: 'display:flex; align-items:center; justify-content:space-between; gap:10px; width:100%; text-align:start; background:' + (cur ? '#4C6B4F14' : 'transparent') + '; border:none; border-radius:8px; padding:9px 11px; cursor:' + (isLive ? 'pointer' : 'not-allowed') + '; font-family:inherit; font-size:13px; font-weight:600; color:' + (isLive ? '#12171A' : 'rgba(18,23,26,.42)') + ';',
+      select: isLive ? (() => this.setLocale(l.code)) : (() => {})
+    }; });
+    const listeningNow = S.listening;
+    return {
+      t,
+      homeUrl: this.props.homeUrl || 'Dashboarding.dc.html',
+      signInUrl: this.props.signInUrl || 'Dashboarding.dc.html?view=signin',
+      buildUrl: this.props.buildUrl || 'Dashboarding.dc.html?view=build',
+      showOrb: this.props.showOrb !== false,
+      rootCls: this.props.embedded ? 'mv-emb' : '',
+      onSeat: (e) => { if (this.props.embedded) { if (e && e.preventDefault) e.preventDefault(); try { window.dispatchEvent(new CustomEvent('dbai-nav', { detail: { view: 'signin' } })); } catch (er) {} } },
+      onExplore: (e) => { if (this.props.embedded) { if (e && e.preventDefault) e.preventDefault(); try { window.dispatchEvent(new CustomEvent('dbai-nav', { detail: { view: 'home' } })); } catch (er) {} } },
+      setOrb: this.setOrb, setKayoOrb: this.setKayoOrb, setArticle: this.setArticle,
+      currentLangName: this.names[S.locale] || 'English',
+      langOpen: S.langOpen, langItems, toggleLang: this.toggleLang, onLangKey: this.onLangKey,
+      kayoOpen: S.kayoOpen, kayoMin: S.kayoMin, kayoPressed: S.kayoOpen ? 'true' : 'false',
+      openKayo: this.openKayo, minimizeKayo: this.minimizeKayo, closeKayo: this.closeKayo,
+      captionsOn: S.captionsOn, caption: S.caption || t.kCaptionIdle, eqOn: S.eqOn,
+      eqActiveClass: (!this.reduced && (S.speaking || S.listening)) ? 'on' : '',
+      speaks: S.speaks, listening: listeningNow,
+      listenLabel: listeningNow ? t.kListening : t.kListens,
+      speakIcon: S.speaks ? '\u25B6' : '\u2715',
+      micColor: S.micDenied ? '#9E2B1E' : (listeningNow ? '#2f8f86' : (S.speaks ? '#3a4a3c' : '#9a9e94')),
+      micPulseClass: (listeningNow && !this.reduced) ? 'on' : '',
+      micStateText: S.micDenied ? t.kMicDenied : (listeningNow ? t.kListening : t.kListens),
+      toggleSpeaks: this.toggleSpeaks, toggleListen: this.toggleListen, toggleCaptions: this.toggleCaptions, toggleEq: this.toggleEq,
+      speakStyle: pill(S.speaks), listenStyle: pill(listeningNow, listeningNow ? '#9E2B1E' : null), capStyle: pill(S.captionsOn), eqStyle: pill(S.eqOn)
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,75 @@
+{
+  "v": 1,
+  "mode": "omelette",
+  "root": "project/",
+  "title": "Dashboarding.AI Master Build",
+  "entry": "Dashboarding.dc.html",
+  "pages": [
+    {
+      "path": "Dashboarding.dc.html",
+      "title": "Dashboarding",
+      "kind": "page"
+    },
+    {
+      "path": "TheMovement.dc.html",
+      "title": "TheMovement",
+      "kind": "component"
+    },
+    {
+      "path": "TheMovement (orbital).dc.html",
+      "title": "TheMovement (orbital)",
+      "kind": "page"
+    },
+    {
+      "path": "LiveWorldClockLogo.dc.html",
+      "title": "LiveWorldClockLogo",
+      "kind": "component"
+    },
+    {
+      "path": "design_handoff_dashboarding_ai/design/Dashboarding.dc.html",
+      "title": "Dashboarding",
+      "kind": "page"
+    },
+    {
+      "path": "design_handoff_dashboarding_ai/design/TheMovement (orbital).dc.html",
+      "title": "TheMovement (orbital)",
+      "kind": "page"
+    },
+    {
+      "path": "design_handoff_dashboarding_ai/design/LiveWorldClockLogo.dc.html",
+      "title": "LiveWorldClockLogo",
+      "kind": "component"
+    },
+    {
+      "path": "design_handoff_dashboarding_ai/design/TheMovement.dc.html",
+      "title": "TheMovement",
+      "kind": "component"
+    },
+    {
+      "path": "KayoDemo.dc.html",
+      "title": "KayoDemo",
+      "kind": "component"
+    }
+  ],
+  "migratorVersion": "artifact-migrator (claude-design-backend ed667f7ac9c1)",
+  "createdAt": "2026-11-11T02:39:52.265Z",
+  "source": {
+    "v": 1,
+    "app": "claude-design",
+    "url": "https://claude.ai/design/p/a3189de6-e245-439d-abdc-15c5f3feb83e",
+    "projectId": "a3189de6-e245-439d-abdc-15c5f3feb83e",
+    "exportedAt": "2026-11-11T02:39:52.265Z"
+  },
+  "report": {
+    "itemsVersion": 2,
+    "pages": {
+      "total": 4,
+      "ok": 4,
+      "partial": 0,
+      "notMigrated": 0
+    },
+    "items": [],
+    "truncated": 0,
+    "truncatedLeftOut": 0
+  }
+}

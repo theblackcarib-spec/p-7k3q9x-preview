@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Archivo:wght@400;500;600;700&display=swap" rel="stylesheet">
+<meta name="theme-color" content="#12171A">
+<script src="./kayo-orb.js"></script>
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: #F4F1EA; color: #12171A; }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'Archivo', system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+  a { color: #4C6B4F; text-decoration: none; transition: color .2s; }
+  a:hover { color: #C2984A; }
+  ::selection { background: #C2984A; color: #F4F1EA; }
+  .ser { font-family: 'Spectral', Georgia, serif; }
+  .sr-only { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0; }
+  .reveal { animation: revUp .9s cubic-bezier(.2,.7,.2,1) both; }
+  @keyframes revUp { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
+  .orbnode { transition: transform .5s cubic-bezier(.2,.8,.2,1), opacity .6s ease; }
+  .orbnode:hover { transform: translate(-50%,-50%) scale(1.06) !important; }
+  .orbnode:focus-visible { outline: 2px solid #4C6B4F; outline-offset: 6px; }
+  @keyframes seatPulse { 0%,100%{ box-shadow:0 0 0 0 rgba(76,107,79,.0);} 50%{ box-shadow:0 0 34px 2px rgba(76,107,79,.28);} }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .reveal { opacity: 1 !important; transform: none !important; animation: none !important; }
+    .orbnode { transition: none !important; }
+  }
+</style>
+</helmet>
+
+<div ref="{{ setRoot }}" style="min-height:100vh; width:100%; overflow-x:clip; position:relative; background:radial-gradient(58% 48% at 20% 16%, rgba(150,120,66,0.06), transparent 60%), radial-gradient(54% 46% at 84% 78%, rgba(120,92,52,0.06), transparent 62%), radial-gradient(132% 118% at 50% -8%, #F6EFDF 0%, #EFE6D1 52%, #E6DBC1 100%);">
+
+  <sc-if value="{{ grainOn }}" hint-placeholder-val="{{ true }}">
+    <div aria-hidden="true" style="position:fixed; inset:0; z-index:0; pointer-events:none; mix-blend-mode:multiply; opacity:0.4; background-image:url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 0.34 0 0 0 0 0.27 0 0 0 0 0.15 0 0 0 0.42 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23p)'/%3E%3C/svg%3E&quot;); background-size:200px 200px;"></div>
+  </sc-if>
+
+  <!-- ===================== FIXED NARRATOR ORB ===================== -->
+  <div aria-hidden="true" style="position:fixed; inset:0; z-index:1; pointer-events:none; overflow:hidden;">
+    <div ref="{{ setHolder }}" style="position:absolute; left:50%; top:50%; width:clamp(300px,60vmin,560px); height:clamp(300px,60vmin,560px); transform-origin:center center; transform:translate(-50%,-50%) scale(1); opacity:1; will-change:transform,opacity; transition:transform 1.15s cubic-bezier(.2,.8,.2,1), opacity 1.15s ease;">
+      <canvas ref="{{ setNarrator }}" width="640" height="640" style="width:100%; height:100%; display:block;"></canvas>
+    </div>
+  </div>
+
+  <!-- ===================== HEADER ===================== -->
+  <header style="position:sticky; top:0; z-index:60; display:flex; align-items:center; justify-content:space-between; gap:16px; padding:16px clamp(18px,4.5vw,60px); backdrop-filter:saturate(1.1) blur(6px); background:linear-gradient(#F4F1EAe6,#F4F1EA00);">
+    <a href="Dashboarding.dc.html" aria-label="Dashboarding.ai home" style="display:flex; align-items:center; gap:13px; color:#12171A;">
+      <span style="width:44px; height:44px; flex:0 0 auto; display:block;">
+        <dc-import name="LiveWorldClockLogo" speed="{{ 40 }}" hint-size="44px,44px"></dc-import>
+      </span>
+      <span style="display:flex; flex-direction:column; line-height:1;">
+        <span class="ser" style="font-size:20px; font-weight:600; letter-spacing:.01em;">Dashboarding<span style="color:#C2984A;">.ai</span></span>
+        <span style="font-size:10.5px; letter-spacing:.34em; text-transform:uppercase; color:#4C6B4F; margin-top:4px;">The Movement</span>
+      </span>
+    </a>
+    <a href="#invite" style="display:inline-flex; align-items:center; gap:9px; padding:11px 22px; border-radius:999px; background:#12171A; color:#F4F1EA; font-size:12px; font-weight:600; letter-spacing:.16em; text-transform:uppercase;" style-hover="background:#4C6B4F;">Take Your Seat</a>
+  </header>
+
+  <main style="position:relative; z-index:10;">
+
+    <!-- ===================== S1 — INTERRUPTION ===================== -->
+    <section id="top" data-scene="hero" style="position:relative; min-height:100vh; display:flex; flex-direction:column; align-items:center; justify-content:flex-start; text-align:center; padding:clamp(72px,16vh,180px) clamp(20px,6vw,64px) 80px;">
+      <div style="max-width:min(94vw,1000px); width:100%;">
+        <div class="reveal" style="font-size:13px; letter-spacing:.46em; text-transform:uppercase; color:#4C6B4F; margin-bottom:clamp(28px,5vh,52px);">The Movement</div>
+        <h1 class="ser" style="margin:0; font-weight:500; letter-spacing:-.015em; line-height:1.05; color:#12171A; font-size:clamp(32px,6vw,72px); text-wrap:balance;">
+          <span class="reveal" style="display:block;">We are not building a future without you.</span>
+          <span class="reveal" style="display:block; margin-top:.34em; color:#3a4a3c; transition-delay:.5s;">We are building one that finally answers to you.</span>
+        </h1>
+        <div class="reveal" style="margin-top:clamp(40px,7vh,72px); transition-delay:.9s; display:flex; flex-direction:column; align-items:center; gap:22px;">
+          <a href="#accuse" style="display:inline-flex; align-items:center; gap:11px; padding:15px 34px; border-radius:999px; background:#12171A; color:#F4F1EA; font-size:13px; font-weight:600; letter-spacing:.2em; text-transform:uppercase;" style-hover="background:#4C6B4F;">Enter the Movement<span aria-hidden="true" style="font-size:15px;">&#8595;</span></a>
+          <div class="ser" style="font-size:13.5px; letter-spacing:.26em; text-transform:uppercase; color:rgba(18,23,26,.5);">KAYO &mdash; Knowledge Activates Your Ownership</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== S2 — ACCUSATION ===================== -->
+    <section id="accuse" data-scene="accuse" style="position:relative; min-height:100vh; display:flex; align-items:center; justify-content:center; padding:clamp(90px,14vh,170px) clamp(20px,6vw,64px); scroll-margin-top:80px;">
+      <div style="max-width:min(90vw,860px); width:100%;">
+        <h2 class="reveal ser" style="margin:0 0 clamp(34px,6vh,64px); font-weight:500; line-height:1.1; letter-spacing:-.01em; font-size:clamp(28px,4.8vw,56px); text-align:center; text-wrap:balance;">You were told that progress meant removing the human.</h2>
+        <div class="reveal" style="display:flex; flex-direction:column; gap:clamp(14px,2.4vh,22px); max-width:36ch; margin:0 auto;">
+          <p class="ser" style="margin:0; font-size:clamp(20px,2.9vw,32px); line-height:1.32; color:#12171A;">Your judgment became &ldquo;friction.&rdquo;</p>
+          <p class="ser" style="margin:0; font-size:clamp(20px,2.9vw,32px); line-height:1.32; color:#12171A;">Your experience became &ldquo;legacy knowledge.&rdquo;</p>
+          <p class="ser" style="margin:0; font-size:clamp(20px,2.9vw,32px); line-height:1.32; color:#12171A;">Your questions became &ldquo;resistance.&rdquo;</p>
+          <p class="ser" style="margin:0; font-size:clamp(20px,2.9vw,32px); line-height:1.32; color:#12171A;">Your work became data.</p>
+          <p class="ser" style="margin:0; font-size:clamp(20px,2.9vw,32px); line-height:1.32; color:#8a4a2c; font-style:italic;">Your responsibility remained.</p>
+        </div>
+        <p class="reveal" style="margin:clamp(30px,5vh,52px) auto 0; max-width:56ch; text-align:center; font-size:clamp(15px,1.6vw,19px); line-height:1.66; color:rgba(18,23,26,.68);">But your authority was quietly transferred to systems you could not question, inspect, or meaningfully challenge.</p>
+        <p class="reveal ser" style="margin:clamp(52px,9vh,104px) auto 0; max-width:20ch; text-align:center; font-weight:600; line-height:1.08; letter-spacing:-.01em; font-size:clamp(30px,5.4vw,64px); color:#12171A;">They automated the decision. They left you with the consequences.</p>
+      </div>
+    </section>
+
+    <!-- ===================== S3 — REFUSAL ===================== -->
+    <section id="refuse" data-scene="refuse" style="position:relative; min-height:100vh; display:flex; align-items:center; justify-content:center; padding:clamp(90px,14vh,170px) clamp(20px,6vw,64px);">
+      <div style="max-width:min(90vw,900px); width:100%; text-align:center;">
+        <h2 class="reveal ser" style="margin:0 0 clamp(40px,7vh,72px); font-weight:600; line-height:1.06; letter-spacing:-.012em; font-size:clamp(32px,5.6vw,66px);">We refuse that bargain.</h2>
+        <div class="reveal" style="display:flex; flex-direction:column; gap:clamp(12px,2vh,20px); max-width:52ch; margin:0 auto;">
+          <p class="ser" style="margin:0; font-size:clamp(18px,2.5vw,28px); line-height:1.36; color:#12171A;">We refuse systems that demand trust while hiding their reasoning.</p>
+          <p class="ser" style="margin:0; font-size:clamp(18px,2.5vw,28px); line-height:1.36; color:#12171A;">We refuse answers without evidence.</p>
+          <p class="ser" style="margin:0; font-size:clamp(18px,2.5vw,28px); line-height:1.36; color:#12171A;">We refuse automation that treats human judgment as an error to eliminate.</p>
+          <p class="ser" style="margin:0; font-size:clamp(18px,2.5vw,28px); line-height:1.36; color:#12171A;">We refuse platforms that centralize intelligence while distributing accountability downward.</p>
+          <p class="ser" style="margin:0; font-size:clamp(18px,2.5vw,28px); line-height:1.36; color:#12171A;">We refuse tools that make people smaller so the software can appear more powerful.</p>
+          <p class="ser" style="margin:0; font-size:clamp(18px,2.5vw,28px); line-height:1.36; color:#12171A;">We refuse the idea that speed is wisdom.</p>
+          <p class="ser" style="margin:0; font-size:clamp(18px,2.5vw,28px); line-height:1.36; color:#12171A;">We refuse the idea that prediction is permission.</p>
+          <p class="ser" style="margin:0; font-size:clamp(18px,2.5vw,28px); line-height:1.36; color:#12171A;">We refuse to call dependency progress.</p>
+        </div>
+        <p class="reveal ser" style="margin:clamp(52px,9vh,110px) auto 0; max-width:16ch; font-weight:600; line-height:1.06; letter-spacing:-.01em; font-size:clamp(32px,6vw,72px); color:#12171A;">No black box gets the final word.</p>
+      </div>
+    </section>
+
+    <!-- ===================== S4 — PRINCIPLES ===================== -->
+    <section id="principles" data-scene="principles" style="position:relative; min-height:100vh; display:flex; flex-direction:column; align-items:center; justify-content:space-between; padding:clamp(84px,12vh,150px) clamp(16px,5vw,56px) clamp(48px,8vh,96px); scroll-margin-top:80px;">
+      <div class="reveal" style="text-align:center; max-width:44ch;">
+        <div style="font-size:12px; letter-spacing:.4em; text-transform:uppercase; color:#4C6B4F; margin-bottom:16px;">What we believe</div>
+        <h2 class="ser" style="margin:0; font-weight:500; line-height:1.1; letter-spacing:-.01em; font-size:clamp(26px,4vw,46px); text-wrap:balance;">Five living principles orbit the same core.</h2>
+      </div>
+
+      <div style="position:relative; flex:1; width:100%; display:flex; align-items:center; justify-content:center;">
+        <div style="position:relative; width:clamp(320px,88vmin,780px); height:clamp(320px,88vmin,780px);">
+          <sc-for list="{{ principles }}" as="p" hint-placeholder-count="5">
+            <button type="button" class="orbnode" onClick="{{ p.onSelect }}" onFocus="{{ p.onSelect }}" aria-pressed="{{ p.pressed }}" aria-label="{{ p.aria }}" style="{{ p.wrapStyle }}">
+              <span style="position:relative; width:clamp(66px,12vmin,108px); height:clamp(66px,12vmin,108px); display:block;">
+                <canvas ref="{{ setMiniOrb }}" data-key="{{ p.key }}" data-color="{{ p.color }}" width="130" height="130" style="width:100%; height:100%; display:block; border-radius:50%;"></canvas>
+              </span>
+              <span class="ser" style="display:block; margin-top:12px; max-width:15ch; font-size:clamp(12px,1.35vw,15px); font-weight:600; line-height:1.22; letter-spacing:.01em; color:{{ p.labelColor }};">{{ p.title }}</span>
+            </button>
+          </sc-for>
+        </div>
+      </div>
+
+      <div style="min-height:clamp(118px,17vh,168px); width:100%; max-width:60ch; margin:0 auto; text-align:center; display:flex; flex-direction:column; align-items:center; justify-content:flex-start;">
+        <sc-if value="{{ pActive }}" hint-placeholder-val="{{ false }}">
+          <h3 class="ser" style="margin:0 0 12px; font-weight:600; font-size:clamp(20px,2.6vw,30px); line-height:1.15;">{{ pTitle }}</h3>
+          <p style="margin:0 0 18px; font-size:clamp(15px,1.55vw,18px); line-height:1.62; color:rgba(18,23,26,.72);">{{ pBody }}</p>
+          <button type="button" onClick="{{ clearP }}" style="background:none; border:none; border-bottom:1px solid #4C6B4F55; padding:5px 3px; cursor:pointer; font-family:inherit; color:#4C6B4F; font-size:11px; font-weight:600; letter-spacing:.16em; text-transform:uppercase;" style-hover="color:#12171A; border-bottom-color:#4C6B4F;">Return to the whole</button>
+        </sc-if>
+        <sc-if value="{{ pIdle }}" hint-placeholder-val="{{ true }}">
+          <p class="ser" style="margin:0; font-size:clamp(15px,1.7vw,20px); font-style:italic; color:rgba(18,23,26,.5);">Select a principle to bring it toward the core.</p>
+        </sc-if>
+      </div>
+    </section>
+
+    <!-- ===================== S5 — KAYO ===================== -->
+    <section id="kayo" data-scene="kayo" style="position:relative;">
+      <div style="position:relative; min-height:70vh; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; padding:clamp(96px,16vh,200px) clamp(20px,6vw,64px) clamp(40px,6vh,80px);">
+        <h2 class="reveal ser" style="margin:0; font-weight:600; letter-spacing:.02em; font-size:clamp(44px,9vw,116px); line-height:1;">KAYO</h2>
+        <p class="reveal" style="margin:20px 0 0; font-size:clamp(14px,1.7vw,20px); letter-spacing:.18em; text-transform:uppercase; color:#4C6B4F;">Knowledge Activates Your Ownership</p>
+        <p class="reveal ser" style="margin:clamp(30px,6vh,60px) 0 0; font-weight:500; font-size:clamp(22px,3.4vw,40px); letter-spacing:.04em; color:#12171A;">Know. &nbsp;Act. &nbsp;You Own.</p>
+      </div>
+
+      <div data-stage="know" style="position:relative; min-height:92vh; display:flex; align-items:center; justify-content:center; padding:clamp(60px,10vh,120px) clamp(20px,6vw,64px);">
+        <div class="reveal" style="max-width:46ch; text-align:center;">
+          <div class="ser" style="font-size:clamp(40px,7vw,84px); font-weight:600; line-height:1; color:#2f8f86;">Know</div>
+          <p style="margin:22px 0 26px; font-size:clamp(16px,1.9vw,22px); color:rgba(18,23,26,.72);">See what is true.</p>
+          <p style="margin:0; font-size:clamp(15px,1.6vw,18px); line-height:1.9; color:rgba(18,23,26,.62);">evidence &middot; history &middot; context &middot; rules<br>risks &middot; relationships &middot; consequences &middot; possibilities</p>
+        </div>
+      </div>
+
+      <div data-stage="act" style="position:relative; min-height:92vh; display:flex; align-items:center; justify-content:center; padding:clamp(60px,10vh,120px) clamp(20px,6vw,64px);">
+        <div class="reveal" style="max-width:46ch; text-align:center;">
+          <div class="ser" style="font-size:clamp(40px,7vw,84px); font-weight:600; line-height:1; color:#b7802f;">Act</div>
+          <p style="margin:22px 0 26px; font-size:clamp(16px,1.9vw,22px); color:rgba(18,23,26,.72);">Move with intelligence, not guesswork.</p>
+          <p style="margin:0; font-size:clamp(15px,1.6vw,18px); line-height:1.9; color:rgba(18,23,26,.62);">clarity &middot; confidence &middot; foresight<br>accountability &middot; informed human judgment</p>
+        </div>
+      </div>
+
+      <div data-stage="own" style="position:relative; min-height:92vh; display:flex; align-items:center; justify-content:center; padding:clamp(60px,10vh,120px) clamp(20px,6vw,64px);">
+        <div class="reveal" style="max-width:48ch; text-align:center;">
+          <div class="ser" style="font-size:clamp(40px,7vw,84px); font-weight:600; line-height:1; color:#12171A;">You Own</div>
+          <p style="margin:22px 0 26px; font-size:clamp(16px,1.9vw,22px); color:rgba(18,23,26,.72);">The power stays in your hands.</p>
+          <p style="margin:0; font-size:clamp(15px,1.6vw,18px); line-height:1.9; color:rgba(18,23,26,.62);">the authority &middot; the decision &middot; the responsibility &middot; the outcome<br>the right to question &middot; the right to override &middot; the right to understand</p>
+        </div>
+      </div>
+
+      <div style="position:relative; min-height:76vh; display:flex; align-items:center; justify-content:center; padding:clamp(70px,12vh,150px) clamp(20px,6vw,64px);">
+        <div class="reveal" style="max-width:40ch; text-align:center; display:flex; flex-direction:column; gap:clamp(14px,2.6vh,26px);">
+          <p class="ser" style="margin:0; font-size:clamp(20px,2.8vw,32px); line-height:1.3; color:rgba(18,23,26,.55);">Knowledge without action is observation.</p>
+          <p class="ser" style="margin:0; font-size:clamp(20px,2.8vw,32px); line-height:1.3; color:rgba(18,23,26,.55);">Action without ownership is obedience.</p>
+          <p class="ser" style="margin:8px 0 0; font-size:clamp(22px,3vw,36px); line-height:1.24; font-weight:600; color:#12171A;">KAYO brings knowledge, action, and ownership back together.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== S6 — THE PEOPLE ===================== -->
+    <section id="people" data-scene="people" style="position:relative; min-height:100vh; display:flex; align-items:center; justify-content:center; padding:clamp(96px,14vh,180px) clamp(20px,6vw,64px);">
+      <div style="max-width:min(92vw,880px); width:100%; text-align:center;">
+        <h2 class="reveal ser" style="margin:0 0 clamp(40px,7vh,76px); font-weight:500; line-height:1.1; letter-spacing:-.01em; font-size:clamp(28px,4.8vw,56px); text-wrap:balance;">This movement is for the people who have to answer.</h2>
+        <div class="reveal" style="display:flex; flex-direction:column; gap:clamp(11px,1.8vh,17px); max-width:60ch; margin:0 auto; text-align:center;">
+          <p class="ser" style="margin:0; font-size:clamp(16px,2vw,23px); line-height:1.4; color:#12171A;">The clinician whose name is attached to the decision.</p>
+          <p class="ser" style="margin:0; font-size:clamp(16px,2vw,23px); line-height:1.4; color:#12171A;">The engineer expected to prevent the failure no dashboard predicted.</p>
+          <p class="ser" style="margin:0; font-size:clamp(16px,2vw,23px); line-height:1.4; color:#12171A;">The teacher trying to see the whole student behind the score.</p>
+          <p class="ser" style="margin:0; font-size:clamp(16px,2vw,23px); line-height:1.4; color:#12171A;">The analyst responsible for finding what everyone else missed.</p>
+          <p class="ser" style="margin:0; font-size:clamp(16px,2vw,23px); line-height:1.4; color:#12171A;">The public servant making decisions that shape real lives.</p>
+          <p class="ser" style="margin:0; font-size:clamp(16px,2vw,23px); line-height:1.4; color:#12171A;">The farmer managing weather, land, markets, and survival at once.</p>
+          <p class="ser" style="margin:0; font-size:clamp(16px,2vw,23px); line-height:1.4; color:#12171A;">The technician keeping systems alive while policy remains far away.</p>
+          <p class="ser" style="margin:0; font-size:clamp(16px,2vw,23px); line-height:1.4; color:#12171A;">The researcher asked to distinguish discovery from noise.</p>
+          <p class="ser" style="margin:0; font-size:clamp(16px,2vw,23px); line-height:1.4; color:#12171A;">The compliance professional expected to know what changed before anyone explains it.</p>
+          <p class="ser" style="margin:0; font-size:clamp(16px,2vw,23px); line-height:1.4; color:#12171A;">The founder building without inherited access or institutional protection.</p>
+          <p class="ser" style="margin:0; font-size:clamp(16px,2vw,23px); line-height:1.4; color:#12171A;">The operator carrying ten people&rsquo;s complexity and one person&rsquo;s accountability.</p>
+          <p class="ser" style="margin:0; font-size:clamp(16px,2vw,23px); line-height:1.4; color:#12171A;">The worker whose expertise has been treated as replaceable.</p>
+          <p class="ser" style="margin:0; font-size:clamp(16px,2vw,23px); line-height:1.4; color:#12171A;">The person who knows the system is wrong but has never been given the evidence to challenge it.</p>
+        </div>
+        <div class="reveal" style="margin:clamp(52px,9vh,104px) auto 0; max-width:24ch;">
+          <p class="ser" style="margin:0; font-weight:600; line-height:1.1; letter-spacing:-.01em; font-size:clamp(28px,4.6vw,54px); color:#12171A;">You are not the weak link.</p>
+          <p class="ser" style="margin:.4em 0 0; line-height:1.14; font-size:clamp(22px,3.4vw,40px); color:#8a4a2c;">You are the reason the system must become stronger.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== S7 — ALL SECTORS ===================== -->
+    <section id="sectors" data-scene="sectors" style="position:relative; min-height:100vh; display:flex; flex-direction:column; align-items:center; justify-content:space-between; padding:clamp(84px,12vh,150px) clamp(16px,5vw,56px) clamp(48px,8vh,96px); scroll-margin-top:80px;">
+      <div class="reveal" style="text-align:center; max-width:46ch;">
+        <div style="font-size:12px; letter-spacing:.4em; text-transform:uppercase; color:#4C6B4F; margin-bottom:16px;">Every sector. The same human question.</div>
+        <h2 class="ser" style="margin:0; font-weight:500; line-height:1.12; letter-spacing:-.01em; font-size:clamp(24px,3.6vw,44px); text-wrap:balance;">Who holds the power when the system speaks?</h2>
+      </div>
+
+      <div style="position:relative; flex:1; width:100%; display:flex; align-items:center; justify-content:center;">
+        <div style="position:relative; width:clamp(330px,90vmin,820px); height:clamp(330px,90vmin,820px);">
+          <sc-for list="{{ sectors }}" as="s" hint-placeholder-count="12">
+            <button type="button" class="orbnode" onClick="{{ s.onSelect }}" onFocus="{{ s.onSelect }}" onMouseEnter="{{ s.onHover }}" aria-pressed="{{ s.pressed }}" aria-label="{{ s.aria }}" style="{{ s.wrapStyle }}">
+              <span style="position:relative; width:clamp(54px,8.4vmin,86px); height:clamp(54px,8.4vmin,86px); display:block;">
+                <canvas ref="{{ setMiniOrb }}" data-key="{{ s.key }}" data-color="{{ s.color }}" width="110" height="110" style="width:100%; height:100%; display:block; border-radius:50%;"></canvas>
+              </span>
+              <span class="ser" style="display:block; margin-top:9px; max-width:13ch; font-size:clamp(10.5px,1.05vw,13px); font-weight:600; line-height:1.2; letter-spacing:.01em; color:{{ s.labelColor }};">{{ s.short }}</span>
+            </button>
+          </sc-for>
+        </div>
+      </div>
+
+      <div style="min-height:clamp(110px,15vh,150px); width:100%; max-width:56ch; margin:0 auto; text-align:center; display:flex; flex-direction:column; align-items:center; justify-content:flex-start;">
+        <sc-if value="{{ sActive }}" hint-placeholder-val="{{ false }}">
+          <h3 class="ser" style="margin:0 0 12px; font-weight:600; font-size:clamp(19px,2.4vw,28px); line-height:1.15;">{{ sName }}</h3>
+          <p class="ser" style="margin:0; font-size:clamp(17px,2.1vw,26px); font-style:italic; line-height:1.34; color:#3a4a3c;">{{ sTension }}</p>
+        </sc-if>
+        <sc-if value="{{ sIdle }}" hint-placeholder-val="{{ true }}">
+          <p class="ser" style="margin:0; font-size:clamp(15px,1.7vw,20px); font-style:italic; color:rgba(18,23,26,.5);">Every sector orbits the same core. Choose one.</p>
+        </sc-if>
+      </div>
+    </section>
+
+    <!-- ===================== S8 — THE STANDARD ===================== -->
+    <section id="standard" data-scene="standard" style="position:relative; min-height:100vh; display:flex; align-items:center; justify-content:center; padding:clamp(96px,14vh,180px) clamp(20px,6vw,64px);">
+      <div style="max-width:min(90vw,820px); width:100%; text-align:center;">
+        <h2 class="reveal ser" style="margin:0 0 clamp(38px,7vh,72px); font-weight:600; line-height:1.08; letter-spacing:-.01em; font-size:clamp(28px,4.8vw,56px);">We demand systems that:</h2>
+        <div class="reveal" style="display:flex; flex-direction:column; gap:clamp(10px,1.7vh,16px); max-width:48ch; margin:0 auto;">
+          <p class="ser" style="margin:0; font-size:clamp(17px,2.2vw,26px); line-height:1.32; color:#12171A;">Show their work.</p>
+          <p class="ser" style="margin:0; font-size:clamp(17px,2.2vw,26px); line-height:1.32; color:#12171A;">Name what they do not know.</p>
+          <p class="ser" style="margin:0; font-size:clamp(17px,2.2vw,26px); line-height:1.32; color:#12171A;">Separate fact from inference.</p>
+          <p class="ser" style="margin:0; font-size:clamp(17px,2.2vw,26px); line-height:1.32; color:#12171A;">Preserve the evidence.</p>
+          <p class="ser" style="margin:0; font-size:clamp(17px,2.2vw,26px); line-height:1.32; color:#12171A;">Reveal their assumptions.</p>
+          <p class="ser" style="margin:0; font-size:clamp(17px,2.2vw,26px); line-height:1.32; color:#12171A;">Remember corrections.</p>
+          <p class="ser" style="margin:0; font-size:clamp(17px,2.2vw,26px); line-height:1.32; color:#12171A;">Respect context and jurisdiction.</p>
+          <p class="ser" style="margin:0; font-size:clamp(17px,2.2vw,26px); line-height:1.32; color:#12171A;">Expose contradictions and conflicts.</p>
+          <p class="ser" style="margin:0; font-size:clamp(17px,2.2vw,26px); line-height:1.32; color:#12171A;">Allow their conclusions to be challenged.</p>
+          <p class="ser" style="margin:0; font-size:clamp(17px,2.2vw,26px); line-height:1.32; color:#12171A;">Require human approval where human authority is essential.</p>
+          <p class="ser" style="margin:0; font-size:clamp(17px,2.2vw,26px); line-height:1.32; color:#12171A;">Serve the practitioner before the institution.</p>
+          <p class="ser" style="margin:0; font-size:clamp(17px,2.2vw,26px); line-height:1.32; color:#12171A;">Become more accountable as they become more powerful.</p>
+        </div>
+        <div class="reveal" style="margin:clamp(52px,9vh,104px) auto 0; max-width:20ch;">
+          <p class="ser" style="margin:0; line-height:1.08; font-weight:500; font-size:clamp(26px,4.4vw,52px); color:rgba(18,23,26,.5);">The future is not autonomous.</p>
+          <p class="ser" style="margin:.32em 0 0; line-height:1.06; font-weight:600; font-size:clamp(32px,5.6vw,68px); color:#12171A;">The future is answerable.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== S9 — INVITATION ===================== -->
+    <section id="invite" data-scene="invite" style="position:relative; min-height:100vh; display:flex; align-items:center; justify-content:center; text-align:center; padding:clamp(96px,15vh,190px) clamp(20px,6vw,64px); scroll-margin-top:80px;">
+      <div style="max-width:min(92vw,900px); width:100%;">
+        <h2 class="reveal ser" style="margin:0; font-weight:500; line-height:1.1; letter-spacing:-.012em; font-size:clamp(28px,4.8vw,58px); text-wrap:balance;">You do not need another platform telling you what to do.</h2>
+        <p class="reveal ser" style="margin:clamp(20px,3.6vh,34px) auto 0; max-width:26ch; font-weight:600; line-height:1.12; letter-spacing:-.01em; font-size:clamp(26px,4.4vw,52px); color:#12171A;">You need one that helps you see clearly enough to decide for yourself.</p>
+        <div class="reveal" style="margin:clamp(40px,7vh,72px) auto 0; max-width:40ch; display:flex; flex-direction:column; gap:clamp(9px,1.5vh,14px);">
+          <p style="margin:0; font-size:clamp(15px,1.7vw,20px); color:rgba(18,23,26,.7);">Bring your judgment.</p>
+          <p style="margin:0; font-size:clamp(15px,1.7vw,20px); color:rgba(18,23,26,.7);">Bring your experience.</p>
+          <p style="margin:0; font-size:clamp(15px,1.7vw,20px); color:rgba(18,23,26,.7);">Bring your questions.</p>
+          <p style="margin:0; font-size:clamp(15px,1.7vw,20px); color:rgba(18,23,26,.7);">Bring the things the system was never designed to notice.</p>
+          <p class="ser" style="margin:12px 0 0; font-size:clamp(16px,1.9vw,22px); font-style:italic; color:#4C6B4F;">We will bring the evidence, context, structure, memory, and intelligence.</p>
+        </div>
+        <p class="reveal ser" style="margin:clamp(44px,8vh,88px) 0 0; font-weight:600; letter-spacing:.01em; line-height:1; font-size:clamp(38px,7vw,90px); color:#12171A;">You take command.</p>
+
+        <div class="reveal" style="margin:clamp(40px,7vh,72px) auto 0;">
+          <sc-if value="{{ claimed }}" hint-placeholder-val="{{ false }}">
+            <div style="display:flex; flex-direction:column; align-items:center; gap:16px;">
+              <div class="ser" style="font-size:clamp(20px,2.6vw,30px); font-weight:600; color:#4C6B4F;">Your seat is claimed.</div>
+              <p style="margin:0; font-size:14px; letter-spacing:.02em; color:rgba(18,23,26,.6);">Welcome to the movement. The power stays with you.</p>
+              <a href="Dashboarding.dc.html" style="display:inline-flex; align-items:center; gap:9px; padding:14px 30px; border-radius:999px; background:#12171A; color:#F4F1EA; font-size:12px; font-weight:600; letter-spacing:.18em; text-transform:uppercase;" style-hover="background:#4C6B4F;">Enter Dashboarding<span aria-hidden="true">&#8594;</span></a>
+            </div>
+          </sc-if>
+          <sc-if value="{{ notClaimed }}" hint-placeholder-val="{{ true }}">
+            <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:14px 18px;">
+              <button type="button" onClick="{{ claim }}" style="animation:seatPulse 3.4s ease-in-out infinite; display:inline-flex; align-items:center; gap:10px; padding:16px 40px; border-radius:999px; border:none; cursor:pointer; font-family:inherit; background:#12171A; color:#F4F1EA; font-size:14px; font-weight:700; letter-spacing:.2em; text-transform:uppercase;" style-hover="background:#4C6B4F;">Take Your Seat</button>
+              <a href="#principles" style="display:inline-flex; align-items:center; padding:16px 28px; border-radius:999px; border:1px solid #12171A33; color:#12171A; font-size:13px; font-weight:600; letter-spacing:.16em; text-transform:uppercase;" style-hover="border-color:#4C6B4F; color:#4C6B4F;">Explore the Principles</a>
+              <a href="Dashboarding.dc.html" style="display:inline-flex; align-items:center; font-size:13px; font-weight:600; letter-spacing:.14em; text-transform:uppercase; color:#4C6B4F; border-bottom:1px solid transparent; padding-bottom:2px;" style-hover="border-bottom-color:#4C6B4F;">Build with us</a>
+            </div>
+          </sc-if>
+        </div>
+      </div>
+    </section>
+
+    <footer style="position:relative; z-index:10; text-align:center; padding:48px 24px 60px; border-top:1px solid rgba(18,23,26,.08);">
+      <div class="ser" style="font-size:14px; letter-spacing:.28em; text-transform:uppercase; color:rgba(18,23,26,.5);">Know. Act. You Own.</div>
+      <div style="margin-top:10px; font-size:12px; color:rgba(18,23,26,.4);">Dashboarding.ai &mdash; intelligence around the human, never above the human.</div>
+    </footer>
+
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:1280,&quot;height&quot;:860},&quot;showGrain&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Atmosphere&quot;},&quot;orbPresence&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;full&quot;,&quot;calm&quot;],&quot;default&quot;:&quot;full&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Atmosphere&quot;}}">
+class Component extends DCLogic {
+  state = { scene: 'hero', selP: null, selS: null, hoverS: null, claimed: false };
+
+  // ---- data ----
+  pData() {
+    return [
+      { key:'truth',     title:'Truth must be visible',                     color:'#7AA7A0', body:'Every answer should reveal its evidence, assumptions, limitations, dates, dependencies, and missing information.' },
+      { key:'authority', title:'Authority must remain human',               color:'#CDB77A', body:'The system may organize, calculate, compare, warn, explain, and recommend. The accountable person decides.' },
+      { key:'knowledge', title:'Knowledge must move',                       color:'#8EA4B5', body:'Intelligence should not remain trapped inside institutions, departments, vendors, private networks, or the memory of a few exhausted experts.' },
+      { key:'power',     title:'Power must reach the person doing the work', color:'#A97A58', body:'The people carrying the responsibility deserve direct access to the strongest intelligence.' },
+      { key:'account',   title:'More power requires more accountability',    color:'#9A8FB3', body:'As systems become more capable, they must become more transparent, traceable, challengeable, and answerable.' }
+    ];
+  }
+  sData() {
+    return [
+      { key:'trade',         short:'Global Trade',            name:'Global Trade',              color:'#AAA06E', tension:'Can the people moving goods, rules, and risk across borders see the whole operating context?' },
+      { key:'manufacturing', short:'Manufacturing',           name:'Manufacturing',             color:'#7E92A3', tension:'Can the people closest to the system see what the system is becoming?' },
+      { key:'transport',     short:'Transport & Logistics',   name:'Transport & Logistics',     color:'#A97A58', tension:'Can the people keeping the network moving act before a delay becomes a failure?' },
+      { key:'agriculture',   short:'Agriculture & Food',      name:'Agriculture & Food',        color:'#7AA7A0', tension:'Can those feeding the world reach the intelligence shaping their survival?' },
+      { key:'energy',        short:'Energy & Utilities',      name:'Energy & Utilities',        color:'#CDB77A', tension:'Can operators act before complexity becomes failure?' },
+      { key:'health',        short:'Health & Life Sciences',  name:'Health & Life Sciences',    color:'#9BAF9A', tension:'Can the person responsible for care see the full truth?' },
+      { key:'financial',     short:'Financial & Professional',name:'Financial & Professional',  color:'#8EA4B5', tension:'Can those carrying the risk interrogate the decision?' },
+      { key:'technology',    short:'Technology & Media',      name:'Technology & Media',        color:'#9A8FB3', tension:'Can capability grow without accountability disappearing?' },
+      { key:'public',        short:'Public & Civic',          name:'Public & Civic',            color:'#81977A', tension:'Can public decisions remain transparent and answerable?' },
+      { key:'consumer',      short:'Consumer & Retail',       name:'Consumer & Retail',         color:'#C9A56B', tension:'Can the people serving customers see past the metric to the person?' },
+      { key:'built',         short:'Built Environment',       name:'Built Environment',         color:'#DCC9A2', tension:'Can the people who build and maintain our places see the risk before it settles?' },
+      { key:'education',     short:'Education & Research',     name:'Education & Research',      color:'#A8B7C4', tension:'Can intelligence support the learner without reducing the person to a score?' }
+    ];
+  }
+  _p(k) { return this.pData().find(x => x.key === k); }
+  _s(k) { return this.sData().find(x => x.key === k); }
+
+  // ---- orb wiring ----
+  _orbs = {};
+  setRoot = (el) => { this.root = el; if (el) setTimeout(() => this._initObservers(), 400); };
+  setHolder = (el) => { this.holderEl = el; if (el) { this.applyScene(this._scene || 'hero'); try { window.__movement = this; } catch (e) {} } };
+  setNarrator = (el) => {
+    if (!el || el._init) return; el._init = 1;
+    const build = () => { if (!window.KayoOrb) return setTimeout(build, 60); this.narrator = new window.KayoOrb(el, { bright: 0.6 }); this.applyScene(this.state.scene); setTimeout(() => this._initObservers(), 300); };
+    build();
+  };
+  setMiniOrb = (el) => {
+    if (!el || el._init) return; el._init = 1;
+    const build = () => { if (!window.KayoOrb) return setTimeout(build, 60); const k = el.dataset.key; if (this._orbs[k]) { try { this._orbs[k].destroy(); } catch (e) {} } const o = new window.KayoOrb(el, { lite: true, bright: 0.95 }); o.setGemHex(el.dataset.color || null); this._orbs[k] = o; };
+    build();
+  };
+
+  applyScene(name) {
+    this._scene = name;
+    if (this.holderEl) {
+      const T = { hero:'translate(-50%,-50%) scale(1)', accuse:'translate(-50%,-50%) translateY(-24vh) scale(.44)', refuse:'translate(-50%,-50%) translateY(-4vh) scale(.7)', principles:'translate(-50%,-50%) scale(.82)', kayo:'translate(-50%,-50%) scale(.82)', people:'translate(-50%,-50%) translateY(-24vh) scale(.4)', sectors:'translate(-50%,-50%) scale(.8)', standard:'translate(-50%,-50%) translateY(24vh) scale(.42)', invite:'translate(-50%,-50%) scale(1.02)' };
+      const O = { hero:1, accuse:.42, refuse:.85, principles:1, kayo:1, people:.36, sectors:1, standard:.4, invite:1 };
+      this.holderEl.style.transform = T[name] || T.hero;
+      this.holderEl.style.opacity = O[name] == null ? 1 : O[name];
+    }
+    const o = this.narrator; if (!o) return;
+    const calm = this.props.orbPresence === 'calm';
+    const B = { hero:0.7, accuse:0.5, refuse:1.0, principles:0.9, kayo:1.05, people:0.5, sectors:0.9, standard:0.95, invite:1.15 }[name];
+    o.setBright((B == null ? 0.7 : B) * (calm ? 0.8 : 1));
+    o.setTremor(name === 'accuse' ? 0.5 : (name === 'people' ? 0.15 : 0));
+    if (name === 'principles') o.setGemHex(this.state.selP ? this._p(this.state.selP).color : null);
+    else if (name === 'sectors') o.setGemHex(this.state.selS ? this._s(this.state.selS).color : null);
+    else if (name !== 'kayo') o.setGem(null);
+  }
+  applyStage(st) {
+    const o = this.narrator; if (!o) return;
+    if (st === 'know') { o.setGem([120, 225, 220]); o.setBright(0.95); }
+    else if (st === 'act') { o.setGem([232, 172, 92]); o.setBright(1.05); }
+    else if (st === 'own') { o.setGem(null); o.setBright(1.15); }
+  }
+
+  // ---- interactions ----
+  selectP = (k) => {
+    this.setState({ selP: k });
+    this.pData().forEach(p => { const o = this._orbs[p.key]; if (o) o.setBright(p.key === k ? 1.2 : 0.55); });
+    if (this.narrator) this.narrator.setGemHex(this._p(k).color);
+  };
+  clearP = () => {
+    this.setState({ selP: null });
+    this.pData().forEach(p => { const o = this._orbs[p.key]; if (o) o.setBright(0.95); });
+    if (this.narrator) this.narrator.setGem(null);
+  };
+  selectS = (k) => {
+    this.setState({ selS: k, hoverS: null });
+    this.sData().forEach(s => { const o = this._orbs[s.key]; if (o) o.setBright(s.key === k ? 1.2 : 0.55); });
+    if (this.narrator) this.narrator.setGemHex(this._s(k).color);
+  };
+  hoverS = (k) => { if (!this.state.selS) this.setState({ hoverS: k }); };
+  claim = () => { this.setState({ claimed: true }); };
+
+  _initObservers() {
+    if (this._obsInit) return;
+    const root = this.root || document;
+    const secs = root.querySelectorAll ? root.querySelectorAll('[data-scene]') : [];
+    if (!secs.length) { setTimeout(() => this._initObservers(), 120); return; }
+    this._obsInit = true;
+    const stages = root.querySelectorAll('[data-stage]');
+    const pick = () => {
+      const mid = window.innerHeight / 2;
+      let best = null, bd = 1e9;
+      secs.forEach(s => { const r = s.getBoundingClientRect(); const c = r.top + r.height / 2; const d = Math.abs(c - mid); if (d < bd) { bd = d; best = s; } });
+      if (best) { const sc = best.getAttribute('data-scene'); if (sc && sc !== this._curScene) { this._curScene = sc; this.applyScene(sc); } }
+      let bs = null, bsd = 1e9;
+      stages.forEach(s => { const r = s.getBoundingClientRect(); if (r.top < mid && r.bottom > mid) { const c = r.top + r.height / 2; const d = Math.abs(c - mid); if (d < bsd) { bsd = d; bs = s; } } });
+      if (bs) { const st = bs.getAttribute('data-stage'); if (st && st !== this._curStage) { this._curStage = st; this.applyStage(st); } }
+    };
+    this._pick = pick;
+    try {
+      this._io = new IntersectionObserver(() => pick(), { rootMargin: '-45% 0px -45% 0px', threshold: 0 });
+      secs.forEach(s => this._io.observe(s)); stages.forEach(s => this._io.observe(s));
+    } catch (e) {}
+    this._scrollH = () => { if (this._st) return; this._st = setTimeout(() => { this._st = 0; pick(); }, 60); };
+    window.addEventListener('scroll', this._scrollH, true);
+    window.addEventListener('resize', this._scrollH);
+    pick();
+  }
+  componentDidMount() { this._initObservers(); }
+  componentWillUnmount() {
+    try { if (this._scrollH) { window.removeEventListener('scroll', this._scrollH, true); window.removeEventListener('resize', this._scrollH); } this._io && this._io.disconnect(); } catch (e) {}
+    try { Object.keys(this._orbs).forEach(k => this._orbs[k] && this._orbs[k].destroy()); this.narrator && this.narrator.destroy(); } catch (e) {}
+  }
+
+  orbHolderStyle(scene) {
+    const T = {
+      hero:       'translate(-50%,-50%) scale(1)',
+      accuse:     'translate(-50%,-50%) translateY(-24vh) scale(.44)',
+      refuse:     'translate(-50%,-50%) translateY(-4vh) scale(.7)',
+      principles: 'translate(-50%,-50%) scale(.82)',
+      kayo:       'translate(-50%,-50%) scale(.82)',
+      people:     'translate(-50%,-50%) translateY(-24vh) scale(.4)',
+      sectors:    'translate(-50%,-50%) scale(.8)',
+      standard:   'translate(-50%,-50%) translateY(24vh) scale(.42)',
+      invite:     'translate(-50%,-50%) scale(1.02)'
+    };
+    const O = { hero:1, accuse:.42, refuse:.85, principles:1, kayo:1, people:.36, sectors:1, standard:.4, invite:1 };
+    return 'position:absolute; left:50%; top:50%; width:clamp(300px,60vmin,560px); height:clamp(300px,60vmin,560px); transform-origin:center center; will-change:transform,opacity; transition:transform 1.15s cubic-bezier(.2,.8,.2,1), opacity 1.15s ease; transform:' + (T[scene] || T.hero) + '; opacity:' + (O[scene] == null ? 1 : O[scene]) + ';';
+  }
+
+  renderVals() {
+    const S = this.state, N = Math.PI * 2;
+    const pd = this.pData(), sd = this.sData();
+    const anySelP = !!S.selP, anySelS = !!(S.selS || S.hoverS);
+
+    const principles = pd.map((p, i) => {
+      const ang = (-90 + i * (360 / pd.length)) * Math.PI / 180;
+      const L = 50 + 41 * Math.cos(ang), Tp = 50 + 39 * Math.sin(ang);
+      const sel = S.selP === p.key, dim = anySelP && !sel;
+      const base = 'position:absolute; left:' + L.toFixed(2) + '%; top:' + Tp.toFixed(2) + '%; transform:translate(-50%,-50%); display:flex; flex-direction:column; align-items:center; text-align:center; background:none; border:none; padding:0; cursor:pointer; pointer-events:auto; -webkit-tap-highlight-color:transparent;';
+      return Object.assign({}, p, { wrapStyle: base + 'opacity:' + (dim ? '.4' : '1') + ';', labelColor: sel ? '#12171A' : 'rgba(18,23,26,.7)', pressed: sel ? 'true' : 'false', aria: p.title + '. ' + p.body, onSelect: () => this.selectP(p.key) });
+    });
+
+    const sectors = sd.map((s, i) => {
+      const ang = (-90 + i * 30) * Math.PI / 180;
+      const L = 50 + 42 * Math.cos(ang), Ts = 50 + 40 * Math.sin(ang);
+      const cur = S.selS || S.hoverS, sel = cur === s.key, dim = anySelS && !sel;
+      const base = 'position:absolute; left:' + L.toFixed(2) + '%; top:' + Ts.toFixed(2) + '%; transform:translate(-50%,-50%); display:flex; flex-direction:column; align-items:center; text-align:center; background:none; border:none; padding:0; cursor:pointer; pointer-events:auto; -webkit-tap-highlight-color:transparent;';
+      return Object.assign({}, s, { wrapStyle: base + 'opacity:' + (dim ? '.4' : '1') + ';', labelColor: sel ? '#12171A' : 'rgba(18,23,26,.66)', pressed: S.selS === s.key ? 'true' : 'false', aria: s.name + '. ' + s.tension, onSelect: () => this.selectS(s.key), onHover: () => this.hoverS(s.key) });
+    });
+
+    const selP = S.selP ? this._p(S.selP) : null;
+    const cur = S.selS || S.hoverS, selS = cur ? this._s(cur) : null;
+
+    return {
+      grainOn: this.props.showGrain !== false,
+      setRoot: this.setRoot, setNarrator: this.setNarrator, setMiniOrb: this.setMiniOrb, setHolder: this.setHolder,
+      principles, sectors,
+      pActive: !!selP, pIdle: !selP, pTitle: selP ? selP.title : '', pBody: selP ? selP.body : '',
+      sActive: !!selS, sIdle: !selS, sName: selS ? selS.name : '', sTension: selS ? selS.tension : '',
+      clearP: this.clearP,
+      claimed: S.claimed, notClaimed: !S.claimed, claim: this.claim
+    };
+  }
+}
+</script>
+</body>
+</html>

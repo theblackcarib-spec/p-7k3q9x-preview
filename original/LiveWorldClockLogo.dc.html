@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<script src="https://cdn.jsdelivr.net/npm/d3@7/dist/d3.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/topojson-client@3/dist/topojson-client.min.js"></script>
+<style>
+@media (prefers-reduced-motion: reduce) { .wc-root * { animation: none !important; transition: none !important; } }
+</style>
+</helmet>
+<div style="{{ boxStyle }}" class="wc-root">
+  <div style="{{ discStyle }}">
+    <svg viewBox="0 0 100 100" width="100%" height="100%" role="img" aria-label="{{ aria }}" style="display:block; width:100%; height:100%; overflow:visible;">
+      <defs>
+        <clipPath id="wcMap-{{ uid }}"><circle cx="50" cy="50" r="33.4"></circle></clipPath>
+        <radialGradient id="wcOcean-{{ uid }}" cx="46%" cy="42%" r="62%"><stop offset="0%" stop-color="#3E6E6B"></stop><stop offset="62%" stop-color="#325B5A"></stop><stop offset="100%" stop-color="#274B4A"></stop></radialGradient>
+        <linearGradient id="wcLand-{{ uid }}" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#7E8C47"></stop><stop offset="100%" stop-color="#5C6E36"></stop></linearGradient>
+        <linearGradient id="wcIce-{{ uid }}" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#E6EFF0"></stop><stop offset="100%" stop-color="#C3D7DB"></stop></linearGradient>
+        <radialGradient id="wcArctic-{{ uid }}" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#E1EFF0" stop-opacity="0.85"></stop><stop offset="60%" stop-color="#CFE3E4" stop-opacity="0.4"></stop><stop offset="100%" stop-color="#CFE3E4" stop-opacity="0"></stop></radialGradient>
+        <radialGradient id="wcDay-{{ uid }}" ref="{{ setDayGrad }}" gradientUnits="userSpaceOnUse" cx="{{ sunX }}" cy="{{ sunY }}" r="48"><stop offset="0%" stop-color="#FFEDB8" stop-opacity="0.62"></stop><stop offset="30%" stop-color="#FFDE96" stop-opacity="0.34"></stop><stop offset="55%" stop-color="#F3C778" stop-opacity="0.11"></stop><stop offset="78%" stop-color="#F3C778" stop-opacity="0"></stop></radialGradient>
+        <radialGradient id="wcNight-{{ uid }}" ref="{{ setNightGrad }}" gradientUnits="userSpaceOnUse" cx="{{ antiX }}" cy="{{ antiY }}" r="48"><stop offset="0%" stop-color="#122436" stop-opacity="0.5"></stop><stop offset="38%" stop-color="#1A2C3E" stop-opacity="0.28"></stop><stop offset="66%" stop-color="#22384A" stop-opacity="0.07"></stop><stop offset="84%" stop-color="#22384A" stop-opacity="0"></stop></radialGradient>
+        <radialGradient id="wcAtmo-{{ uid }}" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#08201F" stop-opacity="0"></stop><stop offset="66%" stop-color="#08201F" stop-opacity="0"></stop><stop offset="100%" stop-color="#07201E" stop-opacity="0.42"></stop></radialGradient>
+        <radialGradient id="wcSunGlow-{{ uid }}" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#FFEBB0" stop-opacity="0.9"></stop><stop offset="42%" stop-color="#F7C766" stop-opacity="0.4"></stop><stop offset="100%" stop-color="#F0B44E" stop-opacity="0"></stop></radialGradient>
+        <radialGradient id="wcSunBody-{{ uid }}" cx="40%" cy="36%" r="66%"><stop offset="0%" stop-color="#FFFDF4"></stop><stop offset="30%" stop-color="#FFE7A0"></stop><stop offset="66%" stop-color="#F4B851"></stop><stop offset="100%" stop-color="#C67F33"></stop></radialGradient>
+        <radialGradient id="wcMoonLit-{{ uid }}" cx="38%" cy="34%" r="74%"><stop offset="0%" stop-color="#FDFCF6"></stop><stop offset="52%" stop-color="#EAECE4"></stop><stop offset="100%" stop-color="#C3C8C1"></stop></radialGradient>
+        <radialGradient id="wcEarth-{{ uid }}" cx="42%" cy="38%" r="72%"><stop offset="0%" stop-color="#586472"></stop><stop offset="100%" stop-color="#39424D"></stop></radialGradient>
+        <radialGradient id="wcMoonShade-{{ uid }}" cx="33%" cy="29%" r="84%"><stop offset="0%" stop-color="#1C2733" stop-opacity="0"></stop><stop offset="66%" stop-color="#1C2733" stop-opacity="0"></stop><stop offset="100%" stop-color="#141C25" stop-opacity="0.42"></stop></radialGradient>
+        <clipPath id="wcMoonClip-{{ uid }}"><circle cx="0" cy="0" r="2.6"></circle></clipPath>
+        <linearGradient id="wcForged-{{ uid }}" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#1B1912"></stop><stop offset="42%" stop-color="#4B4028"></stop><stop offset="68%" stop-color="#8A6F3F"></stop><stop offset="100%" stop-color="#2A2519"></stop></linearGradient>
+        <radialGradient id="wcBrass-{{ uid }}" cx="40%" cy="36%" r="66%"><stop offset="0%" stop-color="#EFD290"></stop><stop offset="60%" stop-color="#B7913F"></stop><stop offset="100%" stop-color="#6F521F"></stop></radialGradient>
+      </defs>
+
+      <circle cx="50" cy="50" r="39" fill="url(#wcOcean-{{ uid }})"></circle>
+
+      <g clip-path="url(#wcMap-{{ uid }})">
+        <sc-if value="{{ hasGeo }}" hint-placeholder-val="{{ false }}">
+          <path d="{{ gridPath }}" fill="none" stroke="#CFE0DC" stroke-width="0.3" opacity="0.3" stroke-linejoin="round" stroke-linecap="round"></path>
+          <path d="{{ icePath }}" fill="url(#wcIce-{{ uid }})" stroke="#BBD2D6" stroke-width="0.2" stroke-opacity="0.6" opacity="0.9" stroke-linejoin="round"></path>
+          <path d="{{ landPath }}" fill="url(#wcLand-{{ uid }})" stroke="#33461f" stroke-width="0.3" stroke-opacity="0.65" stroke-linejoin="round"></path>
+          <path d="{{ bordersPath }}" fill="none" stroke="#33461f" stroke-width="0.16" stroke-opacity="0.4" stroke-linejoin="round"></path>
+        </sc-if>
+        <circle cx="50" cy="50" r="33.4" fill="url(#wcNight-{{ uid }})" style="mix-blend-mode:multiply;"></circle>
+        <circle cx="50" cy="50" r="33.4" fill="url(#wcDay-{{ uid }})" style="mix-blend-mode:screen;"></circle>
+        <circle cx="50" cy="50" r="33.4" fill="url(#wcAtmo-{{ uid }})"></circle>
+        <circle cx="50" cy="50" r="2.9" fill="url(#wcArctic-{{ uid }})"></circle>
+      </g>
+
+      <circle cx="50" cy="50" r="36.4" fill="none" stroke="#EAEDE4" stroke-width="5.2" opacity="0.96"></circle>
+
+      <g ref="{{ setSun }}" transform="{{ sunXform }}">
+        <circle cx="0" cy="0" r="6" fill="url(#wcSunGlow-{{ uid }})"></circle>
+        <circle cx="0" cy="0" r="2.7" fill="url(#wcSunBody-{{ uid }})"></circle>
+        <circle cx="0" cy="0" r="2.7" fill="none" stroke="#FFF4D6" stroke-width="0.22" opacity="0.6"></circle>
+      </g>
+
+      <g ref="{{ setMoonG }}" transform="{{ moonXform }}">
+        <circle cx="0" cy="0" r="2.6" fill="url(#wcEarth-{{ uid }})"></circle>
+        <g clip-path="url(#wcMoonClip-{{ uid }})">
+          <circle cx="-0.72" cy="-0.57" r="0.5" fill="#20262B" opacity="0.13"></circle>
+          <circle cx="0.57" cy="0.78" r="0.37" fill="#20262B" opacity="0.11"></circle>
+          <circle cx="0.98" cy="-0.42" r="0.31" fill="#20262B" opacity="0.09"></circle>
+          <circle cx="0" cy="0" r="2.6" fill="url(#wcMoonShade-{{ uid }})" opacity="0.55"></circle>
+        </g>
+        <path ref="{{ setMoon }}" d="{{ moonLitPath }}" fill="url(#wcMoonLit-{{ uid }})" stroke="#FFFFFF" stroke-width="0.2" stroke-opacity="0.9"></path>
+        <circle cx="0" cy="0" r="2.6" fill="none" stroke="#E7EAE4" stroke-width="0.2" opacity="0.5"></circle>
+      </g>
+
+      <g ref="{{ setHour }}">
+        <path d="{{ hourPath }}" fill="url(#wcForged-{{ uid }})" stroke="#17140D" stroke-width="0.14" stroke-linejoin="round"></path>
+        <path d="{{ hourGuard }}" fill="url(#wcForged-{{ uid }})" stroke="#17140D" stroke-width="0.12" stroke-linejoin="round"></path>
+        <path d="{{ hourShine }}" fill="#DABE74" opacity="0.4"></path>
+      </g>
+      <g ref="{{ setMin }}">
+        <path d="{{ minPath }}" fill="url(#wcForged-{{ uid }})" stroke="#17140D" stroke-width="0.12" stroke-linejoin="round"></path>
+        <path d="{{ minGuard }}" fill="url(#wcForged-{{ uid }})" stroke="#17140D" stroke-width="0.1" stroke-linejoin="round"></path>
+        <path d="{{ minShine }}" fill="#DABE74" opacity="0.4"></path>
+      </g>
+      <g ref="{{ setSec }}">
+        <path d="{{ secPath }}" fill="#5E3F2D" stroke="#33241A" stroke-width="0.08" stroke-linejoin="round"></path>
+        <circle cx="50" cy="{{ secTailCy }}" r="1.35" fill="#5E3F2D" stroke="#33241A" stroke-width="0.08"></circle>
+        <circle cx="50" cy="{{ secTailCy }}" r="0.5" fill="#9A4A31"></circle>
+      </g>
+      <circle cx="50" cy="50" r="2.15" fill="url(#wcBrass-{{ uid }})" stroke="#5A431C" stroke-width="0.12"></circle>
+      <circle cx="50" cy="50" r="1.2" fill="#241F16"></circle>
+      <circle cx="50" cy="50" r="0.5" fill="url(#wcBrass-{{ uid }})"></circle>
+
+      <circle cx="50" cy="50" r="39" fill="none" stroke="#2B3F40" stroke-width="0.6" opacity="0.5"></circle>
+    </svg>
+  </div>
+  <sc-if value="{{ readout }}" hint-placeholder-val="{{ false }}">
+    <div style="display:flex; flex-direction:column; align-items:center; gap:3px; font-family:'Manrope',ui-sans-serif,system-ui,sans-serif; color:#4C6B4F; text-align:center;">
+      <div ref="{{ setTime }}" style="font-size:16px; font-weight:700; letter-spacing:.22em; font-variant-numeric:tabular-nums; line-height:1;">&nbsp;</div>
+      <div ref="{{ setMeta }}" style="font-size:10.5px; font-weight:600; letter-spacing:.14em; text-transform:uppercase; opacity:.82; font-variant-numeric:tabular-nums;">&nbsp;</div>
+    </div>
+  </sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:260,&quot;height&quot;:300},&quot;still&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:false,&quot;tsType&quot;:&quot;boolean&quot;},&quot;readout&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:false,&quot;tsType&quot;:&quot;boolean&quot;}}">
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.uid = 'wc' + Math.random().toString(36).slice(2, 8);
+    this.frozen = !!(props && props.still);
+    this.reduced = false;
+    try { this.reduced = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches); } catch (e) {}
+    this.moon = this.calcMoon(new Date());
+    this.state = { geo: (typeof window !== 'undefined' && window.__wcGeo) || null };
+  }
+
+  componentDidMount() { this.loadGeo(); this.startClock(); }
+  componentWillUnmount() { if (this._unsub) { this._unsub(); this._unsub = null; } }
+
+  // ---- deterministic moon phase (no network); phase 0=new .5=full ----
+  calcMoon(date) {
+    const syn = 29.530588853, ref = Date.UTC(2000, 0, 6, 18, 14, 0);
+    let phase = (((date.getTime() - ref) / 86400000) % syn) / syn;
+    if (phase < 0) phase += 1;
+    const illum = (1 - Math.cos(2 * Math.PI * phase)) / 2;
+    return { phase: phase, illum: illum, waxing: phase < 0.5 };
+  }
+
+  // current-phase lit region (crescent -> quarter -> gibbous -> full), never a flat disc or black overlay
+  moonLitPath(mo) {
+    const r = 2.6;
+    const raw = Math.max(0, Math.min(1, mo ? mo.illum : 0.5));
+    const k = Math.max(0.16, raw); // keep a visibly thin crescent near new moon so it never reads as a dead/new disc
+    const waxing = mo ? mo.waxing : true;
+    const tr = r * Math.cos(Math.PI * k), rx = Math.abs(tr);
+    const limb = waxing ? 1 : 0;
+    const term = waxing ? (tr > 0 ? 0 : 1) : (tr > 0 ? 1 : 0);
+    const f = n => Number(n).toFixed(3);
+    return 'M 0 ' + f(-r) + ' A ' + r + ' ' + r + ' 0 0 ' + limb + ' 0 ' + f(r) + ' A ' + f(rx) + ' ' + r + ' 0 0 ' + term + ' 0 ' + f(-r) + ' Z';
+  }
+  // local, deterministic subsolar point (declination + subsolar longitude); no network
+  solarPos(d) {
+    const rad = Math.PI / 180;
+    const n = d.getTime() / 86400000 + 2440587.5 - 2451545.0;
+    const L = (280.460 + 0.9856474 * n) % 360;
+    const g = ((357.528 + 0.9856003 * n) % 360) * rad;
+    const lam = (L + 1.915 * Math.sin(g) + 0.020 * Math.sin(2 * g)) * rad;
+    const eps = 23.439 * rad;
+    const decl = Math.asin(Math.sin(eps) * Math.sin(lam)) / rad;
+    const utcH = d.getUTCHours() + d.getUTCMinutes() / 60 + d.getUTCSeconds() / 3600;
+    let lon = -15 * (utcH - 12);
+    lon = ((lon + 540) % 360) - 180;
+    return { decl: decl, lon: lon };
+  }
+  projectPoint(lon, lat) {
+    const proj = (typeof window !== 'undefined') && window.__wcProj;
+    if (proj) { const p = proj([lon, lat]); if (p && isFinite(p[0]) && isFinite(p[1])) return p; }
+    const rad = Math.PI / 180, c = (90 - lat) * rad, rho = 16.4 * 2 * Math.sin(c / 2);
+    return [50 + rho * Math.sin(lon * rad), 50 + rho * Math.cos(lon * rad)];
+  }
+  updateCelestial(d) {
+    const sp = this.solarPos(d);
+    const sun = this.projectPoint(sp.lon, sp.decl);
+    const aLon = ((sp.lon + 180 + 540) % 360) - 180;
+    const anti = this.projectPoint(aLon, -sp.decl);
+    const f = n => Number(n).toFixed(2);
+    if (this.sunRef) this.sunRef.setAttribute('transform', 'translate(' + f(sun[0]) + ' ' + f(sun[1]) + ')');
+    if (this.moonGRef) this.moonGRef.setAttribute('transform', 'translate(' + f(anti[0]) + ' ' + f(anti[1]) + ')');
+    if (this.dayGradRef) { this.dayGradRef.setAttribute('cx', f(sun[0])); this.dayGradRef.setAttribute('cy', f(sun[1])); }
+    if (this.nightGradRef) { this.nightGradRef.setAttribute('cx', f(anti[0])); this.nightGradRef.setAttribute('cy', f(anti[1])); }
+  }
+  // forged tapered blade (spear) pointing to 12; rotated by the ticker
+  _spade(len, tail, wS, wB) {
+    const cx = 50, cy = 50, tip = cy - len, shY = cy - len * 0.88, baseY = cy + tail * 0.4, tt = cy + tail;
+    const f = n => Number(n).toFixed(2);
+    return 'M ' + cx + ' ' + f(tip) + ' Q ' + f(cx + wS) + ' ' + f(cy - len * 0.94) + ' ' + f(cx + wS) + ' ' + f(shY) + ' L ' + f(cx + wB) + ' ' + f(baseY) + ' L ' + cx + ' ' + f(tt) + ' L ' + f(cx - wB) + ' ' + f(baseY) + ' L ' + f(cx - wS) + ' ' + f(shY) + ' Q ' + f(cx - wS) + ' ' + f(cy - len * 0.94) + ' ' + cx + ' ' + f(tip) + ' Z';
+  }
+  // pierced rhombus guard partway up the blade
+  _guard(len, gf, wG, hG) {
+    const cx = 50, cy = 50, gY = cy - len * gf, f = n => Number(n).toFixed(2);
+    return 'M ' + cx + ' ' + f(gY - hG) + ' L ' + f(cx + wG) + ' ' + f(gY) + ' L ' + cx + ' ' + f(gY + hG) + ' L ' + f(cx - wG) + ' ' + f(gY) + ' Z';
+  }
+  // hairline sheen down the blade centre
+  _shine(len, tail) {
+    const cx = 50, cy = 50, f = n => Number(n).toFixed(2);
+    return 'M ' + f(cx - 0.17) + ' ' + f(cy - len * 0.82) + ' L ' + f(cx + 0.17) + ' ' + f(cy - len * 0.82) + ' L ' + f(cx + 0.17) + ' ' + f(cy + tail * 0.25) + ' L ' + f(cx - 0.17) + ' ' + f(cy + tail * 0.25) + ' Z';
+  }
+  // slim tapered second-hand needle to 12, with a connected tail
+  _needle(len, tb) {
+    const cx = 50, cy = 50, tip = cy - len, bot = cy + tb, f = n => Number(n).toFixed(2);
+    return 'M ' + cx + ' ' + f(tip) + ' L ' + f(cx + 0.28) + ' ' + f(cy - len * 0.1) + ' L ' + f(cx + 0.34) + ' ' + f(bot) + ' L ' + f(cx - 0.34) + ' ' + f(bot) + ' L ' + f(cx - 0.28) + ' ' + f(cy - len * 0.1) + ' Z';
+  }
+
+  // ---- one shared ticker drives every logo instance (perf) ----
+  clockHub() {
+    if (typeof window === 'undefined') return null;
+    if (window.__wcClock) return window.__wcClock;
+    const hub = { subs: new Set() };
+    const loop = () => { const now = Date.now(); hub.subs.forEach(fn => { try { fn(now); } catch (e) {} }); hub._raf = requestAnimationFrame(loop); };
+    hub._raf = requestAnimationFrame(loop);
+    window.__wcClock = hub;
+    return hub;
+  }
+  startClock() {
+    if (this.frozen) { this.tick(Date.now()); return; }
+    const hub = this.clockHub();
+    if (!hub) { this.tick(Date.now()); return; }
+    const fn = (now) => this.tick(now);
+    hub.subs.add(fn);
+    this._unsub = () => hub.subs.delete(fn);
+    this.tick(Date.now());
+  }
+
+  tick(now) {
+    const d = new Date(now);
+    const secInt = d.getSeconds();
+    const ms = (this.reduced || this.frozen) ? 0 : d.getMilliseconds();
+    const s = secInt + ms / 1000;
+    const m = d.getMinutes() + s / 60;
+    const h = (d.getHours() % 12) + m / 60;
+    if (this.hourRef) this.hourRef.setAttribute('transform', 'rotate(' + (h * 30) + ' 50 50)');
+    if (this.minRef) this.minRef.setAttribute('transform', 'rotate(' + (m * 6) + ' 50 50)');
+    if (this.secRef) this.secRef.setAttribute('transform', 'rotate(' + (s * 6) + ' 50 50)');
+    if (this._lastSec !== secInt) {
+      this._lastSec = secInt;
+      if (this.timeRef) this.timeRef.textContent = this.fmtTime(d);
+      if (this.metaRef) this.metaRef.textContent = this.fmtMeta(d);
+    }
+    if (this._lastMin !== d.getMinutes() || !this._celInit) { this._lastMin = d.getMinutes(); this._celInit = true; this.updateCelestial(d); }
+    if (this._lastDay !== d.getDate()) { this._lastDay = d.getDate(); this.moon = this.calcMoon(d); if (this.moonRef) this.moonRef.setAttribute('d', this.moonLitPath(this.moon)); }
+  }
+
+  pad(n) { return (n < 10 ? '0' : '') + n; }
+  fmtTime(d) { return this.pad(d.getHours()) + ':' + this.pad(d.getMinutes()) + ':' + this.pad(d.getSeconds()); }
+  fmtMeta(d) {
+    let date = '';
+    let LOCS = []; try { const lc = localStorage.getItem('dbai_locale'); if (lc) LOCS = [lc]; } catch (e) {}
+    try { date = d.toLocaleDateString(LOCS, { weekday: 'short', day: '2-digit', month: 'short', year: 'numeric' }); } catch (e) { date = d.toDateString(); }
+    const off = -d.getTimezoneOffset(), sign = off >= 0 ? '+' : '-', ab = Math.abs(off);
+    const utc = 'UTC' + sign + this.pad(Math.floor(ab / 60)) + ':' + this.pad(ab % 60);
+    let tz = '';
+    try { const parts = new Intl.DateTimeFormat(LOCS.length ? LOCS : undefined, { timeZoneName: 'short' }).formatToParts(d); const z = parts.find(p => p.type === 'timeZoneName'); tz = z ? z.value : ''; } catch (e) {}
+    return date + '  \u00b7  ' + utc + (tz ? ('  \u00b7  ' + tz) : '');
+  }
+
+  // ---- north-polar azimuthal EQUAL-AREA geometry, cached across instances ----
+  loadGeo() {
+    if (typeof window === 'undefined') return;
+    if (window.__wcGeo) { this.setState({ geo: window.__wcGeo }); return; }
+    if (!window.__wcGeoP) {
+      window.__wcGeoP = new Promise((resolve) => {
+        let n = 0;
+        const build = () => {
+          if (window.d3 && window.d3.geoAzimuthalEqualArea && window.topojson) {
+            const d3 = window.d3, tj = window.topojson;
+            fetch('https://cdn.jsdelivr.net/npm/world-atlas@2/countries-110m.json')
+              .then(r => r.json())
+              .then(topo => {
+                const proj = d3.geoAzimuthalEqualArea().rotate([0, -90]).scale(16.4).translate([50, 50]).clipAngle(179).precision(0.3);
+                const path = d3.geoPath(proj);
+                const feats = tj.feature(topo, topo.objects.countries).features;
+                const isAnt = f => f && f.properties && f.properties.name === 'Antarctica';
+                const ice = { type: 'FeatureCollection', features: feats.filter(isAnt) };
+                const land = { type: 'FeatureCollection', features: feats.filter(f => !isAnt(f)) };
+                const grat = d3.geoGraticule().step([15, 15])();
+                const geo = {
+                  gridPath: path(grat) || '',
+                  landPath: path(land) || '',
+                  icePath: path(ice) || '',
+                  bordersPath: path(tj.mesh(topo, topo.objects.countries, (a, b) => a !== b)) || ''
+                };
+                window.__wcProj = proj; window.__wcGeo = geo; resolve(geo);
+              }).catch(() => resolve(null));
+            return true;
+          }
+          return false;
+        };
+        if (!build()) { const t = setInterval(() => { if (build() || n++ > 100) { clearInterval(t); if (n > 100) resolve(null); } }, 80); }
+      });
+    }
+    window.__wcGeoP.then(g => { if (g) { this.setState({ geo: g }); try { this.updateCelestial(new Date()); } catch (e) {} } });
+  }
+
+  renderVals() {
+    const p = this.props || {};
+    const readout = !!p.readout;
+    const geo = this.state.geo || {};
+    const mo = this.moon || { illum: 0.5, waxing: true };
+    const Rc = 33.6; // clock radius = inner edge of the ivory ring
+    const sp = this.solarPos(new Date());
+    const sun = this.projectPoint(sp.lon, sp.decl);
+    const aLon = ((sp.lon + 180 + 540) % 360) - 180;
+    const anti = this.projectPoint(aLon, -sp.decl);
+    const xf = pt => 'translate(' + pt[0].toFixed(2) + ' ' + pt[1].toFixed(2) + ')';
+    return {
+      sunX: sun[0].toFixed(2), sunY: sun[1].toFixed(2), antiX: anti[0].toFixed(2), antiY: anti[1].toFixed(2),
+      sunXform: xf(sun), moonXform: xf(anti),
+      setSun: (el) => { this.sunRef = el; }, setMoonG: (el) => { this.moonGRef = el; },
+      setDayGrad: (el) => { this.dayGradRef = el; }, setNightGrad: (el) => { this.nightGradRef = el; },
+      uid: this.uid,
+      readout: readout,
+      aria: ({ es: 'Emblema de Dashboarding.ai: un mapa del mundo visto desde el polo norte bajo un reloj analógico con la hora local; la línea del día y la noche cruza el mapa según la posición del sol, y la luna muestra su fase actual.', fr: 'Emblème de Dashboarding.ai : une carte du monde vue du pôle Nord sous une horloge analogique à l’heure locale ; la ligne jour-nuit traverse la carte selon la position du soleil, et la lune montre sa phase actuelle.', ar: 'شعار Dashboarding.ai: خريطة للعالم من القطب الشمالي تحت ساعة تناظرية تعرض الوقت المحلي؛ يعبر خط الليل والنهار الخريطة حسب موقع الشمس، ويُظهر القمر طوره الحالي.' })[(() => { try { return localStorage.getItem('dbai_locale') || 'en'; } catch (e) { return 'en'; } })()] || 'Dashboarding.ai emblem \u2014 a north-polar azimuthal equal-area map of the world beneath an analog clock showing the local time; a soft day\u2013night terminator falls across the map from the sun\u2019s current position, with the moon on the night side showing its current phase.',
+      boxStyle: readout ? 'width:100%; display:flex; flex-direction:column; align-items:center; gap:14px;' : 'width:100%; height:100%;',
+      discStyle: readout ? 'width:100%; aspect-ratio:1;' : 'width:100%; height:100%;',
+      hasGeo: !!geo.landPath,
+      gridPath: geo.gridPath || '',
+      landPath: geo.landPath || '',
+      icePath: geo.icePath || '',
+      bordersPath: geo.bordersPath || '',
+      moonLitPath: this.moonLitPath(mo),
+      hourPath: this._spade(Rc * 0.72, 5.6, 0.85, 1.4), hourGuard: this._guard(Rc * 0.72, 0.6, 2.0, 3.2), hourShine: this._shine(Rc * 0.72, 5.6),
+      minPath: this._spade(Rc * 0.88, 6.2, 0.6, 1.05), minGuard: this._guard(Rc * 0.88, 0.62, 1.55, 2.8), minShine: this._shine(Rc * 0.88, 6.2),
+      secPath: this._needle(Rc * 0.96, 6.0), secTailCy: 55.2,
+      setHour: (el) => { this.hourRef = el; },
+      setMin: (el) => { this.minRef = el; },
+      setSec: (el) => { this.secRef = el; },
+      setMoon: (el) => { this.moonRef = el; },
+      setTime: (el) => { this.timeRef = el; if (el) el.textContent = this.fmtTime(new Date()); },
+      setMeta: (el) => { this.metaRef = el; if (el) el.textContent = this.fmtMeta(new Date()); }
+    };
+  }
+}
+</script>
+</body>
+</html>
