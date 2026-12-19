@@ -131,12 +131,13 @@ footer p{max-width:70ch;margin:0}
  <div class="card"><h3>Builders</h3><p>Developers and designers who want to build tools that answer to people.</p></div>
 </div>
 <h2 id="formH">Tell us about your field</h2>
+<p class="note" id="prevNote"><b>This preview form doesn't send anything yet.</b> You can fill it in to see how it works.</p>
 <form class="card" id="shf" novalidate>
  <div class="fld"><label for="f_field">Your field</label><select id="f_field"></select></div>
  <div class="fld"><label for="f_role">What you do</label><span class="note" id="r_hint">Tell us your role or field, not client case details. Example: "I manage imports for a retailer."</span><input id="f_role" aria-describedby="r_hint"></div>
  <div class="fld"><label for="f_pain">The work that takes too long</label><span class="note" id="f_hint">Leave out client names, shipment details and confidential information. Example: "Classifying a new line of steel fasteners takes us two days per order."</span><textarea id="f_pain" rows="3" aria-describedby="f_hint"></textarea></div>
  <div class="fld"><label for="f_mail">Email, so we can reply</label><input id="f_mail" type="email" autocomplete="email"><span class="err" id="f_err" role="alert"></span></div>
- <label class="note"><input type="checkbox" id="f_notify"> Tell me when my field opens. I can stop these emails at any time.</label>
+ <label class="note"><input type="checkbox" id="f_notify"> Email me about progress in my field. I can stop these emails at any time.</label>
  <div class="act"><button class="btn pri" type="submit">Send to the team</button></div>
  <p class="ok" id="f_ok" role="status">This form isn't connected yet, so nothing was sent.</p>
 </form>
@@ -254,7 +255,7 @@ if(rs&&new URL(rs.url,location.href).pathname===location.pathname){ss.del('dbai-
 const q=new URLSearchParams(location.search),s=document.getElementById('f_field');
 s.innerHTML=F.map(([c,n])=>`<option value="${c}">${c==='gt'?'':c+' · '}${n}</option>`).join('');
 if(q.get('field')){s.value=q.get('field');document.getElementById('formH').scrollIntoView()}
-if(q.get('notify'))document.getElementById('f_notify').checked=true;
+if(q.get('notify'))document.getElementById('f_notify').checked=true;{let pf=null;try{pf=sessionStorage.getItem('dbai-shape-field');sessionStorage.removeItem('dbai-shape-field')}catch(e){}if(pf!==null){const o=[...s.options].find(o=>o.value===pf||o.value.split('-')[0]===pf);if(o)s.value=o.value}}
 document.getElementById('shf').onsubmit=e=>{e.preventDefault();const m=document.getElementById('f_mail'),er=document.getElementById('f_err');
  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(m.value)){er.textContent='Enter an email so we can reply.';m.focus();return}er.textContent='';document.getElementById('f_ok').style.display='block'};
 document.getElementById('f_mail').oninput=()=>document.getElementById('f_err').textContent='';</script>

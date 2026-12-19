@@ -530,10 +530,10 @@ function interrupt(r){const i=(r==='inhouse'&&INT_SC[st.sc])||INT[r];if(!i)retur
 function priceLine(){return '<span class="price">Try a free sample, no account needed · <a href="#pricing">Pricing</a></span>'}
 function renderPanel(){const P=$('#panel');document.querySelector('.hgrid').classList.remove('demo-open');
  if(!st.field){P.innerHTML='';return}
- if(st.field!=='gt'){const n=fieldName(st.field);P.innerHTML=`<div class="pv"><div class="pvh"><h2>${st.who==='we'?'We':'I'} work in ${n}</h2><span class="tag dev">In development</span></div>
-  <p class="prod" style="margin-top:8px">${n} isn't open yet. Help us understand which decisions take the most time in your work.</p>
-  <p class="note">We shape each field with the people who work in it. There's no launch date until it's ready.</p>
-  <div class="act"><a class="btn pri" href="shape.html">Help shape ${n}</a><a class="btn" href="shape.html?notify=1">Tell me when it opens</a></div>
+ if(st.field!=='gt'){const n=fieldName(st.field);P.innerHTML=`<div class="pv"><div class="pvh"><h2>${st.who==='we'?'We':'I'} work in ${n}</h2><span class="tag dev">Not open yet</span></div>
+  <p class="prod" style="margin-top:8px">${n} isn't open. If you work in it, you can help shape it: tell us which decisions take the most time.</p>
+  <p class="note">A field opens only when the people who work in it help build it. There's no date.</p>
+  <div class="act"><a class="btn pri" href="shape.html" id="shapeF" data-f="${st.field}">Help shape ${n}</a></div>
 </div>`;return}
  const roles=st.who==='we'?['inhouse','broker','forwarder','consultant','attorney']:['consultant','broker','forwarder','attorney'];if(!roles.includes(st.role))st.role=roles[0];mem.set(st.role);
  const cs=CASES[st.role]||[];if(!cs.find(c=>c.k===st.ck))st.ck=(st.role==='inhouse'&&st.sc==='imp')?'i2':(cs[0]?cs[0].k:'');const c=cs.find(x=>x.k===st.ck)||{};
@@ -570,7 +570,7 @@ $('#wWe').onclick=()=>{const y=scrollY;st.who='we';st.demo=0;writeURL(true);rend
 /* browse all industries, searchable */
 const fold=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
 function renderInd(q){q=fold(q||'');const m=NAICS.filter(n=>!q||fold(n[1]+' '+n[2]+' '+n[0]).includes(q));
- $('#indl').innerHTML=m.map(n=>`<li><button type="button" data-f="${n[0]}" aria-pressed="${n[0]===st.field}"><span>${n[1]}</span><span class="tag dev">In development</span></button></li>`).join('')||'<li class="note" style="padding:8px">No match. Try another word, or <a href="shape.html">tell us your field</a>.</li>'}
+ $('#indl').innerHTML=m.map(n=>`<li><button type="button" data-f="${n[0]}" aria-pressed="${n[0]===st.field}"><span>${n[1]}</span><span class="tag dev">Not open yet</span></button></li>`).join('')||'<li class="note" style="padding:8px">No match. Try another word, or <a href="shape.html">tell us your field</a>.</li>'}
 renderInd('');
 $('#browse').onclick=()=>{const o=$('#ind').hidden;$('#ind').hidden=!o;$('#browse').setAttribute('aria-expanded',o);if(o)$('#indq').focus()};
 $('#ind').addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#ind').hidden){e.stopPropagation();$('#ind').hidden=true;$('#browse').setAttribute('aria-expanded','false');$('#browse').focus({preventScroll:true})}});/* Browse: focus moves into search on open (intentional), Escape closes and returns focus to Browse (Dot 08:04) */
@@ -579,6 +579,7 @@ $('#indl').onclick=e=>{const b=e.target.closest('button[data-f]');if(b)pick(b.da
 addEventListener('popstate',e=>{if(!e.state||!('dbai' in e.state))return;/* plain #anchor entries keep the current choices */readState(e.state);render()});
 /* every fresh load (refresh, reopened tab, restored session, pasted link) starts clean: ignore the URL query and any restored history entry */readState(null);history.replaceState({dbai:null},'',location.pathname+(location.hash||''));if(st.field&&st.field!=='gt')$('#ind').hidden=false;render();
 /* closing action: opens Global Trade's sample in place of the chooser panel (user asked) */
+$('#panel').addEventListener('click',e=>{const a=e.target.closest('#shapeF');if(a){try{sessionStorage.setItem('dbai-shape-field',a.dataset.f)}catch(e){}}});
 $('#evTry').onclick=()=>$('#closeTry').onclick();$('#priceTry').onclick=()=>$('#closeTry').onclick();
 $('#closeTry').onclick=()=>{if(!st.field)st.field='gt';render();$('#panel').scrollIntoView({behavior:reduced?'auto':'smooth',block:'start'})};
 /* sample draft: open any source, decide */
