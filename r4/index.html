@@ -543,7 +543,7 @@ function renderPanel(){const P=$('#panel');document.querySelector('.hgrid').clas
   <div class="col"><h3>Try it on a sample case</h3><div class="case"><span class="note">Sample case · built on a real pattern</span>
    <div class="cpick" role="group" aria-label="Choose a sample">${cs.map(x=>`<button type="button" data-c="${x.k}" aria-pressed="${x.k===st.ck}">${x.label}</button>`).join('')}</div>
    <p class="t">${c.title||''}</p><p><b>Why this case:</b> ${c.real||''}</p>
-   <div class="act"><button class="btn pri" type="button" id="tryc">Try this sample case</button>${priceLine()}</div></div></div></div>
+   <div class="act"><button class="btn pri" type="button" id="tryc">Try this sample case</button><a class="btn" href="seat.html">Sign up for free practice</a></div><p class="note">The sample needs no account. Sign-up for free practice isn't open yet. <a href="#pricing">Pricing</a></p></div></div></div>
   <div id="demoBox"></div></div>`;
  if(st.demo)openDemo(false)}
 function openDemo(push){st.demo=1;writeURL(push);document.querySelector('.hgrid').classList.add('demo-open');window.__dbaiSample={role:st.role,ck:st.ck};const B=$('#demoBox');if(!B)return;
