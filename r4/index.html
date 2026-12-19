@@ -398,9 +398,14 @@ const rb=document.getElementById('retback');let ret=null;try{ret=JSON.parse(ss.g
 if(rb&&ret&&ret.url&&new URL(ret.url).origin===location.origin){rb.href=ret.url;rb.hidden=false}
 let rs=null;try{rs=JSON.parse(ss.get('dbai-restore')||'null')}catch(e){}
 const sel=document.getElementById('wI');if(sel&&'scrollRestoration' in history)history.scrollRestoration='manual';/* choices restart on the home page, so never land the visitor below the selector */
-if(rs&&new URL(rs.url,location.href).pathname===location.pathname){ss.del('dbai-restore');
- const go=sel?()=>{const t=sel.closest('section,.who,.pick')||sel;t.scrollIntoView({block:'start',behavior:'instant'});sel.focus({preventScroll:true})}:()=>scrollTo(0,rs.y);
- requestAnimationFrame(()=>requestAnimationFrame(go));setTimeout(go,400)}
+/* return link (rs) or a Back/Forward arrival: show the selector fully and focus it (Dot 12:10). The late retry only acts if the visitor has not moved focus yet, so it never steals a Tab. */
+const nav=(performance.getEntriesByType&&performance.getEntriesByType('navigation')[0]||{}).type;
+const toSel=()=>{const t=sel.closest('section,.who,.pick')||sel;t.scrollIntoView({block:'start',behavior:'instant'});sel.focus({preventScroll:true})};
+const idle=()=>{const e=document.activeElement;return !e||e===document.body||e===sel};
+const arrive=go=>{requestAnimationFrame(()=>requestAnimationFrame(go));setTimeout(()=>{if(idle())go()},400)};
+if(rs&&new URL(rs.url,location.href).pathname===location.pathname){ss.del('dbai-restore');arrive(sel?toSel:()=>scrollTo(0,rs.y))}
+else if(sel&&nav==='back_forward')arrive(toSel);
+if(sel)addEventListener('pageshow',e=>{if(e.persisted)arrive(toSel)});
 })();
 </script>
 <script>(()=>{
