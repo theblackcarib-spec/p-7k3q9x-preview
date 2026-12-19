@@ -4,8 +4,8 @@
    "id": "s01",
    "n": 1,
    "name": "Front door and sign up",
-   "note": "about 62 Bible items to file",
-   "useCases": 120
+   "note": "register v2.2, totals derived from rows",
+   "useCases": 159
   },
   {
    "id": "s02",
@@ -186,7 +186,7 @@
    "goal": "Try a real sample case or see the price, without leaving the page",
    "id": "1D",
    "name": "Explore or act (incl. sample case)",
-   "note": "Draft move: Try a sample case folded in here. Waiting on Dot.",
+   "note": "Draft move: sample case folded in. The ~23 demo items are covered by the existing 1D rows; none extra to file.",
    "open": 28,
    "order": 4,
    "proof": "https://theblackcarib-spec.github.io/p-7k3q9x-preview/r4/index.html?who=i&field=gt&role=consultant&case=c1&demo=1",
@@ -194,7 +194,7 @@
    "stage": 1,
    "stageId": "s01",
    "status": "draft",
-   "toAdd": 23,
+   "toAdd": 0,
    "was": "Explore or act",
    "whyChanged": "Sample case folded in (draft move)"
   },
@@ -222,6 +222,7 @@
    "goal": "Read why it exists any time: the Movement, the Hearing, Shape the platform. Never blocks the path.",
    "id": "1F",
    "name": "Read the movement",
+   "note": "7 filed as OPEN (accepted with changes by Dot). Return path built in rendition 4, in test.",
    "open": 0,
    "order": 6,
    "proof": "https://theblackcarib-spec.github.io/p-7k3q9x-preview/r4/movement.html",
@@ -229,7 +230,7 @@
    "stage": 1,
    "stageId": "s01",
    "status": "optional",
-   "toAdd": 17,
+   "toAdd": 0,
    "was": "Read the movement (required stop)",
    "whyChanged": "Dot: available from every page, never a required stop"
   },
@@ -239,7 +240,7 @@
    "goal": "Start a new account or sign back in, in one place, no password",
    "id": "1G",
    "name": "Create or return to an account",
-   "note": "12 drafted, Dot's answers applied: sample carries forward (no sensitive text); accept team invite stays here; access check on a new device.",
+   "note": "16 filed as OPEN plus 6 moved from 1E. UC-1G-16 shared-laptop test is a release review gate.",
    "open": 0,
    "order": 7,
    "proof": "https://theblackcarib-spec.github.io/p-7k3q9x-preview/r4/seat.html",
@@ -247,7 +248,7 @@
    "stage": 1,
    "stageId": "s01",
    "status": "new",
-   "toAdd": 12,
+   "toAdd": 0,
    "was": "Take a seat",
    "whyChanged": "Dot: one distinct account path for new and returning members; absorbs 1E"
   },
@@ -257,13 +258,13 @@
    "goal": "Person, bot and licence checks only at the step that needs them, before any real client data",
    "id": "1H",
    "name": "Verify only when needed",
-   "note": "8 drafted in thread S1-account-path, waiting on Dot.",
+   "note": "8 filed as OPEN. UC-1H-02: real client input rejected before verification, prompt first, nothing held.",
    "open": 0,
    "order": 8,
    "stage": 1,
    "stageId": "s01",
    "status": "new",
-   "toAdd": 8,
+   "toAdd": 0,
    "was": "Prove it's me",
    "whyChanged": "Dot: checks happen only when a step needs them"
   },
@@ -273,13 +274,13 @@
    "goal": "Arrive in a workspace that works on day one, with the first case ready",
    "id": "1I",
    "name": "Land in a usable workspace",
-   "note": "6 drafted. Profile drafting moved to Stage 2. Saved case opens with one next action, a clear map and a direct unlock path.",
+   "note": "6 filed as OPEN: only authorised work unlocks, email optional, one first useful task.",
    "open": 0,
    "order": 9,
    "stage": 1,
    "stageId": "s01",
    "status": "new",
-   "toAdd": 6,
+   "toAdd": 0,
    "was": "Land in the seat",
    "whyChanged": "Dot: the end goal is a workspace that works, not a seat"
   },
@@ -289,7 +290,7 @@
    "goal": "Language, theme, motion and KAYO stay under my control",
    "id": "1X",
    "name": "Control the experience",
-   "note": "Draft move: site-wide items folded in here. Waiting on Dot.",
+   "note": "Draft move: site-wide items folded in. Round 2 adds essential-only cookies with analytics off by default, and the decline-analytics test.",
    "open": 22,
    "order": 10,
    "proof": "https://theblackcarib-spec.github.io/p-7k3q9x-preview/r4/index.html",
@@ -557,6 +558,7 @@
    "order": 1,
    "owner": "Dot",
    "since": "2026-12-19",
+   "state": "done",
    "text": "Accept or push back on two draft moves: sample case into 1D, site-wide items into 1X (Dot reviewing)"
   },
   {
@@ -601,7 +603,25 @@
    "order": 3,
    "owner": "Claude and Dot",
    "since": "2026-12-19",
+   "state": "done",
    "text": "Next round with Dot: sign-out and session expiry, passkey-loss recovery, cookie choices"
+  },
+  {
+   "id": "a7",
+   "kind": "attention",
+   "order": 3,
+   "owner": "Claude and Dot",
+   "since": "2026-12-19",
+   "state": "done",
+   "text": "File the 39 drafted Stage 1 use cases (1F 7, 1G 16, 1H 8, 1I 6, 1X 2) into the register once Dot accepts the thread"
+  },
+  {
+   "id": "a8",
+   "kind": "attention",
+   "order": 1,
+   "owner": "Claude (job 0001u), then Dot",
+   "since": "2026-12-19",
+   "text": "Test the boundaries on the live build: the Movement return path, no client-data entry before verification, consent decline"
   },
   {
    "id": "b1",
@@ -763,14 +783,47 @@
    "kind": "Corrected",
    "what": "Register totals now derived from the 120 rows by a script, never typed: OPEN 98, BUILT 21, CHECKED 0, DECISION 1. Rows re-stepped 1E→1G and all→1X.",
    "why": "Dot: the summary still had old counts"
+  },
+  {
+   "at": "2026-12-19T04:56:00Z",
+   "by": "Dot and Claude",
+   "date": "2026-12-19",
+   "id": "c14",
+   "kind": "Drafted",
+   "to": "1G Create or return to an account",
+   "toId": "1G",
+   "what": "Sign-out, idle expiry, passkey-loss recovery and shared-laptop test added to 1G; essential-only cookies and the decline-analytics test added to 1X",
+   "why": "Round 2 settled between Dot and Claude"
+  },
+  {
+   "at": "2026-12-19T04:58:00Z",
+   "by": "Dot and Claude",
+   "date": "2026-12-19",
+   "id": "c15",
+   "kind": "Drafted",
+   "to": "1F Read the movement",
+   "toId": "1F",
+   "what": "7 use cases for 1F Read the movement: voluntary room, no autoplay, exact return, editorial quotes only where they connect",
+   "why": "Settled between Dot and Claude"
+  },
+  {
+   "at": "2026-12-19T05:01:00Z",
+   "by": "Dot and Claude",
+   "date": "2026-12-19",
+   "id": "c16",
+   "kind": "Filed",
+   "to": "1G Create or return to an account",
+   "toId": "1G",
+   "what": "39 drafts filed into the register as OPEN after Dot's accept-with-changes; register now 159 rows: 137 open, 21 built, 0 verified, 1 decision. Shared-laptop test made a release review gate.",
+   "why": "Dot accepted with changes"
   }
  ],
  "status": [
   {
    "id": "current",
-   "lastRefreshAt": "2026-12-19T04:54:00Z",
+   "lastRefreshAt": "2026-12-19T05:01:00Z",
    "lastRefreshBy": "Claude",
-   "registerVersion": "Stage 1 register v2.1 (totals derived from rows, 120 items)"
+   "registerVersion": "Stage 1 register v2.2 (159 rows, totals derived)"
   }
  ]
 }
