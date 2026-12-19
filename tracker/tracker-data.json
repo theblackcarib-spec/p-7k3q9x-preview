@@ -4,8 +4,7 @@
    "id": "s01",
    "n": 1,
    "name": "Front door and sign up",
-   "note": "register v2.2, totals derived from rows",
-   "useCases": 159
+   "note": "counts read from the register rows"
   },
   {
    "id": "s02",
@@ -562,6 +561,23 @@
    "text": "Accept or push back on two draft moves: sample case into 1D, site-wide items into 1X (Dot reviewing)"
   },
   {
+   "id": "a10",
+   "kind": "attention",
+   "order": 2,
+   "owner": "Claude (job 0001x)",
+   "since": "2026-12-19",
+   "state": "done",
+   "text": "Self-hosting fonts and the 3D library so first load makes no third-party requests; live retest in progress"
+  },
+  {
+   "id": "a11",
+   "kind": "attention",
+   "order": 1,
+   "owner": "Claude (job 0001y), then Dot",
+   "since": "2026-12-19",
+   "text": "1C and 1D changes publishing (jobs 0001y, 0001z). Dot to run the no-label recognition test on the contact sheet."
+  },
+  {
    "id": "a2",
    "kind": "attention",
    "order": 2,
@@ -621,7 +637,17 @@
    "order": 1,
    "owner": "Claude (job 0001u), then Dot",
    "since": "2026-12-19",
+   "state": "done",
    "text": "Test the boundaries on the live build: the Movement return path, no client-data entry before verification, consent decline"
+  },
+  {
+   "id": "a9",
+   "kind": "attention",
+   "order": 1,
+   "owner": "Dot",
+   "since": "2026-12-19",
+   "state": "done",
+   "text": "Boundary test B3 rule: free-text fields beyond the KAYO box and Shape note exist (searches, name, email). Claude proposes: searches and contact fields are allowed (nothing sent, not client-data fields); any free-form description field must carry the 'leave out client names' hint. Dot to rule."
   },
   {
    "id": "b1",
@@ -641,6 +667,22 @@
    "since": "2026-12-19",
    "state": "done",
    "text": "Use cases for 1F–1I can't be filed until Dot and Claude agree the four new steps"
+  },
+  {
+   "id": "b3",
+   "kind": "blocked",
+   "order": 1,
+   "text": "Shared-laptop release gate (UC-1G-16) stays open: it needs two separate test accounts in the same browser profile, and this build has no accounts. The preview's dummy-data check is useful but proves nothing about that boundary.",
+   "owner": "Claude (needs an account build)",
+   "since": "2026-12-19"
+  },
+  {
+   "id": "b4",
+   "kind": "blocked",
+   "order": 0,
+   "owner": "Claude (local grid and job 0002a), then Dot",
+   "since": "2026-12-19",
+   "text": "BLOCKER (Dot): KAYO covered the Trade attorney tab on phones. Finish line: screens phone 360, phone 390, tablet 820, desktop 1440; headline rotating normally; KAYO in his default spot and after a drag; every I role tab (4), We team tab (5), team filter (3) and sample-case button tapped at left edge, centre and right edge must select itself and never open KAYO; plus Dot's round trip on phone and desktop. One miss keeps it open. LOCAL: role tabs at 360 and 390 with KAYO default PASS; round trip at 390 and 1280 PASS; full grid running now. LIVE: pending (job 0002a)."
   }
  ],
  "changes": [
@@ -816,12 +858,141 @@
    "toId": "1G",
    "what": "39 drafts filed into the register as OPEN after Dot's accept-with-changes; register now 159 rows: 137 open, 21 built, 0 verified, 1 decision. Shared-laptop test made a release review gate.",
    "why": "Dot accepted with changes"
+  },
+  {
+   "id": "c17",
+   "date": "2026-12-19",
+   "at": "2026-12-19T05:19:00Z",
+   "kind": "Tracker",
+   "what": "Stage cards and step chips now count from the register rows, not a typed number; shared-laptop gate logged as blocked until two test accounts exist",
+   "why": "Dot: step cards must read from the same register; the gate needs two accounts in one browser profile",
+   "by": "Claude, from Dot"
+  },
+  {
+   "at": "2026-12-19T05:22:00Z",
+   "by": "Dot, built by Claude",
+   "date": "2026-12-19",
+   "id": "c18",
+   "kind": "Rule",
+   "what": "Hint goes above every public description box (Ask KAYO, Shape note) with a fictional example; none on search, name or email. The public demo uses sample facts and does not accept real case data.",
+   "why": "Dot's ruling on boundary test B3"
+  },
+  {
+   "at": "2026-12-19T06:22:00Z",
+   "by": "Claude",
+   "date": "2026-12-19",
+   "id": "c19",
+   "kind": "Built",
+   "to": "1C Recognise my work",
+   "toId": "1C",
+   "what": "Fonts and 3D library self-hosted; hints above description boxes. Live: B3' and B4' pass on desktop and phone. 1C interruption card and footer links built, publishing.",
+   "why": "Dot's rules and the 1C design agreed on the call"
+  },
+  {
+   "at": "2026-12-19T06:26:00Z",
+   "by": "Dot, built by Claude",
+   "date": "2026-12-19",
+   "id": "c20",
+   "kind": "Built",
+   "to": "1D Explore or act",
+   "toId": "1D",
+   "what": "1D: free sample opener with a quiet pricing link; price tied to the end of the sample with a way back to services. 1C: role shown to live visitors, labels hidden only in the test; 'relies on' line instead of liability. Shape role hint added.",
+   "why": "Dot's pushback on the call"
+  },
+  {
+   "at": "2026-12-19T06:27:00Z",
+   "by": "Dot and Claude",
+   "date": "2026-12-19",
+   "from": "a workspace for professionals and teams who need to see the evidence before they decide",
+   "id": "c21",
+   "kind": "Rule",
+   "to": "1A Arrive and orient",
+   "toId": "1A",
+   "what": "1A fixed line: \"A workspace where professionals and teams prepare the work, check the sources and decide what goes out.\" The rotating statements carry the movement; the fixed line answers 'What is this, and is it for me?'; KAYO is introduced where he visibly helps.",
+   "why": "Dot and Claude: orient a first-time visitor before they know KAYO, without overpromising"
+  },
+  {
+   "at": "2026-12-19T06:30:00Z",
+   "by": "Dot, built by Claude",
+   "date": "2026-12-19",
+   "id": "c22",
+   "kind": "Built",
+   "to": "1A Arrive and orient",
+   "toId": "1A",
+   "what": "Phone calm mode for KAYO: starts small and quiet (blinks only), no greeting, notice or movement until an explicit tap or Ask; slides aside if he would cover the opening content, rather than the text shrinking.",
+   "why": "Dot: orient first, invite interaction second"
+  },
+  {
+   "at": "2026-12-19T06:31:00Z",
+   "by": "Dot, built by Claude",
+   "date": "2026-12-19",
+   "id": "c23",
+   "kind": "Built",
+   "to": "1A Arrive and orient",
+   "toId": "1A",
+   "what": "First statement appears whole and holds about 10 s; typing starts with the second; gentler pace after; product line still; Pause kept; reduced motion keeps the first statement.",
+   "why": "Dot: the 10-second test is comprehension, not watching the animation finish"
+  },
+  {
+   "at": "2026-12-19T06:33:00Z",
+   "by": "Dot, built by Claude",
+   "date": "2026-12-19",
+   "id": "c24",
+   "kind": "Built",
+   "to": "1B Set my context",
+   "toId": "1B",
+   "what": "1B: Global Trade tile says it is open first because cross-border work touches many industries. A closed field answers in its own context, invites help, offers Help shape and Tell me when it opens; no launch date, no push into Global Trade, no sign-up to browse.",
+   "why": "Dot: turn 'not yet' into an invitation without pretending the field is ready"
+  },
+  {
+   "at": "2026-12-19T06:34:00Z",
+   "by": "Dot, applied by Claude",
+   "date": "2026-12-19",
+   "id": "c25",
+   "kind": "Evidence",
+   "to": "1C Recognise my work",
+   "toId": "1C",
+   "what": "Dot's recognition test on the masked 1C cards: 5 of 5 roles recognised before the key. Caveat: Dot helped shape them, so practitioners who did not write them should test too. Wording fixed: broker asks whether the entry is ready to file or waits for missing evidence; attorney notice lists a response date (no standard-deadline claim).",
+   "why": "Dot's test and pre-sign-off review"
+  },
+  {
+   "at": "2026-12-19T06:36:00Z",
+   "by": "Dot, built by Claude",
+   "date": "2026-12-19",
+   "id": "c26",
+   "kind": "Built",
+   "to": "1B Set my context",
+   "toId": "1B",
+   "what": "1B We: a general team example shows at once; an optional 'Your team handles: Both, Imports, Exports' filter above it changes the card and default sample, never a gate.",
+   "why": "Dot: offer it, don't gate on it"
+  },
+  {
+   "at": "2026-12-19T06:40:00Z",
+   "by": "Claude, from Dot",
+   "date": "2026-12-19",
+   "id": "c27",
+   "kind": "Fix",
+   "to": "1X Control the experience",
+   "toId": "1X",
+   "what": "KAYO yields on every screen size: if he would cover any control, he slides off the right edge leaving a 10 px handle; he stays put once the visitor taps him, drags him or opens Ask. Local test with normal motion: all four role tabs hit-testable at 390x844 and 360x640; tapping Trade attorney selects it without opening Ask.",
+   "why": "Dot's blocker from the test log"
+  },
+  {
+   "at": "2026-12-19T06:42:00Z",
+   "by": "Dot, built by Claude",
+   "date": "2026-12-19",
+   "id": "c28",
+   "kind": "Built",
+   "to": "1B Set my context",
+   "toId": "1B",
+   "what": "Reversible choices: I/We keeps the field and role (We adds team tabs: In-house, Brokerage, Forwarding team, Consulting firm, Trade law firm); a closed field doesn't force a role; returning to Global Trade restores it; no scroll jump, focus stays on the tapped control. Local round trip passed on phone and desktop, including Back and Reload.",
+   "why": "Dot: recovering from a wrong turn is core navigation"
   }
  ],
  "status": [
   {
    "id": "current",
-   "lastRefreshAt": "2026-12-19T05:01:00Z",
+   "lastRefreshAt": "2026-12-19T06:42:00Z",
    "lastRefreshBy": "Claude",
    "registerVersion": "Stage 1 register v2.2 (159 rows, totals derived)"
   }
