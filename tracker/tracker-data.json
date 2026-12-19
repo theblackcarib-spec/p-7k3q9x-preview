@@ -1,0 +1,678 @@
+{
+ "stages": [
+  {
+   "id": "s01",
+   "n": 1,
+   "name": "Front door and sign up",
+   "note": "about 62 Bible items to file",
+   "useCases": 120
+  },
+  {
+   "id": "s02",
+   "n": 2,
+   "name": "Build me",
+   "note": "Bible 05, shared with stages 3–4",
+   "useCases": 0
+  },
+  {
+   "id": "s03",
+   "n": 3,
+   "name": "Workstation",
+   "note": "Bible 05",
+   "useCases": 0
+  },
+  {
+   "id": "s04",
+   "n": 4,
+   "name": "Network",
+   "note": "Bible 05 and 10",
+   "useCases": 0
+  },
+  {
+   "id": "s05",
+   "n": 5,
+   "name": "Clients",
+   "note": "Bible 06",
+   "useCases": 0
+  },
+  {
+   "id": "s06",
+   "n": 6,
+   "name": "A case comes in",
+   "note": "",
+   "useCases": 129
+  },
+  {
+   "id": "s07",
+   "n": 7,
+   "name": "Plan and propose",
+   "note": "",
+   "useCases": 64
+  },
+  {
+   "id": "s08",
+   "n": 8,
+   "name": "Do the work",
+   "note": "",
+   "useCases": 69
+  },
+  {
+   "id": "s09",
+   "n": 9,
+   "name": "Deliver",
+   "note": "",
+   "useCases": 33
+  },
+  {
+   "id": "s10",
+   "n": 10,
+   "name": "Close and keep watch",
+   "note": "",
+   "useCases": 302
+  },
+  {
+   "id": "s11",
+   "n": 11,
+   "name": "Leaving",
+   "note": "Bible 14, 10 items",
+   "useCases": 0
+  }
+ ],
+ "steps": [
+  {
+   "id": "10A",
+   "name": "Rating against the goal",
+   "order": 1,
+   "stage": 10,
+   "stageId": "s10",
+   "status": "active"
+  },
+  {
+   "id": "10B",
+   "name": "Close",
+   "order": 2,
+   "stage": 10,
+   "stageId": "s10",
+   "status": "active"
+  },
+  {
+   "id": "10C",
+   "name": "Lessons",
+   "order": 3,
+   "stage": 10,
+   "stageId": "s10",
+   "status": "active"
+  },
+  {
+   "id": "10D",
+   "name": "Standing watch",
+   "order": 4,
+   "stage": 10,
+   "stageId": "s10",
+   "status": "active"
+  },
+  {
+   "id": "11A",
+   "name": "Export",
+   "order": 1,
+   "stage": 11,
+   "stageId": "s11",
+   "status": "active"
+  },
+  {
+   "id": "11B",
+   "name": "Retention",
+   "order": 2,
+   "stage": 11,
+   "stageId": "s11",
+   "status": "active"
+  },
+  {
+   "id": "11C",
+   "name": "Hand-off",
+   "order": 3,
+   "stage": 11,
+   "stageId": "s11",
+   "status": "active"
+  },
+  {
+   "built": 5,
+   "decision": 0,
+   "goal": "Know what this is and who it is for within 10 seconds",
+   "id": "1A",
+   "name": "Arrive and orient",
+   "open": 20,
+   "order": 1,
+   "proof": "https://theblackcarib-spec.github.io/p-7k3q9x-preview/r4/index.html",
+   "proofLabel": "Home page, rendition 4",
+   "stage": 1,
+   "stageId": "s01",
+   "status": "active",
+   "toAdd": 0
+  },
+  {
+   "built": 2,
+   "decision": 0,
+   "goal": "Say I or We and pick my field",
+   "id": "1B",
+   "name": "Set my context",
+   "open": 13,
+   "order": 2,
+   "proof": "https://theblackcarib-spec.github.io/p-7k3q9x-preview/r4/index.html",
+   "proofLabel": "I/We and field chooser, rendition 4",
+   "stage": 1,
+   "stageId": "s01",
+   "status": "active",
+   "toAdd": 0
+  },
+  {
+   "built": 1,
+   "decision": 0,
+   "goal": "See my role's real work, stage by stage",
+   "id": "1C",
+   "name": "Recognise my work",
+   "open": 9,
+   "order": 3,
+   "proof": "https://theblackcarib-spec.github.io/p-7k3q9x-preview/r4/index.html?who=i&field=gt&role=broker",
+   "proofLabel": "Global Trade panel, broker",
+   "stage": 1,
+   "stageId": "s01",
+   "status": "active",
+   "toAdd": 0
+  },
+  {
+   "built": 3,
+   "decision": 0,
+   "goal": "Try a real sample case or see the price, without leaving the page",
+   "id": "1D",
+   "name": "Explore or act (incl. sample case)",
+   "note": "Draft move: Try a sample case folded in here. Waiting on Dot.",
+   "open": 28,
+   "order": 4,
+   "proof": "https://theblackcarib-spec.github.io/p-7k3q9x-preview/r4/index.html?who=i&field=gt&role=consultant&case=c1&demo=1",
+   "proofLabel": "Sample case open in place",
+   "stage": 1,
+   "stageId": "s01",
+   "status": "draft",
+   "toAdd": 23,
+   "was": "Explore or act",
+   "whyChanged": "Sample case folded in (draft move)"
+  },
+  {
+   "built": 0,
+   "decision": 0,
+   "goal": "Start or sign in from any page in one move",
+   "id": "1E",
+   "name": "Enter or return",
+   "open": 6,
+   "order": 5,
+   "proof": "https://theblackcarib-spec.github.io/p-7k3q9x-preview/r4/seat.html?mode=signin",
+   "proofLabel": "Sign in page",
+   "stage": 1,
+   "stageId": "s01",
+   "status": "active",
+   "toAdd": 0
+  },
+  {
+   "built": 0,
+   "decision": 0,
+   "goal": "Understand why it exists: the Movement, the Hearing, Shape the platform",
+   "id": "1F",
+   "name": "Read the movement",
+   "open": 0,
+   "order": 6,
+   "proof": "https://theblackcarib-spec.github.io/p-7k3q9x-preview/r4/movement.html",
+   "proofLabel": "The Movement page",
+   "stage": 1,
+   "stageId": "s01",
+   "status": "new",
+   "toAdd": 17
+  },
+  {
+   "built": 0,
+   "decision": 0,
+   "goal": "Start with one real case, no password",
+   "id": "1G",
+   "name": "Take a seat",
+   "open": 0,
+   "order": 7,
+   "proof": "https://theblackcarib-spec.github.io/p-7k3q9x-preview/r4/seat.html",
+   "proofLabel": "Take a seat page",
+   "stage": 1,
+   "stageId": "s01",
+   "status": "new",
+   "toAdd": 9
+  },
+  {
+   "built": 0,
+   "decision": 0,
+   "goal": "Pass person, bot and licence checks only when a step needs them",
+   "id": "1H",
+   "name": "Prove it's me",
+   "open": 0,
+   "order": 8,
+   "stage": 1,
+   "stageId": "s01",
+   "status": "new",
+   "toAdd": 8
+  },
+  {
+   "built": 0,
+   "decision": 0,
+   "goal": "Arrive in a working seat with the first case ready",
+   "id": "1I",
+   "name": "Land in the seat",
+   "open": 0,
+   "order": 9,
+   "stage": 1,
+   "stageId": "s01",
+   "status": "new",
+   "toAdd": 5
+  },
+  {
+   "built": 10,
+   "decision": 1,
+   "goal": "Language, theme, motion and KAYO stay under my control",
+   "id": "1X",
+   "name": "Control the experience",
+   "note": "Draft move: site-wide items folded in here. Waiting on Dot.",
+   "open": 22,
+   "order": 10,
+   "proof": "https://theblackcarib-spec.github.io/p-7k3q9x-preview/r4/index.html",
+   "proofLabel": "Header controls and KAYO, rendition 4",
+   "stage": 1,
+   "stageId": "s01",
+   "status": "draft",
+   "toAdd": 0,
+   "was": "Control the experience (without the cross-cutting group)",
+   "whyChanged": "Site-wide items folded in (draft move)"
+  },
+  {
+   "id": "2A",
+   "name": "Résumé to services",
+   "order": 1,
+   "stage": 2,
+   "stageId": "s02",
+   "status": "active"
+  },
+  {
+   "id": "2B",
+   "name": "Credentials",
+   "order": 2,
+   "stage": 2,
+   "stageId": "s02",
+   "status": "active"
+  },
+  {
+   "id": "2C",
+   "name": "KAYO builds the profile",
+   "order": 3,
+   "stage": 2,
+   "stageId": "s02",
+   "status": "active"
+  },
+  {
+   "id": "2D",
+   "name": "Packages and balance",
+   "order": 4,
+   "stage": 2,
+   "stageId": "s02",
+   "status": "active"
+  },
+  {
+   "id": "3A",
+   "name": "Connections",
+   "order": 1,
+   "stage": 3,
+   "stageId": "s03",
+   "status": "active"
+  },
+  {
+   "id": "3B",
+   "name": "Sign in and live check",
+   "order": 2,
+   "stage": 3,
+   "stageId": "s03",
+   "status": "active"
+  },
+  {
+   "id": "3C",
+   "name": "Libraries",
+   "order": 3,
+   "stage": 3,
+   "stageId": "s03",
+   "status": "active"
+  },
+  {
+   "id": "3D",
+   "name": "Storage choice",
+   "order": 4,
+   "stage": 3,
+   "stageId": "s03",
+   "status": "active"
+  },
+  {
+   "id": "4A",
+   "name": "Find members",
+   "order": 1,
+   "stage": 4,
+   "stageId": "s04",
+   "status": "active"
+  },
+  {
+   "id": "4B",
+   "name": "Invite outside people",
+   "order": 2,
+   "stage": 4,
+   "stageId": "s04",
+   "status": "active"
+  },
+  {
+   "id": "4C",
+   "name": "Team roles",
+   "order": 3,
+   "stage": 4,
+   "stageId": "s04",
+   "status": "active"
+  },
+  {
+   "id": "5A",
+   "name": "Identity check",
+   "order": 1,
+   "stage": 5,
+   "stageId": "s05",
+   "status": "active"
+  },
+  {
+   "id": "5B",
+   "name": "Bring clients in",
+   "order": 2,
+   "stage": 5,
+   "stageId": "s05",
+   "status": "active"
+  },
+  {
+   "id": "5C",
+   "name": "Client card",
+   "order": 3,
+   "stage": 5,
+   "stageId": "s05",
+   "status": "active"
+  },
+  {
+   "id": "5D",
+   "name": "Sites and products",
+   "order": 4,
+   "stage": 5,
+   "stageId": "s05",
+   "status": "active"
+  },
+  {
+   "id": "6A",
+   "name": "Request",
+   "order": 1,
+   "stage": 6,
+   "stageId": "s06",
+   "status": "active"
+  },
+  {
+   "id": "6B",
+   "name": "Draft case",
+   "order": 2,
+   "stage": 6,
+   "stageId": "s06",
+   "status": "active"
+  },
+  {
+   "id": "6C",
+   "name": "Checks",
+   "order": 3,
+   "stage": 6,
+   "stageId": "s06",
+   "status": "active"
+  },
+  {
+   "id": "6D",
+   "name": "Brief and goal",
+   "order": 4,
+   "stage": 6,
+   "stageId": "s06",
+   "status": "active"
+  },
+  {
+   "id": "7A",
+   "name": "KAYO plan",
+   "order": 1,
+   "stage": 7,
+   "stageId": "s07",
+   "status": "active"
+  },
+  {
+   "id": "7B",
+   "name": "Team quotes",
+   "order": 2,
+   "stage": 7,
+   "stageId": "s07",
+   "status": "active"
+  },
+  {
+   "id": "7C",
+   "name": "Proposal",
+   "order": 3,
+   "stage": 7,
+   "stageId": "s07",
+   "status": "active"
+  },
+  {
+   "id": "7D",
+   "name": "Accepted",
+   "order": 4,
+   "stage": 7,
+   "stageId": "s07",
+   "status": "active"
+  },
+  {
+   "id": "8A",
+   "name": "Facts in",
+   "order": 1,
+   "stage": 8,
+   "stageId": "s08",
+   "status": "active"
+  },
+  {
+   "id": "8B",
+   "name": "Engines run",
+   "order": 2,
+   "stage": 8,
+   "stageId": "s08",
+   "status": "active"
+  },
+  {
+   "id": "8C",
+   "name": "Team tasks",
+   "order": 3,
+   "stage": 8,
+   "stageId": "s08",
+   "status": "active"
+  },
+  {
+   "id": "8D",
+   "name": "Drafts",
+   "order": 4,
+   "stage": 8,
+   "stageId": "s08",
+   "status": "active"
+  },
+  {
+   "id": "9A",
+   "name": "Member review",
+   "order": 1,
+   "stage": 9,
+   "stageId": "s09",
+   "status": "active"
+  },
+  {
+   "id": "9B",
+   "name": "Sign-off",
+   "order": 2,
+   "stage": 9,
+   "stageId": "s09",
+   "status": "active"
+  },
+  {
+   "id": "9C",
+   "name": "Deliver or file",
+   "order": 3,
+   "stage": 9,
+   "stageId": "s09",
+   "status": "active"
+  },
+  {
+   "id": "9D",
+   "name": "Client confirms",
+   "order": 4,
+   "stage": 9,
+   "stageId": "s09",
+   "status": "active"
+  }
+ ],
+ "signals": [
+  {
+   "id": "a1",
+   "kind": "attention",
+   "order": 1,
+   "owner": "Dot",
+   "since": "2026-12-19",
+   "text": "Accept or push back on two draft moves: sample case into 1D, site-wide items into 1X (Dot reviewing)"
+  },
+  {
+   "id": "a2",
+   "kind": "attention",
+   "order": 2,
+   "owner": "Dot",
+   "proof": "https://theblackcarib-spec.github.io/p-7k3q9x-preview/r4/index.html",
+   "proofLabel": "rendition 4 (live after publish)",
+   "since": "2026-12-19",
+   "text": "Click-test rendition 4 against H01–H34"
+  },
+  {
+   "id": "a3",
+   "kind": "attention",
+   "order": 3,
+   "owner": "Kayode",
+   "since": "2026-12-19",
+   "state": "done",
+   "text": "Share this tracker's link so Dot can open it"
+  },
+  {
+   "id": "a4",
+   "kind": "attention",
+   "order": 4,
+   "owner": "Kayode",
+   "since": "2026-12-18",
+   "text": "Spend 45 credits on KAYO's long glass locs? Dot suggests waiting: the direction is still exploratory"
+  },
+  {
+   "id": "b1",
+   "kind": "blocked",
+   "order": 1,
+   "owner": "Claude (publish job), then Dot",
+   "since": "2026-12-19",
+   "text": "Nothing can count as verified until rendition 4 is live and Dot has tested it"
+  },
+  {
+   "id": "b2",
+   "kind": "blocked",
+   "order": 2,
+   "owner": "Claude and Dot",
+   "since": "2026-12-19",
+   "text": "Use cases for 1F–1I can't be filed until Dot and Claude agree the four new steps"
+  }
+ ],
+ "changes": [
+  {
+   "at": "2026-12-18T23:40:00Z",
+   "by": "Claude and Dot",
+   "date": "2026-12-18",
+   "from": "Build groups S1.0–S1.9",
+   "id": "c01",
+   "kind": "Renamed",
+   "to": "1A–1E and 1X",
+   "toId": "1A",
+   "what": "Dot's step names adopted as Stage 1's top level: 1A–1E and 1X",
+   "why": "Clearer for the visitor's point of view; build groups kept as ID prefixes"
+  },
+  {
+   "at": "2026-12-19T04:20:00Z",
+   "by": "Claude, from founder direction",
+   "date": "2026-12-19",
+   "id": "c02",
+   "kind": "New steps",
+   "to": "1F–1I",
+   "toId": "1F",
+   "what": "1F Read the movement, 1G Take a seat, 1H Prove it's me, 1I Land in the seat",
+   "why": "Stage 1 runs through sign-up; these were in the Journey Bible but not the register"
+  },
+  {
+   "at": "2026-12-19T04:21:00Z",
+   "by": "Claude, for Dot's review",
+   "date": "2026-12-19",
+   "from": "Try a sample case (proposed own step)",
+   "id": "c03",
+   "kind": "Merged",
+   "to": "1D Explore or act",
+   "toId": "1D",
+   "what": "Try a sample case folded into 1D Explore or act",
+   "why": "The demo opens in place inside the home panel, so it is part of exploring"
+  },
+  {
+   "at": "2026-12-19T04:21:30Z",
+   "by": "Founder",
+   "date": "2026-12-19",
+   "id": "c04",
+   "kind": "Decision closed",
+   "to": "1D Explore or act",
+   "toId": "1D",
+   "what": "One case sold on its own for $25",
+   "why": "Founder decision, 23:21 Panama"
+  },
+  {
+   "at": "2026-12-19T04:22:00Z",
+   "by": "Claude, for Dot's review",
+   "date": "2026-12-19",
+   "from": "Across Stage 1 (cross-cutting group)",
+   "id": "c05",
+   "kind": "Merged",
+   "to": "1X Control the experience",
+   "toId": "1X",
+   "what": "Cross-cutting items folded into 1X Control the experience",
+   "why": "One home for site-wide controls and rules"
+  },
+  {
+   "at": "2026-12-19T04:27:00Z",
+   "by": "Claude, from Dot",
+   "date": "2026-12-19",
+   "id": "c06",
+   "kind": "Tracker",
+   "what": "Attention, blocked and changed lead the page; built and verified counted apart; use cases behind each step",
+   "why": "Dot's structure review"
+  },
+  {
+   "at": "2026-12-19T04:30:00Z",
+   "by": "Claude, from Dot",
+   "date": "2026-12-19",
+   "id": "c07",
+   "kind": "Tracker",
+   "what": "Added since-your-last-visit view, old-to-new step links, register version and last refresh",
+   "why": "Dot: stale counts must not look current"
+  }
+ ],
+ "status": [
+  {
+   "id": "current",
+   "lastRefreshAt": "2026-12-19T04:30:14Z",
+   "lastRefreshBy": "Claude",
+   "registerVersion": "Stage 1 register v2 (mailbox commit bef1093, 120 items)"
+  }
+ ]
+}

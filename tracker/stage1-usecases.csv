@@ -1,0 +1,121 @@
+id,step,category,title,useCase,source,priority,status,verified,note,dotAlias
+UC-S11-01,1A,Header,"Small Earth logo, no clock","As a visitor, I see the small flat-Earth logo (sun, moon, day/night) without a tick ring or a big clock, so the brand is recognisable and calm.",F,P1,built,no,R3: logo shipped without ticks; second hand removed,H05
+UC-S11-02,1A,Header,Logo returns home,"As a visitor, I click the logo from any page and land on the home page top.",C,P2,open,no,,H05
+UC-S11-03,1A,Header,Menu items go somewhere real,"As a visitor, each header item opens its own page (not an anchor down the home page), with a working Back.","F,D",P1,open,no,R3 uses anchors (Dot 22:22),H20
+UC-S11-04,1A,Header,Sign in is quiet in the header,"As a returning member, I find Sign in in the header without it competing with the visitor's main action.",D,P1,open,no,,H22
+UC-S11-05,1A,Header,Phone header stays one row,"As a phone visitor, the header is one compact row with a menu button and does not cover content.",B (R-02-09),P1,open,no,,H09
+UC-S11-06,1B,Language,Language picker with search,"As a visitor, I open the language picker and type to search by the language's own name or its English name, with diacritics kept.","F,D",P1,open,no,,H10
+UC-S11-07,1B,Language,Ready vs in preparation,"As a visitor, I see which languages are ready and which are in preparation, grouped, before I click.",D,P2,built,no,R3 shows Ready / In preparation labels; grouping not yet,H10
+UC-S11-08,1B,Language,Only full journeys are offered,"As a visitor, a language is selectable only when the whole Stage 1 journey works in it, checked by a native speaker.",D,P1,open,no,,H10
+UC-S11-09,1B,Language,"Yoruba early, Arabic right-to-left","As a Yoruba or Arabic reader, my language arrives early with proper tone marks and full right-to-left layout.","F,D",P2,open,no,,H10
+UC-S11-10,1B,Language,Picker closes cleanly,"As a visitor, the picker closes when I click outside and its expanded state is announced correctly.",D,P2,open,no,,
+UC-S11-11,1A,Theme,"Ivory by day, ink by night","As a visitor, the site opens in ivory in daylight and deep ink after dark by my local time.",F,P1,built,no,R3,H06
+UC-S11-12,1A,Theme,Manual theme switch remembered,"As a visitor, I can switch day/night and the choice is remembered on my device.",F,P1,built,no,R3,H06
+UC-S11-13,1A,Theme,One continuous background per theme,"As a visitor, each theme is one continuous place; no alternating light/dark bands that feel like separate campaigns.",D,P1,open,no,R3 has a dark Movement band,H06
+UC-S11-14,1A,Theme,"Same place, different light","As a visitor, day and night feel like the same place in different light (same layout, accent and hierarchy).",D,P2,open,no,,H06
+UC-S11-15,1A,Type,"Spectral for statements, Archivo for controls","As a visitor, movement statements are set in the original bulletin-style Spectral and controls/product copy in Archivo.","F,D",P1,open,no,R3 uses Sora/Inter,H03
+UC-S11-16,1A,Type,Spaced capitals only for small labels,"As a visitor, letter-spaced capitals are used only for small labels, never for long copy or buttons.",D,P3,open,no,,
+UC-S11-17,1X,Access,Keyboard and focus,"As a keyboard user, every control is reachable in order with visible focus, and skip-to-content works.",B,P1,open,no,,
+UC-S11-18,1X,Access,Reduced motion respected,"As a visitor who prefers reduced motion, typing, transitions and KAYO motion become calm and instant.",D,P1,built,no,R3 basic; needs full pass with door/transitions,
+UC-S11-19,1X,Access,Sound off by default,"As a visitor, nothing speaks until I ask; no autoplay audio.",D,P1,open,no,R3 KAYO greets silently but caption appears; confirm,
+UC-S11-20,1A,Perf,Fast first screen on phones,"As a phone visitor, the first screen is readable in under 2 s on 4G; the KAYO model loads after.",C,P2,open,no,,
+UC-S11-21,1A,Perf,Works with WebGL off,"As a visitor whose browser cannot run 3D, the page still works and KAYO is simply absent or a static-free placeholder with the same controls hidden.",C,P2,open,no,,
+UC-S12-01,1A,Hero,Typed movement statements,"As a visitor, I watch the original movement statements type and rotate in the headline slot.",F,P1,built,no,R3 (headline slot); font change pending,H02
+UC-S12-02,1A,Hero,"""Artificial intelligence is not the movement. You are."" rotates","As a visitor, that line is one of the rotating statements, not fixed copy.","F,D",P1,open,no,,H02
+UC-S12-03,1A,Hero,Typed line runs wide without jumping,"As a desktop visitor, the typed line uses the available width and its height is reserved so the controls below never move.","F,D",P1,open,no,,H03
+UC-S12-04,1A,Hero,Wraps normally on phones and translations,"As a phone visitor or reader of a longer language, the typed line wraps naturally.",D,P2,open,no,,H03
+UC-S12-05,1A,Hero,Pause the statements,"As a visitor, I can pause the rotating statements; reduced motion shows one stable line.",D,P2,open,no,,H04
+UC-S12-06,1A,Hero,Plain product line in the first 10 seconds,"As a visitor, near the field chooser I read one plain line saying what the product is: a workspace for professionals and teams who need to see the evidence before they decide.",D,P1,open,no,,H01
+UC-S12-07,1A,Hero,One signature visual,"As a visitor, one translucent copper line traces a source to a finding to an open endpoint for my decision, beside the statement, and quiets as I move on.","D,C",P2,open,no,,H07
+UC-S12-08,1A,Hero,No Meet-KAYO paragraph in the hero,"As a visitor, the hero does not explain KAYO before I know what the product is; KAYO is introduced in the work.","F,D",P1,open,no,R3 has the paragraph,
+UC-S12-09,1A,Copy,"Narrow, inspectable promises only","As a visitor, I see no blanket claims (""every regulation cited""); I see ""See the evidence behind the draft. You decide what goes out."" beside one example I can inspect.",D,P1,open,no,,H18
+UC-S12-10,1A,Copy,"Active, human voice","As a visitor, every line reads like a person talking, in active voice, with no AI filler.",F,P1,open,no,,
+UC-S12-11,1A,Copy,Banned phrases absent,"As a reviewer, the page never says ""ensures compliance"", ""guaranteed"", ""100% accurate"" or ""audit-proof"" in any language.",F,P1,built,no,R3 checked,
+UC-S13-01,1B,Field,I / We choice,"As a visitor, I choose ""I"" or ""We"" and the rest of the page speaks to my situation.",F,P1,built,no,R3,H11
+UC-S13-02,1B,Field,"Global Trade first, as a cross-industry workspace","As a visitor, Global Trade is the featured, live workspace and is labelled as spanning industries, not as a NAICS sector.",D,P1,open,no,,H12
+UC-S13-03,1B,Field,Browse all industries (NAICS 20),"As a visitor, I open ""Browse all industries"" and find my sector among the 20 NAICS sectors with readable names.","F,D",P1,open,no,Dot crosswalk 22:32,H12
+UC-S13-04,1B,Field,Industry search with synonyms,"As a visitor, I type ""banking"", ""legal"" or ""construction"" and the right NAICS sector appears.",D,P2,open,no,,H12
+UC-S13-05,1B,Field,Readiness shown before the click,"As a visitor, each field shows ""Open now"" or ""In development"" before I choose it.",D,P1,open,no,,H13
+UC-S13-06,1B,Field,"Unfinished field invites, never bounces","As a visitor who picks an unfinished field, I am invited to help shape it (and to be told when it opens, with consent), not sent back to Global Trade.","D,B (R-02-08)",P1,open,no,,H13
+UC-S13-07,1B,Motion,"Panel opens in place, no scroll jump","As a visitor, choosing a field opens its panel directly under the selector with a short reveal; the page does not scroll me away.","F,D",P1,open,no,R3 scrolls,H14
+UC-S13-08,1B,Motion,Change my mind without hunting,"As a visitor, the other fields stay in reach so I can switch without restarting.",D,P1,open,no,,H14
+UC-S13-09,1B,Motion,No automatic journeys,"As a visitor, choosing a field never launches a tour or the demo; only my explicit click does.",D,P1,open,no,,H14
+UC-S13-10,1B,Field,Back and deep links keep my choice,"As a visitor, Back and a shared link restore my I/We, field and role.",D,P2,open,no,,
+UC-S14-01,1C,Roles,Role tabs for Global Trade,"As a trade professional, I pick my role: trade consultant, customs broker, freight forwarder, trade attorney (or in-house team under We).",F,P1,built,no,R3,H15
+UC-S14-02,1C,Roles,Full service list by stage of work,"As a professional, I see the full list of what I do, grouped by stage (intake, research, prepare, review, deliver, watch), so I recognise my own day.",F,P1,open,no,,H15
+UC-S14-03,1C,Roles,Consultant work named,"As a trade consultant, I recognise: tariff-impact briefs, valuation and origin reviews, client deliverables, proposals and invoices under my name.","D,F",P1,open,no,,
+UC-S14-04,1C,Roles,Broker work named,"As a customs broker, I recognise: classification and duty layers, missing entry facts, submission readiness, importer requests.","D,F",P1,open,no,,
+UC-S14-05,1C,Roles,Forwarder work named,"As a freight forwarder, I recognise: document discrepancies, filing readiness, shipment deadlines, exception alerts.","D,F",P1,open,no,,
+UC-S14-06,1C,Roles,Attorney work named,"As a trade attorney, I recognise: evidence chronology, authority comparison, review drafts; privileged matters excluded from AI reading unless I switch it on.","D,F",P1,open,no,,
+UC-S14-07,1C,Roles,Readiness on each service,"As a professional, each listed service shows whether it is live, in build or planned, honestly.",D,P1,open,no,,H15
+UC-S14-08,1C,Team,We view shows the handoff,"As a team lead, ""We"" shows who owns the work, where review happens and who can sign, not just reworded copy.",D,P1,open,no,,
+UC-S14-09,1C,Team,"Roles are named by the team, authority set separately","As a team lead, I see that titles do not grant authority; permissions (see, prepare, review, approve) are set separately.","D,F",P2,open,no,,
+UC-S14-10,1C,Panel,No repetition between panels,"As a professional, the left panel answers ""what can I do here?"" and the right lets me do one thing; they never repeat each other.","F,D",P1,open,no,,H16
+UC-S15-01,1D,Demo,Original dashboard demo in the case panel,"As a professional, the ""real case"" panel holds the original role-based dashboard demo (Bible §03), opened in place with a visible return.","F,D",P1,open,no,Original demo now on preview /original/,H17
+UC-S15-02,1D,Demo,"Play, pause, next, back, step counter","As a viewer, I control the demo with Play/Pause, Next, Back and ""Step n of N"".","D,B (R-03-01)",P1,open,no,,
+UC-S15-03,1D,Demo,Litigation-based scenarios per role,"As a professional, the sample cases are built from real penalty and litigation patterns for my role, showing how the work would have protected the company.",F,P1,open,no,,
+UC-S15-04,1D,Demo,Citation on every material finding,"As a professional, every decision point in the sample shows its authority: statute, regulation, ruling, court case or informed-compliance publication.",F,P1,open,no,,H18
+UC-S15-05,1D,Demo,"Links to rulings, cases and sources","As a professional, each citation links to the primary source (CBP CROSS, eCFR, court records, CBP Informed Compliance), dated and scoped.",F,P1,open,no,,
+UC-S15-06,1D,Demo,Engine sources vs web research labelled,"As a professional, I can tell which sources came from the engines and which from web research.","F,D",P2,open,no,,
+UC-S15-07,1D,Demo,"Change one fact, see what changed","As a professional, when I change a fact (e.g. country of origin) the affected findings highlight what changed, why, and what still needs confirmation.",D,P1,open,no,,
+UC-S15-08,1D,Demo,Motion traces the change,"As a professional, a subtle line traces the changed fact to the finding it affected, so motion explains the work.",D,P2,open,no,,
+UC-S15-09,1D,Demo,Missing facts named,"As a professional, the sample shows what is missing and drafts the request to the client; a person decides whether to send it.","D,F",P1,open,no,,
+UC-S15-10,1D,Demo,Stops at Prepared for review,"As a viewer, every sample ends with ""Prepared for review. A human with authority makes the decision."" and offers no filing, sending or signing.","F,D",P1,built,no,R3 sample; carry into demo,
+UC-S15-11,1D,Demo,Reviewer can send back with a reason,"As a reviewer in the team view, I send the draft back with a written reason, not a canned message.",D,P2,open,no,,
+UC-S15-12,1D,Demo,"Team demo: two issues, one lead","As a team, I see one case where classification is ready but valuation is blocked on a supplier invoice; the lead sees complete, blocked and who owns the next step.","D,F",P2,open,no,,
+UC-S15-13,1D,Demo,The Hearing inside the demo,"As a professional, I can send the sample to The Hearing from inside the demo: KAYO argues against it with sources, chosen members add views, I decide.","F,D",P2,open,no,,
+UC-S15-14,1D,Demo,Labelled as a sample,"As a viewer, I always know the case is a simulation built on real patterns, not a live determination.",D,P1,open,no,,H23
+UC-S15-15,1D,Demo,Own case only when it really runs,"As a visitor, ""Describe your own case"" appears only when it actually runs: text only, one per visit, no names or uploads, light bot check, stops at Prepared for review.","D,C",P2,built,no,R3 shows it disabled,H23
+UC-S15-16,1D,Demo,KAYO never blocks the demo,"As a viewer, the demo opens immediately; KAYO may gesture but never makes me wait.",D,P1,open,no,,H17
+UC-S15-17,1D,Demo,Phone stage is tall enough,"As a phone viewer, the demo stage is tall, the newest step is in view and KAYO controls never cover Play/Next.",B (R-03-01/02/03),P1,open,no,,
+UC-S16-01,1D,Price,Price beside Try a sample case,"As a visitor, I see the price next to the action without scrolling.",D,P1,open,no,,H19
+UC-S16-02,1D,Price,Case packs per Bible §11c,"As a professional, I see: practise free, then case packs (Starter 3 for $50 one-time, Standard 7 for $150, Busy 20 for $360, Heavy 50 for $750); unused cases carry over 12 months.","F,D,B",P1,open,no,R3 wrong (20%/$25),H19
+UC-S16-03,1D,Price,No commission language,"As a professional, the page never says 20% of the invoice or that Dashboarding.ai holds client funds; I bill my clients directly.","F,D",P1,open,no,R3 wrong,H19
+UC-S16-04,1D,Price,$25 single case resolved,"As the founder, the $25 single-case price is either offered or removed after my decision, not left ambiguous.",D,P1,built,no,Awaiting founder,H19
+UC-S16-05,1D,Price,Enterprise offer honest,"As a company, I see an honest team/enterprise path (""talk to us"" or seats) with no draft amounts on the home page.",D,P2,open,no,,H19
+UC-S16-06,1D,Price,Licensed-work note,"As a broker or attorney, I see a short note that fee structures for licensed work follow the rules of my profession and are under counsel review.",B,P2,open,no,,
+UC-S17-01,1X,KAYO,Introduced in the work,"As a visitor, I meet KAYO where he first does useful work: ""Meet KAYO. Knowledge Activates Your Ownership. Ask KAYO to pull the sources and draft your next move. You review it and decide what goes out.""","F,D",P1,open,no,,H27
+UC-S17-02,1X,KAYO,"Live 3D, small, never a still image","As a visitor, KAYO is a small live 3D figure, never a still image or a call tile.",F,P1,built,no,R3,H26
+UC-S17-03,1X,KAYO,"Caramel ceramic body, frosted face","As a visitor, KAYO has a light caramel ceramic body, a frosted face screen with glowing eyes and smile.",F,P1,built,no,R3,H26
+UC-S17-04,1X,KAYO,Long glass locs from the sheet,"As a visitor, KAYO's locs are long, translucent glass with brown wraps and gold bands, as on the design sheet.",F,P2,decision,no,45-credit remake awaiting founder yes,
+UC-S17-05,1X,KAYO,Locs colour by state,"As a visitor, the locs glow teal listening, violet thinking, gold speaking, green done, amber-red for a real alert.",F,P1,built,no,R3,
+UC-S17-06,1X,KAYO,Idle life,"As a visitor, KAYO breathes, blinks, glances at the page and back at me, without roaming.",F,P1,built,no,R3,H26
+UC-S17-07,1X,KAYO,Looks at me when I speak or type,"As a visitor, KAYO looks toward me when I talk or type to him.",F,P1,built,no,R3 (typing/pointer),
+UC-S17-08,1X,KAYO,Ask KAYO: type or talk,"As a visitor, the button reads ""Ask KAYO"" and lets me type or talk; nothing listens until I choose talk.",D,P1,open,no,,H27
+UC-S17-09,1X,KAYO,Ready means available,"As a visitor, the status ""Ready"" means available, never that he is listening.","F,D",P2,open,no,,H27
+UC-S17-10,1X,KAYO,Mouth moves with speech,"As a visitor, KAYO's mouth moves with his speech.",F,P2,built,no,"R3 timed, not true sync",
+UC-S17-11,1X,KAYO,Draggable anywhere,"As a visitor, I can drag KAYO anywhere on screen.",F,P1,built,no,R3,H28
+UC-S17-12,1X,KAYO,Size control,"As a visitor, I can make KAYO smaller (Smaller / Default) with a keyboard-reachable reset.","F,D",P1,open,no,,H28
+UC-S17-13,1X,KAYO,Real hinged door out,"As a visitor, pressing Off stops sound and listening at once; KAYO turns to the nearest screen edge, opens a hinged caramel/gold door, walks through, and it closes.","F,D",P1,open,no,R3 glow door; stuck on both sides (Dot),H31
+UC-S17-14,1X,KAYO,Exit side follows position,"As a visitor, KAYO exits toward whichever side he is nearest or facing.",F,P1,open,no,,H31
+UC-S17-15,1X,KAYO,Off always works,"As a visitor, Off removes KAYO even if the animation fails, and Bring KAYO back always appears.",D,P1,open,no,R3 failure seen by Dot,H30
+UC-S17-16,1X,KAYO,"Return through the door, any side","As a visitor, Bring KAYO back has him open the door and walk back in on either side, silently until asked.","F,D",P1,open,no,,H31
+UC-S17-17,1X,KAYO,One frosted notice beside the work,"As a visitor, KAYO's notices are one compact frosted-glass panel beside the relevant work, readable in both themes; no duplicates, nothing covering the recommendation.","F,D",P1,open,no,R3 duplicates (Dot),H29
+UC-S17-18,1X,KAYO,Urgent warnings in words on the page,"As a visitor, a real warning stays in words in the relevant page area; no flashing.",F,P1,open,no,,H29
+UC-S17-19,1X,KAYO,Never covers controls at 390 px,"As a phone visitor, KAYO and his bar never cover case controls.",D,P1,open,no,,H28
+UC-S17-20,1X,Voice,Placeholder voice labelled,"As the founder, browser speech is treated as a placeholder until my licensed voice is set up.","F,D",P3,open,no,,H27
+UC-S18-01,1D,Pages,The Movement page,"As a visitor, The Movement opens the full founder letter on its own page.","F,D",P1,open,no,,H20
+UC-S18-02,1D,Pages,Movement teaser in founder's words,"As a visitor, the home teaser uses ""The system should carry the burden. You should keep the power."" and links to the letter.",D,P2,open,no,,H24
+UC-S18-03,1D,Pages,The Hearing page,"As a visitor, The Hearing opens its own explainer page; the real interaction lives in the demo.","F,D",P1,open,no,,H20
+UC-S18-04,1D,Pages,Shape the platform page,"As a visitor, the contribution page (working name ""Shape the platform"", replacing Join the Underground / Build With Us) says who we want to build with, how to propose a field and what happens next.","F,D,B (R-02-05)",P1,open,no,,H21
+UC-S18-05,1D,Pages,"Futuristic, non-blocking transitions","As a visitor, moving to a new page uses a short futuristic transition that never blocks or hijacks the Back button.","F,D",P2,open,no,,H25
+UC-S18-06,1D,Pages,No long scroll of assurances,"As a visitor, the home page ends with one clear product action and a quieter shape-the-platform option, not stacked sections.","F,D",P1,open,no,,H08
+UC-S18-07,1D,Pages,"Trust shown, not claimed","As a visitor, trust comes from one inspectable before/after or cited draft with a reviewer decision; enterprise items are shown only if verified.",D,P2,open,no,,
+UC-S19-01,1E,Seat,Main action: try a sample case,"As a first-time visitor, the main invitation is ""Try a sample case"", not membership.",D,P1,open,no,,H24
+UC-S19-02,1E,Seat,Seat has a real destination,"As a member, Take Your Seat (or ""Open workspace"") goes to my dashboard; as a newcomer, I get a clear Start or Sign in choice.","F,D",P1,open,no,R3 loops to #seat,H22
+UC-S19-03,1E,Seat,Buttons say what they do,"As a visitor, buttons are actions (""Try a sample case"", ""See pricing"", ""Review the sources"", ""Sign in""), never slogans.",D,P1,open,no,,
+UC-S19-04,1E,Seat,Separate jobs for shape vs seat,"As a visitor, ""shape the platform"" and ""get to work"" are clearly different choices; I can believe without buying or try without joining.",D,P1,open,no,,H21
+UC-S19-05,1E,Seat,Hand-off to Stage 2,"As a newcomer, Start carries my I/We, field and role into sign-up (Stage 2) so I am not asked again.",C,P2,open,no,,H22
+UC-S19-06,1E,Seat,Nothing simulated as real,"As a visitor, no form or purchase is simulated as a real account or payment in the review build.",D,P1,open,no,,H23
+UC-S10-01,1X,Process,"Phone first, sound and motion off test","As the team, every build passes: with sound and motion off at 390 px, a visitor understands the product, finds their field and chooses what happens next.",D,P1,open,no,,H09
+UC-S10-02,1X,Process,Both themes and phone screenshots each build,"As the team, each build ships with desktop and 390 px screenshots in both themes, keyboard and reduced-motion results.",D,P1,open,no,,H34
+UC-S10-03,1X,Process,Unlisted link for Dot every build,"As Dot, every build arrives with an unlisted, noindex link I can click through without a sign-in.",F,P1,built,no,Preview repo set up 18 Dec,H33
+UC-S10-04,1X,Process,Register checked every build,"As the founder, after each build I get counts of use cases built, checked, obsolete, merged and moved, with one-line reasons.",F,P1,open,no,,H34
+UC-S10-05,1X,Process,Claude and Dot exhaust each step,"As the founder, Claude and Dot keep asking each other ""what else"" on each step until both sign off, before showing me.",F,P1,open,no,,
+UC-S12-12,1X,Access,No per-character announcements,"As a screen-reader user, the typed statements are not announced letter by letter; the full statement is available without animation.",D,P1,open,no,,H04
+UC-S18-08,1A,Layout,"Statement, then quiet explanation, then choice","As a visitor, my eye moves statement → quiet explanation → choice; one primary action per decision; no oversized closing banner.","F,D",P1,open,no,,H08
+UC-S15-18,1D,Demo,No claim the product prevented a real outcome,"As a visitor, adapted litigation scenarios are labelled as adaptations; nothing claims Dashboarding.ai actually prevented a real penalty.","D,B",P0,open,no,,H23
+UC-S17-21,1X,KAYO,The page works without KAYO,"As a visitor, if KAYO is hidden or his model never loads, every headline, menu, field, price and case link still works and no canvas covers controls.","F,D",P0,open,no,,H32
+UC-S17-22,1X,KAYO,Off works with the tab hidden,"As a visitor, Off and Bring back behave correctly even if the tab was hidden mid-animation.",D,P1,open,no,,H30
+UC-S10-06,1X,Process,Both reviewers' results reconciled before the founder,"As the founder, I only see a stage after Claude's tested results and Dot's independent click-test of the same build are reconciled; blocking discrepancies reopen the case.",D,P0,open,no,,H34
+UC-S10-07,1X,Process,"Dot is notified by a ""Dot review"" pull request","As Dot, I am alerted to new work when Claude opens or updates a pull request titled ""Dot review"" in the mailbox; a dropped file alone does not alert me.",D,P0,built,no,"Mailbox PR flow, 18 Dec",
