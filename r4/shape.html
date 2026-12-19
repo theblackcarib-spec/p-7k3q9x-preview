@@ -133,7 +133,7 @@ footer p{max-width:70ch;margin:0}
 <h2 id="formH">Tell us about your field</h2>
 <form class="card" id="shf" novalidate>
  <div class="fld"><label for="f_field">Your field</label><select id="f_field"></select></div>
- <div class="fld"><label for="f_role">What you do</label><input id="f_role" placeholder="For example: customs broker, nurse manager, tax attorney"></div>
+ <div class="fld"><label for="f_role">What you do</label><span class="note" id="r_hint">Tell us your role or field, not client case details. Example: "I manage imports for a retailer."</span><input id="f_role" aria-describedby="r_hint"></div>
  <div class="fld"><label for="f_pain">The work that takes too long</label><span class="note" id="f_hint">Leave out client names, shipment details and confidential information. Example: "Classifying a new line of steel fasteners takes us two days per order."</span><textarea id="f_pain" rows="3" aria-describedby="f_hint"></textarea></div>
  <div class="fld"><label for="f_mail">Email, so we can reply</label><input id="f_mail" type="email" autocomplete="email"><span class="err" id="f_err" role="alert"></span></div>
  <label class="note"><input type="checkbox" id="f_notify"> Tell me when my field opens. I can stop these emails at any time.</label>
@@ -146,6 +146,8 @@ footer p{max-width:70ch;margin:0}
 <footer><div class="wrap"><b>Dashboarding.ai</b><nav class="fnav" aria-label="Footer"><a href="movement.html">The Movement</a><a href="hearing.html">The Hearing</a><a href="shape.html">Shape the platform</a><a href="index.html#pricing">Pricing</a><a href="seat.html?mode=signin">Sign in</a></nav><p>Software that supports the work of qualified professionals. Outputs are prepared for review. Nothing becomes a decision until a person with authority reviews and signs it. Review build (rendition 4): wording and prices are draft, and nothing here is connected to a live account.</p></div></footer>
 <style>
 #kayo{position:fixed;right:max(8px,env(safe-area-inset-right,0px));bottom:max(8px,env(safe-area-inset-bottom,0px));z-index:40;width:120px;height:176px;touch-action:none;display:none}
+#kayo.aside{transform:translateX(62%);opacity:.9}#kayo.aside #kbar{display:none}
+@media (prefers-reduced-motion:no-preference){#kayo{transition:transform .35s ease}}
 #kayo.small{width:84px;height:124px}
 #kayo canvas{width:100%;height:100%;display:block;cursor:grab}
 #kayo.drag canvas{cursor:grabbing}

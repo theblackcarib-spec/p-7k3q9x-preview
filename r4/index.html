@@ -168,6 +168,9 @@ footer p{max-width:70ch;margin:0}
 .intr .ib .you{border-top-color:var(--cu)}
 .intr .ib .note{display:block;margin-bottom:2px}
 @media (max-width:700px){.intr .ib{grid-template-columns:minmax(0,1fr)}}
+
+.intr .rely{display:block;margin-top:6px;font-size:13.5px;color:var(--soft)}.intr .rl{color:var(--cu);font-weight:600}
+.demo .after{padding:14px 16px;border-top:1px solid var(--line)}.demo .after p{margin:0 0 6px}
 </style></head><body>
 <a class="skip" href="#main">Skip to content</a>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -219,11 +222,11 @@ footer p{max-width:70ch;margin:0}
     <p class="label">A movement to keep humans in command</p>
     <h1 class="typed" id="typedH" aria-label="Artificial intelligence is not the movement. You are."><span id="typed" aria-hidden="true"></span><span class="cur" aria-hidden="true"></span></h1>
     <div class="tctl"><button type="button" id="tpause" aria-pressed="false">Pause</button><span class="note" id="tcount"></span></div>
-    <p class="prod"><b>Dashboarding.ai</b> is a workspace for professionals and teams who need to see the evidence before they decide.</p>
+    <p class="prod"><b>Dashboarding.ai</b> is a workspace where professionals and teams prepare the work, check the sources and decide what goes out.</p>
     <div class="choose">
       <div class="sent" id="sentL"><span class="seg" role="group" aria-label="Speaking for"><button type="button" id="wI" aria-pressed="true">I</button><button type="button" id="wWe" aria-pressed="false">We</button></span><span>work in</span><span class="blank" id="blank" aria-live="polite">your field</span></div>
       <div class="fields">
-        <button type="button" class="ftile" id="gtTile" aria-pressed="false" aria-controls="panel"><b>Global Trade</b><small>A workspace that spans every industry</small><span class="tag open">Open now</span></button>
+        <button type="button" class="ftile" id="gtTile" aria-pressed="false" aria-controls="panel"><b>Global Trade</b><small>Open first because cross-border work touches many industries</small><span class="tag open">Open now</span></button>
         <button type="button" class="browse" id="browse" aria-expanded="false" aria-controls="ind">Browse all industries</button>
       </div>
       <div class="ind" id="ind" hidden>
@@ -294,6 +297,8 @@ footer p{max-width:70ch;margin:0}
 <footer><div class="wrap"><b>Dashboarding.ai</b><nav class="fnav" aria-label="Footer"><a href="movement.html">The Movement</a><a href="hearing.html">The Hearing</a><a href="shape.html">Shape the platform</a><a href="index.html#pricing">Pricing</a><a href="seat.html?mode=signin">Sign in</a></nav><p>Software that supports the work of qualified professionals. Outputs are prepared for review. Nothing becomes a decision until a person with authority reviews and signs it. Review build (rendition 4): wording and prices are draft, and nothing here is connected to a live account.</p></div></footer>
 <style>
 #kayo{position:fixed;right:max(8px,env(safe-area-inset-right,0px));bottom:max(8px,env(safe-area-inset-bottom,0px));z-index:40;width:120px;height:176px;touch-action:none;display:none}
+#kayo.aside{transform:translateX(62%);opacity:.9}#kayo.aside #kbar{display:none}
+@media (prefers-reduced-motion:no-preference){#kayo{transition:transform .35s ease}}
 #kayo.small{width:84px;height:124px}
 #kayo canvas{width:100%;height:100%;display:block;cursor:grab}
 #kayo.drag canvas{cursor:grabbing}
@@ -472,9 +477,11 @@ function show(i){ty.innerHTML=ST[i];H.setAttribute('aria-label',plain(ST[i]));$(
 if(reduced){show(0);pb.textContent='Next';pb.setAttribute('aria-pressed','false')}
 pb.onclick=()=>{if(reduced){idx=(idx+1)%ST.length;show(idx);return}paused=!paused;pb.setAttribute('aria-pressed',paused);pb.textContent=paused?'Play':'Pause';if(paused)show(idx)};
 if(!reduced)(async function run(){const w=ms=>new Promise(r=>setTimeout(r,ms));
+ /* first statement appears whole and holds ~10 s: the first read is about understanding, not watching it type */
+ show(0);for(let s=0;s<100||paused;s++){await w(100)}{const t=plain(ST[0]);for(let k=t.length;k>=0&&!paused;k-=2){ty.textContent=t.slice(0,k);await w(14)}}idx=1;await w(400);
  for(;;){if(paused){await w(300);continue}const full=ST[idx],t=plain(full);H.setAttribute('aria-label',t);$('#tcount').textContent=`${idx+1} of ${ST.length}`;
-  for(let k=1;k<=t.length&&!paused;k++){ty.textContent=t.slice(0,k);await w(38+Math.random()*34)}
-  if(paused)continue;ty.innerHTML=full;await w(3000);if(paused)continue;
+  for(let k=1;k<=t.length&&!paused;k++){ty.textContent=t.slice(0,k);await w(46+Math.random()*36)}
+  if(paused)continue;ty.innerHTML=full;await w(4500);if(paused)continue;
   for(let k=t.length;k>=0&&!paused;k-=2){ty.textContent=t.slice(0,k);await w(12)}
   if(!paused)idx=(idx+1)%ST.length;await w(300)}})();
 
@@ -493,19 +500,20 @@ function writeURL(push){const q=new URLSearchParams();if(st.who==='we')q.set('wh
 const fieldName=f=>f==='gt'?'Global Trade':(NAICS.find(n=>n[0]===f)||[])[1]||'your field';
 function renderChooser(){$('#wI').setAttribute('aria-pressed',st.who==='i');$('#wWe').setAttribute('aria-pressed',st.who==='we');$('#blank').textContent=fieldName(st.field);$('#gtTile').setAttribute('aria-pressed',st.field==='gt');$$('#indl button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.f===st.field))}
 const INT={
-broker:{m:'"Can we file this entry today?"',r:'The invoice and packing list are read line by line, and a heading is proposed for each line with its source.',x:'Country of origin for two lines, and the supplier\'s mill certificate.',d:'File now with two lines on hold, or wait for the certificate.'},
-forwarder:{m:'"The bill of lading doesn\'t match the invoice, and cutoff is at 5 pm."',r:'The mismatch is found (weight and consignee), and a corrected draft is ready.',x:'The shipper\'s confirmation of the right consignee.',d:'Amend and make cutoff, or roll to the next vessel.'},
-consultant:{m:'"What will the new tariff cost us next quarter?"',r:'The affected product lines are matched to the change, each rate with its source.',x:'Next quarter\'s volumes by line, from the client.',d:'The range you put your name to, and what you say about the unknowns.'},
-attorney:{m:'"A notice came in. The response is due 30 days from the date printed on it."',r:'The deadline runs from the printed date, and each question is mapped to its entries.',x:'Entry documents for three of the entries named.',d:'What to concede, what to contest, and whether to ask for more time.'},
-inhouse:{m:'"Which of our shipments are exposed, and who owns each one?"',r:'Open shipments are matched to the change, each with its owner.',x:'Two suppliers haven\'t confirmed origin.',d:'Which shipments to hold, and who signs off.'}};
-function interrupt(r){const i=INT[r];if(!i)return'';return `<div class="intr" aria-label="An example of what comes in"><p class="note">It's Tuesday. This just came in.</p><p class="im">${i.m}</p><div class="ib"><div><span class="note">Ready</span>${i.r}</div><div><span class="note">Missing</span>${i.x}</div><div class="you"><span class="note">Only you decide</span>${i.d}</div></div><p class="note">Fictional example. Nothing goes out until you decide.</p></div>`}
-function priceLine(){return '<span class="price">Practise free · then <b>1 case for $25</b> or 3 for $50 · <a href="#pricing">See pricing</a></span>'}
+broker:{c:'The client relies on the entry being right as filed.',m:'"Can we file this entry today?"',r:'The invoice and packing list are read line by line, and a heading is proposed for each line with its source.',x:'Country of origin for two lines, and the supplier\'s mill certificate.',d:'File now with two lines on hold, or wait for the certificate.'},
+forwarder:{c:'The shipper relies on the documents matching what is on the vessel.',m:'"The bill of lading doesn\'t match the invoice, and cutoff is at 5 pm."',r:'The mismatch is found (weight and consignee), and a corrected draft is ready.',x:'The shipper\'s confirmation of the right consignee.',d:'Amend and make cutoff, or roll to the next vessel.'},
+consultant:{c:'The client relies on that range to plan the quarter.',m:'"What will the new tariff cost us next quarter?"',r:'The affected product lines are matched to the change, each rate with its source.',x:'Next quarter\'s volumes by line, from the client.',d:'The range you put your name to, and what you say about the unknowns.'},
+attorney:{c:'The client relies on the response being complete and on time.',m:'"A notice came in. The response is due 30 days from the date printed on it."',r:'The deadline runs from the printed date, and each question is mapped to its entries.',x:'Entry documents for three of the entries named.',d:'What to concede, what to contest, and whether to ask for more time.'},
+inhouse:{c:'The business relies on every exposed shipment having an owner.',m:'"Which of our shipments are exposed, and who owns each one?"',r:'Open shipments are matched to the change, each with its owner.',x:'Two suppliers haven\'t confirmed origin.',d:'Which shipments to hold, and who signs off.'}};
+function interrupt(r){const i=INT[r];if(!i)return'';return `<div class="intr" aria-label="An example of what comes in"><p class="note"><span class="rl">${ROLES[r]}</span> · It's Tuesday. This just came in.</p><p class="im">${i.m}</p><div class="ib"><div><span class="note">Ready</span>${i.r}</div><div><span class="note">Missing</span>${i.x}</div><div class="you"><span class="note">Only you decide</span>${i.d}<span class="rely">${i.c}</span></div></div><p class="note">Fictional example. Nothing goes out until you decide.</p></div>`}
+function priceLine(){return '<span class="price">Try a free sample, no account needed · <a href="#pricing">Pricing</a></span>'}
 function renderPanel(){const P=$('#panel');
  if(!st.field){P.innerHTML='';return}
  if(st.field!=='gt'){const n=fieldName(st.field);P.innerHTML=`<div class="pv"><div class="pvh"><h2>${st.who==='we'?'We':'I'} work in ${n}</h2><span class="tag dev">In development</span></div>
-  <p class="prod" style="margin-top:8px">This field is being shaped with the people who work in it: the rules they answer to, the work they repeat, and where evidence matters most. It isn't open yet.</p>
+  <p class="prod" style="margin-top:8px">${n} isn't open yet. Help us understand which decisions take the most time in your work.</p>
+  <p class="note">We shape each field with the people who work in it. There's no launch date until it's ready.</p>
   <div class="act"><a class="btn pri" href="shape.html?field=${st.field}">Help shape ${n}</a><a class="btn" href="shape.html?field=${st.field}&notify=1">Tell me when it opens</a></div>
-  <p class="note" style="margin-top:10px">Many teams in ${n} also import, export or ship. Global Trade is open now and works across every industry.</p></div>`;return}
+</div>`;return}
  const roles=st.who==='we'?['inhouse']:['consultant','broker','forwarder','attorney'];if(!roles.includes(st.role))st.role=roles[0];
  const cs=CASES[st.role]||[];if(!cs.find(c=>c.k===st.ck))st.ck=cs[0]?cs[0].k:'';const c=cs.find(x=>x.k===st.ck)||{};
  const work=WORK[st.role].map(([s,items])=>`<div class="stage"><b>${s}</b><ul>${items.map(i=>`<li><span>${i}</span></li>`).join('')}</ul></div>`).join('');
@@ -521,8 +529,8 @@ function renderPanel(){const P=$('#panel');
  if(st.demo)openDemo(false)}
 function openDemo(push){st.demo=1;writeURL(push);const B=$('#demoBox');if(!B)return;
  B.innerHTML=`<div class="demo"><div class="bar"><span><b>Sample case:</b> ${((CASES[st.role]||[]).find(x=>x.k===st.ck)||{}).title||''} · <span class="note">a simulation built on a real pattern, not live work</span></span><button class="btn" type="button" id="closeDemo" style="min-height:36px">Back to ${st.who==='we'?'the team view':'roles'}</button></div>
- <iframe title="Sample case demo" src="demo/KayoDemo.dc.html?role=${st.role}&case=${st.ck}" loading="lazy"></iframe></div>`;
- $('#closeDemo').onclick=()=>{st.demo=0;writeURL(true);B.innerHTML='';$('#tryc')&&$('#tryc').focus()};
+ <iframe title="Sample case demo" src="demo/KayoDemo.dc.html?role=${st.role}&case=${st.ck}" loading="lazy"></iframe><div class="after"><p>That was one sample case. Real cases like it are <b>1 for $25</b>, or <b>3 for $50</b>. Unused cases carry over for 12 months, and you bill your clients directly.</p><div class="act"><a class="btn pri" href="seat.html?role=${st.role}">Start with one real case</a><a class="btn" href="#pricing">See all packs</a><button class="btn" type="button" id="backSvc">Back to services</button></div></div></div>`;
+ const shut=()=>{st.demo=0;writeURL(true);B.innerHTML='';$('#tryc')&&$('#tryc').focus()};$('#closeDemo').onclick=shut;$('#backSvc').onclick=shut;
  window.KAYO&&KAYO.gesture&&KAYO.gesture()}
 function render(){renderChooser();renderPanel()}
 $('#panel').addEventListener('click',e=>{const r=e.target.closest('.role');if(r){st.role=r.dataset.r;st.ck='';st.demo=0;writeURL(true);renderPanel();$(`.role[data-r="${st.role}"]`).focus();return}

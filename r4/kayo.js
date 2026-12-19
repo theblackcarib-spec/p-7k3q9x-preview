@@ -23,6 +23,7 @@ function setSize(s){box.classList.toggle('small',s==='small');$('#ksize').textCo
 $('#ksize').onclick=()=>setSize(box.classList.contains('small')?'default':'small');
 /* ---------- 3D ---------- */
 let ready=false,R,S,cam,hemi,root,mesh,bones={},rest={},U,face,fctx,ftex,doorG,doorPanel,occ;
+const PHONE=matchMedia('(max-width:700px)').matches;let calm=PHONE;
 let state='idle',speaking=false,nod=0,gest=0,walk=null,lastIdle=0,blinkAt=2,lookYou=0;
 const E={open:1,happy:.35,mouth:0,smile:.7,concern:0,lx:0,ly:0},tgt={yaw:0,pitch:0,happy:.35,smile:.7,concern:0,lx:0,ly:0};
 let glow=new T.Color(ST.idle[1]),glowAmt=ST.idle[2],gTarget=new T.Color(ST.idle[1]),gAmtT=ST.idle[2];
@@ -67,9 +68,10 @@ else new GLTFLoader().load('kayo.glb',g=>{
  const head=bones.Head;head.updateMatrixWorld(true);const wq=new T.Quaternion();head.getWorldQuaternion(wq);
  face.position.copy(head.worldToLocal(new T.Vector3(0,1.305,.452)));face.quaternion.copy(wq.invert());const ws=new T.Vector3();head.getWorldScale(ws);face.scale.set(1/ws.x,1/ws.y,1/ws.z);head.add(face);
  buildDoor();ready=true;
- setSize(store.get('kayo-size')==='small'?'small':'default');
+ setSize(store.get('kayo-size')||(PHONE?'small':'default'));
  if(hidden){setHiddenUI(true)}else{setHiddenUI(false);setState('idle')}
- setTimeout(()=>notice('Regulatory watch','A sample notice arrived. It touches none of your saved products. No action needed.'),15000);
+ setTimeout(()=>typeof yieldCheck==='function'&&yieldCheck(),50);
+ if(!calm)setTimeout(()=>!calm&&notice('Regulatory watch','A sample notice arrived. It touches none of your saved products. No action needed.'),15000);
 },undefined,()=>{box.style.display='none';back.style.display='none'});
 
 /* ---------- the door: frame, hinged panel, and an invisible wall so KAYO vanishes inside ---------- */
@@ -122,7 +124,7 @@ function say(text,voice){if(hidden)return;setState('think');setTimeout(()=>{if(h
 function notice(title,text,crit){if(hidden)return;const n=$('#knote');n.className='knote on'+(crit?' crit':'');n.innerHTML=`<button type="button" aria-label="Dismiss">×</button><b>${title}</b><span>${text}</span>`;n.querySelector('button').onclick=()=>n.className='knote';nod=1;if(!crit)setTimeout(()=>{n.className='knote'},9000)}
 /* ---------- Ask KAYO: type or talk; nothing listens until Talk is pressed ---------- */
 const ask=$('#kask'),askp=$('#kaskp');let rec=null;
-function openAsk(){askp.hidden=false;ask.setAttribute('aria-expanded','true');$('#kq').focus();lookYou=2;tgt.pitch=-.06}
+function openAsk(){calm=false;box.classList.remove('aside');askp.hidden=false;ask.setAttribute('aria-expanded','true');$('#kq').focus();lookYou=2;tgt.pitch=-.06}
 function closeAsk(){askp.hidden=true;ask.setAttribute('aria-expanded','false');try{rec&&rec.abort()}catch(e){};if(state==='listen')setState('idle')}
 ask.onclick=()=>askp.hidden?openAsk():closeAsk();
 const ANS=[[/price|cost|pay|pack|\$/i,'Practise for free. When you\'re ready for client work, a starter pack is 3 cases for $50, and unused cases carry over for 12 months. You bill your clients directly.'],
@@ -152,7 +154,7 @@ const clk=new T.Clock();
 function frame(){requestAnimationFrame(frame);if(!ready||document.hidden||box.style.display==='none')return;
  const dt=Math.min(clk.getDelta(),.05),t=clk.elapsedTime;U.uT.value=t;
  glow.lerp(gTarget,dt*3);glowAmt=lerp(glowAmt,gAmtT,dt*3);U.uGlow.value=glowAmt*(state==='alert'?(.8+.2*Math.sin(t*3)):1);
- if(state==='idle'&&!walk&&t-lastIdle>4+Math.random()*4){lastIdle=t;const r=Math.random();
+ if(state==='idle'&&!walk&&!calm&&t-lastIdle>4+Math.random()*4){lastIdle=t;const r=Math.random();
   if(lookYou>0||r<.35){tgt.yaw=0;tgt.pitch=-.05;tgt.lx=0;tgt.ly=0}else if(r<.7){tgt.yaw=box.getBoundingClientRect().left>innerWidth/2?-.45:.45;tgt.pitch=.04;tgt.lx=tgt.yaw<0?-.8:.8;tgt.ly=.2}else{tgt.yaw=.1;tgt.pitch=-.02;tgt.lx=.3;tgt.ly=-.2}}
  if(state==='listen'||state==='speak'||lookYou>.3){tgt.yaw=0;tgt.lx=0;tgt.ly=-.1}
  lookYou=Math.max(0,lookYou-dt);
@@ -192,4 +194,11 @@ function stepWalk(dt){const w=walk;w.t+=dt;const T0=w.t,dir=Math.sign(w.dx);
   else{root.rotation.y=0;const d=w.done;walk=null;d&&d();setState('done');setTimeout(()=>setState('idle'),1400)}}}
 frame();
 addEventListener('modechange',()=>{if(hemi)hemi.intensity=document.documentElement.dataset.mode==='night'?1.1:1.5});
-window.KAYO={gesture(){gest=1},notice,say:t=>say(t,false),off,on};
+/* phones: KAYO yields to the opening content instead of the text shrinking */
+const HERO='#typedH,.prod,.sent,#gtTile,#browse,.tctl';
+function yieldCheck(){if(!PHONE||hidden||box.style.display==='none'||!calm)return;const k=box.getBoundingClientRect();let hit=false;
+ document.querySelectorAll(HERO).forEach(el=>{const r=el.getBoundingClientRect();if(r.bottom>0&&r.top<innerHeight&&r.right>k.left&&r.left<k.right&&r.bottom>k.top&&r.top<k.bottom)hit=true});
+ box.classList.toggle('aside',hit)}
+addEventListener('scroll',yieldCheck,{passive:true});addEventListener('resize',yieldCheck);setTimeout(yieldCheck,300);
+cv.addEventListener('pointerdown',()=>{if(box.classList.contains('aside')){box.classList.remove('aside');calm=false}},true);
+window.KAYO={gesture(){if(!calm)gest=1},notice,say:t=>say(t,false),off,on};
