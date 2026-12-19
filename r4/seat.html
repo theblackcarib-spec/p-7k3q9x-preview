@@ -143,7 +143,8 @@ footer p{max-width:70ch;margin:0}
 #kstate{display:flex;align-items:center;gap:5px;font-size:11px;font-weight:600}
 #kstate i{width:7px;height:7px;border-radius:50%;background:var(--sc,#d7a54a);box-shadow:0 0 8px var(--sc,#d7a54a)}
 #kayo.side-l #kbar{right:auto;left:0}
-#kbar button{min-width:22px;border:0;background:var(--bg2);border-radius:999px;font-size:11px;font-weight:600;padding:4px 7px}
+@media (pointer:coarse){#kbar button{min-width:44px;min-height:36px;font-size:13px}}
+#kbar button{min-width:28px;border:0;background:var(--bg2);border-radius:999px;font-size:11px;font-weight:600;padding:4px 7px}
 #kcap{position:absolute;right:92%;bottom:80px;width:min(250px,calc(100vw - 150px));background:var(--glass);backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:14px 14px 4px 14px;padding:9px 11px;font-size:13.5px;box-shadow:0 10px 26px var(--shadow);opacity:0;transform:translateY(6px);transition:opacity .3s,transform .3s;pointer-events:none}
 #kcap.on{opacity:1;transform:none}
 #kaskp{position:absolute;right:92%;bottom:30px;width:min(280px,calc(100vw - 120px));background:var(--glass);backdrop-filter:blur(16px);border:1px solid var(--line);border-radius:14px;padding:10px;box-shadow:0 14px 34px var(--shadow)}

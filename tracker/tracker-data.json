@@ -239,7 +239,7 @@
    "goal": "Start a new account or sign back in, in one place, no password",
    "id": "1G",
    "name": "Create or return to an account",
-   "note": "11 drafted in thread S1-account-path, waiting on Dot. Plus 6 moved from 1E.",
+   "note": "12 drafted, Dot's answers applied: sample carries forward (no sensitive text); accept team invite stays here; access check on a new device.",
    "open": 0,
    "order": 7,
    "proof": "https://theblackcarib-spec.github.io/p-7k3q9x-preview/r4/seat.html",
@@ -247,7 +247,7 @@
    "stage": 1,
    "stageId": "s01",
    "status": "new",
-   "toAdd": 11,
+   "toAdd": 12,
    "was": "Take a seat",
    "whyChanged": "Dot: one distinct account path for new and returning members; absorbs 1E"
   },
@@ -273,13 +273,13 @@
    "goal": "Arrive in a workspace that works on day one, with the first case ready",
    "id": "1I",
    "name": "Land in a usable workspace",
-   "note": "7 drafted in thread S1-account-path, waiting on Dot.",
+   "note": "6 drafted. Profile drafting moved to Stage 2. Saved case opens with one next action, a clear map and a direct unlock path.",
    "open": 0,
    "order": 9,
    "stage": 1,
    "stageId": "s01",
    "status": "new",
-   "toAdd": 7,
+   "toAdd": 6,
    "was": "Land in the seat",
    "whyChanged": "Dot: the end goal is a workspace that works, not a seat"
   },
@@ -592,7 +592,16 @@
    "order": 2,
    "owner": "Dot",
    "since": "2026-12-19",
+   "state": "done",
    "text": "Review the account-path thread: 26 drafted use cases for 1G, 1H, 1I, plus 3 questions"
+  },
+  {
+   "id": "a6",
+   "kind": "attention",
+   "order": 3,
+   "owner": "Claude and Dot",
+   "since": "2026-12-19",
+   "text": "Next round with Dot: sign-out and session expiry, passkey-loss recovery, cookie choices"
   },
   {
    "id": "b1",
@@ -733,14 +742,35 @@
    "toId": "1G",
    "what": "26 use cases drafted for 1G, 1H and 1I from Bible 04; 1E's 6 moved to 1G",
    "why": "Unblocked once Dot settled the account path"
+  },
+  {
+   "at": "2026-12-19T04:53:00Z",
+   "by": "Dot, applied by Claude",
+   "date": "2026-12-19",
+   "from": "UC-1I-06, team sign-up in 1G",
+   "id": "c12",
+   "kind": "Moved",
+   "to": "1G Create or return to an account",
+   "toId": "1G",
+   "what": "Profile drafting moved to Stage 2 Build me; inviting others and permissions moved to Stage 4 team setup; accepting an invite stays in 1G",
+   "why": "Dot's answers to the account-path questions"
+  },
+  {
+   "at": "2026-12-19T04:54:00Z",
+   "by": "Claude, from Dot",
+   "date": "2026-12-19",
+   "id": "c13",
+   "kind": "Corrected",
+   "what": "Register totals now derived from the 120 rows by a script, never typed: OPEN 98, BUILT 21, CHECKED 0, DECISION 1. Rows re-stepped 1E→1G and all→1X.",
+   "why": "Dot: the summary still had old counts"
   }
  ],
  "status": [
   {
    "id": "current",
-   "lastRefreshAt": "2026-12-19T04:52:00Z",
+   "lastRefreshAt": "2026-12-19T04:54:00Z",
    "lastRefreshBy": "Claude",
-   "registerVersion": "Stage 1 register v2 (mailbox commit bef1093, 120 items)"
+   "registerVersion": "Stage 1 register v2.1 (totals derived from rows, 120 items)"
   }
  ]
 }
