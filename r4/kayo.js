@@ -124,7 +124,7 @@ function say(text,voice){if(hidden)return;setState('think');setTimeout(()=>{if(h
 function notice(title,text,crit){if(hidden)return;const n=$('#knote');n.className='knote on'+(crit?' crit':'');n.innerHTML=`<button type="button" aria-label="Dismiss">×</button><b>${title}</b><span>${text}</span>`;n.querySelector('button').onclick=()=>n.className='knote';nod=1;if(!crit)setTimeout(()=>{n.className='knote'},9000)}
 /* ---------- Ask KAYO: type or talk; nothing listens until Talk is pressed ---------- */
 const ask=$('#kask'),askp=$('#kaskp');let rec=null;
-function openAsk(){calm=false;box.classList.remove('aside');askp.hidden=false;ask.setAttribute('aria-expanded','true');$('#kq').focus();lookYou=2;tgt.pitch=-.06}
+function openAsk(){calm=false;userPlaced=true;box.classList.remove('aside');askp.hidden=false;ask.setAttribute('aria-expanded','true');$('#kq').focus();lookYou=2;tgt.pitch=-.06}
 function closeAsk(){askp.hidden=true;ask.setAttribute('aria-expanded','false');try{rec&&rec.abort()}catch(e){};if(state==='listen')setState('idle')}
 ask.onclick=()=>askp.hidden?openAsk():closeAsk();
 const ANS=[[/price|cost|pay|pack|\$/i,'Practise for free. When you\'re ready for client work, a starter pack is 3 cases for $50, and unused cases carry over for 12 months. You bill your clients directly.'],
@@ -142,7 +142,7 @@ let drag=null;
 cv.addEventListener('pointerdown',e=>{if(busy)return;drag={x:e.clientX,y:e.clientY,r:box.getBoundingClientRect(),moved:false};cv.setPointerCapture(e.pointerId)});
 cv.addEventListener('pointermove',e=>{if(!drag)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;if(Math.hypot(dx,dy)>5)drag.moved=true;if(!drag.moved)return;box.classList.add('drag');
  box.style.left=Math.max(0,Math.min(innerWidth-drag.r.width,drag.r.left+dx))+'px';box.style.top=Math.max(0,Math.min(innerHeight-drag.r.height,drag.r.top+dy))+'px';box.style.right='auto';box.style.bottom='auto'});
-cv.addEventListener('pointerup',()=>{const was=drag&&drag.moved;box.classList.toggle('side-l',box.getBoundingClientRect().left+box.offsetWidth/2<innerWidth/2);drag=null;box.classList.remove('drag');if(!was&&!hidden)openAsk()});
+cv.addEventListener('pointerup',()=>{const was=drag&&drag.moved;if(was)userPlaced=true;box.classList.toggle('side-l',box.getBoundingClientRect().left+box.offsetWidth/2<innerWidth/2);drag=null;box.classList.remove('drag');if(!was&&!hidden)openAsk()});
 addEventListener('keydown',e=>{if(e.target.closest&&e.target.closest('input,textarea'))lookYou=1.5});
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&walk){const d=walk.done;walk=null;if(hidden)finishOff();else{d&&d();root&&root.position.set(0,0,0);root&&(root.rotation.y=0)}}});
 
@@ -195,10 +195,10 @@ function stepWalk(dt){const w=walk;w.t+=dt;const T0=w.t,dir=Math.sign(w.dx);
 frame();
 addEventListener('modechange',()=>{if(hemi)hemi.intensity=document.documentElement.dataset.mode==='night'?1.1:1.5});
 /* phones: KAYO yields to the opening content instead of the text shrinking */
-const HERO='#typedH,.prod,.sent,#gtTile,#browse,.tctl';
-function yieldCheck(){if(!PHONE||hidden||box.style.display==='none'||!calm)return;const k=box.getBoundingClientRect();let hit=false;
+const HERO='#typedH,.prod,.sent,#gtTile,#browse,.tctl,#main a,#main button,#main input,#main select,#main textarea,#main iframe,.ind li,header a,header button';let userPlaced=false;
+function yieldCheck(){if(hidden||box.style.display==='none'||userPlaced||walk)return;const k={left:box.offsetLeft,top:box.offsetTop,right:box.offsetLeft+box.offsetWidth,bottom:box.offsetTop+box.offsetHeight+12};let hit=false;
  document.querySelectorAll(HERO).forEach(el=>{const r=el.getBoundingClientRect();if(r.bottom>0&&r.top<innerHeight&&r.right>k.left&&r.left<k.right&&r.bottom>k.top&&r.top<k.bottom)hit=true});
  box.classList.toggle('aside',hit)}
-addEventListener('scroll',yieldCheck,{passive:true});addEventListener('resize',yieldCheck);setTimeout(yieldCheck,300);
-cv.addEventListener('pointerdown',()=>{if(box.classList.contains('aside')){box.classList.remove('aside');calm=false}},true);
+addEventListener('scroll',yieldCheck,{passive:true});new MutationObserver(()=>requestAnimationFrame(yieldCheck)).observe(document.getElementById('main')||document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['hidden','aria-expanded','aria-pressed']});addEventListener('resize',yieldCheck);setTimeout(yieldCheck,300);
+box.addEventListener('pointerdown',e=>{if(box.classList.contains('aside')){e.stopPropagation();e.preventDefault();box.classList.remove('aside');calm=false;userPlaced=true}},true);
 window.KAYO={gesture(){if(!calm)gest=1},notice,say:t=>say(t,false),off,on};
