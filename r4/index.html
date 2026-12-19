@@ -276,11 +276,11 @@ footer p{max-width:70ch;margin:0}
   <p class="label">Pricing</p>
   <h2 id="pH">Practise for free. When you're ready for client work, buy one case or a pack.</h2>
   <div class="packs">
-    <div class="pack"><span>Single</span><b>1 case · $25</b><span>Try one real case</span></div>
-    <div class="pack"><span>Starter</span><b>3 cases · $50</b><span>One time, to begin</span></div>
-    <div class="pack"><span>Standard</span><b>7 cases · $150</b><span>For steady work</span></div>
-    <div class="pack"><span>Busy</span><b>20 cases · $360</b><span>For a full practice</span></div>
-    <div class="pack"><span>Heavy</span><b>50 cases · $750</b><span>For high volume</span></div>
+    <div class="pack"><span>Single</span><b>1 case · $25 USD</b><span>Try one real case</span></div>
+    <div class="pack"><span>Starter</span><b>3 cases · $50 USD</b><span>One time, to begin</span></div>
+    <div class="pack"><span>Standard</span><b>7 cases · $150 USD</b><span>For steady work</span></div>
+    <div class="pack"><span>Busy</span><b>20 cases · $360 USD</b><span>For a full practice</span></div>
+    <div class="pack"><span>Heavy</span><b>50 cases · $750 USD</b><span>For high volume</span></div>
   </div>
   <div class="pnote"><span>No subscription.</span><span>Unused cases carry over for 12 months.</span><span>You bill your clients directly.</span><span>Teams: <a href="seat.html?team=1">talk to us</a>.</span></div>
   <p class="note" style="margin-top:8px">Fees for licensed customs and legal work follow the rules of those professions and are under review by counsel. Review build: prices are shown for review and nothing can be bought here.</p>
@@ -554,7 +554,7 @@ function renderPanel(){const P=$('#panel');
  if(st.demo)openDemo(false)}
 function openDemo(push){st.demo=1;writeURL(push);window.__dbaiSample={role:st.role,ck:st.ck};const B=$('#demoBox');if(!B)return;
  B.innerHTML=`<div class="demo"><div class="bar"><span><b>Sample case:</b> ${((CASES[st.role]||[]).find(x=>x.k===st.ck)||{}).title||''} · <span class="note">a simulation built on a real pattern, not live work</span></span><button class="btn" type="button" id="closeDemo" style="min-height:36px">Back to ${st.who==='we'?'the team view':'roles'}</button></div>
- <iframe title="Sample case demo" src="demo/KayoDemo.dc.html" loading="lazy"></iframe><div class="after" hidden><p>That was one sample case. Real cases like it are <b>1 for $25</b>, or <b>3 for $50</b>. Unused cases carry over for 12 months, and you bill your clients directly.</p><div class="act"><a class="btn pri" href="seat.html">Start with one real case</a><a class="btn" href="#pricing">See all packs</a><button class="btn" type="button" id="backSvc">Back to services</button></div></div></div>`;
+ <iframe title="Sample case demo" src="demo/KayoDemo.dc.html" loading="lazy"></iframe><div class="after" hidden><p>That was one sample case. Real cases like it are <b>1 for $25 USD</b>, or <b>3 for $50 USD</b>. Unused cases carry over for 12 months, and you bill your clients directly.</p><div class="act"><a class="btn pri" href="seat.html">Start with one real case</a><a class="btn" href="#pricing">See all packs</a><button class="btn" type="button" id="backSvc">Back to services</button></div></div></div>`;
  const shut=()=>{st.demo=0;writeURL(true);B.innerHTML='';$('#tryc')&&$('#tryc').focus()};$('#closeDemo').onclick=shut;$('#backSvc').onclick=shut;
  /* the price offer appears only when the sample case is finished, never when it opens */
  const fr=B.querySelector('iframe'),af=B.querySelector('.after');
