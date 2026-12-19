@@ -1,0 +1,575 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Dashboarding.ai</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6f1e7;--bg2:#efe7d8;--card:#fffdf8;--ink:#15171b;--soft:#5b5f66;--line:#e2d8c6;--cu:#a85a30;--cu2:#f3e1d2;--ok:#2f8a57;--warn:#b5532a;--shadow:rgba(70,45,20,.12)}
+:root[data-mode=night]{--bg:#0f1216;--bg2:#161a20;--card:#1b2027;--ink:#efe7d6;--soft:#a6a9ae;--line:#2a3038;--cu:#e0925f;--cu2:#33251c;--ok:#5cc28a;--warn:#ec8a5a;--shadow:rgba(0,0,0,.4)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip;transition:background .6s,color .6s}
+h1,h2,h3{font-family:Sora,Inter,system-ui,sans-serif;letter-spacing:-.02em;margin:0;font-weight:600}
+a{color:inherit}button,select,textarea{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid var(--cu);outline-offset:3px}
+.band{padding:clamp(48px,7vw,96px) max(5vw,16px)}
+.wrap{max-width:1160px;margin:0 auto}
+.k{font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--cu);margin:0 0 12px}
+.lead{font-size:clamp(17px,1.5vw,19px);color:var(--soft);max-width:58ch;margin:14px 0 0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:11px 20px;border-radius:10px;border:1px solid var(--ink);background:transparent;font-weight:600;text-decoration:none;transition:transform .15s}
+.btn:active{transform:scale(.98)}
+.btn.dk{background:var(--ink);color:var(--bg)}
+.btn[disabled]{opacity:.5;cursor:not-allowed}
+.note{font-size:13px;color:var(--soft)}
+header{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.hb{display:flex;align-items:center;gap:10px;max-width:1240px;margin:0 auto;padding:10px max(5vw,16px);position:relative}
+.brand{display:flex;align-items:center;gap:9px;text-decoration:none}
+.brand svg{width:34px;height:34px;flex:none}
+.brand b{font-family:Sora,sans-serif;font-weight:600;font-size:17px}
+.lang{position:relative}
+.lang>button{border:1px solid var(--line);background:var(--card);border-radius:8px;padding:5px 9px;font-size:13px;font-weight:600;display:flex;align-items:center;gap:6px;min-height:34px}
+.lang ul{position:absolute;left:0;top:calc(100% + 6px);list-style:none;margin:0;padding:6px;background:var(--card);border:1px solid var(--line);border-radius:12px;box-shadow:0 18px 40px var(--shadow);width:250px;max-height:60vh;overflow:auto;display:none;z-index:50}
+.lang.open ul{display:block}
+.lang li button{width:100%;text-align:left;border:0;background:none;padding:8px 10px;border-radius:8px;display:flex;justify-content:space-between;gap:8px;font-size:14px}
+.lang li button:hover{background:var(--bg2)}
+.lang li small{color:var(--soft);font-size:11.5px}
+.lang li button[aria-current=true]{font-weight:700}
+nav.main{margin-left:auto;display:flex;align-items:center;gap:2px}
+nav.main a{text-decoration:none;font-size:14.5px;font-weight:500;padding:9px 11px;border-radius:8px;white-space:nowrap}
+nav.main a:hover{background:var(--bg2)}
+nav.main a.cta{background:var(--ink);color:var(--bg);margin-left:4px}
+.thm{border:1px solid var(--line);background:var(--card);width:36px;height:36px;border-radius:50%;display:grid;place-items:center;margin-left:6px;flex:none}
+.thm svg{width:17px;height:17px}
+.burger{display:none;border:1px solid var(--line);background:var(--card);border-radius:8px;width:40px;height:36px;margin-left:6px}
+#langnote{max-width:1240px;margin:0 auto;padding:0 max(5vw,16px) 10px;font-size:13px;color:var(--soft);display:none}
+.hero{min-height:calc(100svh - 64px);display:flex;flex-direction:column;justify-content:center;padding-top:clamp(32px,6vw,72px);padding-bottom:clamp(40px,6vw,72px)}
+.hero .wrap{width:100%}
+h1{font-size:clamp(38px,6vw,78px);line-height:1.03;max-width:16ch}
+h1 em{font-style:normal;color:var(--cu)}
+.typed{min-height:2.1em;max-width:18ch}
+.sub{font-family:Sora,sans-serif;font-size:clamp(22px,2.4vw,32px);font-weight:500;margin:18px 0 0;max-width:30ch}.sub em{font-style:normal;color:var(--cu)}
+.typed .cur{display:inline-block;width:2px;height:1em;background:var(--cu);vertical-align:-.12em;margin-left:2px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.meet{margin:10px 0 0;color:var(--soft);font-size:16px;max-width:60ch}
+.meet b{color:var(--ink);font-family:Sora,sans-serif}
+.choose{margin-top:34px;padding-top:26px;border-top:1px solid var(--line);max-width:860px}
+.sent{display:flex;align-items:center;gap:12px;flex-wrap:wrap;font-family:Sora,sans-serif;font-size:clamp(22px,2.6vw,32px);font-weight:600}
+.seg{display:inline-flex;background:var(--bg2);border-radius:999px;padding:4px}
+.seg button{border:0;background:transparent;border-radius:999px;padding:6px 16px;min-height:40px;font-weight:600;font-size:16px}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.blank{color:var(--cu);border-bottom:2px solid var(--cu);min-width:6ch;padding-bottom:1px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.chip{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:8px 14px;min-height:42px;font-size:14.5px;font-weight:500}
+.chip:hover{border-color:var(--ink)}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chip .o{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--ok);margin-left:8px;vertical-align:1px}
+#field{background:var(--bg2)}
+.fh{display:flex;justify-content:space-between;align-items:end;gap:18px;flex-wrap:wrap}
+.fh h2{font-size:clamp(30px,3.8vw,48px)}
+.roles{display:flex;gap:6px;flex-wrap:wrap;margin-top:22px}
+.role{border:1px solid var(--line);background:var(--card);border-radius:10px;padding:9px 14px;font-weight:600;font-size:14.5px;min-height:44px}
+.role[aria-selected=true]{border-color:var(--cu);box-shadow:inset 0 0 0 1px var(--cu);color:var(--cu)}
+.fgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:18px;margin-top:18px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px}
+.panel h3{font-size:19px}
+.svc{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:10px}
+.svc li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;align-items:start}
+.svc .ic{width:28px;height:28px;border-radius:8px;background:var(--cu2);color:var(--cu);display:grid;place-items:center;font-size:13px;font-weight:700}
+.svc b{display:block;font-size:15.5px}.svc span{color:var(--soft);font-size:14.5px}
+.flowv{position:relative;margin-top:14px;display:grid;gap:8px}
+.fstep{display:flex;gap:12px;align-items:center;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);opacity:.45;transform:translateX(-4px);transition:opacity .5s,transform .5s,border-color .5s}
+.fstep.on{opacity:1;transform:none;border-color:color-mix(in srgb,var(--cu) 50%,var(--line))}
+.fstep .dot{width:26px;height:26px;border-radius:50%;flex:none;display:grid;place-items:center;font-size:12px;font-weight:700;background:var(--bg2)}
+.fstep.on .dot{background:var(--cu);color:#fff}
+.fstep.you.on .dot{background:var(--ink);color:var(--bg)}
+.fstep p{margin:0;font-size:14.5px}.fstep small{display:block;color:var(--soft);font-size:12.5px}
+.wait{padding:26px;border:1px dashed var(--line);border-radius:16px;margin-top:20px;color:var(--soft)}
+.demo{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:18px;margin-top:24px}
+.req{font-family:Sora,sans-serif;font-size:18px;line-height:1.4;margin:6px 0 14px}
+.facts{display:grid;gap:8px}
+.fact{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 12px;border:1px solid var(--line);border-radius:10px;font-size:14.5px;background:var(--bg)}
+.fact span{color:var(--soft)}
+.fact select{border:1px solid var(--cu);border-radius:8px;background:var(--card);padding:3px 6px;font-weight:600;color:var(--cu)}
+.tabs2{display:inline-flex;background:var(--bg2);border-radius:999px;padding:4px;margin-bottom:12px}
+.tabs2 button{border:0;background:none;border-radius:999px;padding:6px 14px;font-weight:600;font-size:14px;min-height:36px}
+.tabs2 button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.out h3{font-size:18px;margin-bottom:6px}
+.risk{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:13px;padding:4px 10px;border-radius:999px;background:var(--bg2)}
+.risk i{width:8px;height:8px;border-radius:50%;background:var(--c,#999)}
+.chk{list-style:none;padding:0;margin:12px 0;display:grid;gap:8px}
+.chk li{padding:10px 12px;border-left:3px solid var(--c,var(--line));background:var(--bg);border-radius:0 10px 10px 0;font-size:14.5px}
+.chk li small{display:block;color:var(--soft)}
+.src{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 0}
+.src a{font-size:12.5px;border:1px solid var(--line);border-radius:999px;padding:3px 10px;text-decoration:none;color:var(--soft)}
+.view{border-top:1px solid var(--line);margin-top:14px;padding-top:14px}
+.sig{font-weight:600;font-size:14px;margin-top:12px;padding:10px 12px;border-radius:10px;background:var(--cu2)}
+.revbtns{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.own{margin-top:18px}
+.own textarea{width:100%;min-height:90px;border:1px solid var(--line);border-radius:12px;background:var(--bg);padding:12px;resize:vertical}
+.hear{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:center}
+.hear h2,.price h2,.ctl h2,.mv h2{font-size:clamp(30px,3.8vw,48px);max-width:20ch}
+.trial{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;display:grid;gap:10px}
+.trial div{padding:12px;border-radius:10px;background:var(--bg);font-size:14.5px}
+.trial b{display:block;font-size:12.5px;color:var(--cu);letter-spacing:.06em;text-transform:uppercase}
+.pgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:24px}
+.pc{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;transition:border-color .3s,box-shadow .3s}
+.pc.hl{border-color:var(--cu);box-shadow:0 0 0 3px color-mix(in srgb,var(--cu) 18%,transparent)}
+.pc h3{font-size:17px}.pc .amt{font-family:Sora,sans-serif;font-size:22px;margin:10px 0 6px}
+.pc p{margin:0;color:var(--soft);font-size:14px}
+.cgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin-top:26px;border-top:1px solid var(--line)}
+.cgrid div{padding:22px 22px 22px 0;border-bottom:1px solid var(--line)}
+.cgrid div+div{padding-left:22px;border-left:1px solid var(--line)}
+.cgrid b{font-family:Sora,sans-serif;font-size:21px;display:block}
+.cgrid p{margin:6px 0 0;color:var(--soft)}
+.ent{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:22px}
+.ent div{border:1px solid var(--line);border-radius:12px;padding:14px;font-size:14.5px}
+.ent b{display:block}.ent small{color:var(--soft)}
+.tag{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;padding:2px 7px;border-radius:6px;background:var(--bg2);color:var(--soft);margin-top:6px}
+.tag.live{background:color-mix(in srgb,var(--ok) 18%,transparent);color:var(--ok)}
+.mv{background:var(--ink);color:var(--bg)}
+.mv .lead{color:color-mix(in srgb,var(--bg) 72%,var(--ink))}
+.lines{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px;margin-top:28px}
+.lines p{margin:0;font-family:Sora,sans-serif;font-size:clamp(20px,2vw,26px);line-height:1.25;font-weight:500}
+.lines p:first-child{color:var(--cu)}
+.close{text-align:center;padding-block:clamp(80px,12vw,150px)}
+.close h2{font-size:clamp(34px,4.6vw,60px)}
+.close .row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:28px}
+.seatbox{max-width:520px;margin:22px auto 0;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;text-align:left;display:none}
+.seatbox.open{display:block}
+footer{border-top:1px solid var(--line);padding:26px max(5vw,16px) 120px;font-size:13px;color:var(--soft)}
+footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
+footer p{max-width:72ch;margin:0}
+.toast{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(max(16px,env(safe-area-inset-bottom,0px)) + 190px);z-index:41;max-width:min(320px,calc(100vw - 32px));background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;box-shadow:0 12px 30px var(--shadow);font-size:14px;display:none}
+.toast.on{display:block;animation:rise .35s ease-out}
+.toast.crit{border-color:var(--warn);box-shadow:0 0 0 3px color-mix(in srgb,var(--warn) 22%,transparent),0 12px 30px var(--shadow)}
+.toast b{display:block;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--cu)}
+.toast.crit b{color:var(--warn)}
+.toast button{float:right;border:0;background:none;font-size:18px;line-height:1;color:var(--soft);padding:0 0 0 8px}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+#kayo{position:fixed;right:max(8px,env(safe-area-inset-right,0px));bottom:max(8px,env(safe-area-inset-bottom,0px));z-index:40;width:120px;height:176px;touch-action:none;transition:opacity .5s}
+#kayo canvas{width:100%;height:100%;display:block;cursor:grab}
+#kayo.drag canvas{cursor:grabbing}
+#kbar{position:absolute;left:50%;bottom:-4px;transform:translateX(-50%);display:flex;gap:4px;align-items:center;background:color-mix(in srgb,var(--card) 92%,transparent);border:1px solid var(--line);border-radius:999px;padding:2px 3px 2px 8px;box-shadow:0 6px 18px var(--shadow);white-space:nowrap}
+#kstate{display:flex;align-items:center;gap:5px;font-size:11px;font-weight:600}
+#kstate i{width:8px;height:8px;border-radius:50%;background:var(--sc,#d7a54a);box-shadow:0 0 8px var(--sc,#d7a54a)}
+#kbar button{border:0;background:var(--bg2);border-radius:999px;font-size:11px;font-weight:600;padding:4px 7px}
+#kcap{position:absolute;right:92%;bottom:90px;margin-right:4px;width:min(260px,calc(100vw - 220px));background:var(--card);border:1px solid var(--line);border-radius:14px 14px 4px 14px;padding:10px 12px;font-size:14px;box-shadow:0 10px 26px var(--shadow);opacity:0;transform:translateY(6px);transition:opacity .3s,transform .3s;pointer-events:none}
+#kcap.on{opacity:1;transform:none}
+#kback{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:max(16px,env(safe-area-inset-bottom,0px));z-index:40;display:none;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:8px 14px;font-size:13px;font-weight:600;box-shadow:0 6px 18px var(--shadow)}
+#door{position:fixed;z-index:39;width:64px;height:110px;border-radius:32px 32px 6px 6px;pointer-events:none;opacity:0;transform:scaleY(.2);transform-origin:50% 100%;transition:opacity .4s,transform .45s;background:radial-gradient(ellipse at 50% 70%,rgba(255,236,190,.95),rgba(255,200,120,.45) 45%,rgba(255,190,110,0) 72%);box-shadow:0 0 40px rgba(255,205,140,.6)}
+#door.open{opacity:1;transform:scaleY(1)}
+@media (max-width:980px){nav.main a:not(.cta){display:none}.burger{display:grid;place-items:center}nav.main.open{position:absolute;top:100%;left:0;right:0;background:var(--bg);border-bottom:1px solid var(--line);flex-direction:column;align-items:stretch;padding:8px max(5vw,16px)}nav.main.open a{display:block}.fgrid,.demo,.hear{grid-template-columns:minmax(0,1fr)}.pgrid,.ent{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:640px){.brand b{display:none}#langcur{display:none}nav.main a.cta{padding:8px 10px;font-size:13.5px}.hb{gap:6px}#kayo{width:92px;height:136px}#kcap{bottom:66px;width:min(220px,calc(100vw - 120px))}.toast{bottom:calc(max(16px,env(safe-area-inset-bottom,0px)) + 150px)}#kstate span{display:none}.pgrid,.ent,.cgrid,.lines{grid-template-columns:minmax(0,1fr)}.cgrid div+div{padding-left:0;border-left:0}#kbar button.mt{display:none}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <radialGradient id="oc" cx="46%" cy="42%" r="62%"><stop offset="0" stop-color="#3E6E6B"/><stop offset=".62" stop-color="#325B5A"/><stop offset="1" stop-color="#22423F"/></radialGradient>
+    <linearGradient id="ld" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8C9A4E"/><stop offset="1" stop-color="#5C6E36"/></linearGradient>
+    <radialGradient id="day" gradientUnits="userSpaceOnUse" cx="50" cy="80" r="46"><stop offset="0" stop-color="#FFEDB8" stop-opacity=".75"/><stop offset=".35" stop-color="#FFD98A" stop-opacity=".28"/><stop offset="1" stop-color="#FFD98A" stop-opacity="0"/></radialGradient>
+    <radialGradient id="night" gradientUnits="userSpaceOnUse" cx="50" cy="20" r="50"><stop offset="0" stop-color="#0b1a28" stop-opacity=".72"/><stop offset=".55" stop-color="#0b1a28" stop-opacity=".35"/><stop offset="1" stop-color="#0b1a28" stop-opacity="0"/></radialGradient>
+    <radialGradient id="sun" cx="40%" cy="36%" r="66%"><stop offset="0" stop-color="#FFFDF4"/><stop offset=".35" stop-color="#FFE7A0"/><stop offset="1" stop-color="#E9A43C"/></radialGradient>
+    <radialGradient id="sunglow"><stop offset="0" stop-color="#FFE7A0" stop-opacity=".9"/><stop offset="1" stop-color="#FFE7A0" stop-opacity="0"/></radialGradient>
+    <radialGradient id="moon" cx="38%" cy="34%" r="74%"><stop offset="0" stop-color="#FDFCF6"/><stop offset="1" stop-color="#C3C8C1"/></radialGradient>
+    <radialGradient id="brass" cx="40%" cy="36%" r="66%"><stop offset="0" stop-color="#EFD290"/><stop offset=".6" stop-color="#B7913F"/><stop offset="1" stop-color="#6F521F"/></radialGradient>
+    <clipPath id="mapclip"><circle cx="50" cy="50" r="34"/></clipPath>
+    <g id="clock">
+      <circle cx="50" cy="50" r="49" fill="url(#brass)"/>
+      <circle cx="50" cy="50" r="46.2" fill="#F1E8D2"/>
+      <circle cx="50" cy="50" r="46.2" fill="none" stroke="#6F521F" stroke-width=".5"/>
+      <g clip-path="url(#mapclip)">
+        <circle cx="50" cy="50" r="34" fill="url(#oc)"/>
+        <g fill="none" stroke="#9fc2bd" stroke-opacity=".28" stroke-width=".25"><circle cx="50" cy="50" r="8.5"/><circle cx="50" cy="50" r="16.4"/><circle cx="50" cy="50" r="23.2"/><circle cx="50" cy="50" r="28.4"/><path d="M50 16V84M16 50H84M26 26L74 74M74 26L26 74"/></g>
+        <path fill="url(#ld)" stroke="#4d5c2c" stroke-width=".18" d="M21.1,61.8L21.7,63.2L20.9,61.7L20.4,60.2L21.1,61.3ZM66.9,25.5L65.7,24.6L66,24.5L66.8,25ZM53.6,20.4L53,20.2L55.6,20L56.8,20.5ZM52.7,20.9L50.8,20.6L52.1,20.2L53.2,20.5ZM69.8,66.5L70.1,66.6L70.3,68.8L69.2,69.9L68.6,69.8L68.8,69.2L68.4,68.7L69.2,67.5L69.3,66.7ZM65.3,29.2L64.8,28.6L64.8,27.8L62.6,25.3L62.5,24.8L63,24.5L64.7,24.5L66.4,25.4L68.7,27.2L69,27.7L70.2,29.1L70.6,29.9L71.5,31.1L73.2,33.1L74.1,34L75.7,36.3L76.3,37.7L75.9,37.5L75.3,39.1L74.8,38.9L73,36.2L72,35.7L70.6,34.4L70.4,33.9L68.7,32.9L67.4,31.3L68.2,31.5L67.2,30L66.7,29.5L65.4,30ZM73.2,42.2L72.9,41.3L72.4,39.2L72.6,39.7L73.7,43.5ZM66.8,33.7L66.7,33L65.6,32.4L63.9,30.5L63,28.7L63.4,28.7L64.2,29.8L65.2,30.1L66.3,31.5L66.3,32L67.3,33.5L67.8,34.8ZM68.7,36.8L69.1,36.9L70,38.4L70.3,36.7L70.8,38.6L69.7,38.2ZM73.4,43.4L73.5,44.8L72.6,46.6L72.1,47.9L71.9,47.1L72.5,44.5L72.9,43.4ZM70.2,39.3L71.5,39.4L72.3,41.8L72,42.4L69.4,40.1L69.3,39.2ZM67.3,37.3L68,37.2L68,38.1ZM66.4,40L66.4,39.5L67.1,39.4L67.3,40ZM32,55.6L32.2,57.1L31.7,56ZM32.1,53.3L32,55.1L31.6,54ZM53.8,63.8L53.8,64.2L53.1,64.1ZM59.2,38.7L59.7,38.4L61.6,39.9L62,39.4L62,40.1L61.1,39.8L60.5,39.3L59.3,39.1L58.7,39.6L58.7,38.9ZM57.5,39.7L57.4,39.3L58.2,39.7L57.6,40.2ZM40.8,56.1L40.6,57.2L39.8,56.1ZM56.5,41.1L57.2,40.3L57.6,40.3L56.2,41.9ZM48.7,60.5L48.1,60.6L48.3,60L49,59.9ZM49.5,58.9L49.6,59.6L50.1,60.4L50.1,61L48.9,61.1L49.2,60.9L49.4,59.9L49,59.3ZM48.3,56.5L48.3,56.9L47.6,57.1L47.1,56.3ZM50,44L48.8,43.3L49.2,42.7L50,43.1L50,42.9L50,42.9L50.3,42.8L50.1,42.3L50.9,42L51.4,41.6L51.6,41.8L52.4,41.8L53,40.6L54.3,39.9L54.1,41.1L53.3,41.6L52.3,42.2L52.1,42.5L52.8,42.2L53.2,42.6L53.7,42.3L55.4,43.1L57,43L56.5,41.9L57.5,41.1L59.2,40.8L59.6,41.3L61,41.5L61.3,40.7L61.7,40.5L62.3,40.9L61.7,41.5L61.5,42.2L62.1,42.7L61.6,42.9L62.6,43.4L62.6,42.4L63.2,42.6L63.6,41.6L63.9,41.3L65.6,41.5L66.3,42.1L67.3,43.4L67.5,44.2L68.3,44.9L68.8,43.6L69.6,43.2L70.6,44.4L70.4,44.5L70,46.4L70.8,46.6L71.6,44.9L72.3,44.6L72.2,45.5L71.4,46.4L71.2,47L70.5,46.8L69.4,47.6L69.7,48.6L69.2,48.5L68.2,49.6L68.4,51L69.5,53.3L70.7,53.7L71,54.6L68.9,55.6L67.7,55.5L67.5,56.2L66.1,57L65.5,58.4L64.1,60L63.3,60.5L62.6,60.5L62.2,61L64,61L64.7,59.8L65.8,59.2L66.1,60.1L65.2,63.3L64.1,64.9L63.3,64.4L61.7,64.4L61.5,64.1L59.7,63.8L59,64.1L61,64.7L61.6,65.2L62.5,65.3L64.1,65L64.6,65.1L66.1,63L66.5,64.2L66.4,65.5L65.3,68.1L65.3,69.1L66.4,69.2L67,69.7L66.7,70.3L65.3,72L65.8,72.6L65.1,73.2L65.1,73.8L63.6,75.4L62.6,76.1L59.8,77.4L57.3,77L56.7,76.4L55.3,75.8L56,74.8L55,73.7L53.6,73.1L53.8,72.2L53.3,72L52.3,72.2L51.7,71.8L49.2,72.2L47.1,72.1L45.2,71L44.1,69.7L43.9,69.1L44.4,68.9L44.5,67.8L45.7,66.8L47.3,66.2L47.7,65.4L48.5,64.9L49.4,65.1L50.4,64.7L52.4,64.3L53,65.3L54.2,65.3L55.3,65.4L55.6,64.7L57.8,64.2L59.1,63.3L58.8,62.1L56.8,63L56.2,62.6L56.6,61.8L57.7,60.9L58.4,60.7L58.7,59.9L57.5,60L57.5,59.3L56.8,60.3L56.2,60.4L56.1,61.7L56.5,61.9L55.3,62.7L55.8,63.1L55.4,63.6L54.5,62.6L52.8,62L52.8,62.5L54.3,63.1L54,63.8L53.7,63.4L52,62.6L51.5,63L50.7,63L49.4,64.7L48.6,64.8L47.7,64.5L47.9,62.9L48.2,62.8L49.6,63L49.7,62.3L49.1,61.5L49.7,61.6L50.7,60.8L50.9,60.3L51.5,60L51.4,59.2L51.9,59.9L52.5,59.9L53.6,59.1L53.5,58L54.1,57.6L53.9,57.4L53.3,57.9L52.8,57.2L53,56.4L52.6,56.4L52.4,57.4L52.7,58L52.6,59.2L52.2,59.5L51.6,58.5L50.9,58.8L50.7,57.9L51.3,57.1L51.6,56.1L51.9,55.4L52.5,54.7L52.8,54.9L54.1,54.8L54.2,55.3L53.7,55.5L54.2,56L54.6,54.7L54.2,54.4L54.5,54.3L54.8,54.6L54.9,53.6L55.1,53.1L55,52.8L55.8,52.3L55,52.1L54.5,51.7L55.9,51.7L56.4,52.2L56.1,51.6L55.1,51.5L55,50.9L54.6,50.8L54.6,50.3L54.2,50.2L54,49.8L53.8,49.3L53.6,49.2L53.5,48.6L53.8,48.3L54.3,48.5L54.1,47.3L53.9,47.5L53.8,47L54.1,46.4L53.8,46.5L53.4,46L53.1,46.2L52.6,45.6L52.5,45.1L52,44.9L51.9,44.5L50.9,44.4L50.1,44.1ZM60.2,58.9L61,59.5L61.8,58.6L60.9,58.2L61.1,57.9L59.7,58.1L60,57.5L59.4,57.5L59.2,58.7ZM44.2,49.9L43.5,50.3L44.3,50.4L44.1,50.9L43.6,51L43.4,50.5L41.8,49.4L41.2,49.3L40.7,49.6L40.3,51.3L39.5,51.6L39.7,52.1L40.2,51.8L40.8,52.2L41.4,51.8L42.3,51.6L42.5,52.2L42.3,52.9L41.7,53.4L42.4,53.6L41.6,54.5L41.6,55.4L41.2,56L40.3,55.6L39.8,54.5L38.6,53.9L39.5,54.6L39,55.3L39.4,56.2L38.2,55.4L38.4,54.9L37.9,54.4L37.4,54.6L37.1,54L36.1,53.6L35.5,53.7L34,52.4L33.1,53L32.6,52.7L33.7,51.8L33.6,50.1L33.4,50.2L33.5,48.6L33.1,47.8L31.9,47.5L30.8,48.5L31,49.7L31.4,49.9L31.6,50.9L30.2,50.4L30.2,52.4L29.3,52.2L28.9,53.2L29.2,53.8L29.2,54.9L29.7,55.3L30.5,56.4L30.2,56.7L31.5,59.9L31.3,59.8L31.6,61.9L32.4,63.3L32.6,65.4L33.7,67.2L34.7,68.2L36,69.8L35.6,70.4L33.8,70.1L32.9,70.6L31.7,70.3L30,69L29.2,68.4L28.7,68.6L26.2,66.7L25.3,65.2L25.5,66.1L24.6,65.1L23.8,63.7L23.6,63.9L22.9,62.6L23.1,63.4L21.9,61.6L22.2,62.6L21.1,61L21.2,61.6L20.5,60.1L20,58.1L20.5,57.6L20.9,58.1L21.9,58.5L22.8,59.2L24.5,59.2L25,58.9L24.8,56.3L26.1,53.6L27.3,54L28.2,55L29.1,54L28.7,53.8L29,51.5L29.6,50.8L29.8,49.6L30.4,48.4L30.3,47.7L31.3,45.5L32,44.9L32.5,45L34.6,43.7L35.2,43.7L35.1,43.2L33,44L34.4,42.9L36.1,42.8L36.8,42.3L38.2,42.2L39.2,42.6L40.4,43.4L40.4,43.7L41.3,43.3L43.5,43.7L45.5,43.1L46,42.1L46.5,41.1L47.4,40.4L46.5,41.5L47.6,41.8L48.1,42.2L47.6,43.2L48.1,43L48.6,43.2L48.2,43.6L48.4,44L48.3,44.7L47.9,45.1L47.4,45.1L46.6,45.5L45.9,45.6L45.6,46.6L44.4,47.5L44.2,47.5L44.2,48.3L43.9,48.5L43.8,49.5L44.4,49.4L44.9,49.5ZM45.6,48L45.3,48.2L45.2,48.7L44.8,48.6L44.4,48.9L44.1,48.7L44.3,48.4L44.4,47.6L45.4,47.4ZM45.2,50.3L45.4,50.6L45,50.8L45.2,51L44.8,52L44.4,52.2L44.2,53.1L43.6,53.1L43.8,52.7L43,53.3L43.1,52.7L42.7,52.8L43.1,51.5L43.3,51.9L44,51.8L44.5,51.1L44.3,50.9L44.4,50.1L44.9,50ZM45.4,47.3L45.8,47L46.3,47.4L46,47.9L45.7,48ZM46.3,48.8L45.9,48.8L45.9,48.3L46.1,48.4L46.3,48L46.5,48.3L46.1,48.6ZM54.6,52.9L54.1,53.3L53.5,52.4L53.4,51.9L53.5,51.4L53.6,51.5L53.7,52L54.1,52.9ZM46.3,49.7L45.9,50.1L46,50.6L45.6,50.6L45.7,49.8ZM48.2,50.7L48.1,51L47.2,50.9L47,50.7L46.8,50.8L46.1,50.6L46.1,50L47,50.3L47.7,49.9L48.1,50.4ZM49.2,51.7L49.3,51.9L48.8,51.9L49,52.3L49.4,52.2L49.5,52.4L49.1,52.7L48.9,53L48.8,53.5L48.5,54.2L48,54.5L48,55.1L47.7,54.8L47.5,55L47.8,55.2L47.1,55.4L46.7,55.3L46.3,55.5L45.5,55.4L44.7,55.7L44.2,56.2L43.8,55.5L44.1,54.6L44.8,53.8L45.6,53.6L45.3,53.5L45.7,52.9L45.9,52.9L46.5,52.2L46.5,51.9L46.3,51.5L46.8,51L47.2,51.2L47.4,51.1L48.1,51.2L48.5,51.4L49,51.5Z"/>
+        <circle cx="50" cy="50" r="34" fill="url(#night)"/>
+        <circle cx="50" cy="50" r="34" fill="url(#day)"/>
+      </g>
+      <circle cx="50" cy="50" r="34" fill="none" stroke="#6F521F" stroke-width=".7"/>
+      <g id="sunG" transform="translate(50 92)"><circle r="6" fill="url(#sunglow)"/><circle r="3.1" fill="url(#sun)"/></g>
+      <g id="moonG" transform="translate(50 8)"><circle r="2.5" fill="url(#moon)"/><circle id="moonShade" r="2.5" cx="1.2" fill="#2a3542" opacity=".55"/></g>
+      <g stroke-linecap="round">
+        <line id="hH" x1="50" y1="50" x2="50" y2="31" stroke="#1d1910" stroke-width="2"/>
+        <line id="hM" x1="50" y1="50" x2="50" y2="22" stroke="#2b2416" stroke-width="1.3"/>
+      </g>
+      <circle cx="50" cy="50" r="2.1" fill="url(#brass)"/>
+    </g>
+  </defs>
+</svg>
+
+<header><div class="hb">
+  <a class="brand" href="#top" aria-label="Dashboarding.ai home"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#clock"/></svg><b>Dashboarding.ai</b></a>
+  <div class="lang" id="lang"><button type="button" aria-haspopup="listbox" aria-expanded="false" id="langbtn"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18"/></svg><span id="langcur">English</span></button><ul role="listbox" id="langlist" aria-label="Language"></ul></div>
+  <nav class="main" id="nav" aria-label="Main">
+    <a href="#movement">The Movement</a><a href="#hearing">The Hearing</a><a href="#underground">Join the Underground</a><a class="cta" href="#seat">Take Your Seat</a>
+  </nav>
+  <button class="burger" id="burger" type="button" aria-label="Menu" aria-expanded="false"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  <button class="thm" id="thm" type="button" aria-label="Switch to night mode"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" id="thmic"></svg></button>
+</div><p id="langnote" role="status"></p></header>
+
+<main id="top">
+<section class="band hero" aria-label="Introduction"><div class="wrap">
+  <p class="k">A movement to keep humans in command</p>
+  <h1 class="typed" aria-label="Purpose cannot be automated."><span id="typed" aria-hidden="true"></span><span class="cur" aria-hidden="true"></span></h1>
+  <p class="sub">Artificial intelligence is not the movement. <em>You are.</em></p>
+  <p class="meet"><b>Meet KAYO.</b> It reads the rules, prepares the work and names every source. Then it stops, and the decision is yours.</p>
+  <div class="choose">
+    <div class="sent" id="sentL"><span class="seg" role="group" aria-label="Speaking for"><button type="button" id="wI" aria-pressed="true">I</button><button type="button" id="wWe" aria-pressed="false">We</button></span><span>work in</span><span class="blank" id="blank" aria-live="polite">your field</span></div>
+    <div class="chips" id="chips" role="group" aria-labelledby="sentL"></div>
+  </div>
+</div></section>
+
+<section class="band" id="field" aria-labelledby="fT"><div class="wrap" id="fwrap"></div></section>
+
+<section class="band" id="hearing" aria-labelledby="hT"><div class="wrap hear">
+  <div><p class="k">Members · The Hearing</p><h2 id="hT">Test your position before the client sees it.</h2>
+  <p class="lead">Put your work on trial. KAYO argues against it and cites the sources. Members you choose add their view. The Hearing recommends. It never decides. Then you decide.</p></div>
+  <div class="trial" aria-label="How a Hearing runs">
+    <div><b>Your position</b>Heading 7324 fits: the sinks are stainless steel sanitary ware.</div>
+    <div><b>KAYO argues against</b>If the unit ships with a fitted cabinet, the whole may fall elsewhere. Check how it is imported.</div>
+    <div><b>Members you chose</b>Two reviewers agree with you, one asks for the shipping photos.</div>
+    <div><b>You decide</b>The record keeps the case against, and why it failed.</div>
+  </div>
+</div></section>
+
+<section class="band price" id="pricing" aria-labelledby="pT" style="background:var(--bg2)"><div class="wrap">
+  <p class="k">How you pay</p><h2 id="pT">No subscription. You only pay when you have a case.</h2>
+  <p class="lead">KAYO sets the price type from the kind of work on the case. You never pick a plan.</p>
+  <div class="pgrid" id="pgrid">
+    <div class="pc" data-w="i"><h3>Consulting and advisory</h3><p class="amt">20% of the invoice</p><p>$25 minimum. Paid through Dashboarding.ai and held until the case is closed.</p></div>
+    <div class="pc" data-w="i"><h3>Customs business</h3><p class="amt">One flat fee per case</p><p>The same whatever you charge. Never a percentage. You invoice the importer directly. Published price coming soon.</p></div>
+    <div class="pc" data-w="i"><h3>Legal services</h3><p class="amt">One flat fee per case</p><p>For the software only. Never a percentage. You bill your client directly. Published price coming soon.</p></div>
+    <div class="pc" data-w="we"><h3>In-house teams</h3><p class="amt">Seats</p><p>Billed directly to your company. Published price coming soon.</p></div>
+  </div>
+  <p class="note" style="margin-top:14px">Fee structures for licensed customs and legal work follow the rules that govern those professions and are under review by counsel.</p>
+</div></section>
+
+<section class="band ctl" aria-labelledby="cT"><div class="wrap">
+  <p class="k">Who does what</p><h2 id="cT">KAYO prepares. People decide.</h2>
+  <div class="cgrid">
+    <div><b>Prepared</b><p>KAYO drafts the work, with every regulation cited and every gap named.</p></div>
+    <div><b>Reviewed</b><p>Your reviewers see every step and every source, and can send it back.</p></div>
+    <div><b>Decided and signed</b><p>Only a person with authority. Nothing is filed or sent before that.</p></div>
+  </div>
+  <div class="ent">
+    <div><b>Regulations cited</b><small>Each result lists the rules it relied on.</small><br><span class="tag live">In every case</span></div>
+    <div><b>Review history</b><small>Who changed what, and when.</small><br><span class="tag live">In every case</span></div>
+    <div><b>Roles you set</b><small>Who prepares, reviews and signs.</small><br><span class="tag">Being built</span></div>
+    <div><b>Your own tenant and sign-on</b><small>For companies that need it.</small><br><span class="tag">Planned</span></div>
+  </div>
+</div></section>
+
+<section class="band mv" id="movement" aria-labelledby="mT"><div class="wrap">
+  <p class="k">The Movement</p><h2 id="mT">Your mind is not obsolete.</h2>
+  <p class="lead">Dashboarding.ai is built by a trade practitioner for the people who carry the decisions. The machine prepares. The human commands. Begin at the source.</p>
+  <div class="lines"><p>Guard the human. Master the tool.</p><p>AI serves humanity. Never the reverse.</p><p>No algorithm outranks human dignity.</p></div>
+</div></section>
+
+<section class="band close" id="underground" aria-labelledby="uT"><div class="wrap">
+  <h2 id="uT">Build what liberates.</h2>
+  <p class="lead" style="margin:14px auto 0">Join the Underground to shape the fields still waiting for their architects. Take your seat to start work.</p>
+  <div class="row" id="seat"><a class="btn" href="#underground" id="ugbtn">Join the Underground</a><button class="btn dk" type="button" id="seatbtn">Take Your Seat</button></div>
+  <div class="seatbox" id="seatbox" role="region" aria-label="Take your seat">
+    <p style="margin:0 0 10px"><b>Welcome back, or welcome in.</b></p>
+    <div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn dk" href="#seat">Sign in</a><a class="btn" href="#seat">Create your account</a></div>
+    <p class="note" style="margin:10px 0 0">Members go straight to their dashboard. Review build: sign-in is not connected yet.</p>
+  </div>
+</div></section>
+</main>
+
+<footer><div class="wrap"><b style="color:var(--ink)">Dashboarding.ai</b><p>Software that supports the work of qualified professionals. Outputs are prepared for review. Nothing becomes a decision until a person with authority reviews and signs it. Rendition three for review: wording is draft.</p></div></footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div id="door" aria-hidden="true"></div>
+<div id="kayo" aria-label="KAYO, your assistant">
+  <div id="kcap" role="status" aria-live="polite"></div>
+  <canvas id="kc" aria-hidden="true"></canvas>
+  <div id="kbar"><span id="kstate"><i></i><span>Ready</span></span><button type="button" id="kask" class="mt">Meet</button><button type="button" id="khide" aria-label="Turn KAYO off">Off</button></div>
+</div>
+<button id="kback" type="button">Bring KAYO back</button>
+
+<script>
+(()=>{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+window.DB={};
+
+/* ---- theme: ivory by day, deep ink by night, manual switch ---- */
+const SUN='<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',MOON='<path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/>';
+function autoMode(){const h=new Date().getHours();return(h>=6&&h<18)?'day':'night'}
+function setMode(m,save){document.documentElement.dataset.mode=m;$('#thmic').innerHTML=m==='day'?MOON:SUN;$('#thm').setAttribute('aria-label',m==='day'?'Switch to night mode':'Switch to day mode');if(save)store.set('dbai-mode',m);window.dispatchEvent(new Event('modechange'))}
+setMode(store.get('dbai-mode')||autoMode());
+$('#thm').onclick=()=>setMode(document.documentElement.dataset.mode==='day'?'night':'day',true);
+
+/* ---- logo clock (no tick ring, no second hand) ---- */
+const proj=(lon,lat)=>{const l=lon*Math.PI/180,rho=16.4*2*Math.sin((90-lat)*Math.PI/360);return[50+rho*Math.sin(l),50+rho*Math.cos(l)]};
+function tick(){const d=new Date(),utc=d.getUTCHours()+d.getUTCMinutes()/60,doy=(d-Date.UTC(d.getUTCFullYear(),0,0))/864e5,decl=23.44*Math.sin(2*Math.PI*(doy-81)/365);
+ let sl=-(utc-12)*15;sl=((sl+540)%360)-180;const s=proj(sl,decl),a=proj(sl+180,-decl);
+ $('#day').setAttribute('cx',s[0]);$('#day').setAttribute('cy',s[1]);$('#night').setAttribute('cx',a[0]);$('#night').setAttribute('cy',a[1]);
+ const ang=Math.atan2(s[0]-50,s[1]-50);$('#sunG').setAttribute('transform',`translate(${50+Math.sin(ang)*38.6} ${50+Math.cos(ang)*38.6})`);$('#moonG').setAttribute('transform',`translate(${50-Math.sin(ang)*38.6} ${50-Math.cos(ang)*38.6})`);
+ const ph=((d-Date.UTC(2000,0,6,18,14))/864e5/29.530588)%1;$('#moonShade').setAttribute('cx',(Math.cos(ph*2*Math.PI)*2.6*(ph<.5?1:-1)).toFixed(2));
+ $('#hH').setAttribute('transform',`rotate(${(d.getHours()%12+d.getMinutes()/60)*30} 50 50)`);$('#hM').setAttribute('transform',`rotate(${d.getMinutes()*6} 50 50)`)}
+tick();setInterval(tick,20000);
+
+/* ---- languages: listed by their own names; offered only when the whole journey works ---- */
+const L=[['en','English',1],['es','Español'],['fr','Français'],['pt','Português'],['ar','العربية','rtl'],['yo','Yorùbá'],['ig','Igbo'],['ha','Hausa'],['sw','Kiswahili'],['am','አማርኛ'],['zu','isiZulu'],['ht','Kreyòl ayisyen'],['hi','हिन्दी'],['zh','中文'],['ja','日本語'],['de','Deutsch']];
+$('#langlist').innerHTML=L.map(l=>`<li><button type="button" role="option" data-l="${l[0]}" aria-current="${l[0]==='en'}" lang="${l[0]}"${l[2]==='rtl'?' dir="rtl"':''}><span>${l[1]}</span><small>${l[2]===1?'Ready':'In preparation'}</small></button></li>`).join('');
+$('#langbtn').onclick=e=>{const o=$('#lang').classList.toggle('open');$('#langbtn').setAttribute('aria-expanded',o)};
+document.addEventListener('click',e=>{if(!e.target.closest('#lang'))$('#lang').classList.remove('open')});
+$('#langlist').onclick=e=>{const b=e.target.closest('button');if(!b)return;const l=L.find(x=>x[0]===b.dataset.l);$('#lang').classList.remove('open');const n=$('#langnote');
+ if(l[2]===1){n.style.display='none';return}
+ n.style.display='block';n.innerHTML=`<span lang="${l[0]}">${l[1]}</span> is in preparation. It opens when the whole journey works in it, checked by a native speaker. The page stays in English until then.`};
+
+/* ---- menu ---- */
+$('#burger').onclick=()=>{const o=$('#nav').classList.toggle('open');$('#burger').setAttribute('aria-expanded',o)};
+$('#nav').addEventListener('click',()=>$('#nav').classList.remove('open'));
+
+/* ---- typed statements from the first site ---- */
+const ST=["Purpose cannot be automated.","Wake up. Your future is still yours.","The machine has no soul. You do.","AI serves humanity. Never the reverse.","Guard the human. Master the tool.","Do not outsource your destiny.","Your mind is not obsolete.","Your humanity is the advantage.","Own the vision. Command the machine.","Create before you consume.","Truth before speed.","No algorithm outranks human dignity.","We do not fear the future. We shape it."];
+const ty=$('#typed');
+if(reduced){ty.textContent=ST[0]}else(async function run(){let i=0;const w=ms=>new Promise(r=>setTimeout(r,ms));
+ for(;;){const t=ST[i%ST.length];for(let k=1;k<=t.length;k++){ty.textContent=t.slice(0,k);await w(42+Math.random()*40)}await w(2600);for(let k=t.length;k>=0;k--){ty.textContent=t.slice(0,k);await w(16)}await w(350);i++}})();
+
+/* ---- fields ---- */
+const F=['Global Trade','Healthcare','Financial & Professional','Transport & Logistics','Manufacturing','Education & Research','Energy & Utilities','Public & Civic','Agriculture & Food','Built Environment','Technology & Media','Consumer & Retail'];
+const R={
+ consultant:{n:'Trade consultant',s:[['Client briefs','A plain brief on what changed and who it touches, with every source.'],['Tariff exposure reviews','Duty and origin checks across a client\u2019s products.'],['Proposals and invoices','Sent under your business name.'],['The Hearing','Test your advice before the client sees it.']],c:'A client asks what new tariffs mean for their sink imports.'},
+ broker:{n:'Customs broker',s:[['Classification work','Heading by heading, with rulings and notes cited.'],['Duty and origin checks','Every additional duty checked against its source.'],['Entry review','Gaps named before anything is filed.'],['Importer questions','One request for the facts you still need.']],c:'An importer sends an invoice and asks for the duty on a new line.'},
+ forwarder:{n:'Freight forwarder',s:[['Document checks','Invoice, packing list and origin papers read against each other.'],['Exception alerts','A plain note when a shipment needs a decision.'],['Advisory work','Client questions answered with sources.'],['Deadline clocks','What is due, and when.']],c:'A shipper asks whether the paperwork will hold at the border.'},
+ attorney:{n:'Trade attorney',s:[['Research memos','Statutes, regulations and rulings gathered and cited.'],['Penalty and protest prep','Timelines and facts laid out for your judgment.'],['Privileged by default','Privileged matters stay out of AI reading unless you switch it on.'],['The Hearing','KAYO argues the other side first.']],c:'A client received a notice and wants to know their position.'},
+ team:{n:'In-house trade team',s:[['Exceptions queue','Cases waiting for review, ranked by deadline.'],['Preparer and reviewer roles','Who prepares, who reviews, who signs.'],['Regulatory watch','Notices matched to your products.'],['Review history','Every change on the record.']],c:'A new notice may change duty on a product line your team ships weekly.'}};
+let we=false,cur=-1,role='consultant';
+$('#chips').innerHTML=F.map((f,i)=>`<button class="chip" type="button" data-i="${i}" aria-pressed="false">${f}${i===0?'<span class="o" title="Open now"></span>':''}</button>`).join('');
+const FW=$('#fwrap');
+function renderField(){
+ if(cur<0){FW.innerHTML=`<div class="fh"><div><p class="k">Your work</p><h2 id="fT">Tell us your field. We\u2019ll show you useful work.</h2></div></div><p class="lead">Global Trade is open now. Choose it above, or start with a sample case.</p><div style="margin-top:18px"><button class="btn dk" type="button" id="goGT">Open Global Trade</button></div>`;$('#goGT').onclick=()=>pick(0);return}
+ if(cur>0){FW.innerHTML=`<div class="fh"><div><p class="k">${F[cur]}</p><h2 id="fT">${we?'We':'I'} work in ${F[cur]}.</h2></div></div><div class="wait"><b style="color:var(--ink)">This field is waiting for its architects.</b><br>Practitioners in ${F[cur]} are shaping what KAYO prepares here. Join the Underground to help build it, or see how it works today in Global Trade.<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px"><a class="btn" href="#underground">Join the Underground</a><button class="btn dk" type="button" id="goGT">See Global Trade</button></div></div>`;$('#goGT').onclick=()=>pick(0);return}
+ if(we)role='team';else if(role==='team')role='consultant';
+ const r=R[role],roles=we?['team']:['consultant','broker','forwarder','attorney'];
+ FW.innerHTML=`<div class="fh"><div><p class="k">Global Trade · open now</p><h2 id="fT">${we?'We':'I'} work in Global Trade.</h2></div></div>
+ <div class="roles" role="tablist" aria-label="Your role">${roles.map(k=>`<button class="role" role="tab" type="button" data-r="${k}" aria-selected="${k===role}">${R[k].n}</button>`).join('')}</div>
+ <div class="fgrid"><div class="panel"><h3>What KAYO prepares for a ${r.n.toLowerCase()}</h3><ul class="svc">${r.s.map((s,i)=>`<li><span class="ic">${i+1}</span><div><b>${s[0]}</b><span>${s[1]}</span></div></li>`).join('')}</ul></div>
+ <div class="panel"><h3>A real case, start to finish</h3><p class="note" style="margin:4px 0 0">${r.c}</p><div class="flowv" id="flowv">
+  <div class="fstep"><span class="dot">1</span><p>Request arrives<small>From an email, a message or an upload</small></p></div>
+  <div class="fstep"><span class="dot">2</span><p>Facts proposed<small>Each fact beside the words it came from</small></p></div>
+  <div class="fstep"><span class="dot">3</span><p>Rules checked<small>Every regulation cited, every gap named</small></p></div>
+  <div class="fstep"><span class="dot">4</span><p>Draft prepared<small>Then KAYO stops</small></p></div>
+  <div class="fstep you"><span class="dot">\u2713</span><p>${we?'Your reviewer decides and signs':'You decide and sign'}<small>Nothing is filed or sent before that</small></p></div></div>
+  <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px"><button class="btn dk" type="button" id="tryc">Try a case</button><a class="btn" href="#pricing">See pricing</a></div></div></div>
+ <div id="demo"></div>`;
+ $$('.role').forEach(b=>b.onclick=()=>{role=b.dataset.r;renderField()});
+ $('#tryc').onclick=()=>{openDemo();window.KAYO&&KAYO.gesture&&KAYO.gesture()};
+ playFlow();markPrice();
+}
+let flowT;function playFlow(){clearInterval(flowT);const st=$$('#flowv .fstep');let i=0;st.forEach(s=>s.classList.remove('on'));if(reduced){st.forEach(s=>s.classList.add('on'));return}
+ const io=new IntersectionObserver(es=>{if(es[0].isIntersecting){io.disconnect();flowT=setInterval(()=>{if(i<st.length)st[i++].classList.add('on');else{clearInterval(flowT)}},650)}},{threshold:.4});io.observe($('#flowv'))}
+function pick(i){cur=i;$$('.chip').forEach(c=>c.setAttribute('aria-pressed',+c.dataset.i===i?'true':'false'));$('#blank').textContent=F[i];renderField();
+ $('#field').scrollIntoView({behavior:reduced?'auto':'smooth',block:'start'})}
+$('#chips').onclick=e=>{const b=e.target.closest('.chip');if(b)pick(+b.dataset.i)};
+function setWe(v){we=v;$('#wI').setAttribute('aria-pressed',!v);$('#wWe').setAttribute('aria-pressed',v);if(cur>=0)renderField();markPrice()}
+$('#wI').onclick=()=>setWe(false);$('#wWe').onclick=()=>setWe(true);
+function markPrice(){$$('.pc').forEach(p=>{const h=p.querySelector('h3').textContent;p.classList.toggle('hl',cur===0&&(we?p.dataset.w==='we':((role==='broker'&&h.startsWith('Customs'))||(role==='attorney'&&h.startsWith('Legal'))||((role==='consultant'||role==='forwarder')&&h.startsWith('Consulting')))))})}
+renderField();
+
+/* ---- the sample case ---- */
+const SRC={hts:['USITC: Harmonized Tariff Schedule','https://hts.usitc.gov/'],s301:['USTR: Section 301 actions','https://ustr.gov/issue-areas/enforcement/section-301-investigations'],s232:['Federal Register: Section 232 proclamations','https://www.federalregister.gov/'],cross:['CBP rulings (CROSS)','https://rulings.cbp.gov/'],usmca:['19 CFR Part 182 (USMCA)','https://www.ecfr.gov/current/title-19/chapter-I/part-182'],mark:['19 CFR Part 134 (origin marking)','https://www.ecfr.gov/current/title-19/chapter-I/part-134']};
+const OUT={
+ China:{risk:['High','var(--warn)'],chk:[['Heading 7324: sanitary ware of stainless steel','Matches the product description. Confirm the exact subheading on the current schedule.','hts','var(--ok)'],['Section 301: is this subheading on a China action list?','If listed, an additional duty applies on top of the normal rate.','s301','var(--warn)'],['Section 232: is it named as a steel derivative?','Check the current proclamation annexes before quoting a total.','s232','var(--warn)']],gap:'Supplier invoice and mill certificate, to confirm the steel grade and where it was melted.',rec:'Prepare the client for possible additional duties under Section 301 and Section 232. Quote no total until both lists are confirmed.'},
+ Vietnam:{risk:['Medium','#c79a2b'],chk:[['Heading 7324: sanitary ware of stainless steel','Matches the product description.','hts','var(--ok)'],['Origin: where was the sink substantially transformed?','If the steel bowls are pressed in China and only finished in Vietnam, origin may still be China.','cross','#c79a2b'],['Marking: is the country of origin shown on each unit?','Required on the article or its container.','mark','var(--ok)']],gap:'Supplier\u2019s production steps and where the steel sheet was formed.',rec:'Confirm origin before relying on Vietnam. KAYO\u2019s view: the production steps decide this case.'},
+ Mexico:{risk:['Low to medium','#c79a2b'],chk:[['Heading 7324: sanitary ware of stainless steel','Matches the product description.','hts','var(--ok)'],['USMCA: does the sink meet the rule of origin?','If it qualifies and the importer holds a certification, preferential treatment may apply.','usmca','var(--ok)'],['Section 232: is it named as a steel derivative?','Check the current proclamation annexes.','s232','#c79a2b']],gap:'A certification of origin with the required data elements.',rec:'Ask the supplier for a USMCA certification before quoting. Without it, plan for the normal rate.'}};
+let origin='China',view='prep';
+function openDemo(){const D=$('#demo');D.innerHTML=`<div class="panel" style="margin-top:18px" id="demoP"><div class="fh"><div><p class="k" style="margin-bottom:6px">Sample case · illustrative · not a determination</p><h3 style="font-size:22px">Duty on stainless steel kitchen sinks</h3></div>${we?'<div class="tabs2" role="group" aria-label="View as"><button type="button" data-v="prep" aria-pressed="true">Preparer</button><button type="button" data-v="rev" aria-pressed="false">Reviewer</button></div>':''}</div>
+ <div class="demo"><div><p class="note" style="margin:0">The request</p><p class="req">\u201cWe\u2019re bringing in 1,200 stainless kitchen sinks next month. What will the duty look like?\u201d</p>
+ <p class="note" style="margin:0 0 6px">Facts KAYO proposed · change one</p><div class="facts">
+  <div class="fact"><span>Product</span><b>Kitchen sink, single bowl</b></div>
+  <div class="fact"><span>Material</span><b>Stainless steel</b></div>
+  <div class="fact"><span>Country of origin</span><select id="orig" aria-label="Country of origin"><option>China</option><option>Vietnam</option><option>Mexico</option></select></div>
+  <div class="fact"><span>Destination</span><b>United States</b></div></div>
+  <div class="own"><p class="note" style="margin:0 0 6px">Or describe your own case</p><textarea id="ownc" placeholder="One product, text only. No client names or confidential details." aria-label="Describe your own case"></textarea>
+  <button class="btn" type="button" disabled style="margin-top:8px">Opens with the live build</button><p class="note" style="margin:6px 0 0">In the live build: one text-only case per visit, no uploads, and it stops at prepared for review.</p></div></div>
+ <div class="out" id="out"></div></div></div>`;
+ $('#orig').value=origin;$('#orig').onchange=e=>{origin=e.target.value;renderOut(true)};
+ $$('#demoP .tabs2 button').forEach(b=>b.onclick=()=>{view=b.dataset.v;$$('#demoP .tabs2 button').forEach(x=>x.setAttribute('aria-pressed',x===b));renderOut()});
+ renderOut(true);$('#demoP').scrollIntoView({behavior:reduced?'auto':'smooth',block:'start'})}
+function renderOut(fresh){const o=OUT[origin];$('#out').innerHTML=`<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><h3>What KAYO prepared</h3><span class="risk" style="--c:${o.risk[1]}"><i></i>Exposure: ${o.risk[0]}</span></div>
+ <ul class="chk">${o.chk.map(c=>`<li style="--c:${c[3]}">${c[0]}<small>${c[1]}</small><div class="src"><a href="${SRC[c[2]][1]}" target="_blank" rel="noopener">${SRC[c[2]][0]}</a></div></li>`).join('')}</ul>
+ <p style="margin:0;font-size:14.5px"><b>Missing:</b> ${o.gap}</p><p style="margin:8px 0 0;font-size:14.5px"><b>Draft recommendation:</b> ${o.rec}</p>
+ <div class="view">${view==='rev'?`<p style="margin:0;font-size:14.5px"><b>Reviewer view.</b> Every step and source above is on the record.</p><div class="revbtns"><button class="btn dk" type="button" data-a="Approved by the reviewer. Ready for the signer.">Approve</button><button class="btn" type="button" data-a="Sent back to the preparer with a note.">Send back</button><button class="btn" type="button" data-a="Sent to The Hearing. KAYO will argue the other side.">Challenge in The Hearing</button></div><p class="note" id="revmsg" style="margin:8px 0 0"></p>`:''}
+ <p class="sig">Prepared for review. A human with authority makes the decision.</p></div>`;
+ $$('#out .revbtns button').forEach(b=>b.onclick=()=>{$('#revmsg').textContent=b.dataset.a;window.KAYO&&KAYO.react&&KAYO.react('ok')});
+ if(fresh&&window.KAYO&&KAYO.alert){origin==='China'?KAYO.alert('High exposure on the sample case: two additional-duty checks are open. The details stay on the page.'):KAYO.react('ok')}}
+
+/* ---- seat ---- */
+$('#seatbtn').onclick=()=>{$('#seatbox').classList.toggle('open')};
+$$('a[href="#seat"]').forEach(a=>a.addEventListener('click',()=>setTimeout(()=>$('#seatbox').classList.add('open'),300)));
+
+/* ---- toasts ---- */
+window.DB.toast=(title,text,crit)=>{const t=$('#toast');t.className='toast on'+(crit?' crit':'');t.innerHTML=`<button type="button" aria-label="Dismiss">\u00d7</button><b>${title}</b>${text}`;t.querySelector('button').onclick=()=>{t.className='toast'}};
+})();
+
+</script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+<script type="module">
+import * as T from 'three';
+import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
+const $=s=>document.querySelector(s);
+const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const box=$('#kayo'),cv=$('#kc'),cap=$('#kcap');
+const ST={idle:['Ready','#d7a54a',.35],listen:['Listening','#2fb3a3',1],think:['Thinking','#8b5cf6',1],speak:['Speaking','#e0a93a',1.1],done:['Done','#43b56b',1],alert:['Needs attention','#e0663a',1.2]};
+const CARAMEL=new T.Color('#d49a5f');
+
+const R=new T.WebGLRenderer({canvas:cv,antialias:true,alpha:true,powerPreference:'low-power'});
+R.outputColorSpace=T.SRGBColorSpace;R.toneMapping=T.ACESFilmicToneMapping;R.toneMappingExposure=1.15;
+const S=new T.Scene();const cam=new T.PerspectiveCamera(22,190/280,.05,50);
+cam.position.set(0,1.02,5.1);cam.lookAt(0,.92,0);
+const hemi=new T.HemisphereLight(0xfff4e6,0x6b5a48,1.5);S.add(hemi);
+const key=new T.DirectionalLight(0xffffff,1.9);key.position.set(1.5,2.5,3);S.add(key);
+const rim=new T.DirectionalLight(0xffe2b8,1.2);rim.position.set(-2,2,-2);S.add(rim);
+function size(){const w=box.clientWidth,h=box.clientHeight;R.setPixelRatio(Math.min(devicePixelRatio,2));R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()}
+new ResizeObserver(size).observe(box);size();
+
+/* ---- state ---- */
+let state='idle',root,mesh,bones={},rest={},U,face,fctx,ftex;
+const E={open:1,happy:.35,mouth:0,smile:.7,concern:0,lx:0,ly:0};   // live face values
+const tgt={yaw:0,pitch:0,happy:.35,smile:.7,concern:0,lx:0,ly:0};
+let glow=new T.Color(ST.idle[1]),glowAmt=ST.idle[2],gTarget=new T.Color(ST.idle[1]),gAmtT=ST.idle[2];
+let speaking=false,nod=0,gest=0,walk=null,hidden=false,lastIdle=0,blinkAt=2;
+
+/* ---- load ---- */
+new GLTFLoader().load('kayo.glb',g=>{
+ root=g.scene;S.add(root);root.updateMatrixWorld(true);
+ root.traverse(n=>{if(n.isSkinnedMesh)mesh=n;if(n.isBone){bones[n.name]=n;rest[n.name]=n.quaternion.clone()}});
+ mesh.frustumCulled=false;
+ const geo=mesh.geometry,pos=geo.attributes.position,ji=geo.attributes.skinIndex,jw=geo.attributes.skinWeight;
+ const C=(a,i,k)=>[a.getX,a.getY,a.getZ,a.getW][k].call(a,i);
+ const names=mesh.skeleton.bones.map(b=>b.name),hb=['Head','head_end','headfront'].map(n=>names.indexOf(n));
+ const c=new T.Vector3(0,1.40,.10),v=new T.Vector3(),aL=new Float32Array(pos.count);
+ for(let i=0;i<pos.count;i++){let w=0;for(let k=0;k<4;k++)if(hb.includes(C(ji,i,k)))w+=C(jw,i,k);
+  v.fromBufferAttribute(pos,i);mesh.applyBoneTransform(i,v);v.applyMatrix4(mesh.matrixWorld);
+  const dx=v.x-c.x,dy=(v.y-c.y)*.85,dz=v.z-c.z,d=Math.hypot(dx,dy,dz);
+  let L=(w>.5&&d>.28)?1:0;if(v.z>.30&&Math.abs(v.x)<.24&&v.y>1.22&&v.y<1.6)L=0;
+  if(w<=.5&&v.y>.95&&Math.abs(v.x)>.16&&v.z<.25&&Math.abs(v.x)<.42&&d>.25)L=.8; // loc tips over the shoulders
+  aL[i]=L}
+ geo.setAttribute('aLoc',new T.BufferAttribute(aL,1));
+ const m=mesh.material=mesh.material.clone();
+ U={uLoc:{value:glow},uGlow:{value:glowAmt},uTint:{value:CARAMEL},uT:{value:0}};
+ m.onBeforeCompile=sh=>{Object.assign(sh.uniforms,U);
+  sh.vertexShader=sh.vertexShader.replace('#include <common>','#include <common>\nattribute float aLoc;varying float vLoc;varying vec3 vP;').replace('#include <begin_vertex>','#include <begin_vertex>\nvLoc=aLoc;vP=position;');
+  sh.fragmentShader=sh.fragmentShader.replace('#include <common>','#include <common>\nvarying float vLoc;varying vec3 vP;uniform vec3 uLoc;uniform float uGlow;uniform vec3 uTint;uniform float uT;')
+   .replace('#include <color_fragment>','#include <color_fragment>\ndiffuseColor.rgb*=mix(uTint,vec3(1.0),vLoc);diffuseColor.rgb=mix(diffuseColor.rgb,mix(diffuseColor.rgb,uLoc,.55),vLoc);')
+   .replace('#include <emissivemap_fragment>','#include <emissivemap_fragment>\nfloat fl=.75+.25*sin(uT*2.2+vP.y*40.0+vP.x*25.0);totalEmissiveRadiance+=uLoc*uGlow*vLoc*fl*.9;')};
+ /* live face screen, carried by the head */
+ const fc=document.createElement('canvas');fc.width=256;fc.height=200;fctx=fc.getContext('2d');ftex=new T.CanvasTexture(fc);ftex.colorSpace=T.SRGBColorSpace;
+ const fg=new T.PlaneGeometry(.40,.31,12,1);const p=fg.attributes.position;for(let i=0;i<p.count;i++){const x=p.getX(i);p.setZ(i,-x*x*1.4)}
+ face=new T.Mesh(fg,new T.MeshBasicMaterial({map:ftex,transparent:true,toneMapped:false,depthWrite:false}));face.renderOrder=10;
+ const head=bones.Head;head.updateMatrixWorld(true);const wq=new T.Quaternion();head.getWorldQuaternion(wq);
+ face.position.copy(head.worldToLocal(new T.Vector3(0,1.305,.452)));face.quaternion.copy(wq.invert());const ws=new T.Vector3();head.getWorldScale(ws);face.scale.set(1/ws.x,1/ws.y,1/ws.z);head.add(face);
+ box.classList.add('ready');window.KAYO.ready=true;
+ if(!reduced)setTimeout(()=>{say('Hi. I\u2019m KAYO. I prepare the work and name every source. You decide.',true)},1600);
+ setTimeout(()=>{window.DB&&DB.toast('Regulatory watch','A sample notice arrived. It touches none of your saved products. No action needed.');react('ok')},14000);
+},undefined,e=>{box.style.display='none'});
+
+/* ---- helpers ---- */
+const qa=new T.Quaternion(),qp=new T.Quaternion(),qw=new T.Quaternion(),ax=new T.Vector3();
+function rotW(name,axis,ang){const b=bones[name];if(!b||!ang)return;b.parent.getWorldQuaternion(qp);b.getWorldQuaternion(qw);
+ qa.setFromAxisAngle(ax.copy(axis),ang);qw.premultiply(qa);b.quaternion.copy(qp.invert().multiply(qw));b.updateMatrixWorld(true)}
+const X=new T.Vector3(1,0,0),Y=new T.Vector3(0,1,0),Z=new T.Vector3(0,0,1);
+const lerp=(a,b,t)=>a+(b-a)*t;
+
+function drawFace(t){const g=fctx,W=256,H=200;g.clearRect(0,0,W,H);
+ const grd=g.createRadialGradient(W*.5,H*.42,10,W*.5,H*.5,W*.62);const night=document.documentElement.dataset.mode==='night';
+ grd.addColorStop(0,'rgba(120,108,98,.62)');grd.addColorStop(.75,'rgba(70,62,56,.55)');grd.addColorStop(1,'rgba(50,44,40,0)');
+ g.fillStyle=grd;g.beginPath();g.ellipse(W/2,H/2,W/2-4,H/2-4,0,0,Math.PI*2);g.fill();
+ const gc=glow.getStyle(),eyeY=H*.42+E.ly*10,ex=W*.21,lx=E.lx*12;
+ g.shadowColor='rgba(255,214,140,1)';g.shadowBlur=22;g.fillStyle='#fffaf0';g.strokeStyle='#fff3d6';g.lineCap='round';
+ for(const s of[-1,1]){const x=W/2+s*ex+lx;
+  if(E.happy>.75&&E.open>.5){g.lineWidth=9;g.beginPath();g.arc(x,eyeY+8,16,Math.PI*1.15,Math.PI*1.85);g.stroke()}
+  else{const h=Math.max(2,22*E.open);g.beginPath();g.ellipse(x,eyeY,20,h*1.1,s*E.concern*.25,0,Math.PI*2);g.fill();
+   g.shadowBlur=0;g.fillStyle='rgba(120,90,50,.18)';g.beginPath();g.ellipse(x+4,eyeY+4,7,Math.min(h*.45,9),0,0,Math.PI*2);g.fill();g.shadowBlur=16;g.fillStyle='#fffaf0'}
+  if(E.concern>.2){g.lineWidth=5;g.globalAlpha=E.concern;g.beginPath();g.moveTo(x-16,eyeY-32+s*-6);g.lineTo(x+16,eyeY-32+s*6);g.stroke();g.globalAlpha=1}}
+ const my=H*.73+E.ly*6,mw=40;g.lineWidth=7;g.beginPath();
+ if(E.mouth>.08){g.fillStyle='#fff6e2';g.ellipse(W/2+lx*.6,my,mw*.55,4+E.mouth*15,0,0,Math.PI*2);g.fill()}
+ else{const curve=(E.smile-E.concern*1.2)*16;g.moveTo(W/2-mw+lx*.6,my-curve*.3);g.quadraticCurveTo(W/2+lx*.6,my+curve,W/2+mw+lx*.6,my-curve*.3);g.stroke()}
+ g.shadowBlur=0;g.fillStyle=gc;g.globalAlpha=.10;g.beginPath();g.ellipse(W/2,H/2,W/2-4,H/2-4,0,0,Math.PI*2);g.fill();g.globalAlpha=1;
+ ftex.needsUpdate=true}
+
+/* ---- states ---- */
+function setState(s){state=s;const d=ST[s];gTarget.set(d[1]);gAmtT=d[2];$('#kstate span').textContent=d[0];$('#kstate').style.setProperty('--sc',d[1]);
+ tgt.concern=s==='alert'?1:0;tgt.happy=s==='done'?1:(s==='idle'?.35:.5);tgt.smile=s==='alert'?.1:.75}
+function caption(t,ms){cap.textContent=t;cap.classList.add('on');clearTimeout(cap._t);if(ms)cap._t=setTimeout(()=>cap.classList.remove('on'),ms)}
+let voice=null;
+function say(text,quiet){if(hidden)return;setState('listen');tgt.pitch=-.06;tgt.yaw=0;
+ setTimeout(()=>{setState('think');setTimeout(()=>{setState('speak');caption(text);speaking=true;
+  const end=()=>{speaking=false;setState('done');setTimeout(()=>{if(state==='done')setState('idle');cap.classList.remove('on')},2600)};
+  if(!quiet&&'speechSynthesis'in window){speechSynthesis.cancel();voice=new SpeechSynthesisUtterance(text);voice.rate=1;voice.pitch=1.05;voice.onend=end;voice.onerror=end;speechSynthesis.speak(voice)}
+  else setTimeout(end,Math.max(2200,text.length*55))},700)},900)}
+function react(kind){if(hidden)return;nod=1;if(state==='idle'){const prev=gAmtT;gAmtT=1;setTimeout(()=>{if(state==='idle')gAmtT=prev},900)}}
+function alertK(text){if(hidden){window.DB&&DB.toast('Needs attention',text,true);return}setState('alert');window.DB&&DB.toast('Needs attention',text,true);caption(text,6000);setTimeout(()=>{if(state==='alert')setState('idle')},7000)}
+function gesture(){gest=1}
+
+/* ---- hide through a little door, and come back ---- */
+function hide(){if(hidden)return;hidden=true;speaking=false;if('speechSynthesis'in window)speechSynthesis.cancel();cap.classList.remove('on');setState('idle');
+ const r=box.getBoundingClientRect(),door=$('#door');door.style.left=Math.min(innerWidth-70,r.right-20)+'px';door.style.top=(r.bottom-150)+'px';
+ if(reduced){box.style.opacity=0;setTimeout(done,400);return}
+ door.classList.add('open');walk={t:0};function done(){box.style.display='none';door.classList.remove('open');$('#kback').style.display='block';box.style.opacity=1;walk=null;if(root){root.position.set(0,0,0);root.rotation.y=0}}
+ walk.done=done}
+function show(){hidden=false;$('#kback').style.display='none';box.style.display='block';box.style.opacity=0;requestAnimationFrame(()=>box.style.opacity=1);setState('done');setTimeout(()=>setState('idle'),1500)}
+$('#khide').onclick=hide;$('#kback').onclick=show;
+$('#kask').onclick=()=>say('I\u2019m KAYO. Bring me a case and I\u2019ll read the rules, prepare the work and cite every source. Then I stop. The decision is yours.');
+
+/* ---- drag him anywhere ---- */
+let drag=null;
+cv.addEventListener('pointerdown',e=>{drag={x:e.clientX,y:e.clientY,r:box.getBoundingClientRect(),moved:false};cv.setPointerCapture(e.pointerId)});
+cv.addEventListener('pointermove',e=>{if(!drag)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;if(Math.hypot(dx,dy)>5)drag.moved=true;if(!drag.moved)return;box.classList.add('drag');
+ box.style.left=Math.max(0,Math.min(innerWidth-drag.r.width,drag.r.left+dx))+'px';box.style.top=Math.max(0,Math.min(innerHeight-drag.r.height,drag.r.top+dy))+'px';box.style.right='auto';box.style.bottom='auto'});
+cv.addEventListener('pointerup',e=>{const was=drag&&drag.moved;drag=null;box.classList.remove('drag');if(!was){tgt.pitch=-.08;say('You called? I\u2019m here when you need me.')}});
+
+/* ---- the user speaks or types: he looks at you ---- */
+let lookYou=0;addEventListener('keydown',()=>{lookYou=1.5});addEventListener('pointermove',()=>{lookYou=Math.max(lookYou,.2)},{passive:true});
+
+/* ---- frame loop ---- */
+const clk=new T.Clock();let vis=true;document.addEventListener('visibilitychange',()=>vis=!document.hidden);
+function frame(){requestAnimationFrame(frame);if(!root||!vis||box.style.display==='none')return;
+ const dt=Math.min(clk.getDelta(),.05),t=clk.elapsedTime;U.uT.value=t;
+ glow.lerp(gTarget,dt*3);glowAmt=lerp(glowAmt,gAmtT,dt*3);U.uGlow.value=glowAmt*(state==='alert'?(.8+.2*Math.sin(t*3)):1);
+ /* autonomous idle: glance at the page, back at you, small tilts */
+ if(state==='idle'&&!walk&&t-lastIdle>4+Math.random()*4){lastIdle=t;const r=Math.random();
+  if(lookYou>0||r<.35){tgt.yaw=0;tgt.pitch=-.05;tgt.lx=0;tgt.ly=0}else if(r<.7){tgt.yaw=-.45;tgt.pitch=.04;tgt.lx=-.8;tgt.ly=.2}else{tgt.yaw=.12;tgt.pitch=-.02;tgt.lx=.3;tgt.ly=-.2}}
+ if(state==='listen'||state==='speak'||lookYou>.3){tgt.yaw=0;tgt.lx=0;tgt.ly=-.1}
+ lookYou=Math.max(0,lookYou-dt);
+ /* blink */
+ if(t>blinkAt){blinkAt=t+2.2+Math.random()*3.8}const bl=blinkAt-t<.14?Math.abs((blinkAt-t)-.07)/.07:1;
+ for(const k of['happy','smile','concern','lx','ly'])E[k]=lerp(E[k],tgt[k],dt*4);E.open=state==='think'?.55*bl:bl;
+ E.mouth=speaking?Math.max(0,.25+.55*Math.abs(Math.sin(t*11))*Math.abs(Math.sin(t*3.7+1))):lerp(E.mouth,0,dt*10);
+ if(state==='think'){tgt.lx=Math.sin(t*1.3)*.6;tgt.ly=-.6}
+ drawFace(t);
+ /* pose: reset to rest, then layer motion */
+ for(const n in rest)bones[n].quaternion.copy(rest[n]);root.updateMatrixWorld(true);
+ const br=Math.sin(t*1.6);
+ rotW('Spine',X,.012*br);rotW('Spine01',X,.008*br);
+ rotW('LeftArm',Z,-.42+.02*br);rotW('RightArm',Z,.42-.02*br);rotW('LeftForeArm',X,-.12);rotW('RightForeArm',X,-.12);
+ nod=Math.max(0,nod-dt*1.4);gest=Math.max(0,gest-dt*.8);
+ const g=Math.sin(Math.min(1,1-gest)*Math.PI)*(gest>0?1:0);
+ if(gest>0){rotW('RightArm',Z,-.9*g);rotW('RightArm',X,-.5*g);tgt.yaw=-.35}
+ const yaw=lerp(face.userData.yaw||0,tgt.yaw,dt*3),pitch=lerp(face.userData.pitch||0,tgt.pitch+(state==='alert'?.08:0),dt*3);face.userData.yaw=yaw;face.userData.pitch=pitch;
+ rotW('neck',Y,yaw*.4);rotW('Head',Y,yaw*.6);rotW('Head',X,pitch+Math.sin(nod*Math.PI*2)*.12*nod+.015*Math.sin(t*.9));rotW('Head',Z,.03*Math.sin(t*.55)+(state==='alert'?.06:0));
+ if(walk){walk.t+=dt;const w=walk.t,turn=Math.min(1,w/.5);root.rotation.y=turn*Math.PI/2;const s=Math.sin(w*7)*(w>.4?1:0);
+  rotW('LeftUpLeg',X,.45*s);rotW('RightUpLeg',X,-.45*s);rotW('LeftLeg',X,-.35*Math.max(0,-s));rotW('RightLeg',X,-.35*Math.max(0,s));
+  rotW('LeftArm',X,-.3*s);rotW('RightArm',X,.3*s);
+  root.position.x=Math.max(0,w-.5)*.55;root.position.y=Math.abs(Math.sin(w*7))*.015;
+  if(w>1.3)box.style.opacity=Math.max(0,1-(w-1.3)*1.6);if(w>2)walk.done()}
+ else root.position.y=.004*br;
+ R.render(S,cam)}
+frame();
+addEventListener('modechange',()=>{hemi.intensity=document.documentElement.dataset.mode==='night'?1.1:1.5});
+window.KAYO=Object.assign(window.KAYO||{},{say,react,alert:alertK,gesture,hide,show,setState});
+
+</script>
+</body>
+</html>
