@@ -370,8 +370,8 @@ table.bench td:first-child{font-weight:700;white-space:nowrap}table.bench tr.obj
 
 .xbtn[hidden]{display:none!important}
 .brand b i{width:auto;height:auto;background:none;display:inline;border-radius:0;box-shadow:none}
-.flowl{display:none;margin:4px 0 0;padding-left:20px;font-size:13.5px;color:#f1ece4;line-height:1.5}
-@media (max-width:620px){.flow svg,.flow figcaption{display:none}.flowl{display:block}}
+.flowl{display:block;margin:8px 0 0;padding-left:20px;font-size:13.5px;color:#f1ece4;line-height:1.5}
+@media (max-width:620px){.flow svg,.flow figcaption{display:none}}
 @media (max-width:860px){.ctl .t{display:inline}.lang .ctl .t{display:none}.site .hb{gap:8px}}
 
 .wsmode{margin-left:8px;min-height:30px;border-radius:99px;border:1px solid var(--scrl);background:transparent;color:var(--scri);font:600 11.5px Archivo,sans-serif;padding:3px 11px;cursor:pointer}
@@ -514,5 +514,23 @@ html[data-mode="day"] .fakeb{color:#fff}.pvx{margin-top:8px}@media (min-width:76
 .pdl dd textarea{width:100%;min-height:64px;font:inherit;padding:6px;border-radius:6px}
 .clsum{margin-top:10px;border-top:1px solid var(--line,rgba(255,255,255,.15));padding-top:8px}
 .fx{margin:8px 0}.fx summary{cursor:pointer;min-height:24px}
+
+.steps3{list-style:none;padding:0;grid-template-columns:repeat(3,1fr)}@media(max-width:760px){.steps3{grid-template-columns:1fr}}.steps3 h3{margin:4px 0 0}.back2{margin:8px 0 22px;display:flex;gap:10px;flex-wrap:wrap}
+.flowx2{color:inherit}
+.mnav a .nd{display:block;font-size:10.5px;font-weight:400;opacity:.8;line-height:1.1}.sfoot .keeps{font-size:13px}
+.hcsum{font-size:13px;margin:6px 0;color:inherit}.hctab{margin:6px 0 10px}.hctab summary{cursor:pointer;min-height:24px}
+.cpp{white-space:pre-wrap;font:13px/1.45 ui-monospace,monospace;background:rgba(127,127,127,.12);padding:8px 10px;border-radius:8px;margin:6px 0}
+.ccl{min-height:32px;padding:4px 10px;border-radius:8px;border:1px solid currentColor;background:transparent;color:inherit;font:inherit;font-size:13px;cursor:pointer}.cclh,.cclo{font-size:12.5px;margin:4px 0;opacity:.9}
+@media print{
+ .mnav,.burger,.sfoot nav,.stagebar,.actv,.twp,.wsmode,.ccl,.cclh,.cclo,#lang,.langl,.modeb{display:none!important}
+ body{padding-top:0}
+ @page{margin:16mm 12mm 14mm;@top-center{content:"Workspace printout · not an official deliverable · practice data only";font:600 9pt sans-serif;color:#000}}
+ thead{display:table-row-group}
+ .thread,.col,.body{overflow:visible!important;max-height:none!important;height:auto!important}
+ .claim,.plain,.lbl,li,tr,.hist,.fx{break-inside:avoid}
+ .brief h4,.h{break-after:avoid}
+ th,thead,.viewer *{position:static!important}
+}
+.twp{min-height:28px;padding:4px 10px}
 
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}

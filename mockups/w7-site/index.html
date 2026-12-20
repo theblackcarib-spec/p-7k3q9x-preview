@@ -14,7 +14,7 @@
   <h1 id="h1">Intelligent workspaces <em>for the work you do.</em></h1>
   <p class="tw" id="tw" aria-hidden="true"></p>
   <p class="sr" id="twfull">A client brings a question. KAYO gathers the facts, the rules and what's still missing. You decide what goes out.</p>
-  <button type="button" class="twp" id="twp">Pause animation</button>
+  <button type="button" class="twp" id="twp" aria-pressed="false">Pause intro</button>
 </div></section>
 
 <div class="wrap">
@@ -46,6 +46,7 @@
         <p class="h" style="margin-top:14px">Case facts <span id="evNote"></span></p><div id="evt"></div>
         <p class="h" style="margin-top:14px">Files</p><ul class="files" id="files"></ul>
         <p class="h" style="margin-top:14px">Activity</p><ul class="files trail" id="trail"></ul>
+        <p class="h" style="margin-top:14px">Share</p><button type="button" class="ccl" id="ccl">Copy case link</button><p class="cclh">Only people who already have access can open it.</p><p class="cclo" id="cclo" aria-live="polite"></p>
       </div>
     </div>
   </div>
@@ -59,6 +60,8 @@
         <li><b>Patient B</b><span>Waiting on the device log</span><em>preview</em></li></ul></div>
       <p class="hh2 pad">Patient A · remote visits, last 30 days</p>
       <div class="hctl" id="hcChart"></div>
+      <p class="hcsum">Shows the connection record for each remote visit. Of 3 visits with a record, 1 connected and 2 disconnected. 1 visit has no connection record and is listed separately, not counted as a drop. This doesn't rank patients.</p>
+      <details class="hctab"><summary>Show as a table</summary><table class="dt"><thead><tr><th scope="col">Visit</th><th scope="col">Connection record</th></tr></thead><tbody><tr><th scope="row">Day 3</th><td>Connected</td></tr><tr><th scope="row">Day 10</th><td>Disconnected</td></tr><tr><th scope="row">Day 24</th><td>Disconnected</td></tr></tbody></table><p class="hcsum">No connection record: Day 17 (missing, not counted as zero or as a drop).</p></details>
       <div class="hcgrid">
         <div class="hcbox"><h4>Next steps drafted by KAYO</h4><p>A scheduling note for the coordinator, if the audiologist decides a follow-up is needed. Not sent.</p><p class="who">KAYO doesn't interpret hearing results. It tracks the connection record and drafts scheduling steps.</p></div>
         <div class="hcbox"><h4>Audiologist decides</h4><p>Is a follow-up needed?</p><div class="hcact"><button type="button" class="p" id="hcA">Follow-up needed</button><button type="button" id="hcB">No follow-up needed</button></div><p class="hcdone" id="hcDone" aria-live="polite"></p><h4 style="margin-top:10px">Coordinator schedules</h4><p class="who" id="hcC">Waiting on the audiologist's decision.</p><p class="who"><a href="shape.html">Help shape Healthcare</a></p></div>
@@ -70,13 +73,14 @@
 <button type="button" class="ctl xbtn" id="xclose" hidden><span class="xl-d"><span aria-hidden="true">✕</span> Exit full screen</span><span class="xl-m"><span aria-hidden="true">‹</span> Back to home page</span></button>
 
 <section class="sec" aria-labelledby="h2a"><div class="wrap">
-  <h2 id="h2a">What a workspace does</h2>
-  <div class="cards">
-    <div class="cardx"><span class="n">01</span><h3>Briefs you first</h3><p>What the client is asking, the trade flow, the facts with their sources, and what's still needed.</p></div>
-    <div class="cardx"><span class="n">02</span><h3>Shows the rule beside the claim</h3><p>Open the rule beside the finding and see why it matters.</p></div>
-    <div class="cardx"><span class="n">03</span><h3>Brings in reviewers you choose</h3><p>You decide who sees what. Their answers come back side by side, dissent included.</p></div>
-    <div class="cardx"><span class="n">04</span><h3>Closes on a record</h3><p>A case closes when each part of the problem has a documented outcome, and you close it.</p></div>
-  </div>
+  <h2 id="h2a">Try it</h2>
+  <p class="nav2 back2"><a class="btnx pri" href="#app" id="tryGT">Try the Global Trade sample</a> <a class="btnx" href="#scr" id="tryHC">See the healthcare concept</a></p>
+  <h2 id="h2c">How it works</h2>
+  <ol class="cards steps3">
+    <li class="cardx"><span class="n">01</span><h3>KAYO prepares the work</h3></li>
+    <li class="cardx"><span class="n">02</span><h3>You check the evidence</h3></li>
+    <li class="cardx"><span class="n">03</span><h3>You decide what moves forward</h3></li>
+  </ol>
 </div></section>
 <section class="sec" aria-labelledby="h2b"><div class="wrap">
   <h2 id="h2b">Fields</h2>
@@ -143,7 +147,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button.chipb');i
  v=document.createElement('div');v.className='viewer';v.dataset.file=f;v.innerHTML=VIEW[f]()+'<button type="button" class="vclose">Close '+f+'</button>';box.after(v);b.setAttribute('aria-expanded','true');
  v.querySelector('.vclose').onclick=()=>{v.remove();b.setAttribute('aria-expanded','false');b.focus()}});
 /* ---------- trade flow illustration (physical flow, then billing) ---------- */
-const FLOW='<figure class="flow"><svg viewBox="0 0 640 162" role="img" aria-label="Trade flow: wool goes from Bellavern Wool Mill in Italy to Loomhaven Stitchworks in Vietnam at no charge; finished suits go to Vellin Quay Apparel in the United States. Vellin Quay pays Bellavern for the wool and pays Loomhaven for sewing. The broker declares Loomhaven\'s invoice.">'+
+const FLOW='<figure class="flow"><svg viewBox="0 0 640 162" role="img" aria-label="Trade flow diagram. The numbered list below describes it.">'+
  '<g font-family="Archivo,system-ui,sans-serif" font-size="12">'+
  '<rect x="6" y="18" width="150" height="54" rx="10" class="fn"/><text x="81" y="41" text-anchor="middle" class="ft">Bellavern Wool Mill</text><text x="81" y="58" text-anchor="middle" class="fs2">Italy · makes the wool</text>'+
  '<rect x="245" y="18" width="150" height="54" rx="10" class="fn"/><text x="320" y="41" text-anchor="middle" class="ft">Loomhaven Stitchworks</text><text x="320" y="58" text-anchor="middle" class="fs2">Vietnam · sews the suits</text>'+
@@ -154,8 +158,7 @@ const FLOW='<figure class="flow"><svg viewBox="0 0 640 162" role="img" aria-labe
  '<path d="M580 72 V122 H340 V72" class="fm"/><text x="460" y="116" text-anchor="middle" class="fs2">Vellin Quay pays for sewing</text>'+
  '<text x="320" y="150" text-anchor="middle" class="fl">Loomhaven billed Vellin Quay for cutting and sewing only</text>'+
  '<rect x="484" y="128" width="150" height="28" rx="7" class="fx"/><text x="559" y="146" text-anchor="middle" class="fxt">US entries: no wool cost shown</text></g></svg>'+
- '<p class="flowx"><b>At the US entries:</b> no separate wool cost shown. <button type="button" class="chipb inline" data-file="Vellin Quay entry list 2026.xlsx" aria-expanded="false">Open the 40 entries</button></p>'+
- '<ol class="flowl"><li><b>Bellavern Wool Mill, Italy</b> makes the wool. Vellin Quay pays for it.</li><li>The wool ships via Genoa to <b>Loomhaven Stitchworks, Vietnam</b>, at no charge to Loomhaven.</li><li>Loomhaven sews the suits and bills Vellin Quay for sewing.</li><li>The suits go to <b>Vellin Quay Apparel, US</b>. Loomhaven billed for cutting and sewing only.</li></ol>'+
+ '<ol class="flowl"><li><b>Bellavern Wool Mill, Italy</b> makes the wool. Vellin Quay pays Bellavern for it.</li><li>The wool ships via Genoa to <b>Loomhaven Stitchworks, Vietnam</b>, at no charge to Loomhaven.</li><li>Loomhaven sews the suits. Vellin Quay pays Loomhaven for cutting and sewing only.</li><li>The suits go to <b>Vellin Quay Apparel, US</b>. The broker declares Loomhaven\'s invoice.</li><li class="flowx2"><b>At the US entries:</b> no separate wool cost shown. <button type="button" class="chipb inline" data-file="Vellin Quay entry list 2026.xlsx" aria-expanded="false">Open the 40 entries</button></li></ol>'+
  '<figcaption><span class="lg"><i class="g1"></i>goods</span><span class="lg"><i class="g2"></i>payments</span></figcaption></figure>';
 /* ---------- state ---------- */
 let st;const fresh=()=>({held:-1,ask:[1,1,1],got:[0,0,0],cant:[0,0,0],ev:0,hi:false,view:'',rosaPast:false,who:[],ta:0,tb:0,tbk:'',tracksOn:false,closed:false,prio:'Medium',chk:{},log:[],heard:false,act:[],wA:'Next shipment leaves in 21 days · declared value may be missing the wool',wB:''});
@@ -255,7 +258,7 @@ function b1(){const d=add('b-brief','Request','<div class="brief"><div class="bk
  '<p class="claim">Wool supplied to the factory at no charge to make the suits can be an "assist". '+rr('h1A')+rr('p102')+'</p>'+
  '<p class="claim">If an assist\'s value isn\'t already in the price paid, it\'s added when that price is used for customs value. '+rr('b1C')+rr('p103b')+'</p>'+
  '<p class="plain">What we can\'t check yet: the wool\'s cost, and whether any freight is already in the wool price. That needs the three records.</p>'+
- '<p class="lbl">Analysis for your review. Not legal advice.</p>'+HIST+'</details>'+
+ '<p class="lbl">Analysis for your review. Not legal advice.</p><div class="act2"><button type="button" class="sm cpa">Copy assessment</button></div><div class="cpv" aria-live="polite"></div>'+HIST+'</details>'+
  '<details><summary><span>What we still need<em>'+COPY.need+'</em></span></summary><ul class="facts">'+
  '<li><b>Bellavern\'s wool invoices:</b> what the wool cost</li>'+
  '<li><b>Freight bills, Genoa to Loomhaven:</b> shipping wool to the factory can count too '+rr('p103d')+'</li>'+
@@ -263,6 +266,9 @@ function b1(){const d=add('b-brief','Request','<div class="brief"><div class="bk
  '<div class="ready"><h4>Ready for you</h4><p>'+COPY.ready+'</p><fieldset class="askl"><legend>Include in the request to Maya · remove any you don\'t need</legend>'+ASK.map((a,i)=>'<label><input type="checkbox" data-i="'+i+'" checked> '+a[2][0].toUpperCase()+a[2].slice(1)+' <small>for '+a[3]+'</small></label>').join('')+'</fieldset><p class="hint2 askn" aria-live="polite"></p></div></div>',
  '<button type="button" class="pri" data-a="go">'+COPY.reviewDraft+'</button>');
  d.querySelectorAll('.askl input').forEach(c=>c.onchange=()=>{st.ask[+c.dataset.i]=c.checked?1:0;const off=ASK.filter((a,i)=>!st.ask[i]);d.querySelector('.askn').textContent=!st.ask.some(x=>x)?'Keep at least one item in the request.':off.length?'Not asked: '+off.map(a=>a[3]).join('; ')+'. That decision will still need evidence.':''});
+ const CPT='KAYO\'s preliminary assessment · not approved · prepared for review\n\nFinding: The wool may be missing from the declared value.\nCaveat: We can\'t check the wool\'s cost yet, or whether any freight is already in the wool price. That needs the three records.\n\nRules cited (excerpts from Cornell LII copies, not the official text; not yet checked against the official source): 19 U.S.C. 1401a(h)(1)(A) and (b)(1)(C); 19 CFR 152.102(a)(1); 19 CFR 152.103(b)(2).\n\nAnalysis for review. Not legal advice. Prepared for review. A human with authority makes the decision.';
+ d.querySelector('.cpa').onclick=()=>{const v=d.querySelector('.cpv');v.innerHTML='<p class="lbl">This is exactly what will be copied, as plain text. No internal notes, reviewer names or links.</p><pre class="cpp"></pre><div class="act2"><button type="button" class="sm cpgo">Copy to clipboard</button></div><p class="lbl cpo" aria-live="polite"></p>';v.querySelector('.cpp').textContent=CPT;
+  v.querySelector('.cpgo').onclick=()=>{const o=v.querySelector('.cpo');const ok_=()=>o.textContent='Copied. It still reads as preliminary and not approved.';try{navigator.clipboard.writeText(CPT).then(ok_,()=>o.textContent='Your browser didn\'t allow copying. Select the text above to copy it.')}catch(e){o.textContent='Your browser didn\'t allow copying. Select the text above to copy it.'}}};
  on(d,'[data-a=go]',()=>{if(!st.ask.some(x=>x)){d.querySelector('.askn').textContent='Keep at least one item in the request.';return}d.querySelectorAll('.askl input').forEach(c=>c.disabled=true);lock(d,'Draft opened.');jump(b2())});return d.id}
 function b2(){act('Draft ready for review','b-draft1');const A=ASK.filter((a,i)=>st.ask[i]).map(a=>a[1]);const L=A.length===1?A[0]:A.slice(0,-1).join(', ')+(A.length>2?',':'')+' and '+A[A.length-1];const N=['','one thing','two things','three things'][A.length];const d=add('b-draft1','Draft to Maya','<div class="msg d"><div class="who"><b>Draft · To Maya</b><span class="notsent">Not sent</span></div><div class="dbody"><p>Maya, good call flagging this before the next shipment. Could you send me '+N+': '+L+'? I\'ll use '+(A.length>1?'them':'it')+' to check whether the declared value needs to change. — Andre</p></div></div><p class="nx"><b>Next:</b> send it, or edit it first.</p>',
  '<button type="button" class="pri" data-a="ok">'+COPY.send+'</button><button type="button" data-a="ed">Edit first</button>');
@@ -293,6 +299,7 @@ function b4(){st.ev=1;askedF().forEach(f=>logA('Received from Maya, not checked'
  '<div class="brief upd"><h4>What changed</h4><p class="plain">'+(askedF().length===3?'All three records are in.':'Everything else you asked for is in. '+ASK.filter((a,i)=>!st.ask[i]).map((a,i0)=>(ASK.indexOf(a)===st.held?'On hold: ':'Not asked: ')+a[3]).join('; ')+'. That still needs evidence.')+'</p>'+ckrows()+
  '<h4>Still uncertain</h4><p class="plain">Two shipments used wool from more than one lot, so the wool cost for those two can\'t be pinned to one number.</p>'+
  '<h4>Estimate</h4><div class="bars2"><div class="b2"><span>Wool, Bellavern · partial</span><b>$1.60M</b><i><u style="width:89%"></u></i></div><div class="b2"><span>Freight to Loomhaven</span><b>$0.20M</b><i><u style="width:11%"></u></i></div><div class="b2"><span>Left out of the value</span><b>$1.80M</b><i><u style="width:100%"></u></i></div></div>'+
+ '<p class="lbl">Chart: the wool and its freight to Loomhaven, which together appear to be left out of the declared value. US dollars, estimates. Excludes one wool invoice with no confirmed rate.</p><details class="fx"><summary><span>Show as a table</span></summary><table class="dt"><thead><tr><th scope="col">Item</th><th scope="col">US dollars, estimate</th></tr></thead><tbody><tr><th scope="row">Wool, Bellavern (partial)</th><td>$1,598,400</td></tr><tr><th scope="row">Freight to Loomhaven</th><td>$200,000 (fictional)</td></tr><tr><th scope="row">Left out of the value</th><td>$1,798,400 · excludes one invoice</td></tr></tbody></table></details>'+
  '<details class="fx"><summary><span>Currency · the wool invoices are in euros</span></summary><ul class="facts"><li>Original amounts, unchanged: €1,480,000 across 10 invoices (fictional)</li><li>Converted at 1 EUR = 1.08 USD · effective 15 Dec 2026 · source: a fictional practice rate standing in for the CBP-published rate for the date of exportation. Not a real CBP rate · <b>Estimate · not for filing</b></li><li>Broker\'s rate, 1 EUR = 1.079 USD (fictional): shown for reconciliation, not as proof</li><li><b>Partial US total: $1,598,400 · excludes one invoice.</b> Shown above as $1.60M.</li><li>One more invoice, €24,000: <b>Rate not confirmed</b> for its date, so this amount isn\'t included in the US dollar total.</li></ul></details>'+
  '<p class="claim"><b>Estimated extra duty: $290K–$310K. Needs your review.</b> Spread across the 40 entries by the wool each one used. '+rr('p103e')+'<br><span class="lbl">Shown rounded outward from $290,000.40–$309,999.20 (fictional). Totals use the unrounded amounts. Display rounding only, not a filing or invoice rule.</span></p>'+
  '<h4>KAYO\'s preliminary assessment</h4><p class="plain">The records support the first assessment: the wool and its freight to Loomhaven appear to be missing from the declared value. '+rr('p103d')+'</p><p class="lbl">Analysis for your review. Not legal advice.</p>'+
@@ -408,15 +415,22 @@ const tw=$('tw'),tp=$('twp');let li=0,ci=0,paused=false,timer;
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 function full(){tw.innerHTML=LINES.join(' ')}
 function tick(){if(paused)return;const t=LINES.slice(0,li).join(' ')+(li?' ':'')+LINES[li].slice(0,ci);tw.innerHTML=t+'<span class="cur"></span>';
- if(ci<LINES[li].length){ci++;timer=setTimeout(tick,32)}else if(li<LINES.length-1){li++;ci=0;timer=setTimeout(tick,500)}else{tw.innerHTML=t;tp.hidden=true}}
-if(reduce){full();tp.hidden=true}else tick();
-tp.onclick=()=>{paused=true;clearTimeout(timer);full();tp.hidden=true};
+ if(ci<LINES[li].length){ci++;timer=setTimeout(tick,32)}else if(li<LINES.length-1){li++;ci=0;timer=setTimeout(tick,500)}else{tw.innerHTML=t;fin()}}
+function reserve(){const keep=tw.innerHTML;tw.style.minHeight='';tw.innerHTML=LINES.join(' ');const h=tw.offsetHeight;tw.innerHTML=keep;tw.style.minHeight=h+'px'}
+reserve();addEventListener('resize',reserve);
+let done_=false;const fin=()=>{done_=true;tp.hidden=true};
+function pause(){if(done_||paused)return;paused=true;clearTimeout(timer);tp.textContent='Resume intro';tp.setAttribute('aria-pressed','true')}
+function resume(){if(done_)return;paused=false;tp.textContent='Pause intro';tp.setAttribute('aria-pressed','false');tick()}
+if(reduce){full();fin()}else{tp.textContent='Pause intro';tp.setAttribute('aria-pressed','false');tick();
+ const auto=e=>{if(e.target===tp)return;pause();removeEventListener('pointerdown',auto,true);removeEventListener('keydown',auto,true)};addEventListener('pointerdown',auto,true);addEventListener('keydown',auto,true)}
+tp.onclick=()=>{paused?resume():pause()};
 /* sector stage: GT first; an explicit choice is never rotated back */
 let cur=0;const NM=['Global Trade <span>· interactive practice case</span>','Healthcare <span>· concept preview, not open yet</span>'];
 function show(i){cur=(i+2)%2;$('s0').hidden=cur!==0;$('s1').hidden=cur!==1;document.querySelectorAll('.dots2 button').forEach(b=>b.setAttribute('aria-current',String(+b.dataset.s===cur)));$('snm').innerHTML=NM[cur];
  $('ft1').textContent=cur?'Fictional patients · concept only':'Fictional companies and people';try{sessionStorage.setItem('w7slide',cur)}catch(e){}}
 $('prev').onclick=()=>show(cur-1);$('next').onclick=()=>show(cur+1);document.querySelectorAll('.dots2 button').forEach(b=>b.onclick=()=>show(+b.dataset.s));
 $('goHC').onclick=e=>{e.preventDefault();show(1);$('scr').scrollIntoView({block:'start'})};
+$('tryHC').onclick=e=>{e.preventDefault();show(1);$('scr').scrollIntoView({block:'start'})};$('tryGT').onclick=e=>{e.preventDefault();show(0);$('scr').scrollIntoView({block:'start'})};
 try{const s=+sessionStorage.getItem('w7slide');if(s===1)show(1)}catch(e){}
 /* expand: same DOM, so the case, scroll and focus survive */
 const scr=$('scr'),ex=$('expand'),xc=$('xclose');let back=null;
@@ -441,5 +455,7 @@ $('hcA').onclick=()=>{$('hcDone').textContent='Recorded: follow-up needed.';$('h
 $('hcB').onclick=()=>{$('hcDone').textContent='Recorded: no follow-up needed.';$('hcC').innerHTML='Nothing to schedule. The record keeps the audiologist\'s decision.'};
 })();
 </script>
+
+$('ccl').onclick=()=>{$('cclo').textContent='Practice only. Nothing copied. A real link has no client or case name in it, and copying it never gives anyone access. To give someone access, use a separate step that shows the person and the permission first.'};
 </body>
 </html>
