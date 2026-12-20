@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en" data-mode="night">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Incoming requests · Dashboarding.ai</title>
+<link rel="stylesheet" href="../../r4/vendor/fonts.css">
+<link rel="stylesheet" href="site.css">
+</head>
+<body data-page="intake">
+<main id="main" class="wrap">
+<section class="pg" aria-labelledby="i1">
+  <p class="kick">A case comes in · practice</p>
+  <h1 id="i1">Requests wait for you. Cases start when you accept them.</h1>
+  <p class="lead">A request is not a case. Nothing gets a reply, a client record or access until you choose.</p>
+</section>
+<section aria-labelledby="i2">
+  <h2 id="i2">Incoming requests</h2>
+  <div class="dirbar"><label>Show <select id="flt"><option value="all">All requests</option><option value="hc">Healthcare only</option></select></label><button type="button" class="btnx sm" id="emp">Preview an empty workspace</button></div>
+  <div id="emv" aria-live="polite"></div>
+  <div id="reqs">
+  <div class="cardx" id="rqu"><p class="lb">Unlinked request · not a case · fictional</p>
+    <ul class="facts" style="color:var(--ink)"><li><b>Sender:</b> info@saltmarsh-ceramics.example · not a client</li><li><b>Subject:</b> Tariff question on our March shipments</li><li><b>Attachments:</b> 3 · not opened</li></ul>
+    <p class="hint">KAYO hasn't read the attachments. No client record was created and no reply was sent. Only your team can see this request.</p>
+    <div class="nav2"><button type="button" class="btnx" id="ulk">Link to an existing client</button><button type="button" class="btnx" id="udc">Create a draft client</button><button type="button" class="btnx" id="uds">Dismiss</button></div>
+    <div id="uo" aria-live="polite"></div></div>
+  <div class="cardx" id="rqk"><p class="lb">Request from a draft client · introduced by Tom · fictional</p><h3>Golden Comb Honey</h3>
+    <div class="msg2 cardx"><p class="lb">KAYO's intake card · draft</p>
+      <p><b>What was sent:</b> a one-line question: "Do our glass jars from two suppliers change what we pay at entry?"</p>
+      <p><b>What's missing:</b> the supplier invoices, the country each jar shipment came from, and recent entry summaries.</p>
+      <p><b>Who the client is:</b> draft client, no access granted. Introduced by Tom, no referral fee.</p></div>
+    <div class="nav2"><button type="button" class="btnx pri" id="kac">Accept as a case</button><button type="button" class="btnx" id="kdc">Decline</button></div>
+    <div id="ko" aria-live="polite"></div></div>
+  <div class="cardx" id="rqd"><p class="lb">Possible duplicate · not combined · fictional</p>
+    <ul class="facts" style="color:var(--ink)"><li><b>Sender:</b> info@saltmarsh-ceramics.example</li><li><b>Subject:</b> Re: Tariff question on our March shipments</li><li><b>Attachments:</b> 4 · not opened</li></ul>
+    <p><b>Why it may be a duplicate:</b> same sender, same subject, and 3 of the same attachment names as the request above.</p>
+    <p class="hint">Requests are only checked against your team's requests. Nothing is combined automatically.</p>
+    <div class="nav2"><button type="button" class="btnx" id="dcm">Compare requests</button></div>
+    <div id="dco2" aria-live="polite"></div></div>
+  </div>
+</section>
+<section aria-labelledby="i3">
+  <h2 id="i3">Adding files to a request</h2>
+  <div class="cardx"><p>Practice: see what you'd be told if a file doesn't make it.</p>
+    <div class="nav2"><button type="button" class="btnx" id="fer">Simulate a failed upload</button><button type="button" class="btnx" id="fto">Simulate an upload that times out</button></div>
+    <p id="fo" aria-live="polite"></p></div>
+</section>
+</main>
+<script>
+(function(){const $=i=>document.getElementById(i);
+$('flt').onchange=()=>{const hc=$('flt').value==='hc';$('reqs').hidden=hc;$('emv').innerHTML=hc?'<div class="cardx"><p><b>No requests match this view.</b></p><button type="button" class="btnx sm" id="clr">Clear filters</button></div>':'';if(hc)$('clr').onclick=()=>{$('flt').value='all';$('flt').onchange()}};
+$('emp').onclick=()=>{const on=$('emp').getAttribute('aria-pressed')!=='true';$('emp').setAttribute('aria-pressed',String(on));$('emp').textContent=on?'Back to the requests':'Preview an empty workspace';$('reqs').hidden=on;$('flt').disabled=on;$('emv').innerHTML=on?'<div class="cardx"><p><b>No cases yet.</b></p><button type="button" class="btnx sm" id="tpc">Try a practice case</button><p class="hint">"Try a practice case" appears only in this preview.</p></div>':'';if(on)$('tpc').onclick=()=>{location.href='index.html#app'}};
+const after=(t)=>'<p class="ok">'+t+' Practice only.</p><p class="hint">Still a request, not a case.</p><div class="nav2"><button type="button" class="btnx sm" id="uka">Let KAYO read the 3 attachments</button><button type="button" class="btnx sm" id="uac">Accept as a case</button></div><p class="ok" id="uo2" aria-live="polite"></p>';
+const wire=()=>{$('uka').onclick=()=>{$('uo2').textContent='Practice only. In a real request, KAYO would read the 3 attachments now, because you chose it. Nothing was opened.'};$('uac').onclick=()=>{$('uo2').textContent='Practice only. Accepting would open a case with you as case lead and no one else on it yet. No case was created.'}};
+$('ulk').onclick=()=>{$('uo').innerHTML='<label class="fl3">Existing client<select id="ucl"><option value="">Choose a client</option><option>Vellin Quay Apparel</option><option>Ridgeline Drives</option><option>Bluepeak Shirts</option></select></label><button type="button" class="btnx sm" id="ulc">Link</button><p id="ulm" aria-live="polite"></p>';
+ $('ulc').onclick=()=>{const v=$('ucl').value;if(!v){$('ulm').textContent='Choose a client first.';return}$('uo').innerHTML=after('Linked to '+v+'.');wire()}};
+$('udc').onclick=()=>{$('uo').innerHTML=after('Draft client created: Saltmarsh Ceramics (fictional), no access granted.');wire()};
+$('uds').onclick=()=>{$('uo').innerHTML='<p class="ok">Dismissed. Practice only. Nothing was sent to the sender.</p>'};
+$('kac').onclick=()=>{$('ko').innerHTML='<p class="ok">Practice only. Accepting would open a case with you as case lead. Golden Comb Honey would still have no access until they choose what to share.</p>'};
+$('kdc').onclick=()=>{$('ko').innerHTML='<p>Declined. Nothing is sent automatically.</p><button type="button" class="btnx sm" id="kdr">Draft a reply to Golden Comb Honey</button><p class="ok" id="kdo" aria-live="polite"></p>';$('kdr').onclick=()=>{$('kdo').textContent='Practice only. A real reply would open as a draft for you to edit and approve.'}};
+$('fer').onclick=()=>{$('fo').textContent='This file didn\'t upload. Nothing from it was saved. Try again, or add it later.'};
+$('fto').onclick=()=>{$('fo').textContent='The upload took too long and stopped. Nothing from it was saved. Try again when your connection is steadier.'};
+$('dcm').onclick=()=>{$('dco2').innerHTML='<table class="dt"><thead><tr><th scope="col"></th><th scope="col">First request</th><th scope="col">This request</th></tr></thead><tbody>'+
+ '<tr><th scope="row">Received</th><td>19 Dec, 16:05 Panama (UTC−5)</td><td>20 Dec, 08:12 Panama (UTC−5)</td></tr>'+
+ '<tr><th scope="row">Attachments</th><td>March invoice.pdf, Supplier list.xlsx, Entry summary.pdf</td><td>The same 3, plus <b class="flag">March packing list.pdf (new)</b></td></tr>'+
+ '<tr><th scope="row">The ask</th><td>Tariff question on our March shipments</td><td>Same question, plus <b class="flag">"Does the April shipment change anything?" (new)</b></td></tr></tbody></table>'+
+ '<p class="hint">Attachment names only. KAYO didn\'t open any files to compare them.</p><div class="nav2"><button type="button" class="btnx sm" id="dlk">Link to the first request</button><button type="button" class="btnx sm" id="dsp">Keep as a separate request</button></div><p class="ok" id="dlo" aria-live="polite"></p>';$('dcm').disabled=true;
+ $('dlk').onclick=()=>{$('dlo').textContent='Practice only. Linked: both emails, their attachments and their receipt times are kept. The new file and the new question are added to the request, not merged into the first email.'};
+ $('dsp').onclick=()=>{$('dlo').textContent='Practice only. Kept as its own request. Nothing was linked.'}};
+})();
+</script>
+<script src="site.js"></script>
+</body>
+</html>
