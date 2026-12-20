@@ -70,20 +70,19 @@ function arc(a,b){const [x1,y1]=P(PL[a][0],PL[a][1]),[x2,y2]=P(PL[b][0],PL[b][1]
 function draw(){const c=CH[cur];let h=`<circle cx="50" cy="50" r="34" fill="#0f1621" stroke="#2a3443" stroke-width=".2"/><g fill="none" stroke="#1c2431" stroke-width=".15"><circle cx="50" cy="50" r="8.5"/><circle cx="50" cy="50" r="16.4"/><circle cx="50" cy="50" r="23.2"/><circle cx="50" cy="50" r="28.4"/></g>`;
  if(land)h+=`<path d="${land}" fill="#18212d" stroke="#33425a" stroke-width=".12"/>`;
  CH.forEach((cc,i)=>{if(i<cur)cc.routes.forEach(r=>h+=`<path class="rt ${r[0]} dim" d="${arc(r[1],r[2])}"/>`)});
- c.routes.forEach(r=>h+=`<path class="rt ${r[0]} ${R?'':'draw'}" d="${arc(r[1],r[2])}"/>`);
+ c.routes.forEach((r,i)=>{const d=arc(r[1],r[2]);if(r[0]==='pay'&&!R){h+=`<mask id="pm${cur}${i}" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="100"><path class="rt mk draw" d="${d}"/></mask><path class="rt pay" d="${d}" mask="url(#pm${cur}${i})"/>`}else h+=`<path class="rt ${r[0]} ${R?'':'draw'}" d="${d}"/>`});
  Object.keys(PL).forEach(k=>{const [x,y]=P(PL[k][0],PL[k][1]);const on=c.pins.includes(k);h+=`<circle class="pin ${c.hot===k&&!R?'hot':''}" cx="${x}" cy="${y}" r=".9" opacity="${on?1:.35}"/>`;
   if(k!=='gn'||on){const left=k==='vq'||k==='lh';const dy=k==='gn'?3:k==='lh'?-1.8:k==='bv'?-1.4:-.6;h+=`<text class="plab ${on?'':'dim'}" x="${left?x-1.4:x+1.6}" y="${y+dy}" text-anchor="${left?'end':'start'}">${PL[k][matchMedia('(max-width: 760px)').matches?3:2]}</text>`}});
  $('#map').innerHTML='<title id="mapt">Map of the trade flow. The steps are described beside it.</title>'+h;
  $('#map').querySelectorAll('.rt.draw').forEach(p=>p.style.setProperty('--len',p.getTotalLength()));
  $('#chn').textContent=`Step ${cur+1} of ${CH.length}`;$('#cht').textContent=c.t;$('#chd').textContent=c.d;
- $('#chx').innerHTML=c.entries?'<button type="button" class="b" id="ope">Open the 40 entries</button>':esc(c.x);
- if(c.entries)$('#ope').onclick=()=>{close();setEv(true,true)};
- $('#chp').disabled=cur===0;$('#chnx').textContent=cur===CH.length-1?'Done':'Next';
+ $('#chx').textContent=c.x;$('#chx').hidden=!c.x;
+ $('#chp').disabled=cur===0;$('#chnx').textContent=c.entries?'Open the 40 entries':'Next';
  $('#chl').innerHTML=CH.map((cc,i)=>`<li ${i===cur?'aria-current="step"':''}>${i+1}. ${cc.t}</li>`).join('')}
 function open(){lastFocus=document.activeElement;cur=0;$('#ov').hidden=false;document.body.style.overflow='hidden';draw();$('#ovt').setAttribute('tabindex','-1');$('#ovt').focus()}
 function close(){$('#ov').hidden=true;document.body.style.overflow='';if(lastFocus)lastFocus.focus()}
 $('#flowb').onclick=open;$('#ovx').onclick=close;
-$('#chp').onclick=()=>{if(cur>0){cur--;draw()}};$('#chnx').onclick=()=>{if(cur<CH.length-1){cur++;draw()}else close()};
+$('#chp').onclick=()=>{if(cur>0){cur--;draw()}};$('#chnx').onclick=()=>{if(cur<CH.length-1){cur++;draw();$('#cht').setAttribute('tabindex','-1')}else{close();setEv(true,true)}};
 $('#ov').addEventListener('keydown',e=>{if(e.key==='Escape'){e.preventDefault();close()}if(e.key==='Tab'){const f=[...$('#ov').querySelectorAll('button:not([disabled])')];const a=f[0],z=f[f.length-1];if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}}});
 $('#ov').addEventListener('click',e=>{if(e.target.id==='ov')close()});
 })();
