@@ -237,7 +237,7 @@ footer p{max-width:70ch;margin:0}
 @media (max-width:1000px){.hc-grid{grid-template-columns:240px minmax(0,1fr)}.hc-n{grid-column:1/-1}}
 @media (max-width:700px){.hc-ptabs{display:flex;gap:6px;margin-top:12px}.hc-ptabs button{flex:1;min-height:44px;border:1px solid var(--line);background:var(--bg2);color:var(--ink);border-radius:10px;font-weight:600}.hc-ptabs button[aria-selected="true"]{border-color:var(--cu)}
  .hc-grid{grid-template-columns:minmax(0,1fr)}.hc-grid>*{display:none}.hc-grid[data-v="q"] .hc-q,.hc-grid[data-v="c"] .hc-c,.hc-grid[data-v="n"] .hc-n{display:flex;flex-direction:column}
- .st-tabs{width:100%}.st-tabs button{flex:1 1 100%}}
+ .st-tabs{width:100%}.st-tabs button{flex:1 1 100%;grid-template-columns:minmax(0,1fr)}.st-tabs .st-tag{grid-column:1;grid-row:auto;justify-self:start;white-space:normal}}
 </style></head><body><div class="mock-banner">Mockup for review, version 2: proposed home. Not the site; nothing here is connected.</div>
 <a class="skip" href="#main">Skip to content</a>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -409,7 +409,7 @@ footer p{max-width:70ch;margin:0}
 <div id="kayo" aria-label="KAYO, your assistant">
   <div id="kcap" role="status" aria-live="polite"></div>
   <div id="kaskp" hidden><div class="khead"><span class="kh" id="kwh">Where to start</span><button type="button" id="kclose" aria-label="Close Where to start">Close</button></div>
-    <div class="kgo" role="group" aria-labelledby="kwh"><a data-go="try" href="../../r4/index.html?try=1#panel">Try a sample case</a><a data-go="price" href="../../r4/index.html#pricing">See pricing</a><a data-go="fields" href="../../r4/index.html?fields=1#browse">Browse fields</a></div>
+    <div class="kgo" role="group" aria-labelledby="kwh"><a data-go="try" href="../../r4/index.html?try=1#panel">Try a sample case</a><a data-go="fields" href="../../r4/index.html?fields=1#browse">Browse fields</a></div>
     <p class="note" style="margin:6px 0 0">I can help you find your way around this preview, but I can't assess your product or shipment here.</p>
   </div>
   <canvas id="kc" aria-hidden="true"></canvas>
@@ -601,7 +601,7 @@ const INT_SC={
 imp:{c:'The business relies on every affected shipment having an owner.',m:'"Which incoming shipments does the tariff change hit, and who owns each one?"',r:'Incoming shipments are matched to the change, each with its owner and the rate\'s source.',x:'Two suppliers haven\'t confirmed origin.',d:'Which shipments to hold, and who signs off.'},
 exp:{c:'The business relies on nothing shipping without its checks.',m:'"Which export orders need a license check before they ship, and who owns each one?"',r:'Open export orders are screened against the control lists and restricted parties, each with its owner.',x:'End-use statements from two buyers.',d:'Which orders ship, which wait, and who signs off.'}};
 function interrupt(r){const i=(r==='inhouse'&&INT_SC[st.sc])||INT[r];if(!i)return'';return `<div class="intr" aria-label="An example of what comes in"><p class="note"><span class="rl">${RL(r)}</span> · It's Tuesday. This just came in.</p><p class="im">${i.m}</p><div class="ib"><div><span class="note">Ready</span>${i.r}</div><div><span class="note">Missing</span>${i.x}</div><div class="you"><span class="note">Only you decide</span>${i.d}<span class="rely">${i.c}</span></div></div><p class="note">Fictional example. Nothing goes out until you decide.</p></div>`}
-function priceLine(){return '<span class="price">Try a free sample, no account needed · <a href="#pricing">Pricing</a></span>'}
+function priceLine(){return '<span class="price">Try a free sample, no account needed ·</span>'}
 function renderPanel(){const P=$('#panel');document.querySelector('.hgrid').classList.remove('demo-open');
  if(!st.field){P.innerHTML='';return}
  if(st.field!=='gt'){const n=fieldName(st.field);P.innerHTML=`<div class="pv"><div class="pvh"><h2>${st.who==='we'?'We':'I'} work in ${n}</h2><span class="tag dev">Not open yet</span></div>
@@ -619,12 +619,12 @@ function renderPanel(){const P=$('#panel');document.querySelector('.hgrid').clas
   <div class="col"><h3>Try it on a sample case</h3><div class="case"><span class="note">Sample case · built on a real pattern</span>
    <div class="cpick" role="group" aria-label="Choose a sample">${cs.map(x=>`<button type="button" data-c="${x.k}" aria-pressed="${x.k===st.ck}">${x.label}</button>`).join('')}</div>
    <p class="t">${c.title||''}</p><p><b>Why this case:</b> ${c.real||''}</p>
-   <div class="act"><button class="btn pri" type="button" id="tryc">Try this sample case</button><span class="note">Free practice sign-up isn't open yet.</span></div><p class="note">The sample needs no account. <a href="#pricing">Pricing</a></p></div></div></div>
+   <div class="act"><button class="btn pri" type="button" id="tryc">Try this sample case</button><span class="note">Free practice sign-up isn't open yet.</span></div><p class="note">The sample needs no account.</p></div></div></div>
   <div id="demoBox"></div></div>`;
  if(st.demo)openDemo(false)}
 function openDemo(push){st.demo=1;writeURL(push);document.querySelector('.hgrid').classList.add('demo-open');window.__dbaiSample={role:st.role,ck:st.ck};const B=$('#demoBox');if(!B)return;
  B.innerHTML=`<div class="demo"><div class="bar"><span id="demoH" tabindex="-1"><b>Sample case:</b> ${((CASES[st.role]||[]).find(x=>x.k===st.ck)||{}).title||''} · <span class="note">a simulation built on a real pattern, not live work</span></span><button class="btn" type="button" id="closeDemo" style="min-height:36px">Back to ${st.who==='we'?'the team view':'roles'}</button></div>
- <iframe title="Sample case demo" src="../../r4/demo/KayoDemo.dc.html" loading="lazy" scrolling="no"></iframe><div class="after" hidden><p><a href="#pricing">See pricing</a></p><div class="act"><button class="btn" type="button" id="backSvc">Back to services</button></div></div></div>`;
+ <iframe title="Sample case demo" src="../../r4/demo/KayoDemo.dc.html" loading="lazy" scrolling="no"></iframe><div class="after" hidden><div class="act"><button class="btn" type="button" id="backSvc">Back to services</button></div></div></div>`;
  {const fr=B.querySelector('iframe');const fit=()=>{try{const d=fr.contentDocument;if(!d||!d.documentElement)return;const h=Math.min(8000,Math.max(d.documentElement.scrollHeight,d.body?d.body.scrollHeight:0));if(h>200)fr.style.height=h+'px'}catch(e){}};fr.addEventListener('load',()=>{fit();try{new ResizeObserver(fit).observe(fr.contentDocument.body)}catch(e){}setTimeout(fit,600)})}
  if(push)requestAnimationFrame(()=>{const h=document.getElementById('demoH');h&&h.focus({preventScroll:true})});
  if(push)requestAnimationFrame(()=>B.scrollIntoView({block:'start',behavior:reduced?'auto':'smooth'}));
