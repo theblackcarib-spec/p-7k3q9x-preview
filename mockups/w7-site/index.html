@@ -32,12 +32,12 @@
   <!-- slide 1: Global Trade -->
   <div class="slide" id="s0">
     <div class="chrome"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="ttl">Global Trade workspace <span>· Andre, trade consultant</span></span><span class="prac">Practice case · no real messages or filings</span><button type="button" class="wsmode" id="wsmode">Day view</button></div>
-    <div class="welc"><p class="hi" id="hi">Welcome to your workspace, Andre</p><a class="setl" id="setl" href="setup.html">Set up your profile</a><div class="actv" aria-label="Recent activity in this practice case"><span class="fl2">Activity</span><ol id="actv"></ol></div></div>
+    <div class="welc"><p class="hi" id="hi">Welcome to your workspace, Andre.</p><a class="setl" id="setl" href="setup.html">Set up your profile</a><div class="actv" aria-label="Practice activity"><span class="fl2">Practice activity</span><ol id="actv"></ol></div></div>
     <div class="ptabs" role="tablist" aria-label="Workspace sections"><button role="tab" data-v="q" aria-selected="false">Queue</button><button role="tab" data-v="c" aria-selected="true">Case</button><button role="tab" data-v="r" aria-selected="false">Records</button></div>
     <div class="body" id="gt" data-v="c">
       <div class="col q0"><div class="attn"><p class="h">Needs your attention</p><p class="at1">Review the export license question before Friday's buyer deadline.</p><p class="at2"><span>Ridgeline Drives</span><span>Owner: you</span><span class="dt">Buyer request · Friday</span><span>Not a filing deadline</span></p><p class="at3">Preview case · opens in a later stage</p></div><p class="h">Your queue <span>by priority · why it's open</span></p><div id="gq"></div></div>
       <div class="col c">
-        <div class="ch"><div><h3>Velenque Apparel · wool suits</h3><p>Maya, import manager · fictional companies</p></div><span class="stat" id="prio">Medium</span></div>
+        <div class="ch"><div><h3>Vellin Quay Apparel · wool suits</h3><p>Maya, import manager · fictional companies</p></div><span class="stat" id="prio">Medium</span></div>
         <nav class="rail" id="rail" aria-label="Jump to a point in this case"></nav>
         <div class="thread" id="thread"></div>
       </div>
@@ -94,17 +94,17 @@
 (function(){const $=i=>document.getElementById(i);
 /* ---------- rules: exact excerpts only; summaries are marked as summaries ---------- */
 const RULES={
- h1A:{t:'19 U.S.C. 1401a(h)(1)(A)',n:'What counts as an assist',src:'Cornell LII copy of 19 U.S.C. 1401a · retrieved 19 Dec 2026',x:['any of the following if supplied directly or indirectly, and free of charge or at reduced cost, by the buyer','(i) Materials, components, parts, and similar items incorporated in the imported merchandise.'],sum:'Between the two quoted parts, the text names the buyer of the imported merchandise. Items (ii) to (iv) cover tools, things used up in production, and design work done abroad.',why:'Velenque buys the wool and sends it to Loomhaven at no charge. The wool ends up in the suits. That looks like item (i).'},
+ h1A:{t:'19 U.S.C. 1401a(h)(1)(A)',n:'What counts as an assist',src:'Cornell LII copy of 19 U.S.C. 1401a · retrieved 19 Dec 2026',x:['any of the following if supplied directly or indirectly, and free of charge or at reduced cost, by the buyer','(i) Materials, components, parts, and similar items incorporated in the imported merchandise.'],sum:'Between the two quoted parts, the text names the buyer of the imported merchandise. Items (ii) to (iv) cover tools, things used up in production, and design work done abroad.',why:'Vellin Quay buys the wool and sends it to Loomhaven at no charge. The wool ends up in the suits. That looks like item (i).'},
  b1C:{t:'19 U.S.C. 1401a(b)(1)(C)',n:'What goes into the declared value',src:'Cornell LII copy of 19 U.S.C. 1401a · retrieved 19 Dec 2026',x:['The transaction value of imported merchandise is the price actually paid or payable for the merchandise when sold for exportation','(C) the value, apportioned as appropriate, of any assist;'],sum:'Between the two quoted parts, the section lists the other amounts added to that price.',why:'The broker declared only Loomhaven\'s sewing charge. If the wool is an assist, its value gets added on top of that charge.'},
  p102:{t:'19 CFR 152.102(a)(1)',n:'CBP\'s own definition of assist',src:'Cornell LII copy of 19 CFR 152.102 · retrieved 17 Dec 2026',x:'"Assist" means any of the following if supplied directly or indirectly, and free of charge or at reduced cost,',sum:'The same list as the law: materials, tools, things used up in making the goods, and design work done outside the US.',why:'CBP\'s rule uses the same definition, so the law and the rule point the same way here.'},
  p103d:{t:'19 CFR 152.103(d)',n:'Valuing an assist, including its freight',src:'Cornell LII copy of 19 CFR 152.103 · retrieved 20 Dec 2026',x:'In either case, the value of the assist would include transportation costs to the place of production.',sum:'Paragraph (d) is about valuing an assist. Spreading that value across entries is paragraph (e). Correction: an earlier mockup cited (d) for spreading. That was wrong.',why:'The freight bills cover shipping the wool from Genoa to Loomhaven, which is the place of production. So that freight counts as part of the wool\'s value.',
-  qa:['Does freight count if it\'s already on the wool invoice?','Check the invoice terms. If the wool price already includes delivery to the factory, don\'t count those shipping costs twice. Separate bills alone don\'t tell us whether the amounts overlap.']},
+  qa:['Does freight count if it\'s already on the wool invoice?','The freight bills list separate charges, but that doesn\'t tell us whether the wool price already includes them. Check the wool invoice terms before adding anything separately, so freight isn\'t counted twice.']},
  p103e:{t:'19 CFR 152.103(e)(1)',n:'Spreading the assist across entries',src:'Cornell LII copy of 19 CFR 152.103 · retrieved 20 Dec 2026',x:'The apportionment of the value of assists to imported merchandise will be made in a reasonable manner appropriate to the',sum:'The sentence goes on; this excerpt is its opening words only.',why:'Maya\'s planner tagged each wool order to a shipment. That gives a reasonable way to spread the $1.8M across the 40 entries.'},
  p103b:{t:'19 CFR 152.103(b)(2)',n:'Added only if not already in the price',src:'Cornell LII copy of 19 CFR 152.103 · retrieved 17 Dec 2026',x:['to the extent that each amount is not otherwise included within the price actually paid or payable.'],sum:'Paragraph (b)(1)(iii) lists "The value, apportioned as appropriate, of any assist;" among the additions.',why:'If Loomhaven\'s sewing price already included the wool, nothing would be added. Its invoices show sewing only, so this is what the three records need to confirm.'},
  c4:{t:'19 U.S.C. 1592(c)(4)',n:'Prior disclosure',src:'Cornell LII copy of 19 U.S.C. 1592 · retrieved 15 Dec 2026',x:'If the person concerned discloses the circumstances of a violation of subsection (a) before, or without knowledge of,',sum:'The rest of the sentence says that, in that case, the goods aren\'t seized and the penalty is capped.',why:'This is why timing matters for the past entries. Whether to use it is the lawyer\'s call, not KAYO\'s.'}};
 const rr=k=>'<button type="button" class="rr" data-rule="'+k+'" aria-expanded="false">Read the rule · '+RULES[k].t+'</button>';
 const HIST='<div class="hist"><b>Historical context · not a rule for this case</b><p>A similar assist question went to court in 2014: United States v. Trek Leather. History, not a prediction. This case reference hasn\'t been checked yet, so there\'s no excerpt.</p></div>';
-const NOTCHK='<p class="plain">Whether these rules fit Velenque\'s facts is part of your review.</p>';
+const NOTCHK='<p class="plain">Whether these rules fit Vellin Quay\'s facts is part of your review.</p>';
 const nxt=t=>'<p class="nx"><b>Next:</b> '+t+'</p>';
 /* rule reader: opens beside the citation, returns focus to the exact citation */
 document.addEventListener('click',e=>{const b=e.target.closest('button.rr');if(!b)return;const k=b.dataset.rule,R=RULES[k];
@@ -120,7 +120,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button.rr');if(!
  host.after(d);b.setAttribute('aria-expanded','true');d.querySelector('h4').focus({preventScroll:true});
  d.querySelector('.back').onclick=()=>{d.remove();b.setAttribute('aria-expanded','false');b.focus({preventScroll:true});b.scrollIntoView({block:'center'})}});
 /* ---------- user-facing wording: PLACEHOLDERS until Dot's copy pass ---------- */
-const COPY={sentNote:'Practice only · nothing sent.',sentPill:'Practice only · nothing sent',send:'Approve and send',sendEdited:'Approve and send edited version',save:'Save changes',cancel:'Cancel',edited:'Edited by you',compare:'Compare with KAYO\'s original',
+const COPY={sentNote:'Practice only. Nothing sent.',sentPill:'Practice only. Nothing sent.',send:'Approve and send',sendEdited:'Approve and send edited version',save:'Save changes',cancel:'Cancel',edited:'Edited by you',compare:'Compare with KAYO\'s original',
  need:'We need three records to check the costs and see which entries they belong to.',ready:'Your draft request is ready to review. Not sent.',reviewDraft:'Review draft request'};
 /* ---------- synthetic case records (fictional) ---------- */
 const ENT=(()=>{const r=[];let sum=0;for(let i=1;i<=40;i++){const v=Math.round((150500+9200*Math.sin(i*1.7))/10)*10;r.push(v);sum+=v}r[39]+=6020000-sum;
@@ -131,9 +131,9 @@ const LOTS=[['BV-101',212000],['BV-102',198500],['BV-103',204000],['BV-104',1890
 const FRT=[['GL-31',26000],['GL-32',24500],['GL-33',25500],['GL-34',23500],['GL-35',25000],['GL-36',24000],['GL-37',26500],['GL-38',25000]];
 function table(head,rows,cap){return '<div class="tbl" tabindex="0" role="region" aria-label="'+cap+'"><table><caption>'+cap+'</caption><thead><tr>'+head.map(h=>'<th scope="col">'+h+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+r.map(c=>'<td>'+c+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>'}
 const VIEW={
- 'Velenque entry list 2026.xlsx':()=>table(['#','Entry date','Shipment','Declared value','Duty status'],ENT.map(e=>[e.n,e.date,e.ship,fmt(e.val),e.fin?'Finalized by customs':'Open']),'Entry list · 40 entries · total '+fmt(6020000)),
+ 'Vellin Quay entry list 2026.xlsx':()=>table(['#','Entry date','Shipment','Declared value','Duty status'],ENT.map(e=>[e.n,e.date,e.ship,fmt(e.val),e.fin?'Finalized by customs':'Open']),'Entry list · 40 entries · total '+fmt(6020000)),
  'Loomhaven invoices 2026.pdf':()=>table(['Invoice','Shipment','Billed for','Amount'],ENT.map(e=>['LSW-'+(5100+e.n),e.ship,'Cutting and sewing · trims',fmt(e.val)]),'Loomhaven invoices · 40 · no line for wool'),
- 'Bellaverne wool invoices.pdf':()=>table(['Lot','Billed to','Amount'],LOTS.map(l=>[l[0],'Velenque Apparel',fmt(l[1])]),'Bellaverne wool invoices · 8 lots · total $1,600,000'),
+ 'Bellavern wool invoices.pdf':()=>table(['Lot','Billed to','Amount'],LOTS.map(l=>[l[0],'Vellin Quay Apparel',fmt(l[1])]),'Bellavern wool invoices · 8 lots · total $1,600,000'),
  'Freight bills, Genoa to Loomhaven.pdf':()=>table(['Bill','Route','Amount'],FRT.map(l=>[l[0],'Genoa → Loomhaven',fmt(l[1])]),'Freight bills · 8 · total $200,000'),
  'Wool to shipment map.xlsx':()=>table(['Shipment','Wool lot'],ENT.map((e,i)=>[e.ship,i===17?'BV-103 + BV-104 (mixed)':i===29?'BV-106 + BV-107 (mixed)':LOTS[Math.floor(i/5)][0]]),'Wool to shipment map · 2 shipments mixed lots')};
 function chips(files){return '<div class="att">'+files.map(f=>'<button type="button" class="chipb" data-file="'+f+'" aria-expanded="false"><span aria-hidden="true">▤</span> '+f+'</button>').join('')+'</div>'}
@@ -143,30 +143,30 @@ document.addEventListener('click',e=>{const b=e.target.closest('button.chipb');i
  v=document.createElement('div');v.className='viewer';v.dataset.file=f;v.innerHTML=VIEW[f]()+'<button type="button" class="vclose">Close '+f+'</button>';box.after(v);b.setAttribute('aria-expanded','true');
  v.querySelector('.vclose').onclick=()=>{v.remove();b.setAttribute('aria-expanded','false');b.focus()}});
 /* ---------- trade flow illustration (physical flow, then billing) ---------- */
-const FLOW='<figure class="flow"><svg viewBox="0 0 640 162" role="img" aria-label="Trade flow: wool goes from Bellaverne Wool Mill in Italy to Loomhaven Stitchworks in Vietnam at no charge; finished suits go to Velenque Apparel in the United States. Velenque pays Bellaverne for the wool and pays Loomhaven for sewing. The broker declares Loomhaven\'s invoice.">'+
+const FLOW='<figure class="flow"><svg viewBox="0 0 640 162" role="img" aria-label="Trade flow: wool goes from Bellavern Wool Mill in Italy to Loomhaven Stitchworks in Vietnam at no charge; finished suits go to Vellin Quay Apparel in the United States. Vellin Quay pays Bellavern for the wool and pays Loomhaven for sewing. The broker declares Loomhaven\'s invoice.">'+
  '<g font-family="Archivo,system-ui,sans-serif" font-size="12">'+
- '<rect x="6" y="18" width="150" height="54" rx="10" class="fn"/><text x="81" y="41" text-anchor="middle" class="ft">Bellaverne Wool Mill</text><text x="81" y="58" text-anchor="middle" class="fs2">Italy · makes the wool</text>'+
+ '<rect x="6" y="18" width="150" height="54" rx="10" class="fn"/><text x="81" y="41" text-anchor="middle" class="ft">Bellavern Wool Mill</text><text x="81" y="58" text-anchor="middle" class="fs2">Italy · makes the wool</text>'+
  '<rect x="245" y="18" width="150" height="54" rx="10" class="fn"/><text x="320" y="41" text-anchor="middle" class="ft">Loomhaven Stitchworks</text><text x="320" y="58" text-anchor="middle" class="fs2">Vietnam · sews the suits</text>'+
- '<rect x="484" y="18" width="150" height="54" rx="10" class="fn"/><text x="559" y="41" text-anchor="middle" class="ft">Velenque Apparel</text><text x="559" y="58" text-anchor="middle" class="fs2">US · imports the suits</text>'+
+ '<rect x="484" y="18" width="150" height="54" rx="10" class="fn"/><text x="559" y="41" text-anchor="middle" class="ft">Vellin Quay Apparel</text><text x="559" y="58" text-anchor="middle" class="fs2">US · imports the suits</text>'+
  '<path d="M156 45 H240" class="fa"/><path d="M234 40 L242 45 L234 50" class="fa"/><text x="198" y="24" text-anchor="middle" class="fl">wool supplied to</text><text x="198" y="37" text-anchor="middle" class="fl">factory, no charge</text><text x="198" y="64" text-anchor="middle" class="fs2">via Genoa</text>'+
  '<path d="M395 45 H479" class="fa"/><path d="M473 40 L481 45 L473 50" class="fa"/><text x="437" y="36" text-anchor="middle" class="fl">finished suits</text>'+
- '<path d="M540 72 V96 H81 V72" class="fm"/><text x="190" y="90" text-anchor="middle" class="fs2">Velenque pays for the wool</text>'+
- '<path d="M580 72 V122 H340 V72" class="fm"/><text x="460" y="116" text-anchor="middle" class="fs2">Velenque pays for sewing</text>'+
- '<text x="320" y="150" text-anchor="middle" class="fl">Loomhaven billed Velenque for cutting and sewing only</text>'+
+ '<path d="M540 72 V96 H81 V72" class="fm"/><text x="190" y="90" text-anchor="middle" class="fs2">Vellin Quay pays for the wool</text>'+
+ '<path d="M580 72 V122 H340 V72" class="fm"/><text x="460" y="116" text-anchor="middle" class="fs2">Vellin Quay pays for sewing</text>'+
+ '<text x="320" y="150" text-anchor="middle" class="fl">Loomhaven billed Vellin Quay for cutting and sewing only</text>'+
  '<rect x="484" y="128" width="150" height="28" rx="7" class="fx"/><text x="559" y="146" text-anchor="middle" class="fxt">US entries: no wool cost shown</text></g></svg>'+
- '<p class="flowx"><b>At the US entries:</b> no separate wool cost shown. <button type="button" class="chipb inline" data-file="Velenque entry list 2026.xlsx" aria-expanded="false">Open the 40 entries</button></p>'+
- '<ol class="flowl"><li><b>Bellaverne Wool Mill, Italy</b> makes the wool. Velenque pays for it.</li><li>The wool ships via Genoa to <b>Loomhaven Stitchworks, Vietnam</b>, at no charge to Loomhaven.</li><li>Loomhaven sews the suits and bills Velenque for sewing.</li><li>The suits go to <b>Velenque Apparel, US</b>. Loomhaven billed for cutting and sewing only.</li></ol>'+
+ '<p class="flowx"><b>At the US entries:</b> no separate wool cost shown. <button type="button" class="chipb inline" data-file="Vellin Quay entry list 2026.xlsx" aria-expanded="false">Open the 40 entries</button></p>'+
+ '<ol class="flowl"><li><b>Bellavern Wool Mill, Italy</b> makes the wool. Vellin Quay pays for it.</li><li>The wool ships via Genoa to <b>Loomhaven Stitchworks, Vietnam</b>, at no charge to Loomhaven.</li><li>Loomhaven sews the suits and bills Vellin Quay for sewing.</li><li>The suits go to <b>Vellin Quay Apparel, US</b>. Loomhaven billed for cutting and sewing only.</li></ol>'+
  '<figcaption><span class="lg"><i class="g1"></i>goods</span><span class="lg"><i class="g2"></i>payments</span></figcaption></figure>';
 /* ---------- state ---------- */
 let st;const fresh=()=>({ev:0,hi:false,view:'',rosaPast:false,who:[],ta:0,tb:0,tbk:'',tracksOn:false,closed:false,prio:'Medium',chk:{},log:[],heard:false,act:[],wA:'Next shipment leaves in 21 days · declared value may be missing the wool',wB:''});
 function drawQ(){const Q=[['High',[['Ridgeline Drives · drives for a buyer in China','Buyer needs an answer Friday · license check open',0]]],
- ['Medium',[['Velenque Apparel · wool suits','',1],['Golden Comb Honey · origin question','CBP asked for origin proof · 30 days to respond',0]]],
+ ['Medium',[['Vellin Quay Apparel · wool suits','',1],['Golden Comb Honey · origin question','CBP asked for origin proof · 30 days to respond',0]]],
  ['Low',[['Ironbark Tools · drills, 3 entries','One invoice missing its currency · nothing due',0],['Bluepeak Shirts · records request','Documents requested · nothing due this month',0]]]];
  if(st.hi){Q[0][1].unshift(Q[1][1].shift())}
  $('gq').innerHTML=Q.map(g=>'<div class="grp"><p class="gh">'+g[0]+'</p>'+g[1].map(r=>'<button class="row'+(r[2]?' cur':'')+'" type="button"'+(r[2]?' aria-current="true"':' aria-disabled="true"')+'><span class="t">'+r[0]+(r[2]?'':'<em>preview</em>')+'</span><span class="why">'+(r[2]?st.wA+(st.wB?'<br><span class="w2">'+st.wB+'</span>':''):r[1])+'</span></button>').join('')+'</div>').join('')}
-const EV0=[['Product','Men\'s wool suits'],['Factory','Loomhaven Stitchworks, Vietnam'],['Wool supplier','Bellaverne Wool Mill, Italy'],['Entries, past 12 months','40 · duty finalized on 11'],['Declared value','$6.02M · sewing charge only'],['Wool invoices','Not received','miss'],['Freight bills to Loomhaven','Not received','miss'],['Wool-to-shipment record','Not received','miss']];
+const EV0=[['Product','Men\'s wool suits'],['Factory','Loomhaven Stitchworks, Vietnam'],['Wool supplier','Bellavern Wool Mill, Italy'],['Entries, past 12 months','40 · duty finalized on 11'],['Declared value','$6.02M · sewing charge only'],['Wool invoices','Not received','miss'],['Freight bills to Loomhaven','Not received','miss'],['Wool-to-shipment record','Not received','miss']];
 const EV1=EV0.slice(0,5).concat([['Wool invoices','Received','new'],['Freight bills to Loomhaven','Received','new'],['Wool-to-shipment record','Received','new'],['Left out of the value','$1.80M · estimate'],['Estimated extra duty','$290K–$310K · needs your review']]);
-const F0=['Velenque entry list 2026.xlsx','Loomhaven invoices 2026.pdf'],FN=['Bellaverne wool invoices.pdf','Freight bills, Genoa to Loomhaven.pdf','Wool to shipment map.xlsx'];
+const F0=['Vellin Quay entry list 2026.xlsx','Loomhaven invoices 2026.pdf'],FN=['Bellavern wool invoices.pdf','Freight bills, Genoa to Loomhaven.pdf','Wool to shipment map.xlsx'];
 function logA(a,f){st.log.push([a,f])}
 function fileState(f){return !FN.includes(f)?'From Maya\'s first message':st.chk[f]?'Checked by you':'Received · not checked yet'}
 function drawEv(){$('evt').innerHTML='<div class="evt">'+(st.ev?EV1:EV0).map(e=>'<div class="er '+(e[2]||'')+'"><span>'+e[0]+'</span><b>'+e[1]+'</b></div>').join('')+'</div>';
@@ -238,12 +238,12 @@ function wireEdit(d){const body=d.querySelector('.dbody'),orig=body.innerHTML,ok
    const who=d.querySelector('.who b');if(!who.querySelector('.edt'))who.insertAdjacentHTML('beforeend',' <span class="edt">'+COPY.edited+'</span>');
    let c=d.querySelector('.cmp2');if(!c){c=document.createElement('details');c.className='cmp2';body.after(c)}c.innerHTML='<summary>'+COPY.compare+'</summary><div class="orig">'+orig+'</div>'}}}
 /* ---------- the case ---------- */
-function b1(){const d=add('b-brief','Request','<div class="brief"><div class="bk"><i aria-hidden="true"></i><b>New request · Maya, Velenque Apparel</b><span class="when">Today</span></div>'+
- '<div class="ask"><h4>What Maya is asking</h4><p>Is Velenque declaring the right value on its wool suits? The next shipment leaves in 21 days.</p></div>'+FLOW+
+function b1(){const d=add('b-brief','Request','<div class="brief"><div class="bk"><i aria-hidden="true"></i><b>New request · Maya, Vellin Quay Apparel</b><span class="when">Today</span></div>'+
+ '<div class="ask"><h4>What Maya is asking</h4><p>Is Vellin Quay declaring the right value on its wool suits? The next shipment leaves in 21 days.</p></div>'+FLOW+
  '<p class="bill">The broker used Loomhaven\'s invoice as the declared value on each entry.</p>'+
- chips(F0)+'<details class="inl"><summary>Read Maya\'s message</summary><div class="msg"><p>Hi Andre, quick one before our next shipment leaves in three weeks. Loomhaven in Vietnam sews our suits. We buy the wool ourselves from Bellaverne in Italy and ship it to them, so Loomhaven only bills us for cutting and sewing. Our broker declares the Loomhaven invoice. Over the past 12 months that came to 40 entries, about $6 million. Are we doing this right?</p></div></details>'+
+ chips(F0)+'<details class="inl"><summary>Read Maya\'s message</summary><div class="msg"><p>Hi Andre, quick one before our next shipment leaves in three weeks. Loomhaven in Vietnam sews our suits. We buy the wool ourselves from Bellavern in Italy and ship it to them, so Loomhaven only bills us for cutting and sewing. Our broker declares the Loomhaven invoice. Over the past 12 months that came to 40 entries, about $6 million. Are we doing this right?</p></div></details>'+
  '<details><summary><span>Facts and details<em>40 entries · $6.02M declared · no wool cost shown on any entry</em></span></summary><ul class="facts">'+
- '<li>40 entries over the past 12 months, $6.02M declared <span class="srcl">Source: entry list</span> <button type="button" class="chipb inline" data-file="Velenque entry list 2026.xlsx" aria-expanded="false">Open the 40 entries</button></li>'+
+ '<li>40 entries over the past 12 months, $6.02M declared <span class="srcl">Source: entry list</span> <button type="button" class="chipb inline" data-file="Vellin Quay entry list 2026.xlsx" aria-expanded="false">Open the 40 entries</button></li>'+
  '<li>Each declared value equals Loomhaven\'s cutting and sewing charge <span class="srcl">Source: Loomhaven invoices</span></li>'+
  '<li>No wool cost shown on any entry <span class="srcl">Source: entry list</span></li>'+
  '<li>Duty finalized by customs on 11 of the 40 <span class="srcl">Source: entry list</span></li>'+
@@ -255,33 +255,33 @@ function b1(){const d=add('b-brief','Request','<div class="brief"><div class="bk
  '<p class="plain">What we can\'t check yet: the wool\'s cost, and whether any freight is already in the wool price. That needs the three records.</p>'+
  '<p class="lbl">Analysis for your review. Not legal advice.</p>'+HIST+'</details>'+
  '<details><summary><span>What we still need<em>'+COPY.need+'</em></span></summary><ul class="facts">'+
- '<li><b>Bellaverne\'s wool invoices:</b> what the wool cost</li>'+
+ '<li><b>Bellavern\'s wool invoices:</b> what the wool cost</li>'+
  '<li><b>Freight bills, Genoa to Loomhaven:</b> shipping wool to the factory can count too '+rr('p103d')+'</li>'+
  '<li><b>Wool-to-shipment record:</b> which shipments used each wool lot, so the cost goes to the right entries '+rr('p103e')+'</li></ul></details>'+
  '<div class="ready"><h4>Ready for you</h4><p>'+COPY.ready+'</p></div></div>',
  '<button type="button" class="pri" data-a="go">'+COPY.reviewDraft+'</button>');
  on(d,'[data-a=go]',()=>{lock(d,'Draft opened.');jump(b2())});return d.id}
-function b2(){const d=add('b-draft1','Draft to Maya','<div class="msg d"><div class="who"><b>Draft · To Maya</b><span class="notsent">Not sent</span></div><div class="dbody"><p>Maya, good call flagging this before the next shipment. Could you send me three things: Bellaverne\'s wool invoices, the freight bills for shipping the wool to Loomhaven, and the record of which wool lots went into each shipment? I\'ll use them to check whether the declared value needs to change. — Andre</p></div></div><p class="nx"><b>Next:</b> send it, or edit it first.</p>',
+function b2(){act('Draft ready for review','b-draft1');const d=add('b-draft1','Draft to Maya','<div class="msg d"><div class="who"><b>Draft · To Maya</b><span class="notsent">Not sent</span></div><div class="dbody"><p>Maya, good call flagging this before the next shipment. Could you send me three things: Bellavern\'s wool invoices, the freight bills for shipping the wool to Loomhaven, and the record of which wool lots went into each shipment? I\'ll use them to check whether the declared value needs to change. — Andre</p></div></div><p class="nx"><b>Next:</b> send it, or edit it first.</p>',
  '<button type="button" class="pri" data-a="ok">'+COPY.send+'</button><button type="button" data-a="ed">Edit first</button>');
  wireEdit(d);
- on(d,'[data-a=ok]',()=>{if(d._editing)return;sent(d);lock(d,COPY.sentNote);st.wA='Waiting on Maya · 3 records requested';st.prio='Open · waiting on Maya';paint();jump(bWait1())});return d.id}
+ paint();on(d,'[data-a=ok]',()=>{if(d._editing)return;sent(d);lock(d,COPY.sentNote);st.wA='Waiting on Maya · 3 records requested';st.prio='Open · waiting on Maya';paint();jump(bWait1())});return d.id}
 function bWait1(){const w=add('b-wait1','','<div class="msg"><div class="who"><b>Waiting on Maya</b><span>3 records requested</span></div></div>','<button type="button" class="pri" data-a="c">See Maya\'s reply</button>');
  on(w,'[data-a=c]',()=>{lock(w,'Maya replied.');jump(b4())});return w.id}
 function ckrows(){return '<ul class="cklist">'+FN.map(f=>'<li class="ckrow" data-f="'+f+'"><button type="button" class="chipb" data-file="'+f+'" aria-expanded="false"><span aria-hidden="true">▤</span> '+f+'</button><span class="fs">'+fileState(f)+'</span><button type="button" class="ck">Mark as checked</button></li>').join('')+'</ul>'}
 function b4(){st.ev=1;FN.forEach(f=>logA('Received from Maya, not checked',f));st.hi=true;st.wA='Extra duty estimated at $290K–$310K · needs your review';st.prio='High · amount estimated';paint();
- const rp=add('b-reply','Maya\'s reply','<div class="msg"><div class="who"><b>Maya · Velenque Apparel</b><span>Reply</span></div><p>Here you go. Our planner tagged every wool order to a shipment, so all 40 are covered.</p></div>'+
+ const rp=add('b-reply','Maya\'s reply','<div class="msg"><div class="who"><b>Maya · Vellin Quay Apparel</b><span>Reply</span></div><p>Here you go. Our planner tagged every wool order to a shipment, so all 40 are covered.</p></div>'+
  '<div class="brief upd"><h4>What changed</h4><p class="plain">All three records are in.</p>'+ckrows()+
  '<h4>Still uncertain</h4><p class="plain">Two shipments used wool from more than one lot, so the wool cost for those two can\'t be pinned to one number.</p>'+
- '<h4>Estimate</h4><div class="bars2"><div class="b2"><span>Wool, Bellaverne</span><b>$1.60M</b><i><u style="width:89%"></u></i></div><div class="b2"><span>Freight to Loomhaven</span><b>$0.20M</b><i><u style="width:11%"></u></i></div><div class="b2"><span>Left out of the value</span><b>$1.80M</b><i><u style="width:100%"></u></i></div></div>'+
+ '<h4>Estimate</h4><div class="bars2"><div class="b2"><span>Wool, Bellavern</span><b>$1.60M</b><i><u style="width:89%"></u></i></div><div class="b2"><span>Freight to Loomhaven</span><b>$0.20M</b><i><u style="width:11%"></u></i></div><div class="b2"><span>Left out of the value</span><b>$1.80M</b><i><u style="width:100%"></u></i></div></div>'+
  '<p class="claim"><b>Estimated extra duty: $290K–$310K. Needs your review.</b> Spread across the 40 entries by the wool each one used. '+rr('p103e')+'</p>'+
  '<h4>KAYO\'s preliminary assessment</h4><p class="plain">The records support the first assessment: the wool and its freight to Loomhaven appear to be missing from the declared value. '+rr('p103d')+'</p><p class="lbl">Analysis for your review. Not legal advice.</p>'+
  '<h4>Ready for you</h4><p class="plain">The Bench checks below, with the strongest objection marked.</p></div>');
  rp.querySelectorAll('.ckrow .ck').forEach(b=>b.onclick=()=>{const f=b.closest('.ckrow').dataset.f;st.chk[f]=1;logA('Checked by you',f);act('You checked '+f.replace(/\.(pdf|xlsx)$/,''),rp.id,f);paint()});
- act('Maya sent 3 files',rp.id);paint();
+ act('3 records received',rp.id);paint();
  bBench();return rp.id}
 function bBench(){const d=add('b-bench','Bench','<div class="msg b"><div class="who"><b>Bench · KAYO\'s check of its own assessment</b></div>'+
  '<div class="tbl"><table class="bench"><thead><tr><th scope="col">Check</th><th scope="col">What the records show</th><th scope="col">What still needs checking</th><th scope="col">Rule</th></tr></thead><tbody>'+
- '<tr><td>Freight to the factory</td><td>Separate freight bills, $0.20M, Genoa to Loomhaven</td><td>Recheck the wool invoice terms before adding freight separately. Count it only once.</td><td>'+rr('p103d')+'</td></tr>'+
+ '<tr><td>Freight to the factory</td><td>Separate freight bills, $0.20M, Genoa to Loomhaven</td><td>The freight bills list separate charges, but that doesn\'t tell us whether the wool price already includes them. Check the wool invoice terms before adding anything separately.</td><td>'+rr('p103d')+'</td></tr>'+
  '<tr><td>Factory\'s own materials</td><td>Loomhaven invoices show trims only, under 2% of value</td><td>Confirm no invoice line covers fabric.</td><td>—</td></tr>'+
  '<tr><td>Entries with duty finalized</td><td>11 of the 40</td><td>A lawyer reviews what options remain for these 11.</td><td>—</td></tr>'+
  '<tr class="obj"><td>Strongest objection</td><td>2 shipments used wool from more than one lot</td><td>Confirm the lot split with Maya\'s planner. Until then the estimate is a range.</td><td>'+rr('p103e')+'</td></tr></tbody></table></div></div>'+
@@ -289,10 +289,10 @@ function bBench(){const d=add('b-bench','Bench','<div class="msg b"><div class="
  '<button type="button" class="pri" data-a="h">Open a Hearing</button><button type="button" data-a="n">Not now · draft my position</button>');d._chg=true;
  on(d,'[data-a=h]',()=>choose(d,'h',()=>{lock(d,'Hearing opened.');st.heard=true;paint();jump(b5())}));
  on(d,'[data-a=n]',()=>choose(d,'n',()=>{lock(d,'No Hearing.');st.heard=false;paint();jump(b7())}));return d.id}
-const PK={base:['Valuation facts, with Velenque named only as "an importer"','Excerpts from the three records','The rules, as excerpts','The question: is the wool an assist, and is the estimate method sound?'],
+const PK={base:['Valuation facts, with Vellin Quay named only as "an importer"','Excerpts from the three records','The rules, as excerpts','The question: is the wool an assist, and is the estimate method sound?'],
  past:'The past-entries question: what to consider for the 11 entries with duty finalized',
  kayo:'KAYO\'s preliminary assessment and estimate',
- never:['Maya\'s name and Velenque\'s name','The full entry list','Your notes','Maya\'s communications with her own lawyer']};
+ never:['Maya\'s name and Vellin Quay\'s name','The full entry list','Your notes','Maya\'s communications with her own lawyer']};
 function b5(){const d=add('b-hearing','Hearing','<div class="msg k hear"><div class="who"><b>Hearing · choose reviewers and what they see</b></div>'+
  '<div class="hgrid"><div><p class="hh" id="hh1">Reviewers <span class="cnt" aria-live="polite">0 selected</span></p><div class="pick" role="group" aria-labelledby="hh1">'+
  '<label><input type="checkbox" value="Rosa"><span><b>Rosa</b> · trade attorney · free today</span><small>Fit: past entries and disclosure timing</small></label>'+
@@ -320,11 +320,11 @@ function b5(){const d=add('b-hearing','Hearing','<div class="msg k hear"><div cl
   on(w,'[data-a=c]',()=>{lock(w,'Answers in.');jump(b6())});jump(w.id)});return d.id}
 function b6(){const R=st.who.includes('Rosa'),T=st.who.includes('Tom');const items=[];
  items.push(['ag','Agree',(R&&T?'Rosa and Tom both':R?'Rosa':'Tom')+': the wool is an assist and belongs in the declared value.']);
- if(T)items.push(['ad','Tom adds','Ask whether Velenque pays anyone outside the US for patterns or design work.']);
+ if(T)items.push(['ad','Tom adds','Ask whether Vellin Quay pays anyone outside the US for patterns or design work.']);
  if(R&&st.rosaPast)items.push(['ad','Rosa adds','For the 11 finalized entries, timing matters. Maya\'s own lawyer should look at them before CBP raises it.']);
  else if(R)items.push(['ad','Rosa adds','The next entry shouldn\'t go out the old way.']);
  if(R&&T)items.push(['dis','Disagree · open','Tom: split the mixed shipments by weight ($295K–$305K). Rosa: keep the wider range until the planner confirms the lots.']);
- st.who.forEach(w=>act(w+' submitted '+(w==='Rosa'?'her':'his')+' review','b-resp'));
+ act('Reviewer response ready','b-resp');
  const d=add('b-resp','Answers','<div class="msg k"><div class="who"><b>Answers · '+st.who.join(', ')+'</b><span>'+(st.view==='facts'?'facts first':'with KAYO\'s assessment')+'</span></div><p class="plain">Original answers are kept as submitted.</p>'+
  items.map(x=>'<div class="sumi '+x[0]+'"><span class="lab">'+x[1]+'</span><p>'+x[2]+'</p><div class="mini"><button type="button" data-r="a" aria-pressed="false">Accept</button><button type="button" data-r="c" aria-pressed="false">Challenge</button><button type="button" data-r="q" aria-pressed="false">Ask a question</button></div><p class="res" aria-live="polite"></p></div>').join('')+'</div>',
  '<button type="button" class="pri" data-a="pos">Draft my position for Maya</button>');paint();
@@ -338,7 +338,7 @@ function b7(){const intro=st.who.includes('Rosa')?'Rosa, a trade attorney I work
  '<button type="button" class="pri" data-a="ok">'+COPY.send+'</button><button type="button" data-a="ed">Edit first</button>');
  wireEdit(d);
  on(d,'[data-a=ok]',()=>{if(d._editing)return;sent(d);lock(d,COPY.sentNote);jump(b8())});return d.id}
-const LETTER='<div class="letter"><b>Draft letter for Maya\'s broker · not sent</b><p class="who2">You review it. Maya decides whether to send it.</p><p>Starting with our next shipment from Loomhaven, please add the value of the wool we supply, and the freight to ship it to Loomhaven, to the declared value. We\'ll send the per-shipment amounts with each shipment. — Velenque Apparel</p></div>';
+const LETTER='<div class="letter"><b>Draft letter for Maya\'s broker · not sent</b><p class="who2">You review it. Maya decides whether to send it.</p><p>Starting with our next shipment from Loomhaven, please add the value of the wool we supply, and the freight to ship it to Loomhaven, to the declared value. We\'ll send the per-shipment amounts with each shipment. — Vellin Quay Apparel</p></div>';
 function b8(){st.tracksOn=true;setQ();paint();
  const d=add('b-tracks','Two tracks','<div class="msg k"><div class="who"><b>Two tracks · each needs a record of its outcome</b></div></div><div class="two"><div class="tcard tA"></div><div class="tcard tB"></div></div>');
  function card(el,name,goal,S,k,adv,extra){let h='<h4>'+name+'</h4><p class="goal">'+goal+'</p>'+(extra||'')+'<ol>'+S.map((s,i)=>'<li class="'+(i<k?'dn':'wt')+'">'+(i<k?s[1]:'Pending · '+s[2].replace('waiting on ',''))+'</li>').join('')+'</ol>';
