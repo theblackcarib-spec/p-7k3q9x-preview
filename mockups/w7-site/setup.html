@@ -42,7 +42,7 @@
 
   <div class="pane" id="q3" hidden><h2 tabindex="-1">Suggestions from sample documents · optional</h2>
     <p class="lead">KAYO suggests profile lines from fictional sample files. It hasn't read anything of yours. Keep, edit or dismiss each one.</p>
-    <ul class="sugg" id="sugg"></ul>
+    <ul class="sugg" id="sugg"></ul><button type="button" class="btnx sm" id="vdis" hidden aria-expanded="false">View dismissed suggestions</button>
     <div class="nav2"><button type="button" class="btnx" data-n="2">Back</button><button type="button" class="btnx pri" data-n="4">Continue</button></div></div>
 
   <div class="pane" id="q4" hidden><h2 tabindex="-1">Credential · optional</h2>
@@ -90,12 +90,13 @@ function drawPv(){const L=SV[S.role].filter(s=>S.services.includes(s[0]));const 
   '<p class="pvbtn"><span class="fakeb">Explore services</span> <span class="fakel">Client sign-in</span></p>'+(priv.length?'<p class="hint">Not shown to visitors: '+priv.map(s=>s[0]).join(', ')+' (awaiting a checked licence).</p>':'')}
 $('pvb').onclick=()=>{$('pv').dataset.open='1';$('pv').hidden=false;$('pvx').focus()};$('pvx').onclick=()=>{$('pv').dataset.open='';drawPv();const f=document.activeElement;($('svcs').querySelector('input')||$('pvb')).focus()};
 const SG=[['s1','Customs valuation reviews for apparel importers','Sample engagement letter (fictional)'],['s2','Works in English and Spanish','Sample client email thread (fictional)'],['s3','Serves importers in the United States and Mexico','Sample invoice list (fictional)']];
-function drawSugg(){$('sugg').innerHTML=SG.map(([id,t,src])=>{const v=S.sugg[id]||{st:'new',t};return '<li class="sg '+v.st+'" data-id="'+id+'"><p class="sgt">'+(v.st==='dismissed'?'<s>'+esc(v.t)+'</s>':esc(v.t))+'</p><p class="src">Source: '+src+'</p><p class="sgs">'+(v.st==='kept'?'Kept':v.st==='edited'?'Edited by you':v.st==='dismissed'?'Dismissed':'Not decided')+'</p>'+
- '<div class="sga">'+(v.st==='dismissed'?'<button type="button" data-a="undo">Bring back</button>':'<button type="button" data-a="keep">Keep</button><button type="button" data-a="edit">Edit</button><button type="button" data-a="dis">Dismiss</button>')+'</div></li>'}).join('');
+let showDis=false;function drawSugg(){const nd=SG.filter(([id])=>(S.sugg[id]||{}).st==='dismissed').length;$('vdis').hidden=!nd;$('vdis').textContent=(showDis?'Hide':'View')+' dismissed suggestions ('+nd+')';$('vdis').setAttribute('aria-expanded',String(showDis));
+ $('sugg').innerHTML=SG.filter(([id])=>showDis||(S.sugg[id]||{}).st!=='dismissed').map(([id,t,src])=>{const v=S.sugg[id]||{st:'new',t};return '<li class="sg '+v.st+'" data-id="'+id+'"><p class="sgt">'+(v.st==='dismissed'?'<s>'+esc(v.t)+'</s>':esc(v.t))+'</p><p class="src">Source: '+src+'</p><p class="sgs">'+(v.st==='kept'?'Kept':v.st==='edited'?'Edited by you':v.st==='dismissed'?'Dismissed':'Not decided')+'</p>'+
+ '<div class="sga">'+(v.st==='dismissed'?'<button type="button" data-a="undo">Reconsider</button>':'<button type="button" data-a="keep">Keep</button><button type="button" data-a="edit">Edit</button><button type="button" data-a="dis">Dismiss</button>')+'</div></li>'}).join('');
  $('sugg').querySelectorAll('.sg').forEach(li=>{const id=li.dataset.id,base=SG.find(x=>x[0]===id);li.querySelectorAll('button').forEach(b=>b.onclick=()=>{const cur=S.sugg[id]||{st:'new',t:base[1]};const a=b.dataset.a;let fk=a;
-  if(a==='keep')S.sugg[id]={st:'kept',t:cur.t};else if(a==='dis'){S.sugg[id]={st:'dismissed',t:cur.t};fk='undo'}else if(a==='undo'){S.sugg[id]={st:'new',t:cur.t};fk='dis'}
+  if(a==='keep')S.sugg[id]={st:'kept',t:cur.t};else if(a==='dis'){S.sugg[id]={st:'dismissed',t:cur.t};fk=null}else if(a==='undo'){S.sugg[id]={st:'new',t:cur.t};fk='dis'}
   else{const p=li.querySelector('.sgt');p.innerHTML='<label class="sr" for="e'+id+'">Edit suggestion</label><input id="e'+id+'" value="'+esc(cur.t).replace(/"/g,'&quot;')+'"><button type="button" class="sv">Save</button>';const inp=p.querySelector('input');inp.focus();p.querySelector('.sv').onclick=()=>{const v=inp.value.trim()||cur.t;S.sugg[id]={st:v===base[1]?'kept':'edited',t:v};save();drawSugg();$('sugg').querySelector('[data-id='+id+'] [data-a=edit]').focus()};return}
-  save();drawSugg();const f=$('sugg').querySelector('[data-id='+id+'] [data-a='+fk+']');f&&f.focus()})})}
+  save();drawSugg();const f=fk&&$('sugg').querySelector('[data-id='+id+'] [data-a='+fk+']');(f||$('sugg').querySelector('button')||$('vdis')).focus()})})}
 const CN=[['Email',[['Read only messages you forward to this case',''],['Draft replies for review',''],['Send a reply after you approve it','Before sending, you see the exact recipients, message and attachments. Any change asks again.']]],
  ['Calendar',[['See when you\'re free','Free and busy blocks only. No titles, attendees or locations.'],['Suggest meeting times','Reserves nothing.'],['Send an invite after you approve it','You see guests, time and time zone, title and meeting link. Any change asks again.']]],
  ['Invoicing',[['Read invoices for this client','Only this client, in the active team.'],['Draft an invoice for review','Creates a draft, not an issued invoice.'],['Send an invoice after you approve it','You see recipient, line items, total and currency, due date and attachments. Any change asks again. Sending never charges anyone.']]],
@@ -117,6 +118,7 @@ $('work').value=S.work;$('work').oninput=e=>{S.work=e.target.value;save()};
 document.querySelectorAll('[data-n]').forEach(b=>b.onclick=()=>show(+b.dataset.n));document.querySelectorAll('#steps2 [data-g]').forEach(b=>b.onclick=()=>show(+b.dataset.g));
 $('credB').onclick=()=>{S.cred=true;save();drawCred();$('credO').textContent='Check simulated. No register or issuer was contacted.'};
 $('live').onclick=()=>{$('livep').hidden=false;$('lvh').focus()};$('stay').onclick=()=>{$('livep').hidden=true;$('live').focus()};
+$('vdis').onclick=()=>{showDis=!showDis;drawSugg();$('vdis').focus()};
 $('reset2').onclick=()=>{try{sessionStorage.removeItem(K)}catch(e){}location.reload()};
 addEventListener('resize',()=>{if(S.step===2)drawPv()});
 show(S.step||0);
