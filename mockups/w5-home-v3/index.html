@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="en" data-mode="night">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Mockup v3: Dashboarding.ai home</title>
+<link rel="stylesheet" href="../../r4/vendor/fonts.css">
+<style>
+:root{--bg:#f5efe3;--bg2:#ece4d4;--solid:#fffcf6;--ink:#17181b;--soft:#5a5e66;--line:#ddd2bf;--cu:#a4562c;--glass:rgba(255,252,246,.62);--shadow:rgba(60,40,20,.10);
+ --ok:#2f7d57;--warn:#a4562c;--miss:#b4472f;--scr:#10141a;--scr2:#161c24;--scrl:#252d38;--scri:#e9e3d6;--scrs:#98a0aa;--scru:#e39765}
+html[data-mode="night"]{--bg:#0b0e12;--bg2:#121820;--solid:#171d25;--ink:#efe7d6;--soft:#a5a9af;--line:#262d37;--cu:#e39765;--glass:rgba(24,28,35,.6);--shadow:rgba(0,0,0,.45);--ok:#6cc79a;--miss:#f08a6e}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+.mock{position:sticky;top:0;z-index:50;background:#1b1b1b;color:#fff;text-align:center;font:600 12.5px Archivo,sans-serif;padding:5px 10px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px)}
+header .hb{display:flex;align-items:center;gap:14px;padding:12px 0}
+.brand{display:flex;align-items:center;gap:9px;white-space:nowrap;font-family:Spectral,Georgia,serif;font-size:20px;text-decoration:none}
+.brand i{width:22px;height:22px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#f3c9a6,#a4562c 55%,#2a1a10);display:inline-block}
+.brand span{color:var(--cu)}
+nav.top{margin-left:auto;display:flex;gap:20px;font-size:14px}
+nav.top a{text-decoration:none;color:var(--soft)}nav.top a:hover{color:var(--ink)}
+.mode{border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:999px;padding:5px 11px;font:600 12px Archivo,system-ui,sans-serif;cursor:pointer;min-height:32px}
+@media (max-width:760px){nav.top{display:none}}
+
+/* hero */
+.hero{padding:14px 0 0;text-align:center}
+.hero h1{font-family:Spectral,Georgia,serif;font-weight:500;font-size:clamp(30px,4.2vw,52px);line-height:1.08;margin:0;letter-spacing:-.01em}
+.hero h1 em{color:var(--cu);font-style:italic}
+.hero p.sub{margin:10px auto 0;color:var(--soft);font-size:clamp(15px,1.4vw,18px);max-width:52ch}
+.ctrls{display:flex;justify-content:center;align-items:center;gap:10px;flex-wrap:wrap;margin:14px 0 10px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:12px;padding:3px;background:var(--bg2)}
+.seg button{border:0;background:transparent;color:var(--soft);font:600 13px Archivo,system-ui,sans-serif;padding:8px 13px;border-radius:9px;cursor:pointer;min-height:40px;display:flex;gap:7px;align-items:center}
+.seg button[aria-pressed="true"]{background:var(--solid);color:var(--ink);box-shadow:0 2px 8px var(--shadow)}
+.seg .tag{font-size:10.5px;font-weight:700;border-radius:999px;padding:2px 7px}
+.tag.s{background:var(--cu);color:#fff}.tag.c{border:1px dashed var(--soft);color:var(--soft)}
+.roles{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}
+.roles button{border:1px solid var(--line);background:transparent;color:var(--soft);border-radius:999px;font:600 12.5px Archivo,system-ui,sans-serif;padding:6px 12px;cursor:pointer;min-height:36px}
+.roles button[aria-pressed="true"]{border-color:var(--cu);color:var(--ink);background:var(--glass)}
+.roles[hidden]{display:none}
+
+/* the screen */
+.screen{text-align:left;max-width:1180px;margin:0 auto;border-radius:18px;padding:10px;background:linear-gradient(180deg,#2a2f37,#14181d);box-shadow:0 30px 80px var(--shadow),0 0 0 1px rgba(255,255,255,.06) inset}
+.app{border-radius:11px;overflow:hidden;background:var(--scr);color:var(--scri);font-size:13px;line-height:1.4}
+.chrome{display:flex;align-items:center;gap:10px;padding:8px 12px;background:#0c1015;border-bottom:1px solid var(--scrl)}
+.dots{display:flex;gap:5px}.dots i{width:9px;height:9px;border-radius:50%;background:#3a414c;display:block}
+.chrome .ttl{font-weight:600;font-size:12.5px;color:var(--scri)}.chrome .ttl span{color:var(--scrs);font-weight:500}
+.chrome .live{margin-left:auto;display:flex;align-items:center;gap:8px;font-size:11.5px;color:var(--scrs)}
+.chrome .live b{color:var(--scru);font-weight:600}
+.pp{border:1px solid var(--scrl);background:transparent;color:var(--scri);border-radius:7px;font:600 11.5px Archivo,system-ui,sans-serif;padding:4px 9px;cursor:pointer;min-height:30px}
+.body{display:grid;grid-template-columns:230px minmax(0,1fr) 290px;min-height:470px}
+.col{padding:12px;min-width:0}
+.col+.col{border-left:1px solid var(--scrl)}
+.h{font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--scrs);font-weight:700;margin:0 0 8px;display:flex;justify-content:space-between;gap:6px}
+.h span{letter-spacing:0;text-transform:none;font-weight:600}
+/* queue */
+.q{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.q button{width:100%;text-align:left;background:var(--scr2);border:1px solid var(--scrl);color:var(--scri);border-radius:9px;padding:8px 9px;display:grid;gap:3px;cursor:pointer;font:inherit}
+.q button[aria-current="true"]{border-color:var(--scru);background:#1b2129}
+.q .t{font-weight:600;font-size:12.5px}.q .m{font-size:11.5px;color:var(--scrs)}
+.pill{justify-self:start;font-size:10.5px;font-weight:700;border-radius:999px;padding:1px 7px;border:1px solid var(--scrl);color:var(--scrs)}
+.pill.d{border-color:var(--scru);color:var(--scru)}.pill.r{border-color:#7aa6d8;color:#9cc0ea}.pill.k{border-color:#6cc79a;color:#8fd7b2}.pill.p{border-style:dashed}
+.bars{margin-top:12px;display:grid;gap:7px}
+.bar{display:grid;grid-template-columns:1fr auto;gap:3px 8px;font-size:11.5px;color:var(--scrs)}
+.bar b{color:var(--scri);font-weight:600}.bar i{grid-column:1/-1;height:6px;border-radius:9px;background:var(--scrl);overflow:hidden;display:block}
+.bar i u{display:block;height:100%;background:var(--scru);border-radius:9px;transition:width .8s}
+/* case */
+.ch{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:10px}
+.ch h3{margin:0;font-family:Spectral,Georgia,serif;font-weight:500;font-size:21px;line-height:1.15;color:#fff}
+.ch p{margin:3px 0 0;color:var(--scrs);font-size:12px}
+.stat{font-size:11px;font-weight:700;border-radius:999px;padding:3px 9px;white-space:nowrap;border:1px solid var(--scru);color:var(--scru)}
+.steps{display:flex;gap:4px;margin:0 0 12px}
+.steps span{flex:1;height:4px;border-radius:9px;background:var(--scrl);transition:background .5s}
+.steps span.on{background:var(--scru)}
+.ev{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+.fact{background:var(--scr2);border:1px solid var(--scrl);border-radius:9px;padding:8px 9px;transition:border-color .4s,opacity .4s}
+.fact .k{font-size:10.5px;color:var(--scrs);text-transform:uppercase;letter-spacing:.08em;font-weight:700}
+.fact .v{font-size:13px;font-weight:600;margin-top:2px}
+.fact .s{font-size:10.5px;font-weight:700;margin-top:4px;display:flex;align-items:center;gap:5px}
+.fact .s:before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+.fact.ok .s{color:#6cc79a}.fact.miss{border-color:#c0583e}.fact.miss .s{color:#f08a6e}.fact.wait{opacity:.45}.fact.wait .s{color:var(--scrs)}
+.chart{margin-top:10px;background:var(--scr2);border:1px solid var(--scrl);border-radius:9px;padding:9px}
+.chart svg{width:100%;height:auto;display:block}
+.chart .cap{display:flex;justify-content:space-between;font-size:11.5px;color:var(--scrs)}.chart .cap b{color:var(--scri)}
+/* right */
+.feed{list-style:none;margin:0 0 12px;padding:0;display:flex;flex-direction:column;gap:7px;min-height:150px}
+.feed li{display:grid;grid-template-columns:18px 1fr;gap:7px;font-size:12px;opacity:0;transform:translateY(4px);transition:opacity .45s,transform .45s}
+.feed li.in{opacity:1;transform:none}
+.feed li i{width:18px;height:18px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#9ff,#2aa 60%,#044);display:block;margin-top:1px}
+.feed li.bench i{background:#3a2a20;border:1px solid var(--scru)}
+.feed li b{color:#fff;font-weight:600}
+.dec{background:#1b2129;border:1px solid var(--scru);border-radius:11px;padding:10px;opacity:.35;transition:opacity .5s}
+.dec.on{opacity:1}
+.dec h4{margin:0 0 3px;font-size:13px;color:#fff}.dec p{margin:0 0 8px;font-size:12px;color:var(--scrs)}
+.dec button{width:100%;margin-top:6px;min-height:36px;border-radius:8px;font:600 12.5px Archivo,system-ui,sans-serif;cursor:pointer;border:1px solid var(--scrl);background:transparent;color:var(--scri)}
+.dec button.pri{background:var(--scru);border-color:var(--scru);color:#1a120c}
+.dec button[aria-pressed="true"]{outline:2px solid #fff;outline-offset:1px}
+.done{margin-top:8px;font-size:12px;color:#8fd7b2;min-height:1.4em}
+.foot{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:7px 12px;border-top:1px solid var(--scrl);font-size:11px;color:var(--scrs);background:#0c1015}
+.ptabs{display:none}
+@media (max-width:980px){.body{grid-template-columns:200px minmax(0,1fr)}.body .col.r{grid-column:1/-1;border-left:0;border-top:1px solid var(--scrl)}}
+@media (max-width:640px){.screen{padding:6px;border-radius:14px}.ptabs{display:flex;gap:5px;padding:8px 10px 0}
+ .ptabs button{flex:1;min-height:38px;border:1px solid var(--scrl);background:transparent;color:var(--scri);border-radius:8px;font:600 12px Archivo}.ptabs button[aria-selected="true"]{border-color:var(--scru)}
+ .body{grid-template-columns:minmax(0,1fr);min-height:0}.body .col{display:none;border:0!important}.body[data-v="q"] .col.q0,.body[data-v="c"] .col.c,.body[data-v="r"] .col.r{display:block}
+ .ev{grid-template-columns:minmax(0,1fr)}.chrome .ttl span{display:none}}
+
+/* below the fold */
+.sec{padding:64px 0 0}
+.sec h2{font-family:Spectral,Georgia,serif;font-weight:500;font-size:clamp(26px,3vw,38px);margin:0 0 6px}
+.sec .lead{color:var(--soft);margin:0 0 22px;max-width:62ch}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.card{border:1px solid var(--line);border-radius:16px;padding:18px;background:var(--glass)}
+.card h3{margin:0 0 8px;font-size:17px}
+.card .ex{font-size:14px;color:var(--soft);margin:6px 0 0}.card .ex b{color:var(--ink);font-weight:600}
+.fields{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.field{border:1px solid var(--line);border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:6px}
+.field .st{font-size:11px;font-weight:700;border-radius:999px;padding:3px 9px;align-self:flex-start}
+.field .st.s{background:var(--cu);color:#fff}.field .st.c{border:1px dashed var(--soft);color:var(--soft)}.field .st.n{border:1px solid var(--line);color:var(--soft)}
+.field h3{margin:4px 0 0;font-size:18px}.field p{margin:0;color:var(--soft);font-size:14px}
+.field a{margin-top:auto;font-weight:600;color:var(--cu);font-size:14px}
+.quote{padding:70px 0 80px;text-align:center}
+.quote q{font-family:Spectral,Georgia,serif;font-size:clamp(24px,3vw,36px);quotes:none;display:block;max-width:24ch;margin:0 auto}
+.quote q em{color:var(--cu)}
+.quote a{display:inline-block;margin-top:16px;font-weight:600;color:var(--cu)}
+footer{border-top:1px solid var(--line);padding:22px 0 40px;color:var(--soft);font-size:13px}
+@media (max-width:860px){.three,.fields{grid-template-columns:minmax(0,1fr)}}
+@media (prefers-reduced-motion:reduce){.feed li,.fact,.dec,.bar i u,.steps span{transition:none}}
+</style>
+</head>
+<body>
+<div class="mock">Mockup v3 for review. Not the site; nothing here is connected or sent.</div>
+<header><div class="wrap hb">
+  <a class="brand" href="#" aria-label="Dashboarding.ai home"><i aria-hidden="true"></i><span style="color:inherit">Dashboarding<span>.ai</span></span></a>
+  <nav class="top" aria-label="Main"><a href="../../r4/movement.html">The Movement</a><a href="../../r4/hearing.html">The Hearing</a><a href="../../r4/shape.html">Shape the platform</a></nav>
+  <button class="mode" id="mode" type="button">Day</button>
+</div></header>
+
+<main>
+<section class="hero" aria-labelledby="h1"><div class="wrap">
+  <h1 id="h1">Intelligent workspaces <em>for the work you do.</em></h1>
+  <p class="sub">See what's ready. Decide what moves forward. KAYO prepares the work inside your field's workspace; you make the call.</p>
+  <div class="ctrls">
+    <div class="seg" role="group" aria-label="Workspace">
+      <button type="button" id="fGT" aria-pressed="true">Global Trade <span class="tag s">Interactive sample</span></button>
+      <button type="button" id="fHC" aria-pressed="false">Healthcare <span class="tag c">Concept preview</span></button>
+    </div>
+    <div class="roles" id="roles" role="group" aria-label="Your role">
+      <button type="button" data-r="consultant" aria-pressed="true">Consultant</button>
+      <button type="button" data-r="broker" aria-pressed="false">Customs broker</button>
+      <button type="button" data-r="attorney" aria-pressed="false">Trade attorney</button>
+      <button type="button" data-r="forwarder" aria-pressed="false">Freight forwarder</button>
+    </div>
+  </div>
+
+  <div class="screen"><div class="app" id="app">
+    <div class="chrome"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="ttl" id="wsTitle"></span>
+      <span class="live"><span id="wsTag"></span><button class="pp" type="button" id="pp">Pause</button><button class="pp" type="button" id="again">Replay</button></span></div>
+    <div class="ptabs" role="tablist" aria-label="Workspace sections"><button role="tab" data-v="q" aria-selected="false">Queue</button><button role="tab" data-v="c" aria-selected="true">Case</button><button role="tab" data-v="r" aria-selected="false">KAYO and you</button></div>
+    <div class="body" id="body" data-v="c">
+      <div class="col q0"><p class="h" id="qH"></p><ul class="q" id="q"></ul></div>
+      <div class="col c">
+        <div class="ch"><div><h3 id="cT"></h3><p id="cM"></p></div><span class="stat" id="cS"></span></div>
+        <div class="steps" id="steps" aria-hidden="true"></div>
+        <p class="h" id="evH"></p>
+        <div class="ev" id="ev"></div>
+        <div class="chart" id="chart"></div>
+      </div>
+      <div class="col r"><p class="h">KAYO <span id="rH"></span></p><ul class="feed" id="feed" aria-live="polite"></ul>
+        <div class="dec" id="dec"></div></div>
+    </div>
+    <div class="foot"><span id="ft1"></span><span>Nothing here is sent. A person with authority makes every decision.</span></div>
+  </div></div>
+</div></section>
+
+<section class="sec" aria-labelledby="h2a"><div class="wrap">
+  <h2 id="h2a">What an intelligent workspace does</h2>
+  <p class="lead">Every field gets its own workspace. KAYO's job changes with the work; the rule doesn't: KAYO prepares, you decide.</p>
+  <div class="three">
+    <div class="card"><h3>Prepares the work</h3><p class="ex"><b>Global Trade:</b> reads every entry and invoice, and lays out the facts with their sources.</p><p class="ex"><b>Healthcare:</b> pulls each patient's remote-visit history into one view.</p></div>
+    <div class="card"><h3>Names what's missing</h3><p class="ex"><b>Global Trade:</b> "The wool and freight invoices aren't in the file yet."</p><p class="ex"><b>Healthcare:</b> "No connection record for the visit on day 17."</p></div>
+    <div class="card"><h3>Waits for your decision</h3><p class="ex"><b>Global Trade:</b> you hold the valuation or approve it. Nothing goes out without you.</p><p class="ex"><b>Healthcare:</b> the audiologist decides on follow-up; the coordinator schedules it.</p></div>
+  </div>
+</div></section>
+
+<section class="sec" aria-labelledby="h2b"><div class="wrap">
+  <h2 id="h2b">Fields</h2>
+  <p class="lead">Fields open one at a time, when professionals from that field help shape them and the work holds up under their review.</p>
+  <div class="fields">
+    <div class="field"><span class="st s">Interactive sample</span><h3>Global Trade</h3><p>Valuation, classification, export filings and the evidence behind them. Pricing lives on this field's page.</p><a href="../../r4/index.html?try=1#panel">Open the Global Trade workspace</a></div>
+    <div class="field"><span class="st c">Concept preview · not open yet</span><h3>Healthcare</h3><p>Remote audiology follow-up: who needs a follow-up, what's missing, and who owns the next step.</p><a href="#app" id="goHC">See the concept</a></div>
+    <div class="field"><span class="st n">Not open yet</span><h3>Your field</h3><p>Tell us what your work needs. Fields open when the people who do the work help shape them.</p><a href="../../r4/shape.html">Shape the platform</a></div>
+  </div>
+</div></section>
+
+<section class="quote"><div class="wrap">
+  <q>The system should carry the burden. <em>You should keep the power.</em></q>
+  <a href="../../r4/movement.html">Read the founder's letter</a>
+</div></section>
+</main>
+<footer><div class="wrap">Dashboarding.ai · Preview mockup: nothing here is connected to a live account. Sample companies, people and numbers are made up.</div></footer>
+
+<script>
+(function(){
+const $=i=>document.getElementById(i),RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+/* ---------- data ---------- */
+const ROLE={
+ consultant:{title:'Trade consultant',lens:'What you can tell the client now',dec:['Your decision','Tell the client the value can\'t be finalised until the invoices are in. Hold the valuation and request them.'],opts:['Hold the valuation and request the invoices','Approve the current value'],done:'You chose to hold the valuation and request the invoices. Nothing was sent.'},
+ broker:{title:'Customs broker',lens:'What\'s missing before filing',dec:['Your decision','The next entry can\'t be filed on a supported value yet.'],opts:['Hold filing until the invoices arrive','File on the current value'],done:'You chose to hold filing until the invoices arrive. Nothing was filed.'},
+ attorney:{title:'Trade attorney',lens:'The evidence and open questions',dec:['Your decision','Two documents are missing; the exposure can\'t be sized without them.'],opts:['Request the invoices before advising','Advise on the current record'],done:'You chose to request the invoices before advising. Nothing was sent.'},
+ forwarder:{title:'Freight forwarder',lens:'Freight records to request',dec:['Your decision','The freight bills from the mill to the factory aren\'t in the file.'],opts:['Request the freight bills','Mark freight as not applicable'],done:'You chose to request the freight bills. Nothing was sent.'}};
+const GT={title:'Global Trade workspace',tag:'<b>Interactive sample</b> · fictional practice data',ft:'Sample case · companies and people are made up',
+ qH:['Case queue','5 open'],
+ queue:[['Sample Importer B','Wool suits · value check','d','Needs documents',1],['Sample Importer P','Cordless drills · 3 entries','r','Needs review',0],['Sample Exporter K','Oscilloscopes to Dubai','r','Needs review',0],['Sample Exporter M','Frozen beef to Korea','d','Needs documents',0],['Sample Importer R','Tables · CBP Form 28','k','Ready for a decision',0]],
+ bars:[['Needs documents',2,60],['Needs review',2,40],['Ready for a decision',1,20]],
+ case:{t:'Sample Importer B · wool suits',m:'Value check before the next shipment · client: Maya',evH:'Facts and evidence',
+  facts:[['Product','Men\'s wool suits','ok','Confirmed · client message'],['Entries last year','40','ok','Confirmed · entry list'],['Wool supplied by the importer','Yes','ok','Confirmed · client message'],['Declared value','$6.02M','ok','Confirmed · entry list'],['Wool invoice','Not in the file','miss','Missing'],['Freight invoice','Not in the file','miss','Missing']],
+  chart:'gt'},
+ feed:[['Read the client\'s message and 40 entries.','k'],['Found a possible assist: the importer supplies the wool, and it isn\'t in the declared value.','k'],['Named what\'s missing: the wool and freight invoices.','k'],['Checked its own answer: the records don\'t support a final value yet.','bench']],
+ stat:['Checking…','Needs documents']};
+const HC={title:'Remote Care workspace · Audiology follow-up',tag:'<b>Concept preview</b> · fictional example',ft:'Fictional example · no real patients · not open yet',
+ qH:['Follow-up queue','5 open'],
+ queue:[['Sample patient A','2 of 4 remote visits disconnected','r','Waiting on audiologist',1],['Sample patient B','2 visits with no connection record','d','Waiting on device log',0],['Sample patient C','1 of 5 visits disconnected','r','Waiting on audiologist',0],['Sample patient D','2 of 2 visits disconnected','r','Waiting on audiologist',0],['Sample patient E','Follow-up scheduled','k','Scheduled',0]],
+ bars:[['Waiting on audiologist',3,60],['Waiting on device log',1,20],['Scheduled',1,20]],
+ case:{t:'Sample patient A',m:'Remote care program · 4 remote visits in 30 days',evH:'Visit history',
+  facts:[['Remote visits, 30 days','4','ok','From the visit log'],['Disconnected','2 of 4','ok','From connection logs'],['Visit on day 17','No connection record','miss','Missing'],['Next step owner','Audiologist','ok','From the queue']],
+  chart:'hc'},
+ feed:[['Pulled the 4 remote visits and their connection logs.','k'],['Named the gap: no connection record for the visit on day 17.','k'],['Summarised the history and prepared a scheduling message for review.','k'],['Waiting for the audiologist. Nothing sent.','bench']],
+ stat:['Gathering…','Waiting on audiologist'],
+ dec:['Audiologist','Is a remote follow-up needed?'],opts:['Follow-up needed','No follow-up needed'],done:'The audiologist decided. The coordinator schedules it. Nothing was sent.'};
+/* ---------- state ---------- */
+let ws='gt',role='consultant',beat=0,playing=!RM,timer=null;const BEATS=6;
+function W(){return ws==='gt'?GT:HC}
+function chart(kind,b){if(kind==='gt'){const rows=GT.bars;let g='';rows.forEach((r,i)=>{const y=14+i*26,w=b>=3?r[2]*4.4:0;g+='<text x="0" y="'+(y+9)+'" font-size="11" fill="#98a0aa">'+r[0]+'</text><rect x="150" y="'+y+'" width="440" height="10" rx="5" fill="#252d38"/><rect x="150" y="'+y+'" width="'+w+'" height="10" rx="5" fill="#e39765" style="transition:width .8s"/><text x="600" y="'+(y+9)+'" font-size="11" fill="#e9e3d6" text-anchor="end">'+(b>=3?r[1]:'')+'</text>'});
+  return '<div class="cap"><b>What\'s holding open cases up</b><span>across your queue</span></div><svg viewBox="0 0 600 90" role="img" aria-label="Open cases: 2 need documents, 2 need review, 1 is ready for a decision">'+g+'</svg>'}
+ const V=[[3,'ok'],[10,'drop'],[17,'none'],[24,'drop']],X=d=>20+(d-1)*560/29;let g='<line x1="20" y1="50" x2="580" y2="50" stroke="#252d38"/>';
+ for(let d=1;d<=30;d+=7)g+='<text x="'+X(d)+'" y="82" font-size="10" fill="#98a0aa" text-anchor="middle">Day '+d+'</text>';
+ V.forEach(([d,s],i)=>{if(b<1+i)return;const x=X(d);if(s==='ok')g+='<circle cx="'+x+'" cy="50" r="9" fill="#6cc79a"/>';else if(s==='drop')g+='<circle cx="'+x+'" cy="50" r="8" fill="none" stroke="#f08a6e" stroke-width="3"/><path d="M'+(x-4)+' 46 L'+(x+4)+' 54 M'+(x+4)+' 46 L'+(x-4)+' 54" stroke="#f08a6e" stroke-width="2.4"/>';else g+='<circle cx="'+x+'" cy="50" r="8" fill="none" stroke="#98a0aa" stroke-width="2.4" stroke-dasharray="3 3"/><text x="'+x+'" y="30" font-size="10" fill="#98a0aa" text-anchor="middle">no record</text>'});
+ return '<div class="cap"><b>Remote visits, last 30 days</b><span>connected · disconnected · no record</span></div><svg viewBox="0 0 600 90" role="img" aria-label="Remote visits: 1 connected, 2 disconnected, 1 with no connection record">'+g+'</svg>'}
+function render(){const w=W(),c=w.case,R=ROLE[role];
+ $('wsTitle').innerHTML='Dashboarding.ai <span>· '+w.title+(ws==='gt'?' · '+R.title:'')+'</span>';$('wsTag').innerHTML=w.tag;$('ft1').textContent=w.ft;
+ $('qH').innerHTML=w.qH[0]+' <span>'+w.qH[1]+'</span>';
+ $('q').innerHTML=w.queue.map(x=>'<li><button type="button"'+(x[4]?' aria-current="true"':'')+'><span class="t">'+x[0]+'</span><span class="m">'+x[1]+'</span><span class="pill '+x[2]+(x[4]?'':' p')+'">'+x[3]+(x[4]?'':' · preview')+'</span></button></li>').join('');
+ 
+ $('cT').textContent=c.t;$('cM').textContent=c.m;$('cS').textContent=beat>=3?w.stat[1]:w.stat[0];
+ $('steps').innerHTML=Array.from({length:BEATS},(_,i)=>'<span class="'+(i<=beat?'on':'')+'"></span>').join('');
+ $('evH').innerHTML=c.evH+(ws==='gt'?' <span>'+R.lens+'</span>':'');
+ const shown=ws==='gt'?[0,0,0,0,2,2]:[0,1,2,0];
+ $('ev').innerHTML=c.facts.map((f,i)=>{const st=beat>=shown[i]?f[2]:'wait';return '<div class="fact '+st+'"><div class="k">'+f[0]+'</div><div class="v">'+(st==='wait'?'…':f[1])+'</div><div class="s">'+(st==='wait'?'Checking':f[3])+'</div></div>'}).join('');
+ $('chart').innerHTML=chart(c.chart,beat);
+ $('rH').textContent=ws==='gt'?'· prepared for the '+R.title.toLowerCase():'· prepared for the care team';
+ $('feed').innerHTML=w.feed.map((f,i)=>'<li class="'+(f[1]==='bench'?'bench ':'')+(beat>i?'in':'')+'"><i aria-hidden="true"></i><span>'+(f[1]==='bench'?'<b>Check · </b>':'')+f[0]+'</span></li>').join('');
+ const D=ws==='gt'?R.dec:w.dec,O=ws==='gt'?R.opts:w.opts,DN=ws==='gt'?R.done:w.done;
+ $('dec').className='dec'+(beat>=4?' on':'');$('dec').innerHTML='<h4>'+D[0]+'</h4><p>'+D[1]+'</p><button type="button" class="pri" data-o="0">'+O[0]+'</button><button type="button" data-o="1">'+O[1]+'</button><div class="done" id="done" aria-live="polite">'+(beat>=5?DN:'')+'</div>';
+ $('dec').querySelectorAll('button').forEach(b=>b.onclick=()=>{stop();beat=5;render();if(b.dataset.o==='1'){$('done').textContent=ws==='gt'?'KAYO\'s check flags this: the records don\'t support a final value yet. Choose again when you\'re ready; nothing was sent.':'Recorded as the audiologist\'s decision. Nothing was sent.'}});
+ $('pp').textContent=playing?'Pause':'Play'}
+function tick(){clearTimeout(timer);if(!playing)return;timer=setTimeout(()=>{if(beat<4){beat++;render();tick()}else{playing=false;render()}},2600)}
+function stop(){playing=false;clearTimeout(timer);$('pp').textContent='Play'}
+$('pp').onclick=()=>{if(playing){stop()}else{playing=true;if(beat>=4)beat=0;render();tick()}};
+$('again').onclick=()=>{beat=0;playing=!RM;render();tick()};
+function setWs(x){ws=x;$('fGT').setAttribute('aria-pressed',String(x==='gt'));$('fHC').setAttribute('aria-pressed',String(x==='hc'));$('roles').hidden=x!=='gt';beat=RM?4:0;playing=!RM;render();tick()}
+$('fGT').onclick=()=>setWs('gt');$('fHC').onclick=()=>setWs('hc');$('goHC').onclick=e=>{setWs('hc')};
+/* switching role keeps the same step, so the change is visible */
+document.querySelectorAll('#roles button').forEach(b=>b.onclick=()=>{role=b.dataset.r;document.querySelectorAll('#roles button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));render()});
+document.querySelectorAll('.ptabs button').forEach(b=>b.onclick=()=>{$('body').dataset.v=b.dataset.v;document.querySelectorAll('.ptabs button').forEach(x=>x.setAttribute('aria-selected',String(x===b)))});
+$('app').addEventListener('pointerdown',e=>{if(e.target.closest('#pp,#again'))return;if(playing)stop()});
+$('mode').onclick=()=>{const n=document.documentElement.dataset.mode==='night'?'day':'night';document.documentElement.dataset.mode=n;$('mode').textContent=n==='night'?'Day':'Night'};
+if(RM)beat=4;render();tick()})();
+</script>
+</body>
+</html>
