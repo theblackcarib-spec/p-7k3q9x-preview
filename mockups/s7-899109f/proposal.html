@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en" data-mode="night">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Proposal · Dashboarding.ai</title>
+<link rel="stylesheet" href="../../r4/vendor/fonts.css">
+<link rel="stylesheet" href="site.css">
+</head>
+<body data-page="proposal">
+<main id="main" class="wrap">
+<section class="pg" aria-labelledby="p1">
+  <p class="kick">Plan and propose · practice</p>
+  <h1 id="p1">A proposal Maya can read on its own.</h1>
+  <p class="lead">What she gets, what's not included, the price, who bills her, and what could change the timing. No internal case notes.</p>
+</section>
+<section aria-labelledby="p2">
+  <h2 id="p2">Andre's view · draft</h2>
+  <div class="cmp">
+    <div class="cardx"><p class="lb">Internal · never sent</p><h3>Case notes</h3><ul class="facts" style="color:var(--ink)"><li>Bench: strongest objection is the estimate method for the two mixed shipments.</li><li>Rosa and Tom disagree on the split. Dissent kept.</li></ul><p class="hint">These stay in the case. The proposal below doesn't include them.</p></div>
+    <div class="cardx"><p class="lb">Your fees · only you see this</p><h3>How the money moves</h3><ul class="facts" style="color:var(--ink)"><li id="fInv">Your invoice to Vellin Quay: $4,800 (fictional)</li><li id="fFee">Dashboarding.ai platform fee: 20% of your invoice, at least $25 = $960</li><li>Payment terms aren't set yet: when the client pays, what releases payment, and what happens if the case is cancelled or disputed.</li></ul><p class="hint">Practice only. No payment is collected or held. Customs brokers and attorneys bill their own clients directly. Their per-case platform fee isn't set yet.</p></div>
+  </div>
+</section>
+<section aria-labelledby="p3">
+  <h2 id="p3">What Maya would see</h2>
+  <div class="cardx prop" id="prop">
+    <p class="lb" id="pst">Proposal · draft · not sent</p>
+    <h3>Review of the wool cost in your declared values</h3>
+    <dl class="pdl">
+      <dt>What you'll get</dt><dd>A written review of whether the wool you supply to Loomhaven, and its freight, belong in the declared value of your suit imports. It includes a draft letter for your broker about the next shipment.</dd>
+      <dt>Not included</dt><dd>Filing anything with customs. Legal advice on the past 40 entries: your own lawyer decides that. Changes your broker makes to entries.</dd>
+      <dt>Price</dt><dd id="ppr">$4,800 (fictional), fixed for the work above.</dd>
+      <dt>Who bills you</dt><dd>Andre, through Dashboarding.ai. Your broker bills you separately for any entry work.</dd>
+      <dt>Payment terms</dt><dd>When you pay, what releases the payment, and what happens if the work is cancelled or disputed: <i>not set in this preview</i>.<br><b>Practice only. No payment is collected or held.</b></dd>
+      <dt>What could change the timing</dt><dd>How soon the three records arrive, and whether the two mixed shipments need more evidence.</dd>
+    </dl>
+    <div class="nav2" id="pact"><button type="button" class="btnx pri" id="pap">Approve and send</button><button type="button" class="btnx" id="ped">Edit first</button></div>
+    <p class="ok" id="po" aria-live="polite"></p>
+  </div>
+</section>
+<section aria-labelledby="p4" id="rev" hidden>
+  <h2 id="p4" tabindex="-1">If the scope or fee changes after Maya accepts</h2>
+  <div class="cardx">
+    <button type="button" class="btnx" id="pch">Simulate a change: add the buttons Maya supplies</button>
+    <div id="pdo" aria-live="polite"></div>
+  </div>
+</section>
+</main>
+<script>
+(function(){const $=i=>document.getElementById(i);
+const money=n=>'$'+n.toLocaleString('en-US',{minimumFractionDigits:n%1?2:0,maximumFractionDigits:2});
+const fmt=P=>P.cur==='USD'?money(P.amount):P.amount.toLocaleString('en-US',{minimumFractionDigits:P.amount%1?2:0,maximumFractionDigits:2})+' '+P.cur;
+let P={amount:4800,cur:'USD',note:'fixed for the work above.'};
+const esc=x=>String(x).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');
+const priceText=Q=>fmt(Q)+' (fictional)'+(Q.note?', '+Q.note:'');
+function drawPrice(){$('ppr').textContent=priceText(P)}
+function fees(Q){const inv=$('fInv'),fee=$('fFee');inv.textContent='Your invoice to Vellin Quay: '+fmt(Q)+' (fictional)';
+ if(Q.cur!=='USD'){fee.textContent='Dashboarding.ai platform fee: not calculated in this preview for a price that isn\'t in US dollars';return}
+ fee.textContent='Dashboarding.ai platform fee: 20% of your invoice, at least $25 = '+money(Math.max(25,Math.round(Q.amount*20)/100))}
+const dds=()=>[...document.querySelectorAll('#prop .pdl dd')].filter(d=>!d.querySelector('i')&&d.id!=='ppr');
+$('ped').onclick=()=>{if($('prop').dataset.editing)return;$('prop').dataset.editing='1';$('pap').disabled=true;$('ped').disabled=true;
+ dds().forEach((d,i)=>{d.dataset.orig=d.dataset.orig||d.innerHTML;const lab=d.previousElementSibling.textContent;d.innerHTML='<textarea rows="3" aria-label="'+esc(lab)+'">'+esc(d.textContent)+'</textarea>'});
+ $('ppr').innerHTML='<span class="pfx"><label>Amount<input type="text" inputmode="decimal" id="pam" value="'+esc(String(P.amount))+'"></label><label>Currency<select id="pcu"><option'+(P.cur==='USD'?' selected':'')+'>USD</option><option'+(P.cur==='EUR'?' selected':'')+'>EUR</option></select></label></span><label class="fl3">Note beside the price<input type="text" id="pnt" value="'+esc(P.note)+'"></label><span class="hint">The fee uses the amount field only, never numbers in the note.</span>';
+ $('po').innerHTML='<span class="nav2"><button type="button" class="btnx pri sm" id="psave">Save changes</button><button type="button" class="btnx sm" id="pcan">Cancel</button></span><span id="pmsg" aria-live="polite"></span>';dds()[0].querySelector('textarea').focus();
+ const end=()=>{delete $('prop').dataset.editing;$('pap').disabled=false;$('ped').disabled=false};
+ $('psave').onclick=()=>{const raw=$('pam').value.trim().replace(/,/g,'');const amt=/^\d+(\.\d{1,2})?$/.test(raw)?parseFloat(raw):NaN;
+  if(!(amt>0)){$('pmsg').textContent=' Enter the price as one amount, like 4500 or 4500.00.';$('pam').focus();return}
+  let ch=0;dds().forEach(d=>{const v=d.querySelector('textarea').value.trim();d.innerHTML=esc(v);if(d.innerHTML!==d.dataset.orig)ch=1});
+  const NP={amount:amt,cur:$('pcu').value,note:$('pnt').value.trim()};if(NP.amount!==P.amount||NP.cur!==P.cur||NP.note!==P.note)ch=1;P=NP;drawPrice();end();fees(P);
+  if(ch){$('pst').textContent='Proposal · draft · edited by you · not sent';$('pap').textContent='Approve and send edited version';$('po').textContent='Edited by you. Still a draft until you approve it.'}else{$('po').textContent='No changes.'}};
+ $('pcan').onclick=()=>{dds().forEach(d=>{d.innerHTML=esc(d.querySelector('textarea').defaultValue)});drawPrice();end();$('po').textContent='Edit cancelled. Nothing changed.'}};
+$('pap').onclick=()=>{$('pst').textContent='Proposal · sent (practice) · waiting on Maya';$('pact').innerHTML='<button type="button" class="btnx" id="pma">Simulate Maya accepting</button>';$('po').textContent='Practice only. Nothing sent.';
+ $('pma').onclick=()=>{const dd=[...document.querySelectorAll('#prop .pdl dd')];window.__v1={get:dd[0].textContent.trim(),price:priceText(P)};$('pst').textContent='Proposal · accepted by Maya (practice) · version 1';$('pact').innerHTML='';$('po').textContent='Accepted (simulated). Accepting doesn\'t charge her anything.';$('rev').hidden=false;$('p4').focus()}};
+$('pch').onclick=()=>{$('pch').disabled=true;$('pdo').innerHTML='<p class="lb">Revised proposal · version 2 · draft</p><table class="dt"><thead><tr><th scope="col"></th><th scope="col">Version 1 (accepted)</th><th scope="col">Version 2 (proposed)</th></tr></thead><tbody>'+
+ '<tr><th scope="row">What you\'ll get</th><td>'+esc(window.__v1.get)+'</td><td>The same, <b class="flag">plus the buttons you supply to Loomhaven</b></td></tr>'+
+ '<tr><th scope="row">Price</th><td>'+esc(window.__v1.price)+'</td><td><b class="flag">$5,600 (fictional)</b></td></tr>'+
+ '<tr><th scope="row">Not included, who bills you, timing</th><td colspan="2">No change</td></tr></tbody></table>'+
+ '<p class="hint">Version 1 stays in force until Maya approves version 2.</p><div class="nav2"><button type="button" class="btnx pri" id="psv">Approve and send the revision</button></div><p class="ok" id="pvo" aria-live="polite"></p>';
+ $('psv').onclick=()=>{$('pvo').innerHTML='Practice only. Nothing sent. Maya would see exactly these changes and choose to approve or not.';$('psv').outerHTML='<button type="button" class="btnx" id="pva">Simulate Maya approving version 2</button>';$('pva').onclick=()=>{$('pvo').textContent='Version 2 approved (simulated). Both versions stay in the record.';fees({amount:5600,cur:'USD',note:''});$('pva').remove()}}};
+})();
+</script>
+<script src="site.js"></script>
+</body>
+</html>
