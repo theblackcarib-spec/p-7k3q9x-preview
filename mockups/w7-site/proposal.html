@@ -19,7 +19,7 @@
   <h2 id="p2">Andre's view · draft</h2>
   <div class="cmp">
     <div class="cardx"><p class="lb">Internal · never sent</p><h3>Case notes</h3><ul class="facts" style="color:var(--ink)"><li>Bench: strongest objection is the estimate method for the two mixed shipments.</li><li>Rosa and Tom disagree on the split. Dissent kept.</li></ul><p class="hint">These stay in the case. The proposal below doesn't include them.</p></div>
-    <div class="cardx"><p class="lb">Your fees · only you see this</p><h3>How the money moves</h3><ul class="facts" style="color:var(--ink)"><li>Your invoice to Vellin Quay: $4,800 (fictional)</li><li>Dashboarding.ai platform fee: 20% of your invoice, at least $25 = $960</li><li>Payment terms aren't set yet: when the client pays, what releases payment, and what happens if the case is cancelled or disputed.</li></ul><p class="hint">Practice only. No payment is collected or held. Customs brokers and attorneys bill their own clients directly. Their per-case platform fee isn't set yet.</p></div>
+    <div class="cardx"><p class="lb">Your fees · only you see this</p><h3>How the money moves</h3><ul class="facts" style="color:var(--ink)"><li id="fInv">Your invoice to Vellin Quay: $4,800 (fictional)</li><li id="fFee">Dashboarding.ai platform fee: 20% of your invoice, at least $25 = $960</li><li>Payment terms aren't set yet: when the client pays, what releases payment, and what happens if the case is cancelled or disputed.</li></ul><p class="hint">Practice only. No payment is collected or held. Customs brokers and attorneys bill their own clients directly. Their per-case platform fee isn't set yet.</p></div>
   </div>
 </section>
 <section aria-labelledby="p3">
@@ -49,13 +49,16 @@
 </main>
 <script>
 (function(){const $=i=>document.getElementById(i);
+const money=n=>'$'+n.toLocaleString('en-US',{minimumFractionDigits:n%1?2:0,maximumFractionDigits:2});
+function fees(amt){const inv=document.getElementById('fInv'),fee=document.getElementById('fFee');if(amt==null||isNaN(amt)){inv.textContent='Your invoice to Vellin Quay: price not readable from the proposal';fee.textContent='Dashboarding.ai platform fee: not calculated until the price is clear';return}const f=Math.max(25,Math.round(amt*20)/100);inv.textContent='Your invoice to Vellin Quay: '+money(amt)+' (fictional)';fee.textContent='Dashboarding.ai platform fee: 20% of your invoice, at least $25 = '+money(f)}
+const priceNow=()=>{const m=document.querySelectorAll('#prop .pdl dd')[2].textContent.match(/\$([\d,]+(?:\.\d+)?)/);return m?parseFloat(m[1].replace(/,/g,'')):null};
 const esc=x=>String(x).replace(/&/g,'&amp;').replace(/</g,'&lt;');const dds=()=>[...document.querySelectorAll('#prop .pdl dd')].filter(d=>!d.querySelector('i'));
 $('ped').onclick=()=>{if($('prop').dataset.editing)return;$('prop').dataset.editing='1';$('pap').disabled=true;$('ped').disabled=true;
  dds().forEach((d,i)=>{d.dataset.orig=d.dataset.orig||d.innerHTML;const lab=d.previousElementSibling.textContent;d.innerHTML='<textarea rows="3" aria-label="'+esc(lab)+'" data-i="'+i+'">'+esc(d.textContent)+'</textarea>'});
  $('po').innerHTML='<span class="nav2"><button type="button" class="btnx pri sm" id="psave">Save changes</button><button type="button" class="btnx sm" id="pcan">Cancel</button></span>';dds()[0].querySelector('textarea').focus();
  const end=()=>{delete $('prop').dataset.editing;$('pap').disabled=false;$('ped').disabled=false};
  $('psave').onclick=()=>{let ch=0;dds().forEach(d=>{const v=d.querySelector('textarea').value.trim();d.innerHTML=esc(v);if(d.innerHTML!==d.dataset.orig)ch=1});end();
-  if(ch){$('pst').textContent='Proposal · draft · edited by you · not sent';$('pap').textContent='Approve and send edited version';$('po').textContent='Edited by you. Still a draft until you approve it.'}else{$('po').textContent='No changes.'}};
+  fees(priceNow());if(ch){$('pst').textContent='Proposal · draft · edited by you · not sent';$('pap').textContent='Approve and send edited version';$('po').textContent='Edited by you. Still a draft until you approve it.'}else{$('po').textContent='No changes.'}};
  $('pcan').onclick=()=>{dds().forEach(d=>{d.innerHTML=esc(d.querySelector('textarea').defaultValue)});end();$('po').textContent='Edit cancelled. Nothing changed.'}};
 $('pap').onclick=()=>{$('pst').textContent='Proposal · sent (practice) · waiting on Maya';$('pact').innerHTML='<button type="button" class="btnx" id="pma">Simulate Maya accepting</button>';$('po').textContent='Practice only. Nothing sent.';
  $('pma').onclick=()=>{const dd=[...document.querySelectorAll('#prop .pdl dd')];window.__v1={get:dd[0].textContent.trim(),price:dd[2].textContent.trim()};$('pst').textContent='Proposal · accepted by Maya (practice) · version 1';$('pact').innerHTML='';$('po').textContent='Accepted (simulated). Accepting doesn\'t charge her anything.';$('rev').hidden=false;$('p4').focus()}};
@@ -64,7 +67,7 @@ $('pch').onclick=()=>{$('pch').disabled=true;$('pdo').innerHTML='<p class="lb">R
  '<tr><th scope="row">Price</th><td>'+esc(window.__v1.price)+'</td><td><b class="flag">$5,600 (fictional)</b></td></tr>'+
  '<tr><th scope="row">Not included, who bills you, timing</th><td colspan="2">No change</td></tr></tbody></table>'+
  '<p class="hint">Version 1 stays in force until Maya approves version 2.</p><div class="nav2"><button type="button" class="btnx pri" id="psv">Approve and send the revision</button></div><p class="ok" id="pvo" aria-live="polite"></p>';
- $('psv').onclick=()=>{$('pvo').innerHTML='Practice only. Nothing sent. Maya would see exactly these changes and choose to approve or not.';$('psv').outerHTML='<button type="button" class="btnx" id="pva">Simulate Maya approving version 2</button>';$('pva').onclick=()=>{$('pvo').textContent='Version 2 approved (simulated). Both versions stay in the record.';$('pva').remove()}}};
+ $('psv').onclick=()=>{$('pvo').innerHTML='Practice only. Nothing sent. Maya would see exactly these changes and choose to approve or not.';$('psv').outerHTML='<button type="button" class="btnx" id="pva">Simulate Maya approving version 2</button>';$('pva').onclick=()=>{$('pvo').textContent='Version 2 approved (simulated). Both versions stay in the record.';fees(5600);$('pva').remove()}}};
 })();
 </script>
 <script src="site.js"></script>
