@@ -482,5 +482,10 @@ html[data-mode="day"] .fakeb{color:#fff}.pvx{margin-top:8px}@media (min-width:76
 .rv{color:var(--cu);font-size:11.5px;margin-left:4px}.pm small{color:var(--soft);font-size:12px}
 .livep{margin-top:14px;border:1px solid var(--line);border-radius:14px;padding:14px;background:var(--solid)}.livep h3{margin:0 0 6px}.livep h3:focus{outline:none}
 .fl3 small{font-weight:400;color:var(--soft)}.fl3 textarea{font:inherit;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--solid);color:var(--ink);width:100%;box-sizing:border-box}
+.tblw{overflow-x:auto;border:1px solid var(--line);border-radius:12px;margin:10px 0}.dt{border-collapse:collapse;width:100%;min-width:640px;font-size:14px}
+.dt th,.dt td{text-align:left;padding:10px 12px;border-top:1px solid var(--line);vertical-align:top}.dt thead th{border-top:0;background:var(--bg2);font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--soft)}
+.dt tbody th{font-weight:700}.dt .ns{color:var(--miss);font-weight:600}.mani{margin-top:12px}.mani h3:focus{outline:none}
+@media (max-width:700px){.dt,.dt thead,.dt tbody,.dt tr,.dt th,.dt td{display:block;min-width:0}.dt{min-width:0}.dt thead{display:none}.dt tr{border-top:1px solid var(--line);padding:8px 0}.dt td,.dt tbody th{border:0;padding:3px 12px}
+.dt td::before{display:block;font:700 10.5px Archivo,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--soft)}.dt td:nth-of-type(1)::before{content:"Where it's stored"}.dt td:nth-of-type(2)::before{content:"Who can open it, and why"}.dt td:nth-of-type(3)::before{content:"How long it's kept"}}
 
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}

@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en" data-mode="night">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Your data · Dashboarding.ai</title>
+<link rel="stylesheet" href="../../r4/vendor/fonts.css">
+<link rel="stylesheet" href="site.css">
+</head>
+<body data-page="data">
+<main id="main" class="wrap">
+<section class="pg" aria-labelledby="d1">
+  <p class="kick">Your data · practice</p>
+  <h1 id="d1">Where your data lives.</h1>
+  <p class="lead">Evidence for each kind of data: where it's stored, who can open it and why, and how long it's kept. Where something isn't set up in this preview, it says so.</p>
+</section>
+<section aria-labelledby="d2">
+  <h2 id="d2" class="sr">Data types</h2>
+  <div class="tblw" role="region" aria-label="Data types and where they live" tabindex="0"><table class="dt">
+    <thead><tr><th scope="col">Data</th><th scope="col">Where it's stored</th><th scope="col">Who can open it, and why</th><th scope="col">How long it's kept</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Profile</th><td class="ns">Not set in this preview</td><td>You, to manage it. Visitors see only what's published on your practice page.</td><td class="ns">Not set in this preview</td></tr>
+      <tr><th scope="row">Case files</th><td class="ns">Not set in this preview</td><td>You and anyone you add to that case. Reviewers see only the packet you approve.</td><td class="ns">Not set in this preview</td></tr>
+      <tr><th scope="row">Messages</th><td class="ns">Not set in this preview</td><td>You and the people in the conversation.</td><td class="ns">Not set in this preview</td></tr>
+      <tr><th scope="row">Drafts</th><td class="ns">Not set in this preview</td><td>You, until you share or send them.</td><td class="ns">Not set in this preview</td></tr>
+      <tr><th scope="row">Reviewer answers</th><td class="ns">Not set in this preview</td><td>You, and the reviewer who wrote each answer. Originals are kept as submitted.</td><td class="ns">Not set in this preview</td></tr>
+      <tr><th scope="row">Activity log</th><td class="ns">Not set in this preview</td><td>You, to see what happened on your cases.</td><td class="ns">Not set in this preview</td></tr>
+      <tr><th scope="row">Billing records</th><td class="ns">Not set in this preview</td><td>You. Billing records may need to be kept for a set period.</td><td class="ns">Not set in this preview</td></tr>
+      <tr><th scope="row">Dashboarding.ai staff access</th><td>—</td><td class="ns">Not set in this preview</td><td>—</td></tr>
+    </tbody></table></div>
+</section>
+<section aria-labelledby="d3">
+  <h2 id="d3">Export your data</h2>
+  <p class="lead">Before anything is exported, you see exactly what's included and what isn't.</p>
+  <button type="button" class="btnx pri" id="exb" aria-expanded="false">Export your data</button>
+  <div class="mani" id="mani" hidden role="region" aria-labelledby="mh"><h3 id="mh" tabindex="-1">Export manifest · fictional</h3>
+    <div class="cmp"><div class="cardx"><h3>Included</h3><ul class="facts" style="color:var(--ink)"><li>Your practice profile</li><li>Vellin Quay practice case: the files you can open, 5</li><li>Your drafts, 2</li><li>Your activity log</li></ul></div>
+    <div class="cardx"><h3>Not included</h3><ul class="facts" style="color:var(--soft)"><li>Another team's or client's restricted records</li><li>Reviewers' answers on cases you can't open</li><li>Maya's communications with her own lawyer</li></ul></div></div>
+    <div class="nav2"><button type="button" class="btnx pri" id="exs">Export</button><button type="button" class="btnx" id="exc">Cancel</button></div><p class="ok" id="exo" aria-live="polite"></p></div>
+</section>
+</main>
+<script>(function(){const $=i=>document.getElementById(i);
+$('exb').onclick=()=>{const o=$('mani').hidden;$('mani').hidden=!o;$('exb').setAttribute('aria-expanded',String(o));if(o){$('exo').textContent='';$('mh').focus()}};
+$('exc').onclick=()=>{$('mani').hidden=true;$('exb').setAttribute('aria-expanded','false');$('exb').focus()};
+$('exs').onclick=()=>{$('exo').textContent='Practice only. Nothing exported.'};})();</script>
+<script src="site.js"></script>
+</body>
+</html>
