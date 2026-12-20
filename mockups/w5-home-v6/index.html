@@ -259,6 +259,11 @@ a.cite::after{content:" ↗"}
 .stale{opacity:.62}.stalebar{margin:0 0 6px;font:700 11.5px Archivo,system-ui,sans-serif;color:#f3c9a6;border:1px dashed var(--scru);border-radius:7px;padding:4px 8px}
 .lnk{background:none;border:0;color:#f3c9a6;text-decoration:underline;font:600 12.5px Archivo,system-ui,sans-serif;cursor:pointer;padding:0 2px;min-height:24px}
 .chose button.chg{margin-left:6px}
+#files li{display:grid;gap:2px;border-bottom:1px solid var(--scrl);padding:5px 0}#files li b{color:var(--scri);font-weight:600;font-size:12px}
+.fs{font-size:11.5px;color:var(--scrs)}.fs.ok{color:#8fd7b2}.fs.rep{color:#f3c9a6}#files li.old b{text-decoration:line-through;opacity:.7}
+.ck{justify-self:start;min-height:30px;border-radius:8px;font:600 11.5px Archivo,system-ui,sans-serif;border:1px solid var(--scrl);background:transparent;color:var(--scri);padding:3px 10px;cursor:pointer;margin-top:2px}
+.trail li{font-size:11.5px}.trail li b{color:var(--scri)}
+.stalebar.cleared{color:#8fd7b2;border-color:#2f6b4f}
 </style>
 </head>
 <body>
@@ -301,6 +306,8 @@ a.cite::after{content:" ↗"}
         <div id="evt"></div>
         <p class="h" style="margin-top:14px">Files on record</p>
         <ul class="files" id="files"></ul>
+        <p class="h" style="margin-top:14px">Activity trail</p>
+        <ul class="files trail" id="trail"></ul>
       </div>
     </div>
 
@@ -392,7 +399,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button.rr');if(!
  host.after(d);b.setAttribute('aria-expanded','true');d.querySelector('h4').focus({preventScroll:true});
  d.querySelector('.back').onclick=()=>{d.remove();b.setAttribute('aria-expanded','false');b.focus({preventScroll:true});b.scrollIntoView({block:'center'})}});
 /* ---------- state (snapshotted so any choice can be changed) ---------- */
-let st;const fresh=()=>({ev:0,hi:false,mode:'',ta:0,tb:0,tbk:'',tracksOn:false,closed:false,counsel:'',prio:'Medium',wA:'Next shipment leaves in 21 days · declared value may be missing the wool',wB:''});
+let st;const fresh=()=>({ev:0,hi:false,mode:'',ta:0,tb:0,tbk:'',tracksOn:false,closed:false,counsel:'',prio:'Medium',chk:{},log:[],corr:0,wA:'Next shipment leaves in 21 days · declared value may be missing the wool',wB:''});
 /* ---------- queue: selected case shows both tracks, the one needing attention first ---------- */
 function drawQ(){const Q=[['High',[['Ridgeline Drives · drives for a buyer in China','Buyer needs an answer Friday · license check open',0]]],
  ['Medium',[['Velenque Apparel · wool suits','',1],['Golden Comb Honey · origin question','CBP asked for origin proof · 30 days to respond',0]]],
@@ -401,13 +408,32 @@ function drawQ(){const Q=[['High',[['Ridgeline Drives · drives for a buyer in C
  $('gq').innerHTML=Q.map(g=>'<div class="grp"><p class="gh">'+g[0]+'</p>'+g[1].map(r=>'<button class="row'+(r[2]?' cur':'')+'" type="button"'+(r[2]?' aria-current="true"':'')+'><span class="t">'+r[0]+(r[2]?'':'<em>preview</em>')+'</span><span class="why">'+(r[2]?st.wA+(st.wB?'<br><span class="w2">'+st.wB+'</span>':''):r[1])+'</span></button>').join('')+'</div>').join('')}
 /* ---------- evidence ---------- */
 const EV0=[['Product','Men\'s wool suits',''],['Factory','Loomhaven Stitchworks, Vietnam',''],['Wool supplier','Bellaverne Wool Mill, Italy',''],['Entries, past 12 months','40 · duty finalized by customs on 11',''],['Declared value','$6.02M · Loomhaven\'s sewing charge only',''],['Wool invoices','Asked for · not received yet','miss'],['Freight bills to Loomhaven','Asked for · not received yet','miss'],['Which wool went into which shipment','Asked for · not received yet','miss']];
-const EV1=[['Product','Men\'s wool suits',''],['Factory','Loomhaven Stitchworks, Vietnam',''],['Wool supplier','Bellaverne Wool Mill, Italy',''],['Entries, past 12 months','40 · duty finalized by customs on 11',''],['Declared value','$6.02M · Loomhaven\'s sewing charge only',''],['Wool invoices','Received · Bellaverne wool invoices.pdf','new'],['Freight bills to Loomhaven','Received · Freight bills, Genoa to Loomhaven.pdf','new'],['Which wool went into which shipment','Received · Wool to shipment map.xlsx','new'],['Left out of the value','$1.80M · estimate, needs your review',''],['Estimated extra duty','$290K–$310K · needs your review','']];
+const EV1=[['Product','Men\'s wool suits',''],['Factory','Loomhaven Stitchworks, Vietnam',''],['Wool supplier','Bellaverne Wool Mill, Italy',''],['Entries, past 12 months','40 · duty finalized by customs on 11',''],['Declared value','$6.02M · Loomhaven\'s sewing charge only',''],['Wool invoices','Received · see files below','new'],['Freight bills to Loomhaven','Received · see files below','new'],['Which wool went into which shipment','Received · see files below','new'],['Left out of the value','$1.80M · estimate, needs your review',''],['Estimated extra duty','$290K–$310K · needs your review','']];
 const F0=['Velenque entry list 2026.xlsx','Loomhaven invoices 2026.pdf'],F1=F0.concat(['Bellaverne wool invoices.pdf','Freight bills, Genoa to Loomhaven.pdf','Wool to shipment map.xlsx']);
 function drawEv(){$('evt').innerHTML='<div class="evt">'+(st.ev?EV1:EV0).map(e=>'<div class="er '+e[2]+'"><span>'+e[0]+'</span><b>'+e[1]+'</b></div>').join('')+'</div>';
  $('evNote').textContent=st.ev?'all 3 records Maya was asked for are in':'from Maya\'s first two files';
- $('files').innerHTML=(st.ev?F1:F0).map(f=>'<li>'+f+'</li>').join('')}
+ const fl=(st.ev?F1:F0).slice();if(st.corr)fl.splice(fl.indexOf('Bellaverne wool invoices.pdf')+1,0,WC);
+ $('files').innerHTML=fl.map(f=>{const old=st.corr&&f==='Bellaverne wool invoices.pdf';const mayaNew=F1.slice(2).includes(f)||f===WC;
+  const stt=old?'<span class="fs rep">Replaced by the corrected invoice · kept in history</span>':!mayaNew?'<span class="fs">From Maya\'s first message</span>':st.chk[f]?'<span class="fs ok">Checked by Andre</span>':'<span class="fs">Received · Andre hasn\'t checked it yet</span> <button type="button" class="ck" data-f="'+f+'">Mark as checked</button>';
+  return '<li'+(old?' class="old"':'')+'><b>'+f+'</b>'+stt+'</li>'}).join('')+
+  (st.ev&&st.chk['Bellaverne wool invoices.pdf']&&!st.corr&&!st.closed?'<li class="sim"><button type="button" class="ck" id="corrBtn">Sample: Maya sends a corrected wool invoice</button></li>':'');
+ document.querySelectorAll('#files .ck[data-f]').forEach(b=>b.onclick=()=>{const f=b.dataset.f;st.chk[f]=1;logA('Checked by Andre',f);if(f===WC)corrChecked();paint()});
+ const cb=$('corrBtn');if(cb)cb.onclick=corrIn;
+ $('trail').innerHTML=st.log.length?st.log.map(x=>'<li><b>'+x[0]+'</b> · '+x[1]+'</li>').join(''):'<li>Nothing yet</li>'}
+const WC='Bellaverne wool invoices (corrected).pdf';
+function logA(a,f){st.log.push([a,f])}
+/* edge case: a corrected invoice after Andre checked the first one */
+function corrIn(){st.corr=1;logA('Received from Maya, not checked','Bellaverne wool invoices (corrected).pdf');logA('Replaced, kept in history','Bellaverne wool invoices.pdf');
+ document.querySelectorAll('.blk[id^=b-brief2],.blk[id^=b-bench],.blk[id^=b-pos],.blk[id^=b-resp]').forEach(x=>{if(x.classList.contains('stale')||x.querySelector('.oldinv'))return;
+  const ban=document.createElement('p');ban.className='stalebar oldinv';ban.textContent='Uses the earlier wool invoice. Check the corrected one before relying on this estimate.';x.prepend(ban);
+  x.querySelectorAll('.act button.pri').forEach(b=>{if(/Approve/.test(b.textContent)){b.disabled=true;b.dataset.inv=1}})});
+ const d=add('b-corr','Corrected invoice','<div class="msg"><div class="who"><b>Maya · Velenque Apparel</b><span>New file</span></div><p>Sorry, Bellaverne sent us a corrected invoice for one wool order. Attaching it.</p><div class="chips"><span>'+WC+'</span></div></div><div class="msg k"><div class="who"><b>KAYO</b></div><p>The first invoice stays in the file history. The corrected one is received but not checked yet. I flagged every step that used the earlier invoice.</p>'+nxt('check the corrected invoice in the Files panel. Then I\'ll recalculate the estimate.')+'</div>');
+ paint();jump(d.id)}
+function corrChecked(){const d=add('b-recalc','','<div class="msg k"><div class="who"><b>KAYO · estimate recalculated with the corrected invoice</b><span>sample</span></div><p>The corrected invoice changes one wool order by a small amount. Estimated extra duty is still $290K–$310K. Needs your review.</p>'+nxt('carry on where you left off. Steps flagged for the earlier invoice can be approved again.')+'</div>');
+ document.querySelectorAll('.oldinv').forEach(b=>{b.textContent='Rechecked against the corrected invoice · the estimate didn\'t change.';b.classList.add('cleared')});
+ document.querySelectorAll('button[data-inv]').forEach(b=>{if(!b.closest('.stale'))b.disabled=false;delete b.dataset.inv});setTimeout(()=>jump(d.id),0)}
 /* ---------- tracks, plain English; a decision to act is not proof it happened ---------- */
-const TA=[['Share the draft letter with Maya (sample)','Andre shared the draft broker letter with Maya · with Maya for review, not sent to broker (sample)','waiting on you to review and share the draft letter with Maya'],
+const TA=[['Share the draft letter with Maya (sample)','Andre shared the draft broker letter with Maya (sample)','waiting on you to review and share the draft letter with Maya'],
  ['See what Maya decides (sample)','Maya sent the letter to her broker herself (sample)','with Maya for review · not sent to broker'],
  ['See the broker\'s updated record (sample)','Broker\'s updated entry record received: the next entry includes the wool and freight (sample)','waiting on the broker\'s updated entry record']];
 const TB0=[['See which lawyer Maya chooses (sample)','Maya chose a lawyer and set up the engagement and authorization with them directly (sample)','waiting on Maya to choose a lawyer']];
@@ -476,7 +502,7 @@ function b2(){const d=add('b-draft1','Draft to Maya','<div class="msg d"><div cl
   st.wA='Waiting on Maya · 3 records asked for';st.prio='Open · waiting on Maya';paint();jump(bWait1())});return d.id}
 function bWait1(){const w=add('b-wait1','','<div class="msg"><div class="who"><b>Waiting on Maya</b><span>3 records asked for</span></div><p>You sent the request. In a real case this waits for her reply.</p>'+nxt('Maya replies with the records.')+'</div>','<button type="button" class="pri" data-a="c">See Maya\'s reply (sample)</button>');
  on(w,'[data-a=c]',()=>{lock(w,'Maya replied.');jump(b4())});return w.id}
-function b4(){st.ev=1;st.hi=true;st.wA='Extra duty estimated at $290K–$310K · needs your review';st.prio='High · amount estimated';paint();
+function b4(){st.ev=1;['Bellaverne wool invoices.pdf','Freight bills, Genoa to Loomhaven.pdf','Wool to shipment map.xlsx'].forEach(f=>logA('Received from Maya, not checked',f));st.hi=true;st.wA='Extra duty estimated at $290K–$310K · needs your review';st.prio='High · amount estimated';paint();
  const rp=add('b-reply','Maya replies','<div class="msg"><div class="who"><b>Maya · Velenque Apparel</b><span>Reply to your request</span></div><p>Here you go. Our planner tagged every wool order to a shipment, so all 40 are covered.</p><div class="chips"><span>Bellaverne wool invoices.pdf</span><span>Freight bills, Genoa to Loomhaven.pdf</span><span>Wool to shipment map.xlsx</span></div></div>');
  add('b-brief2','KAYO\'s update','<div class="brief"><div class="bk"><i aria-hidden="true"></i><b>KAYO\'s update · after Maya\'s reply</b></div><p class="plain">My first brief stays above, unchanged. This is what her records change.</p>'+
  '<details><summary><span>What changed<em>Maya sent all three records I asked for.</em></span></summary><ul><li>Wool invoices → Bellaverne wool invoices.pdf</li><li>Freight bills → Freight bills, Genoa to Loomhaven.pdf</li><li>Which wool went into which shipment → Wool to shipment map.xlsx</li></ul></details>'+
