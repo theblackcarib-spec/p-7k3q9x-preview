@@ -510,5 +510,6 @@ html[data-mode="day"] .fakeb{color:#fff}.pvx{margin-top:8px}@media (min-width:76
 .askl{border:0;padding:0;margin:8px 0}.askl label{display:block;padding:4px 0;min-height:24px}.askl small{opacity:.8}.itab{margin:8px 0}.act2{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}.act2 button{min-height:32px}
 .cmpd{margin-top:8px}.cmpd .dt{margin:6px 0}.dsel{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0}.dsel button{min-height:32px}
 .dlr2{border-left:3px solid var(--cu);padding:6px 10px;margin:8px 0}
+.pdl{margin:8px 0}.pdl dt{font-weight:700;margin-top:10px}.pdl dd{margin:2px 0 0}
 
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}

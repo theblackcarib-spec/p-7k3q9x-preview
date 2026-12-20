@@ -13,7 +13,7 @@ h.innerHTML='<div class="pbar">'+ver+' · preview mockup · practice data only �
  '<button type="button" class="ctl burger" id="burger" aria-label="Menu" aria-expanded="false" aria-controls="mnav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></div>';
 document.body.prepend(h);
 const f=document.createElement('footer');f.className='sfoot';
-f.innerHTML='<div class="wrap"><nav aria-label="Footer">'+NAV.map(n=>'<a href="'+n[1]+'">'+n[2]+'</a>').join('')+'<a href="intake.html">Requests</a><a href="clients.html">Clients</a><a href="network.html">Network</a><a href="team.html">Team</a><a href="data.html">Your data</a></nav><p>Dashboarding.ai · Preview mockup. Companies, people and numbers in the practice case are fictional. KAYO prepares the work; a person with authority makes every decision.</p></div>';
+f.innerHTML='<div class="wrap"><nav aria-label="Footer">'+NAV.map(n=>'<a href="'+n[1]+'">'+n[2]+'</a>').join('')+'<a href="intake.html">Requests</a><a href="proposal.html">Proposal</a><a href="clients.html">Clients</a><a href="network.html">Network</a><a href="team.html">Team</a><a href="data.html">Your data</a></nav><p>Dashboarding.ai · Preview mockup. Companies, people and numbers in the practice case are fictional. KAYO prepares the work; a person with authority makes every decision.</p></div>';
 document.body.append(f);
 const root=document.documentElement;
 function setMode(m){root.dataset.mode=m;const b=document.getElementById('thm');b.querySelector('.t').textContent=m==='night'?'Day':'Night';b.setAttribute('aria-label',m==='night'?'Switch to day mode':'Switch to night mode');try{localStorage.setItem('w7mode',m)}catch(e){}}
