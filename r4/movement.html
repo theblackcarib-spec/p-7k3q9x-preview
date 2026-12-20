@@ -163,7 +163,7 @@ footer p{max-width:70ch;margin:0}
 #kaskp{position:absolute;right:92%;bottom:30px;width:min(280px,calc(100vw - 120px));background:var(--glass);backdrop-filter:blur(16px);border:1px solid var(--line);border-radius:14px;padding:10px;box-shadow:0 14px 34px var(--shadow)}
 #kaskp label{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--soft)}
 .khint{font-size:11.5px;line-height:1.4;color:var(--soft);margin:6px 0 0}
-#kform{display:flex;gap:6px;margin-top:6px}
+.kgo{display:flex;flex-direction:column;gap:6px;margin-top:8px}.kgo a{display:flex;align-items:center;min-height:44px;box-sizing:border-box;border:1px solid var(--line);background:var(--solid);border-radius:9px;padding:6px 12px;font-weight:600;font-size:13px;color:inherit;text-decoration:none}.kh{font-weight:600;font-size:13px}
 #kq{flex:1;border:1px solid var(--line);border-radius:9px;padding:7px 9px;background:var(--solid)}
 #kform button,#ktalk{border:1px solid var(--line);background:var(--solid);border-radius:9px;padding:6px 10px;font-weight:600;font-size:13px}
 .krow{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:8px;font-size:12.5px;color:var(--soft)}
@@ -180,16 +180,15 @@ footer p{max-width:70ch;margin:0}
 <div class="knote" id="knote" role="status" aria-live="polite"></div>
 <div id="kayo" aria-label="KAYO, your assistant">
   <div id="kcap" role="status" aria-live="polite"></div>
-  <div id="kaskp" hidden><div class="khead"><label for="kq">Ask KAYO</label><button type="button" id="kclose" aria-label="Close Ask KAYO">Close</button></div>
-    <p class="khint" id="khint">Leave out client names, shipment details and confidential information. Example: "How does a sample case work?"</p><form id="kform"><input id="kq" autocomplete="off" placeholder="Type a question" aria-describedby="khint"><button type="submit">Ask</button></form>
-    <div class="krow"></div>
-    <p class="note" style="margin:6px 0 0">Preview answers. Type your question; KAYO doesn't use your microphone here.</p>
+  <div id="kaskp" hidden><div class="khead"><span class="kh" id="kwh">Where to start</span><button type="button" id="kclose" aria-label="Close Where to start">Close</button></div>
+    <div class="kgo" role="group" aria-labelledby="kwh"><a data-go="try" href="index.html?try=1#panel">Try a sample case</a><a data-go="price" href="index.html#pricing">See pricing</a><a data-go="fields" href="index.html?fields=1#browse">Browse fields</a></div>
+    <p class="note" style="margin:6px 0 0">I can help you find your way around this preview, but I can't assess your product or shipment here.</p>
   </div>
   <canvas id="kc" aria-hidden="true"></canvas>
-  <div id="kbar"><span id="kstate"><i></i><span>Ready</span></span><button type="button" id="kask" aria-expanded="false">Ask KAYO</button><button type="button" id="ksize" aria-label="Make KAYO smaller">−</button><button type="button" id="khide" aria-label="Turn KAYO off" title="Turn KAYO off">Off</button></div>
+  <div id="kbar"><span id="kstate"><i></i><span>Ready</span></span><button type="button" id="kask" aria-expanded="false">Where to start</button><button type="button" id="ksize" aria-label="Make KAYO smaller">−</button><button type="button" id="khide" aria-label="Turn KAYO off" title="Turn KAYO off">Off</button></div>
 </div>
 <button id="kback" type="button">Bring KAYO back</button>
-<button id="khandle" type="button" aria-label="Ask KAYO" title="Ask KAYO" hidden></button>
+<button id="khandle" type="button" aria-label="Where to start" title="Where to start" hidden></button>
 <script type="importmap">{"imports":{"three":"./vendor/three/build/three.module.js","three/addons/":"./vendor/three/examples/jsm/"}}</script>
 <script type="module" src="kayo.js"></script>
 

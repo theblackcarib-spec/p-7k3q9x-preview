@@ -127,18 +127,16 @@ const ask=$('#kask'),askp=$('#kaskp');
 /* focus returns to whichever control opened Ask, if it is still visible and usable; the edge handle is only the fallback (Dot 12:00) */
 let opener=null;function usable(el){if(!el||!el.isConnected||el.hidden||el.disabled)return false;const cs=getComputedStyle(el);if(cs.display==='none'||cs.visibility==='hidden')return false;let n=el;while(n&&n!==document.body){if(n.hidden||getComputedStyle(n).display==='none')return false;n=n.parentElement}const r=el.getBoundingClientRect();if(r.width<1||r.height<1)return false;if(r.right<=0||r.bottom<=0||r.left>=innerWidth||r.top>=innerHeight)return false;const x=Math.min(Math.max(r.left+r.width/2,0),innerWidth-1),y=Math.min(Math.max(r.top+r.height/2,0),innerHeight-1),hit=document.elementFromPoint(x,y);return !!hit&&(hit===el||el.contains(hit))}
 function refocus(){const o=opener;opener=null;const t=usable(o)?o:(usable(handle)?handle:(usable(ask)?ask:null));if(t)t.focus({preventScroll:true})}
-function openAsk(){calm=false;box.classList.remove('aside');{const r=box.getBoundingClientRect();box.classList.toggle('side-l',r.left+r.width/2<innerWidth/2)}askp.hidden=false;ask.setAttribute('aria-expanded','true');$('#kq').focus();lookYou=2;tgt.pitch=-.06;requestAnimationFrame(makeRoom)}
+function openAsk(){calm=false;box.classList.remove('aside');{const r=box.getBoundingClientRect();box.classList.toggle('side-l',r.left+r.width/2<innerWidth/2)}askp.hidden=false;ask.setAttribute('aria-expanded','true');kfirst();lookYou=2;tgt.pitch=-.06;requestAnimationFrame(makeRoom)}
 /* the open conversation is part of KAYO: the page gains room below so nothing ends up stuck under the panel */
 function makeRoom(){if(docked||askp.hidden)return;const r=askp.getBoundingClientRect(),b=box.getBoundingClientRect();const top=Math.min(r.top,b.top);document.body.style.paddingBottom=Math.max(0,Math.ceil(innerHeight-top)+8)+'px'}
 function closeAsk(){if(docked){closeDocked();return}askp.hidden=true;document.body.style.paddingBottom='';holdYield=false;ask.setAttribute('aria-expanded','false');setTimeout(()=>typeof yieldCheck==='function'&&yieldCheck(),60);;if(state==='listen')setState('idle')}
 ask.onclick=()=>{if(askp.hidden){opener=ask;openAsk()}else{closeAsk();refocus()}};
-const ANS=[[/price|cost|pay|pack|\$/i,'Practice for free. When you\'re ready for client work, a starter pack is 3 cases for $50, and unused cases carry over for 12 months. You bill your clients directly.'],
- [/sample|demo|try|case/i,'Pick Global Trade, choose your role, then press Try this sample case. It runs in place, and nothing is sent anywhere.'],
- [/field|industr|health|bank|legal|construct/i,'Global Trade is open now. For other industries, open Search all fields. Fields still in development let you help shape them.'],
- [/who|what are you|kayo/i,'I\'m KAYO: Knowledge Activates Your Ownership. I read the rules, prepare the work and show every source. Then I stop, and you decide.'],
- [/sign|account|seat|join/i,'Take Your Seat lets you start or sign in. Shape the platform is for helping decide what we build next.']];
-function answer(q){const a=(ANS.find(([r])=>r.test(q))||[0,'In this preview I can point you around the page: pricing, the sample case, fields, or how to start. Ask me one of those.'])[1];closeAsk();say(a,false)/* public read-aloud OFF: unverified whether answer text leaves the device (Dot 07:48) */}
-$('#kform').onsubmit=e=>{e.preventDefault();const q=$('#kq').value.trim();if(q){$('#kq').value='';answer(q)}};
+/* Where to start: three buttons, no text box (Dot 17:2x): nobody can type client details here. Links work without script; on home they act in place. */
+function kfirst(){const f=askp.querySelector('[data-go]');f&&f.focus()}
+askp.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(!b)return;const home=document.getElementById('evTry');if(!home)return;e.preventDefault();const g=b.dataset.go;closeAsk();
+ if(g==='try')home.click();else if(g==='price'){const p=document.getElementById('pricing');p&&p.scrollIntoView({block:'start'});const h=document.getElementById('pH');if(h){h.setAttribute('tabindex','-1');h.focus({preventScroll:true})}}
+ else{const br=document.getElementById('browse');if(br){br.scrollIntoView({block:'center'});if(br.getAttribute('aria-expanded')!=='true')br.click();setTimeout(()=>{const q=document.getElementById('indq');q&&q.focus()},60)}}});
 /* public Ask KAYO is text only: no microphone, no speech recognition (Dot, 07:43). Voice, if it comes later, is signed-in only, off by default, with who processes the audio shown beside the mic before it starts. */
 /* ---------- drag; keyboard users use the Smaller and Off buttons instead ---------- */
 let drag=null;
@@ -221,9 +219,9 @@ function placeClear(){/* bring KAYO back somewhere that covers no control: try h
 let docked=false,dockHolder=null;
 function openDocked(){/* no clear spot: KAYO stays at the edge; the conversation docks at the bottom and the page makes room for it */
  docked=true;dockHolder=askp.parentNode;document.body.appendChild(askp);askp.classList.add('docked');askp.hidden=false;ask.setAttribute('aria-expanded','true');
- requestAnimationFrame(()=>{document.body.style.paddingBottom=askp.offsetHeight+'px';handle.style.bottom=(askp.offsetHeight+12)+'px'});$('#kq').focus()}
+ requestAnimationFrame(()=>{document.body.style.paddingBottom=askp.offsetHeight+'px';handle.style.bottom=(askp.offsetHeight+12)+'px'});kfirst()}
 function closeDocked(){if(!docked)return;docked=false;handle.style.bottom='';askp.classList.remove('docked');askp.hidden=true;document.body.style.paddingBottom='';if(dockHolder)dockHolder.appendChild(askp);ask.setAttribute('aria-expanded','false');setTimeout(yieldCheck,0);handle.hidden=!!hidden;requestAnimationFrame(refocus)}
-handle.addEventListener('click',()=>{opener=handle;if(!askp.hidden&&!docked){askp.hidden=true;ask.setAttribute('aria-expanded','false');document.body.style.paddingBottom=''}if(docked){$('#kq').focus();return}calm=false;box.classList.add('aside');holdYield=false;openDocked()});/* Ask from the edge always opens the docked panel, at every width (Dot 08:03); the handle stays put outside the panel and is where focus returns */
+handle.addEventListener('click',()=>{opener=handle;if(!askp.hidden&&!docked){askp.hidden=true;ask.setAttribute('aria-expanded','false');document.body.style.paddingBottom=''}if(docked){kfirst();return}calm=false;box.classList.add('aside');holdYield=false;openDocked()});/* Ask from the edge always opens the docked panel, at every width (Dot 08:03); the handle stays put outside the panel and is where focus returns */
 addEventListener('scroll',()=>{holdYield=false;yieldCheck()},{passive:true});new MutationObserver(()=>requestAnimationFrame(yieldCheck)).observe(document.getElementById('main')||document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['hidden','aria-expanded','aria-pressed']});addEventListener('resize',()=>{yieldCheck();makeRoom()});handle.hidden=!!hidden;setTimeout(yieldCheck,300);
 
 window.KAYO={gesture(){if(!calm)gest=1},notice,say:t=>say(t,false),off,on};
