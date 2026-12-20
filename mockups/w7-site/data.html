@@ -51,14 +51,23 @@
     <li id="hl"><b>Link active</b> · hosted download link for that export <button type="button" class="btnx sm" id="rvk">Revoke link</button><span class="hint" id="rvn">Revoking stops future downloads. Copies already downloaded aren't affected.</span></li>
   </ul>
 </section>
+<section aria-labelledby="d5" class="sec2">
+  <h2 id="d5">Security · recent sign-ins</h2>
+  <p class="lead">Kept separate from case activity. Security emails never contain a sign-in link: they ask you to open dashboarding.ai yourself and go to Security, then Recent sign-ins.</p>
+  <button type="button" class="btnx" id="sgb">Simulate a new sign-in alert</button>
+  <div class="alert2" id="sga" hidden role="region" aria-labelledby="sgh"><h3 id="sgh" tabindex="-1">New sign-in on your account</h3>
+    <dl class="prof"><dt>Device</dt><dd>Chrome on Windows (fictional)</dd><dt>Time</dt><dd>20 Dec 2026, 1:12 a.m. (Panama time, UTC−5)</dd><dt>Location</dt><dd>Approximate: Miami, United States</dd></dl>
+    <div class="nav2"><button type="button" class="btnx pri" id="sgn">This wasn't me</button><button type="button" class="btnx" id="sgy">This was me</button></div>
+    <div id="sgr" aria-live="polite"></div></div>
+</section>
 <section aria-labelledby="d4">
   <h2 id="d4">Delete a case</h2>
   <p class="lead">Some records have to be kept. Before anything is deleted, you see what goes now and what stays, and why.</p>
-  <div class="hold" id="hold"><p class="htag"><b>Preservation hold</b> · deletion unavailable</p><p>Affects: Bluepeak Shirts practice case, 6 records · Hold began 2 Dec 2026 · Contact: your workspace administrator</p><p class="hint">These records must be kept. Contact your workspace administrator for details.</p></div>
+  <div class="hold" id="hold"><p class="htag"><b>Preservation hold</b> · deletion unavailable</p><p>Affects: the Bluepeak Shirts practice case only, 6 records · Hold began 2 Dec 2026 · Contact: your workspace administrator</p><p class="hint">A hold applies case by case. It doesn't affect other cases' retention.</p><p class="hint">These records must be kept. Contact your workspace administrator for details.</p></div>
   <div class="cardx delc"><h3>Vellin Quay Apparel · practice case</h3><button type="button" class="btnx" id="dlb" aria-expanded="false">Delete this case</button>
   <div id="dlp" hidden role="region" aria-labelledby="dlh"><h4 id="dlh" tabindex="-1">Before you delete</h4>
     <div class="cmp"><div><p class="lb">Deleted now</p><ul class="facts" style="color:var(--ink)"><li>Your drafts on this case, 2</li><li>Your notes</li></ul></div>
-    <div><p class="lb">Kept</p><ul class="facts" style="color:var(--ink)"><li><b>Entry records, 40</b> · Retention period not set in this preview<br><small>We can't delete these records yet because a retention rule applies to them. Until then, only authorized roles can open them.</small></li><li><b>Reviewer answers, 2</b> · Kept while hold is active. No deletion date is set.</li></ul></div></div>
+    <div><p class="lb">Kept</p><ul class="facts" style="color:var(--ink)"><li><b>Entry records, 40</b> · Retention period not set in this preview<br><small>We can't delete these records yet because a retention rule applies to them. Until then, only authorized roles can open them.</small></li><li><b>Reviewer answers, 2</b> · Retention period not set in this preview<br><small>Kept as submitted. A retention rule applies to them.</small></li></ul></div></div>
     <div class="nav2"><button type="button" class="btnx pri" id="dly">Delete what can be deleted</button><button type="button" class="btnx" id="dln">Cancel</button></div><p class="ok" id="dlo" aria-live="polite"></p></div></div>
   <h3 class="h3x">Audit trail · fictional</h3><ul class="exh" id="aud"><li>Nothing yet</li></ul>
 </section>
@@ -66,8 +75,13 @@
 <script>(function(){const $=i=>document.getElementById(i);
 $('exb').onclick=()=>{const o=$('mani').hidden;$('mani').hidden=!o;$('exb').setAttribute('aria-expanded',String(o));if(o){$('exo').textContent='';$('mh').focus()}};
 $('exc').onclick=()=>{$('mani').hidden=true;$('exb').setAttribute('aria-expanded','false');$('exb').focus()};
+$('sgb').onclick=()=>{$('sga').hidden=false;$('sgr').innerHTML='';$('sgn').disabled=$('sgy').disabled=false;$('sgh').focus()};
+$('sgy').onclick=()=>{$('sgr').innerHTML='<p class="ok">Noted. Nothing changed. Practice only.</p>';$('sgn').disabled=$('sgy').disabled=true};
+$('sgn').onclick=()=>{$('sgr').innerHTML='<div class="cardx" style="margin-top:10px"><h3>That session was ended (simulated)</h3><p>The sign-in from Chrome on Windows was signed out. In a real account, you\'d next:</p><ul class="facts" style="color:var(--ink)"><li>Check your passkeys and remove any you don\'t recognise</li><li>Review recent activity on your cases</li></ul><p class="paused"><b>Sending and exports are paused until you secure your account.</b> Your drafts are kept, and the rest of your team keeps working.</p><div class="nav2"><button type="button" class="btnx" id="sec1">Simulate verifying your identity</button><button type="button" class="btnx" id="sec2">Simulate reviewing sign-ins and passkeys</button></div><p id="secd" class="ok" aria-live="polite"></p><p class="hint">Practice only. No real session was changed and nothing was sent.</p></div>';
+ const ck={a:0,b:0};const fin=()=>{if(ck.a&&ck.b)$('secd').textContent='Both steps done (simulated). Sending and exports are available again.';else $('secd').textContent=(ck.a?'Identity verified (simulated).':'Sign-ins and passkeys reviewed (simulated).')+' One step left before sending and exports come back.'};
+ $('sec1').onclick=()=>{ck.a=1;$('sec1').disabled=true;fin()};$('sec2').onclick=()=>{ck.b=1;$('sec2').disabled=true;fin()};$('sgn').disabled=$('sgy').disabled=true;$('sgr').querySelector('h3').setAttribute('tabindex','-1');$('sgr').querySelector('h3').focus()};
 $('exs').onclick=()=>{$('exo').textContent='Practice only. Nothing exported.'};
-$('rvk').onclick=()=>{$('hl').innerHTML='<b>Link revoked</b> · 20 Dec 2026 · Andre · future downloads stopped. The downloaded copy isn\'t affected.';$('hl').setAttribute('tabindex','-1');$('hl').focus()};
+$('rvk').onclick=()=>{$('hl').innerHTML='<b>Link revoked (simulated)</b> · in a real workspace this stops future downloads; copies already downloaded aren\'t affected. Practice only: no real link existed.';$('hl').setAttribute('tabindex','-1');$('hl').focus()};
 $('dlb').onclick=()=>{const o=$('dlp').hidden;$('dlp').hidden=!o;$('dlb').setAttribute('aria-expanded',String(o));if(o)$('dlh').focus()};
 $('dln').onclick=()=>{$('dlp').hidden=true;$('dlb').setAttribute('aria-expanded','false');$('dlb').focus()};
 $('dly').onclick=()=>{$('dlo').textContent='Practice only. Nothing deleted. In a real workspace your drafts and notes would be deleted now; the kept records stay as listed.';$('aud').innerHTML='<li><b>Deletion requested</b> · 20 Dec 2026 · Andre · drafts and notes on the Vellin Quay practice case (practice, not carried out). Kept: entry records, reviewer answers. Case contents aren\'t copied into this log.</li>';$('dly').disabled=true};})();</script>

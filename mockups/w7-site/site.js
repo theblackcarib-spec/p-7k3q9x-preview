@@ -4,7 +4,8 @@ const here=(document.body.dataset.page||'home');
 const NAV=[['home','index.html','Workspaces'],['trade','global-trade.html','Global Trade'],['hearing','hearing.html','The Hearing'],['movement','../../r4/movement.html','The Movement'],['shape','shape.html','Shape the platform'],['seat','seat.html','Take your seat']];
 fetch('../../r4/logodefs.html').then(r=>r.ok?r.text():'').then(t=>{if(t){const d=document.createElement('div');d.innerHTML=t;document.body.prepend(d.firstElementChild||d)}}).catch(()=>{});
 const h=document.createElement('header');h.className='site';
-h.innerHTML='<div class="pbar">Preview mockup · practice data only · nothing here is connected, sent or filed</div><div class="wrap hb">'+
+const fz=(location.pathname.match(/\/s(\d)-([0-9a-f]{7})\//)||[]);const ver=fz[2]?'Frozen preview · build '+fz[2]:'Working draft · not frozen · may change';
+h.innerHTML='<div class="pbar">'+ver+' · preview mockup · practice data only · nothing here is connected, sent or filed</div><div class="wrap hb">'+
  '<a class="brand" href="index.html" aria-label="Dashboarding.ai home"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#clock"/></svg><b>Dashboarding<i>.ai</i></b></a>'+
  '<nav class="mnav" id="mnav" aria-label="Main">'+NAV.map(n=>'<a href="'+n[1]+'"'+(n[0]===here?' aria-current="page"':'')+'>'+n[2]+'</a>').join('')+'</nav>'+
  '<span class="ctl langl" role="note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18"/></svg><span class="t">English only<span class="fn2"> for now</span></span></span>'+
