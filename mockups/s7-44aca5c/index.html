@@ -1,0 +1,435 @@
+<!doctype html>
+<html lang="en" data-mode="night">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Dashboarding.ai · Intelligent workspaces</title>
+<link rel="stylesheet" href="../../r4/vendor/fonts.css">
+<link rel="stylesheet" href="site.css">
+</head>
+<body data-page="home">
+<main id="main">
+<section class="hero2" aria-labelledby="h1"><div class="wrap">
+  <h1 id="h1">Intelligent workspaces <em>for the work you do.</em></h1>
+  <p class="tw" id="tw" aria-hidden="true"></p>
+  <p class="sr" id="twfull">A client brings a question. KAYO gathers the facts, the rules and what's still missing. You decide what goes out.</p>
+  <button type="button" class="twp" id="twp">Pause animation</button>
+</div></section>
+
+<div class="wrap">
+  <div class="stagebar">
+    <div class="sw" role="group" aria-label="Workspace examples">
+      <button type="button" class="ctl" id="prev" aria-label="Previous workspace"><span aria-hidden="true">‹</span> Previous</button>
+      <div class="dots2"><button type="button" data-s="0" aria-current="true" aria-label="Global Trade workspace">1</button><button type="button" data-s="1" aria-current="false" aria-label="Healthcare workspace, concept preview">2</button></div>
+      <button type="button" class="ctl" id="next" aria-label="Next workspace">Next <span aria-hidden="true">›</span></button>
+    </div>
+    <p class="nm" id="snm" aria-live="polite">Global Trade <span>· interactive practice case</span></p>
+    <button type="button" class="ctl" id="expand" aria-pressed="false"><span class="xl-d"><span aria-hidden="true">⤢</span> Expand</span><span class="xl-m">Open case workspace</span></button>
+  </div>
+</div>
+<div class="screen" id="scr"><div class="app" id="app">
+  <!-- slide 1: Global Trade -->
+  <div class="slide" id="s0">
+    <div class="chrome"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="ttl">Global Trade workspace <span>· Andre, trade consultant</span></span><span class="prac">Practice case · no real messages or filings</span><button type="button" class="wsmode" id="wsmode">Day view</button></div>
+    <div class="welc"><p class="hi" id="hi">Welcome to your workspace, Andre.</p><a class="setl" id="setl" href="setup.html">Set up your profile</a><div class="actv" aria-label="Practice activity"><span class="fl2">Practice activity</span><ol id="actv"></ol></div></div>
+    <div class="ptabs" role="tablist" aria-label="Workspace sections"><button role="tab" data-v="q" aria-selected="false">Queue</button><button role="tab" data-v="c" aria-selected="true">Case</button><button role="tab" data-v="r" aria-selected="false">Records</button></div>
+    <div class="body" id="gt" data-v="c">
+      <div class="col q0"><div class="attn"><p class="h">Needs your attention</p><p class="at1">Review the export license question before Friday's buyer deadline.</p><p class="at2"><span>Ridgeline Drives</span><span>Owner: you</span><span class="dt">Buyer request · Friday</span><span>Not a filing deadline</span></p><p class="at3">Preview case · opens in a later stage</p></div><p class="h">Your queue <span>by priority · why it's open</span></p><div id="gq"></div></div>
+      <div class="col c">
+        <div class="ch"><div><h3>Vellin Quay Apparel · wool suits</h3><p>Maya, import manager · fictional companies</p></div><span class="stat" id="prio">Medium</span></div>
+        <nav class="rail" id="rail" aria-label="Jump to a point in this case"></nav>
+        <div class="thread" id="thread"></div>
+      </div>
+      <div class="col r">
+        <p class="h">Two tracks <span>both must close</span></p><div id="tracks"></div>
+        <p class="h" style="margin-top:14px">Case facts <span id="evNote"></span></p><div id="evt"></div>
+        <p class="h" style="margin-top:14px">Files</p><ul class="files" id="files"></ul>
+        <p class="h" style="margin-top:14px">Activity</p><ul class="files trail" id="trail"></ul>
+      </div>
+    </div>
+  </div>
+  <!-- slide 2: Healthcare concept, its own layout -->
+  <div class="slide" id="s1" hidden>
+    <div class="hcapp">
+      <div class="hctop"><b>Remote Care workspace</b><span>· audiology follow-up</span><span class="tg">Concept preview · not open yet · fictional patients</span></div>
+      <div class="hcq"><p class="hh2">Today's follow-up queue</p><ul>
+        <li class="on"><b>Patient A</b><span>2 of last 4 remote visits dropped · 1 with no connection record</span></li>
+        <li><b>Patient D</b><span>Both remote visits dropped</span><em>preview</em></li>
+        <li><b>Patient B</b><span>Waiting on the device log</span><em>preview</em></li></ul></div>
+      <p class="hh2 pad">Patient A · remote visits, last 30 days</p>
+      <div class="hctl" id="hcChart"></div>
+      <div class="hcgrid">
+        <div class="hcbox"><h4>Next steps drafted by KAYO</h4><p>A scheduling note for the coordinator, if the audiologist decides a follow-up is needed. Not sent.</p><p class="who">KAYO doesn't interpret hearing results. It tracks the connection record and drafts scheduling steps.</p></div>
+        <div class="hcbox"><h4>Audiologist decides</h4><p>Is a follow-up needed?</p><div class="hcact"><button type="button" class="p" id="hcA">Follow-up needed</button><button type="button" id="hcB">No follow-up needed</button></div><p class="hcdone" id="hcDone" aria-live="polite"></p><h4 style="margin-top:10px">Coordinator schedules</h4><p class="who" id="hcC">Waiting on the audiologist's decision.</p><p class="who"><a href="shape.html">Help shape Healthcare</a></p></div>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><span id="ft1">Fictional companies and people</span><span>A person with authority makes every decision.</span></div>
+</div></div>
+<button type="button" class="ctl xbtn" id="xclose" hidden><span class="xl-d"><span aria-hidden="true">✕</span> Exit full screen</span><span class="xl-m"><span aria-hidden="true">‹</span> Back to home page</span></button>
+
+<section class="sec" aria-labelledby="h2a"><div class="wrap">
+  <h2 id="h2a">What a workspace does</h2>
+  <div class="cards">
+    <div class="cardx"><span class="n">01</span><h3>Briefs you first</h3><p>What the client is asking, the trade flow, the facts with their sources, and what's still needed.</p></div>
+    <div class="cardx"><span class="n">02</span><h3>Shows the rule beside the claim</h3><p>Open the rule beside the finding and see why it matters.</p></div>
+    <div class="cardx"><span class="n">03</span><h3>Brings in reviewers you choose</h3><p>You decide who sees what. Their answers come back side by side, dissent included.</p></div>
+    <div class="cardx"><span class="n">04</span><h3>Closes on a record</h3><p>A case closes when each part of the problem has a documented outcome, and you close it.</p></div>
+  </div>
+</div></section>
+<section class="sec" aria-labelledby="h2b"><div class="wrap">
+  <h2 id="h2b">Fields</h2>
+  <p class="lead">Fields open one at a time, when professionals from that field help shape them and the work holds up under their review.</p>
+  <div class="fields">
+    <div class="field"><span class="st s">Practice case available</span><h3>Global Trade</h3><p>Valuation, classification, export filings and the evidence behind them.</p><a href="global-trade.html">About Global Trade</a></div>
+    <div class="field"><span class="st c">Concept preview · not open yet</span><h3>Healthcare</h3><p>Remote audiology follow-up: who needs a follow-up, what's missing, and who owns the next step.</p><a href="#scr" id="goHC">See the concept</a></div>
+    <div class="field"><span class="st n">Not open yet</span><h3>Your field</h3><p>Tell us what your work needs.</p><a href="shape.html">Shape the platform</a></div>
+  </div>
+</div></section>
+<section class="quote"><div class="wrap"><q>The system should carry the burden. <em>You should keep the power.</em></q><a href="../../r4/movement.html">Read the founder's letter</a></div></section>
+</main>
+<script src="site.js"></script>
+<script>
+(function(){const $=i=>document.getElementById(i);
+/* ---------- rules: exact excerpts only; summaries are marked as summaries ---------- */
+const RULES={
+ h1A:{t:'19 U.S.C. 1401a(h)(1)(A)',n:'What counts as an assist',src:'Cornell LII copy of 19 U.S.C. 1401a · retrieved 19 Dec 2026',x:['any of the following if supplied directly or indirectly, and free of charge or at reduced cost, by the buyer','(i) Materials, components, parts, and similar items incorporated in the imported merchandise.'],sum:'Between the two quoted parts, the text names the buyer of the imported merchandise. Items (ii) to (iv) cover tools, things used up in production, and design work done abroad.',why:'Vellin Quay buys the wool and sends it to Loomhaven at no charge. The wool ends up in the suits. That looks like item (i).'},
+ b1C:{t:'19 U.S.C. 1401a(b)(1)(C)',n:'What goes into the declared value',src:'Cornell LII copy of 19 U.S.C. 1401a · retrieved 19 Dec 2026',x:['The transaction value of imported merchandise is the price actually paid or payable for the merchandise when sold for exportation','(C) the value, apportioned as appropriate, of any assist;'],sum:'Between the two quoted parts, the section lists the other amounts added to that price.',why:'The broker declared only Loomhaven\'s sewing charge. If the wool is an assist, its value gets added on top of that charge.'},
+ p102:{t:'19 CFR 152.102(a)(1)',n:'CBP\'s own definition of assist',src:'Cornell LII copy of 19 CFR 152.102 · retrieved 17 Dec 2026',x:'"Assist" means any of the following if supplied directly or indirectly, and free of charge or at reduced cost,',sum:'The same list as the law: materials, tools, things used up in making the goods, and design work done outside the US.',why:'CBP\'s rule uses the same definition, so the law and the rule point the same way here.'},
+ p103d:{t:'19 CFR 152.103(d)',n:'Valuing an assist, including its freight',src:'Cornell LII copy of 19 CFR 152.103 · retrieved 20 Dec 2026',x:'In either case, the value of the assist would include transportation costs to the place of production.',sum:'Paragraph (d) is about valuing an assist. Spreading that value across entries is paragraph (e). Correction: an earlier mockup cited (d) for spreading. That was wrong.',why:'The freight bills cover shipping the wool from Genoa to Loomhaven, which is the place of production. So that freight counts as part of the wool\'s value.',
+  qa:['Does freight count if it\'s already on the wool invoice?','The freight bills list separate charges, but that doesn\'t tell us whether the wool price already includes them. Check the wool invoice terms before adding anything separately, so freight isn\'t counted twice.']},
+ p103e:{t:'19 CFR 152.103(e)(1)',n:'Spreading the assist across entries',src:'Cornell LII copy of 19 CFR 152.103 · retrieved 20 Dec 2026',x:'The apportionment of the value of assists to imported merchandise will be made in a reasonable manner appropriate to the',sum:'The sentence goes on; this excerpt is its opening words only.',why:'Maya\'s planner tagged each wool order to a shipment. That gives a reasonable way to spread the $1.8M across the 40 entries.'},
+ p103b:{t:'19 CFR 152.103(b)(2)',n:'Added only if not already in the price',src:'Cornell LII copy of 19 CFR 152.103 · retrieved 17 Dec 2026',x:['to the extent that each amount is not otherwise included within the price actually paid or payable.'],sum:'Paragraph (b)(1)(iii) lists "The value, apportioned as appropriate, of any assist;" among the additions.',why:'If Loomhaven\'s sewing price already included the wool, nothing would be added. Its invoices show sewing only, so this is what the three records need to confirm.'},
+ c4:{t:'19 U.S.C. 1592(c)(4)',n:'Prior disclosure',src:'Cornell LII copy of 19 U.S.C. 1592 · retrieved 15 Dec 2026',x:'If the person concerned discloses the circumstances of a violation of subsection (a) before, or without knowledge of,',sum:'The rest of the sentence says that, in that case, the goods aren\'t seized and the penalty is capped.',why:'This is why timing matters for the past entries. Whether to use it is the lawyer\'s call, not KAYO\'s.'}};
+const rr=k=>'<button type="button" class="rr" data-rule="'+k+'" aria-expanded="false">Read the rule · '+RULES[k].t+'</button>';
+const HIST='<div class="hist"><b>Historical context · not a rule for this case</b><p>A similar assist question went to court in 2014: United States v. Trek Leather. History, not a prediction. This case reference hasn\'t been checked yet, so there\'s no excerpt.</p></div>';
+const NOTCHK='<p class="plain">Whether these rules fit Vellin Quay\'s facts is part of your review.</p>';
+const nxt=t=>'<p class="nx"><b>Next:</b> '+t+'</p>';
+/* rule reader: opens beside the citation, returns focus to the exact citation */
+document.addEventListener('click',e=>{const b=e.target.closest('button.rr');if(!b)return;const k=b.dataset.rule,R=RULES[k];
+ const host=b.closest('.claim,.ms,p,li')||b.parentNode;let pn=host.nextElementSibling;
+ if(pn&&pn.classList.contains('reader')){pn.remove();b.setAttribute('aria-expanded','false');b.focus();return}
+ document.querySelectorAll('.reader').forEach(r=>{const o=r._op;r.remove();o&&o.setAttribute('aria-expanded','false')});
+ const id='rd'+Math.random().toString(36).slice(2,8);const d=document.createElement('div');d.className='reader';d.setAttribute('role','region');d.setAttribute('aria-labelledby',id);d._op=b;
+ d.innerHTML='<h4 id="'+id+'" tabindex="-1">'+R.t+' · '+R.n+'</h4><p class="src">Source: '+R.src+'. <b>Excerpt, not the full rule.</b> Stored copy. The live library keeps the current official version with its version date.</p>'+
+  (Array.isArray(R.x)?R.x:[R.x]).map(q=>'<blockquote>"'+q+'"'+(/[,;]$|the$|exportation$|buyer$|of,$/.test(q)?' …':'')+'</blockquote>').join('<p class="gap">…</p>')+(R.sum?'<p class="sum"><b>Summary, not quoted:</b> '+R.sum+'</p>':'')+
+  '<div class="kv"><b>Why it matters here · KAYO\'s analysis</b><p>'+R.why+'</p></div>'+
+  (R.qa?'<div class="qa"><b>Example question · analysis, not legal advice</b><p class="q">You ask: '+R.qa[0]+'</p><p class="a">KAYO: '+R.qa[1]+'</p></div>':'')+
+  '<button type="button" class="back">Back to the case</button>';
+ host.after(d);b.setAttribute('aria-expanded','true');d.querySelector('h4').focus({preventScroll:true});
+ d.querySelector('.back').onclick=()=>{d.remove();b.setAttribute('aria-expanded','false');b.focus({preventScroll:true});b.scrollIntoView({block:'center'})}});
+/* ---------- user-facing wording: PLACEHOLDERS until Dot's copy pass ---------- */
+const COPY={sentNote:'Practice only. Nothing sent.',sentPill:'Practice only. Nothing sent.',send:'Approve and send',sendEdited:'Approve and send edited version',save:'Save changes',cancel:'Cancel',edited:'Edited by you',compare:'Compare with KAYO\'s original',
+ need:'We need three records to check the costs and see which entries they belong to.',ready:'Your draft request is ready to review. Not sent.',reviewDraft:'Review draft request'};
+/* ---------- synthetic case records (fictional) ---------- */
+const ENT=(()=>{const r=[];let sum=0;for(let i=1;i<=40;i++){const v=Math.round((150500+9200*Math.sin(i*1.7))/10)*10;r.push(v);sum+=v}r[39]+=6020000-sum;
+ const mo=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+ return r.map((v,i)=>({n:i+1,date:(1+((i*3)%27))+' '+mo[Math.floor(i/40*11.9)]+(i<26?' 2026':' 2026'),ship:'LH-'+String(2601+i),val:v,fin:i<11}))})();
+const fmt=n=>'$'+n.toLocaleString('en-US');
+const LOTS=[['BV-101',212000],['BV-102',198500],['BV-103',204000],['BV-104',189000],['BV-105',201500],['BV-106',196000],['BV-107',207500],['BV-108',191500]];
+const FRT=[['GL-31',26000],['GL-32',24500],['GL-33',25500],['GL-34',23500],['GL-35',25000],['GL-36',24000],['GL-37',26500],['GL-38',25000]];
+function table(head,rows,cap){return '<div class="tbl" tabindex="0" role="region" aria-label="'+cap+'"><table><caption>'+cap+'</caption><thead><tr>'+head.map(h=>'<th scope="col">'+h+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+r.map(c=>'<td>'+c+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>'}
+const VIEW={
+ 'Vellin Quay entry list 2026.xlsx':()=>table(['#','Entry date','Shipment','Declared value','Duty status'],ENT.map(e=>[e.n,e.date,e.ship,fmt(e.val),e.fin?'Finalized by customs':'Open']),'Entry list · 40 entries · total '+fmt(6020000)),
+ 'Loomhaven invoices 2026.pdf':()=>table(['Invoice','Shipment','Billed for','Amount'],ENT.map(e=>['LSW-'+(5100+e.n),e.ship,'Cutting and sewing · trims',fmt(e.val)]),'Loomhaven invoices · 40 · no line for wool'),
+ 'Bellavern wool invoices.pdf':()=>table(['Lot','Billed to','Amount'],LOTS.map(l=>[l[0],'Vellin Quay Apparel',fmt(l[1])]),'Bellavern wool invoices · 8 lots · total $1,600,000'),
+ 'Freight bills, Genoa to Loomhaven.pdf':()=>table(['Bill','Route','Amount'],FRT.map(l=>[l[0],'Genoa → Loomhaven',fmt(l[1])]),'Freight bills · 8 · total $200,000'),
+ 'Wool to shipment map.xlsx':()=>table(['Shipment','Wool lot'],ENT.map((e,i)=>[e.ship,i===17?'BV-103 + BV-104 (mixed)':i===29?'BV-106 + BV-107 (mixed)':LOTS[Math.floor(i/5)][0]]),'Wool to shipment map · 2 shipments mixed lots')};
+function chips(files){return '<div class="att">'+files.map(f=>'<button type="button" class="chipb" data-file="'+f+'" aria-expanded="false"><span aria-hidden="true">▤</span> '+f+'</button>').join('')+'</div>'}
+document.addEventListener('click',e=>{const b=e.target.closest('button.chipb');if(!b)return;const f=b.dataset.file,box=b.parentNode;
+ let v=box.nextElementSibling;if(v&&v.classList.contains('viewer')&&v.dataset.file===f){v.remove();b.setAttribute('aria-expanded','false');return}
+ if(v&&v.classList.contains('viewer')){v.remove();box.querySelectorAll('.chipb').forEach(x=>x.setAttribute('aria-expanded','false'))}
+ v=document.createElement('div');v.className='viewer';v.dataset.file=f;v.innerHTML=VIEW[f]()+'<button type="button" class="vclose">Close '+f+'</button>';box.after(v);b.setAttribute('aria-expanded','true');
+ v.querySelector('.vclose').onclick=()=>{v.remove();b.setAttribute('aria-expanded','false');b.focus()}});
+/* ---------- trade flow illustration (physical flow, then billing) ---------- */
+const FLOW='<figure class="flow"><svg viewBox="0 0 640 162" role="img" aria-label="Trade flow: wool goes from Bellavern Wool Mill in Italy to Loomhaven Stitchworks in Vietnam at no charge; finished suits go to Vellin Quay Apparel in the United States. Vellin Quay pays Bellavern for the wool and pays Loomhaven for sewing. The broker declares Loomhaven\'s invoice.">'+
+ '<g font-family="Archivo,system-ui,sans-serif" font-size="12">'+
+ '<rect x="6" y="18" width="150" height="54" rx="10" class="fn"/><text x="81" y="41" text-anchor="middle" class="ft">Bellavern Wool Mill</text><text x="81" y="58" text-anchor="middle" class="fs2">Italy · makes the wool</text>'+
+ '<rect x="245" y="18" width="150" height="54" rx="10" class="fn"/><text x="320" y="41" text-anchor="middle" class="ft">Loomhaven Stitchworks</text><text x="320" y="58" text-anchor="middle" class="fs2">Vietnam · sews the suits</text>'+
+ '<rect x="484" y="18" width="150" height="54" rx="10" class="fn"/><text x="559" y="41" text-anchor="middle" class="ft">Vellin Quay Apparel</text><text x="559" y="58" text-anchor="middle" class="fs2">US · imports the suits</text>'+
+ '<path d="M156 45 H240" class="fa"/><path d="M234 40 L242 45 L234 50" class="fa"/><text x="198" y="24" text-anchor="middle" class="fl">wool supplied to</text><text x="198" y="37" text-anchor="middle" class="fl">factory, no charge</text><text x="198" y="64" text-anchor="middle" class="fs2">via Genoa</text>'+
+ '<path d="M395 45 H479" class="fa"/><path d="M473 40 L481 45 L473 50" class="fa"/><text x="437" y="36" text-anchor="middle" class="fl">finished suits</text>'+
+ '<path d="M540 72 V96 H81 V72" class="fm"/><text x="190" y="90" text-anchor="middle" class="fs2">Vellin Quay pays for the wool</text>'+
+ '<path d="M580 72 V122 H340 V72" class="fm"/><text x="460" y="116" text-anchor="middle" class="fs2">Vellin Quay pays for sewing</text>'+
+ '<text x="320" y="150" text-anchor="middle" class="fl">Loomhaven billed Vellin Quay for cutting and sewing only</text>'+
+ '<rect x="484" y="128" width="150" height="28" rx="7" class="fx"/><text x="559" y="146" text-anchor="middle" class="fxt">US entries: no wool cost shown</text></g></svg>'+
+ '<p class="flowx"><b>At the US entries:</b> no separate wool cost shown. <button type="button" class="chipb inline" data-file="Vellin Quay entry list 2026.xlsx" aria-expanded="false">Open the 40 entries</button></p>'+
+ '<ol class="flowl"><li><b>Bellavern Wool Mill, Italy</b> makes the wool. Vellin Quay pays for it.</li><li>The wool ships via Genoa to <b>Loomhaven Stitchworks, Vietnam</b>, at no charge to Loomhaven.</li><li>Loomhaven sews the suits and bills Vellin Quay for sewing.</li><li>The suits go to <b>Vellin Quay Apparel, US</b>. Loomhaven billed for cutting and sewing only.</li></ol>'+
+ '<figcaption><span class="lg"><i class="g1"></i>goods</span><span class="lg"><i class="g2"></i>payments</span></figcaption></figure>';
+/* ---------- state ---------- */
+let st;const fresh=()=>({held:-1,ask:[1,1,1],got:[0,0,0],cant:[0,0,0],ev:0,hi:false,view:'',rosaPast:false,who:[],ta:0,tb:0,tbk:'',tracksOn:false,closed:false,prio:'Medium',chk:{},log:[],heard:false,act:[],wA:'Next shipment leaves in 21 days · declared value may be missing the wool',wB:''});
+function drawQ(){const Q=[['High',[['Ridgeline Drives · drives for a buyer in China','Buyer needs an answer Friday · license check open',0]]],
+ ['Medium',[['Vellin Quay Apparel · wool suits','',1],['Golden Comb Honey · origin question','CBP asked for origin proof · 30 days to respond',0]]],
+ ['Low',[['Ironbark Tools · drills, 3 entries','One invoice missing its currency · nothing due',0],['Bluepeak Shirts · records request','Documents requested · nothing due this month',0]]]];
+ if(st.hi){Q[0][1].unshift(Q[1][1].shift())}
+ $('gq').innerHTML=Q.map(g=>'<div class="grp"><p class="gh">'+g[0]+'</p>'+g[1].map(r=>'<button class="row'+(r[2]?' cur':'')+'" type="button"'+(r[2]?' aria-current="true"':' aria-disabled="true"')+'><span class="t">'+r[0]+(r[2]?'':'<em>preview</em>')+'</span><span class="why">'+(r[2]?st.wA+(st.wB?'<br><span class="w2">'+st.wB+'</span>':''):r[1])+'</span></button>').join('')+'</div>').join('')}
+const EV0=[['Product','Men\'s wool suits'],['Factory','Loomhaven Stitchworks, Vietnam'],['Wool supplier','Bellavern Wool Mill, Italy'],['Entries, past 12 months','40 · duty finalized on 11'],['Declared value','$6.02M · sewing charge only'],['Wool invoices','Not received','miss'],['Freight bills to Loomhaven','Not received','miss'],['Wool-to-shipment record','Not received','miss']];
+const EV1=EV0.slice(0,5).concat([['Wool invoices','Received','new'],['Freight bills to Loomhaven','Received','new'],['Wool-to-shipment record','Received','new'],['Left out of the value','$1.80M · estimate'],['Estimated extra duty','$290K–$310K · needs your review']]);
+const F0=['Vellin Quay entry list 2026.xlsx','Loomhaven invoices 2026.pdf'],FN=['Bellavern wool invoices.pdf','Freight bills, Genoa to Loomhaven.pdf','Wool to shipment map.xlsx'];
+const ASK=[['Bellavern wool invoices.pdf','Bellavern\'s wool invoices','the wool invoices','what the wool cost'],['Freight bills, Genoa to Loomhaven.pdf','the freight bills for shipping the wool to Loomhaven','the freight bills','whether freight belongs in the value'],['Wool to shipment map.xlsx','the record of which wool lots went into each shipment','the wool-to-shipment record','how to spread the cost across the 40 entries']];
+const askedF=()=>FN.filter((f,i)=>st.ask[i]);
+function logA(a,f){st.log.push([a,f])}
+function fileState(f){return !FN.includes(f)?'From Maya\'s first message':st.chk[f]?'Checked by you':'Received · not checked yet'}
+function drawEv(){$('evt').innerHTML='<div class="evt">'+(st.ev?EV1:EV0).map(e=>'<div class="er '+(e[2]||'')+'"><span>'+e[0]+'</span><b>'+e[1]+'</b></div>').join('')+'</div>';
+ $('evNote').textContent=st.ev?'3 of 3 records in':'2 files so far';
+ $('files').innerHTML=(st.ev?F0.concat(askedF()):F0).map(f=>'<li><b>'+f+'</b><span class="fs'+(st.chk[f]?' ok':'')+'">'+fileState(f)+'</span></li>').join('');
+ $('trail').innerHTML=st.log.length?st.log.map(x=>'<li><b>'+x[0]+'</b> · '+x[1]+'</li>').join(''):'<li>Nothing yet</li>';
+ document.querySelectorAll('.ckrow').forEach(r=>{const f=r.dataset.f;r.querySelector('.fs').textContent=fileState(f);r.querySelector('.fs').classList.toggle('ok',!!st.chk[f]);const b=r.querySelector('.ck');if(b)b.hidden=!!st.chk[f]})}
+/* ---------- tracks ---------- */
+const TA=[['Simulate sharing the draft letter with Maya','You shared the draft broker letter with Maya','waiting on you to share the draft letter with Maya'],
+ ['Record that Maya sent the letter to her broker','Maya sent the letter to her broker','with Maya for review · not sent to broker'],
+ ['Record the broker\'s updated entry','Broker\'s updated entry received: wool and freight included','waiting on the broker\'s updated entry']];
+const TB0=[['Record that Maya chose a lawyer','Maya chose a lawyer and handled engagement and authorization directly with them','waiting on Maya to choose a lawyer']];
+const TBY=[['Record the outcome','Lawyer\'s record received: disclosure submitted, receipt on file','waiting on the lawyer\'s record of the outcome']];
+const TBN=[['Record the outcome','Lawyer\'s written reasons for no disclosure on file','waiting on the lawyer\'s written reasons']];
+const TB=()=>TB0.concat([st.tbk==='y'?['CHOICE','Lawyer recommended a disclosure','']:st.tbk==='n'?['CHOICE','Lawyer recommended no disclosure','']:['CHOICE','','waiting on the lawyer\'s recommendation']],st.tbk==='y'?TBY:st.tbk==='n'?TBN:[]);
+const aDone=()=>st.ta>=TA.length,bDone=()=>!!st.tbk&&st.tb>=TB().length;
+const aPend=()=>aDone()?'Next shipment: documented':'Next shipment: '+TA[st.ta][2],bPend=()=>bDone()?'Past entries: documented':'Past entries: '+TB()[st.tb][2];
+function drawTracks(){const c=(ok)=>st.tracksOn?(ok?'ok':'on'):'';
+ $('tracks').innerHTML='<div class="trk '+c(aDone())+'"><b>A · Next shipment</b><span>'+(!st.tracksOn?'Opens when your position goes to Maya':aDone()?'Documented':'Pending: '+TA[st.ta][2])+'</span></div>'+
+ '<div class="trk '+c(bDone())+'"><b>B · Past 40 entries</b><span>'+(!st.tracksOn?'Opens when your position goes to Maya':bDone()?'Documented':'Pending: '+TB()[st.tb][2])+'</span></div>'}
+function setQ(){if(st.closed)return;const a=aDone(),b=bDone();
+ if(a&&b){st.wA='Ready for you to close · both tracks documented';st.wB='';st.prio='Open · ready to close'}
+ else if(a){st.wA=bPend();st.wB=aPend();st.prio='Open · 1 track pending'}
+ else if(b){st.wA=aPend();st.wB=bPend();st.prio='Open · 1 track pending'}
+ else{st.wA=st.ta===0?aPend():bPend();st.wB=st.ta===0?bPend():aPend();st.prio='Open · 2 tracks pending'}}
+function act(t,j,f){st.act.push([t,j,f||''])}
+function drawAct(){const el=$('actv');if(!el)return;const L=st.act.slice(-3).reverse();
+ el.innerHTML=L.map((x,i)=>'<li class="'+(i?'old':'new')+'"><button type="button" data-j="'+x[1]+'" data-f="'+x[2]+'">'+x[0]+'</button></li>').join('');
+ el.querySelectorAll('button').forEach(b=>b.onclick=()=>{const t=[...document.querySelectorAll('.blk[id^='+b.dataset.j.replace(/-\d+$/,'')+']:not(.stale)')].pop()||$(b.dataset.j);if(!t)return;jump(t.id);
+  if(b.dataset.f){const c=t.querySelector('.chipb[data-file="'+b.dataset.f+'"]');if(c&&c.getAttribute('aria-expanded')!=='true')c.click()}})}
+function paint(){drawQ();drawEv();drawTracks();drawAct();$('prio').textContent=st.prio}
+/* ---------- thread engine ---------- */
+const th=$('thread');let rail=[],seq=0;
+function add(id,label,html,acts){const d=document.createElement('div');d.className='blk';d.id=$(id)?id+'-'+(++seq):id;
+ d._snap=JSON.stringify(st);d.innerHTML=html+(acts?'<div class="act">'+acts+'</div><p class="done" aria-live="polite"></p>':'');th.appendChild(d);
+ if(label){rail.push([d.id,label]);drawRail(d.id)}return d}
+function jump(id){const el=$(id);if(!el)return;
+ if(getComputedStyle(th).overflowY==='auto'){th.scrollTop=el.offsetTop-4;const r=th.getBoundingClientRect();if(r.top<0||r.top>innerHeight*0.6)th.scrollIntoView({block:'start'})}
+ else{const m=document.querySelector('header.site');const off=(m?m.getBoundingClientRect().height:0)+12;const y=el.getBoundingClientRect().top+scrollY-off;scrollTo({top:y})}
+ if(rail.find(x=>x[0]===id))drawRail(id);const h=el.querySelector('.who b,.bk b,h4');if(h){h.setAttribute('tabindex','-1');h.focus({preventScroll:true})}}
+function drawRail(now){$('rail').innerHTML=rail.map(r=>'<button type="button" data-j="'+r[0]+'"'+(r[0]===now?' class="now" aria-current="location"':'')+'>'+r[1]+(r[0]===now?' <span class="here">· you\'re here</span>':'')+'</button>').join('');
+ document.querySelectorAll('#rail button').forEach(b=>b.onclick=()=>jump(b.dataset.j))}
+function lock(blk,chose){const a=blk.querySelector('.act');const n=blk.querySelector('p.done[aria-live]');if(n)n.remove();
+ if(blk._chg){if(a)a.hidden=true;let r=blk.querySelector('p.chose');if(!r){r=document.createElement('p');r.className='done chose';a.after(r)}
+  r.innerHTML=chose+' <button type="button" class="chg">Change my answer</button>';r.querySelector('.chg').onclick=()=>{a.hidden=false;r.innerHTML='Pick an answer. Nothing below changes unless you pick a different one.';const f=a.querySelector('button');f&&f.focus()};return}
+ if(a)a.outerHTML='<p class="done">'+chose+'</p>'}
+function choose(blk,ans,go){if(blk._ans===ans&&blk._done){lock(blk,'You kept your answer. Nothing changed.');return}
+ const later=[];let n=blk.nextElementSibling;while(n){later.push(n);n=n.nextElementSibling}
+ if(blk._done&&later.length){st=JSON.parse(blk._snap);
+  later.forEach(x=>{if(x.classList.contains('stale'))return;x.classList.add('stale');const ban=document.createElement('p');ban.className='stalebar';ban.textContent='Needs review again · you changed an earlier answer. Kept for the record.';x.prepend(ban);
+   x.querySelectorAll('.act button,.mini button,.pick input,.vw button,.ck,.chg').forEach(b=>b.disabled=true)});
+  rail.forEach(r=>{if(later.some(x=>x.id===r[0])&&!/earlier/.test(r[1]))r[1]+=' (earlier)'})}
+ blk._ans=ans;blk._done=true;go()}
+function on(blk,sel,fn){blk.querySelectorAll(sel).forEach(b=>b.addEventListener('click',fn))}
+function note(blk,t){const n=blk.querySelector('p.done');if(n)n.textContent=t}
+function sent(d){const x=d.querySelector('.notsent');if(x)x.outerHTML='<span class="sent">'+COPY.sentPill+'</span>';d.querySelectorAll('.dedit,[data-a=ed]').forEach(b=>b.remove())}
+/* edit a draft in place; KAYO's original kept for comparison */
+function wireEdit(d){const body=d.querySelector('.dbody'),orig=body.innerHTML,ok=d.querySelector('[data-a=ok]'),ed=d.querySelector('[data-a=ed]');
+ const toText=h=>{const t=document.createElement('div');t.innerHTML=h;return [...t.querySelectorAll('p')].map(p=>p.textContent).join('\n\n')};
+ const esc=x=>x.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+ ed.onclick=()=>{if(d._editing)return;d._editing=1;const cur=toText(body.innerHTML);ok.disabled=true;ed.disabled=true;
+  body.innerHTML='<label class="sr" for="ta'+d.id+'">Edit the draft</label><textarea id="ta'+d.id+'" class="dta" rows="9">'+esc(cur)+'</textarea><div class="act dedit"><button type="button" class="pri" data-e="s">'+COPY.save+'</button><button type="button" data-e="c">'+COPY.cancel+'</button></div>';
+  const ta=body.querySelector('textarea');ta.focus();
+  const done=html=>{body.innerHTML=html;d._editing=0;ok.disabled=false;ed.disabled=false;ed.focus()};
+  body.querySelector('[data-e=c]').onclick=()=>done(d._cur||orig);
+  body.querySelector('[data-e=s]').onclick=()=>{const v=ta.value.trim();const html=v.split(/\n\s*\n/).map(x=>'<p>'+esc(x.trim()).replace(/\n/g,'<br>')+'</p>').join('');
+   if(v===toText(orig).trim()){d._cur=null;done(orig);d.classList.remove('edited');ok.textContent=COPY.send;const c=d.querySelector('.cmp2');if(c)c.remove();return}
+   d._cur=html;done(html);d.classList.add('edited');ok.textContent=COPY.sendEdited;
+   const who=d.querySelector('.who b');if(!who.querySelector('.edt'))who.insertAdjacentHTML('beforeend',' <span class="edt">'+COPY.edited+'</span>');
+   let c=d.querySelector('.cmp2');if(!c){c=document.createElement('details');c.className='cmp2';body.after(c)}c.innerHTML='<summary>'+COPY.compare+'</summary><div class="orig">'+orig+'</div>'}}}
+/* ---------- the case ---------- */
+function b1(){const d=add('b-brief','Request','<div class="brief"><div class="bk"><i aria-hidden="true"></i><b>New request · Maya, Vellin Quay Apparel</b><span class="when">Today</span></div>'+
+ '<div class="ask"><h4>What Maya is asking</h4><p>Is Vellin Quay declaring the right value on its wool suits? The next shipment leaves in 21 days.</p></div>'+FLOW+
+ '<p class="bill">The broker used Loomhaven\'s invoice as the declared value on each entry.</p>'+
+ chips(F0)+'<details class="inl"><summary>Read Maya\'s message</summary><div class="msg"><p>Hi Andre, quick one before our next shipment leaves in three weeks. Loomhaven in Vietnam sews our suits. We buy the wool ourselves from Bellavern in Italy and ship it to them, so Loomhaven only bills us for cutting and sewing. Our broker declares the Loomhaven invoice. Over the past 12 months that came to 40 entries, about $6 million. Are we doing this right?</p></div></details>'+
+ '<details><summary><span>Facts and details<em>40 entries · $6.02M declared · no wool cost shown on any entry</em></span></summary><ul class="facts">'+
+ '<li>40 entries over the past 12 months, $6.02M declared <span class="srcl">Source: entry list</span> <button type="button" class="chipb inline" data-file="Vellin Quay entry list 2026.xlsx" aria-expanded="false">Open the 40 entries</button></li>'+
+ '<li>Each declared value equals Loomhaven\'s cutting and sewing charge <span class="srcl">Source: Loomhaven invoices</span></li>'+
+ '<li>No wool cost shown on any entry <span class="srcl">Source: entry list</span></li>'+
+ '<li>Duty finalized by customs on 11 of the 40 <span class="srcl">Source: entry list</span></li>'+
+ '<li>Company screening: no restricted-party matches <span class="srcl">Source: screening check</span></li></ul></details>'+
+ '<details><summary><span>KAYO\'s preliminary assessment<em>The wool may be missing from the declared value.</em></span></summary>'+
+ '<p class="plain">The entries show the factory\'s sewing charges but no separate wool cost. The wool may be missing from the declared value. Review the entries and the rule before deciding what to advise Maya.</p>'+
+ '<p class="claim">Wool supplied to the factory at no charge to make the suits can be an "assist". '+rr('h1A')+rr('p102')+'</p>'+
+ '<p class="claim">If an assist\'s value isn\'t already in the price paid, it\'s added when that price is used for customs value. '+rr('b1C')+rr('p103b')+'</p>'+
+ '<p class="plain">What we can\'t check yet: the wool\'s cost, and whether any freight is already in the wool price. That needs the three records.</p>'+
+ '<p class="lbl">Analysis for your review. Not legal advice.</p>'+HIST+'</details>'+
+ '<details><summary><span>What we still need<em>'+COPY.need+'</em></span></summary><ul class="facts">'+
+ '<li><b>Bellavern\'s wool invoices:</b> what the wool cost</li>'+
+ '<li><b>Freight bills, Genoa to Loomhaven:</b> shipping wool to the factory can count too '+rr('p103d')+'</li>'+
+ '<li><b>Wool-to-shipment record:</b> which shipments used each wool lot, so the cost goes to the right entries '+rr('p103e')+'</li></ul></details>'+
+ '<div class="ready"><h4>Ready for you</h4><p>'+COPY.ready+'</p><fieldset class="askl"><legend>Include in the request to Maya · remove any you don\'t need</legend>'+ASK.map((a,i)=>'<label><input type="checkbox" data-i="'+i+'" checked> '+a[2][0].toUpperCase()+a[2].slice(1)+' <small>for '+a[3]+'</small></label>').join('')+'</fieldset><p class="hint2 askn" aria-live="polite"></p></div></div>',
+ '<button type="button" class="pri" data-a="go">'+COPY.reviewDraft+'</button>');
+ d.querySelectorAll('.askl input').forEach(c=>c.onchange=()=>{st.ask[+c.dataset.i]=c.checked?1:0;const off=ASK.filter((a,i)=>!st.ask[i]);d.querySelector('.askn').textContent=!st.ask.some(x=>x)?'Keep at least one item in the request.':off.length?'Not asked: '+off.map(a=>a[3]).join('; ')+'. That decision will still need evidence.':''});
+ on(d,'[data-a=go]',()=>{if(!st.ask.some(x=>x)){d.querySelector('.askn').textContent='Keep at least one item in the request.';return}d.querySelectorAll('.askl input').forEach(c=>c.disabled=true);lock(d,'Draft opened.');jump(b2())});return d.id}
+function b2(){act('Draft ready for review','b-draft1');const A=ASK.filter((a,i)=>st.ask[i]).map(a=>a[1]);const L=A.length===1?A[0]:A.slice(0,-1).join(', ')+(A.length>2?',':'')+' and '+A[A.length-1];const N=['','one thing','two things','three things'][A.length];const d=add('b-draft1','Draft to Maya','<div class="msg d"><div class="who"><b>Draft · To Maya</b><span class="notsent">Not sent</span></div><div class="dbody"><p>Maya, good call flagging this before the next shipment. Could you send me '+N+': '+L+'? I\'ll use '+(A.length>1?'them':'it')+' to check whether the declared value needs to change. — Andre</p></div></div><p class="nx"><b>Next:</b> send it, or edit it first.</p>',
+ '<button type="button" class="pri" data-a="ok">'+COPY.send+'</button><button type="button" data-a="ed">Edit first</button>');
+ wireEdit(d);
+ paint();on(d,'[data-a=ok]',()=>{if(d._editing)return;sent(d);lock(d,COPY.sentNote);st.wA='Waiting on Maya · '+askedF().length+' requested';st.prio='Open · waiting on Maya';paint();jump(bWait1())});return d.id}
+function bWait1(){const idx=ASK.map((x,i)=>i).filter(i=>st.ask[i]);st.got=[0,0,0];st.cant=[0,0,0];st.got[idx[0]]=1;
+ const w=add('b-wait1','','<div class="msg"><div class="who"><b>Waiting on Maya</b><span>She can send each item when it\'s ready</span></div><div class="itab"></div><div class="rem"></div><div class="scp"><div class="act2"><button type="button" class="sm" data-s="m">Simulate Maya: we also supply the buttons</button></div></div></div>','<button type="button" class="pri" data-a="c">See Maya\'s next reply</button>');
+ const stt=i=>st.cant[i]?'Can\'t provide':st.got[i]?'Received':'Still needed';
+ const need=()=>idx.filter(i=>!st.got[i]&&!st.cant[i]);
+ function tab(){w.querySelector('.itab').innerHTML='<table class="dt"><thead><tr><th scope="col">Item</th><th scope="col">Status</th><th scope="col">Decision it supports</th></tr></thead><tbody>'+idx.map(i=>'<tr><th scope="row">'+ASK[i][2][0].toUpperCase()+ASK[i][2].slice(1)+'</th><td>'+stt(i)+'</td><td>'+ASK[i][3]+(st.got[i]?' · evidence in':' · still needs evidence')+'</td></tr>').join('')+'</tbody></table>'+
+  idx.filter(i=>st.cant[i]).map(i=>'<div class="dlr2"><p><b>Maya can\'t provide '+ASK[i][2]+'.</b> This blocks: '+ASK[i][3]+'.</p>'+(w['_c'+i]?'<p class="lbl">'+(w['_c'+i]==='alt'?'Draft ready: asks Maya for another record that shows '+ASK[i][3]+'. Not sent.':'This part of the review is on hold. The rest of the case continues.')+'</p>':'<div class="act2"><button type="button" class="sm" data-cp="alt" data-i="'+i+'">Ask about another record</button><button type="button" class="sm" data-cp="hold" data-i="'+i+'">Hold this part of the review</button></div><p class="lbl cpm" aria-live="polite"></p>')+'</div>').join('')+
+  (need().length?'<div class="act2"><button type="button" class="sm" data-r="d">Draft a reminder</button>'+(need().length?'<button type="button" class="sm" data-r="g">Simulate the '+ASK[need()[0]][2]+' arriving</button><button type="button" class="sm" data-r="x">Simulate Maya: can\'t provide the '+ASK[need()[need().length-1]][2]+'</button>':'')+'</div>':'');
+  w.querySelectorAll('[data-cp]').forEach(b=>b.onclick=()=>{w['_c'+b.dataset.i]=b.dataset.cp;tab()});const q=k=>w.querySelector('[data-r='+k+']');if(q('d'))q('d').onclick=draft;if(q('g'))q('g').onclick=()=>{st.got[need()[0]]=1;tab()};if(q('x'))q('x').onclick=()=>{st.cant[need()[need().length-1]]=1;tab()}}
+ const thanks=()=>{const g=idx.filter(i=>st.got[i]).map(i=>ASK[i][2]);return g.length?'thanks for sending '+g.join(' and ')+'. ':''};
+ const remText=()=>{const n=need().map(i=>ASK[i][2]);return 'Hi Maya, '+thanks()+'Could you send '+n.join(' and ')+' when you have a chance? If '+(n.length>1?'they\'re':'it\'s')+' hard to get, let me know and we can talk through another option. — Andre'};
+ function draft(re){w._rem=1;const r=w.querySelector('.rem');if(!need().length){r.innerHTML='<p class="plain">Nothing left to ask for, so no reminder is needed.</p>';return}
+  w._txt=remText();r.innerHTML='<div class="msg d"><div class="who"><b>Reminder draft · To Maya</b><span class="notsent">Not sent</span></div><p>'+w._txt+'</p>'+(re===true?'<p class="lbl">Updated: the request changed, so the reminder was rewritten.</p>':'')+'<p class="lbl">No date given, because there\'s no real deadline from Maya yet.</p><div class="act2"><button type="button" class="pri sm" data-r="ok">Approve and send</button></div><p class="lbl rmo" aria-live="polite"></p></div>';
+  r.querySelector('[data-r=ok]').onclick=()=>{if(!need().length||remText()!==w._txt){draft(true);const m=r.querySelector('.rmo');if(m)m.textContent='Checked just now: something changed since you opened it. Review the updated reminder.';else r.innerHTML='<p class="plain">Checked just now: everything you asked for has arrived. Nothing left to ask for, so no reminder was sent.</p>';return}r.querySelector('[data-r=ok]').remove();r.querySelector('.notsent').outerHTML='<span class="sent">'+COPY.sentPill+'</span>';r.querySelector('.rmo').textContent='Checked just now: nothing changed. '+COPY.sentNote}}
+ tab();
+ w.querySelector('[data-s=m]').onclick=()=>{const sc=w.querySelector('.scp');sc.innerHTML='<div class="dlr2"><p><b>Possible scope change</b> · Maya says Vellin Quay also supplies the buttons to Loomhaven. This may change what we need to review.</p><div class="act2"><button type="button" class="sm" data-s="r">Review what changed</button></div><div class="scr" aria-live="polite"></div></div>';
+  sc.querySelector('[data-s=r]').onclick=()=>{sc.querySelector('.scr').innerHTML='<p class="plain"><b>Would need review again:</b> KAYO\'s preliminary assessment, the estimate, and the request to Maya.</p><p class="plain"><b>Unaffected:</b> the approved scope (the wool and its freight) and the work done on it.</p><p class="lbl">No fee, deadline or client commitment changes without your confirmation.</p><div class="act2"><button type="button" class="sm" data-s="o">Reopen the scope</button><button type="button" class="sm" data-s="k">Keep the current scope</button></div><p class="lbl sco" aria-live="polite"></p>';
+   sc.querySelector('[data-s=o]').onclick=()=>{sc.querySelector('.sco').textContent='Scope reopened (practice): the assessment, estimate and request are marked "Needs review again". Nothing was sent to Maya and nothing else changed.'};
+   sc.querySelector('[data-s=k]').onclick=()=>{sc.querySelector('.sco').textContent='Scope kept as approved (practice). Maya\'s note about the buttons stays in the case.'}}};
+ on(w,'[data-a=c]',()=>{const open_=idx.filter(i=>st.cant[i]&&!w['_c'+i]);if(open_.length){const m=w.querySelector('.cpm');if(m)m.textContent='Choose what to do about the item Maya can\'t provide first.';return}idx.forEach(i=>{if(w['_c'+i]==='hold'){st.ask[i]=0;st.held=i}else st.got[i]=1});lock(w,'Maya sent the rest.');jump(b4())});return w.id}
+function ckrows(){return '<ul class="cklist">'+askedF().map(f=>'<li class="ckrow" data-f="'+f+'"><button type="button" class="chipb" data-file="'+f+'" aria-expanded="false"><span aria-hidden="true">▤</span> '+f+'</button><span class="fs">'+fileState(f)+'</span><button type="button" class="ck">Mark as checked</button></li>').join('')+'</ul>'}
+function b4(){st.ev=1;askedF().forEach(f=>logA('Received from Maya, not checked',f));st.hi=true;st.wA='Extra duty estimated at $290K–$310K · needs your review';st.prio='High · amount estimated';paint();
+ const rp=add('b-reply','Maya\'s reply','<div class="msg"><div class="who"><b>Maya · Vellin Quay Apparel</b><span>Reply</span></div><p>Here you go. Our planner tagged every wool order to a shipment, so all 40 are covered.</p></div>'+
+ '<div class="brief upd"><h4>What changed</h4><p class="plain">'+(askedF().length===3?'All three records are in.':'Everything else you asked for is in. '+ASK.filter((a,i)=>!st.ask[i]).map((a,i0)=>(ASK.indexOf(a)===st.held?'On hold: ':'Not asked: ')+a[3]).join('; ')+'. That still needs evidence.')+'</p>'+ckrows()+
+ '<h4>Still uncertain</h4><p class="plain">Two shipments used wool from more than one lot, so the wool cost for those two can\'t be pinned to one number.</p>'+
+ '<h4>Estimate</h4><div class="bars2"><div class="b2"><span>Wool, Bellavern</span><b>$1.60M</b><i><u style="width:89%"></u></i></div><div class="b2"><span>Freight to Loomhaven</span><b>$0.20M</b><i><u style="width:11%"></u></i></div><div class="b2"><span>Left out of the value</span><b>$1.80M</b><i><u style="width:100%"></u></i></div></div>'+
+ '<p class="claim"><b>Estimated extra duty: $290K–$310K. Needs your review.</b> Spread across the 40 entries by the wool each one used. '+rr('p103e')+'</p>'+
+ '<h4>KAYO\'s preliminary assessment</h4><p class="plain">The records support the first assessment: the wool and its freight to Loomhaven appear to be missing from the declared value. '+rr('p103d')+'</p><p class="lbl">Analysis for your review. Not legal advice.</p>'+
+ '<h4>Ready for you</h4><p class="plain">The Bench checks below, with the strongest objection marked.</p></div>');
+ rp.querySelectorAll('.ckrow .ck').forEach(b=>b.onclick=()=>{const f=b.closest('.ckrow').dataset.f;st.chk[f]=1;logA('Checked by you',f);act('You checked '+f.replace(/\.(pdf|xlsx)$/,''),rp.id,f);paint()});
+ act('3 records received',rp.id);paint();
+ bBench();return rp.id}
+function bBench(){const d=add('b-bench','Bench','<div class="msg b"><div class="who"><b>Bench · KAYO\'s check of its own assessment</b></div>'+
+ '<div class="tbl"><table class="bench"><thead><tr><th scope="col">Check</th><th scope="col">What the records show</th><th scope="col">What still needs checking</th><th scope="col">Rule</th></tr></thead><tbody>'+
+ '<tr><td>Freight to the factory</td><td>Separate freight bills, $0.20M, Genoa to Loomhaven</td><td>The freight bills list separate charges, but that doesn\'t tell us whether the wool price already includes them. Check the wool invoice terms before adding anything separately.</td><td>'+rr('p103d')+'</td></tr>'+
+ '<tr><td>Factory\'s own materials</td><td>Loomhaven invoices show trims only, under 2% of value</td><td>Confirm no invoice line covers fabric.</td><td>—</td></tr>'+
+ '<tr><td>Entries with duty finalized</td><td>11 of the 40</td><td>A lawyer reviews what options remain for these 11.</td><td>—</td></tr>'+
+ '<tr class="obj"><td>Strongest objection</td><td>2 shipments used wool from more than one lot</td><td>Confirm the lot split with Maya\'s planner. Until then the estimate is a range.</td><td>'+rr('p103e')+'</td></tr></tbody></table></div></div>'+
+ '<div class="msg k"><div class="who"><b>Second opinion</b></div><p>A Hearing sends the question to reviewers you choose. The Bench is KAYO checking itself; a Hearing is independent people.</p></div>',
+ '<button type="button" class="pri" data-a="h">Open a Hearing</button><button type="button" data-a="n">Not now · draft my position</button>');d._chg=true;
+ on(d,'[data-a=h]',()=>choose(d,'h',()=>{lock(d,'Hearing opened.');st.heard=true;paint();jump(b5())}));
+ on(d,'[data-a=n]',()=>choose(d,'n',()=>{lock(d,'No Hearing.');st.heard=false;paint();jump(b7())}));return d.id}
+const PK={base:['Valuation facts, with Vellin Quay named only as "an importer"','Excerpts from the three records','The rules, as excerpts','The question: is the wool an assist, and is the estimate method sound?'],
+ past:'The past-entries question: what to consider for the 11 entries with duty finalized',
+ kayo:'KAYO\'s preliminary assessment and estimate',
+ never:['Maya\'s name and Vellin Quay\'s name','The full entry list','Your notes','Maya\'s communications with her own lawyer']};
+function b5(){const d=add('b-hearing','Hearing','<div class="msg k hear"><div class="who"><b>Hearing · choose reviewers and what they see</b></div>'+
+ '<div class="hgrid"><div><p class="hh" id="hh1">Reviewers <span class="cnt" aria-live="polite">0 selected</span></p><div class="pick" role="group" aria-labelledby="hh1">'+
+ '<label><input type="checkbox" value="Rosa"><span><b>Rosa</b> · trade attorney · free today</span><small>Fit: past entries and disclosure timing</small></label>'+
+ '<label><input type="checkbox" value="Tom"><span><b>Tom</b> · valuation specialist · free tomorrow</span><small>Fit: spreading the wool cost, mixed lots</small></label>'+
+ '<label class="off"><input type="checkbox" value="Lena" disabled><span><b>Lena</b> · customs broker · not free until next week</span><small>Fit: broker instructions</small></label></div>'+
+ '<p class="hh" id="hh2">What reviewers see</p><div class="vw" role="radiogroup" aria-labelledby="hh2"><button type="button" role="radio" data-v="facts" aria-checked="false"><b>Facts first</b><small>They answer before seeing KAYO\'s assessment</small></button><button type="button" role="radio" data-v="kayo" aria-checked="false"><b>Include KAYO\'s assessment</b><small>They see it from the start</small></button></div>'+
+ '<label class="opt"><input type="checkbox" class="rpast"> Add the past-entries question for Rosa</label></div>'+
+ '<div><p class="hh">Each reviewer\'s packet</p><div class="packets"></div></div></div>'+
+ '<p class="lbl">Reviewers give input; they don\'t approve anything. Each first answer stays private until submitted. This peer review is separate from Maya\'s own lawyer.</p></div>',
+ '<button type="button" class="pri" data-a="inv">Simulate invites</button>');
+ const pkt=d.querySelector('.packets');
+ function draw(){const who=[...d.querySelectorAll('.pick input:checked')].map(i=>i.value);d.querySelector('.cnt').textContent=who.length+' selected';st.who=who;st.rosaPast=d.querySelector('.rpast').checked;
+  pkt.innerHTML=who.length?who.map(w=>{const inc=PK.base.slice();if(w==='Rosa'&&st.rosaPast)inc.push(PK.past);if(st.view==='kayo')inc.push(PK.kayo);
+   const exc=PK.never.slice();if(w==='Tom')exc.unshift(PK.past.split(':')[0]);if(st.view==='facts')exc.push('KAYO\'s assessment, until '+w+' records an answer');
+   return '<div class="pk"><b>'+w+'</b><p class="pkh">Sees</p><ul>'+inc.map(x=>'<li>'+x+'</li>').join('')+'</ul><p class="pkh">Doesn\'t see</p><ul class="ex">'+exc.map(x=>'<li>'+x+'</li>').join('')+'</ul></div>'}).join(''):'<p class="plain dim">Choose a reviewer to see their packet.</p>';
+  d.querySelector('.rpast').closest('.opt').hidden=!who.includes('Rosa');d.querySelectorAll('.pick,.vw').forEach(x=>x.classList.remove('need'))}
+ d.querySelectorAll('.pick input,.rpast').forEach(i=>i.onchange=draw);
+ d.querySelectorAll('.vw button').forEach(b=>b.onclick=()=>{st.view=b.dataset.v;d.querySelectorAll('.vw button').forEach(x=>x.setAttribute('aria-checked',String(x===b)));draw()});draw();
+ on(d,'[data-a=inv]',()=>{if(!st.who.length){const p=d.querySelector('.pick');p.classList.add('need');note(d,'Choose at least one reviewer in the Reviewers list.');p.querySelector('input').focus();return}
+  if(!st.view){const v=d.querySelector('.vw');v.classList.add('need');note(d,'Choose what '+st.who.join(' and ')+' can see.');v.querySelector('button').focus();return}
+  d.querySelectorAll('.pick input,.vw button,.rpast').forEach(i=>i.disabled=true);
+  lock(d,'Invites sent to '+st.who.join(' and ')+' (simulated) · '+(st.view==='facts'?'facts first':'with KAYO\'s assessment')+'.');
+  st.prio='High · Hearing open';st.wA='Hearing open · waiting on '+st.who.join(' and ');paint();
+  const w=add('b-wait2','','<div class="msg"><div class="who"><b>Waiting on '+st.who.join(' and ')+'</b></div></div>','<button type="button" class="pri" data-a="c">See the answers</button>');
+  on(w,'[data-a=c]',()=>{lock(w,'Answers in.');jump(b6())});jump(w.id)});return d.id}
+function b6(){const R=st.who.includes('Rosa'),T=st.who.includes('Tom');const items=[];
+ items.push(['ag','Agree',(R&&T?'Rosa and Tom both':R?'Rosa':'Tom')+': the wool is an assist and belongs in the declared value.']);
+ if(T)items.push(['ad','Tom adds','Ask whether Vellin Quay pays anyone outside the US for patterns or design work.']);
+ if(R&&st.rosaPast)items.push(['ad','Rosa adds','For the 11 finalized entries, timing matters. Maya\'s own lawyer should look at them before CBP raises it.']);
+ else if(R)items.push(['ad','Rosa adds','The next entry shouldn\'t go out the old way.']);
+ if(R&&T)items.push(['dis','Disagree · open','Tom: split the mixed shipments by weight ($295K–$305K). Rosa: keep the wider range until the planner confirms the lots.']);
+ act('Reviewer response ready','b-resp');
+ const d=add('b-resp','Answers','<div class="msg k"><div class="who"><b>Answers · '+st.who.join(', ')+'</b><span>'+(st.view==='facts'?'facts first':'with KAYO\'s assessment')+'</span></div><p class="plain">Original answers are kept as submitted.</p>'+
+ items.map(x=>x[0]==='dis'?'<div class="sumi dis"><span class="lab">'+x[1]+'</span><p>'+x[2]+'</p>'+'<div class="cmpd"><p class="lbl">The point they disagree on: how to split the wool cost for the two mixed shipments</p><table class="dt"><thead><tr><th scope="col"></th><th scope="col">Tom</th><th scope="col">Rosa</th></tr></thead><tbody><tr><th scope="row">View</th><td>Split by wool weight</td><td>Keep the wider range</td></tr><tr><th scope="row">Evidence</th><td>Wool-to-shipment map: weights per lot</td><td>Planner notes: two lots not yet confirmed</td></tr><tr><th scope="row">What would change it</th><td>Proof the weights in the map are wrong</td><td>The planner confirming which lots went into each shipment</td></tr></tbody></table><p class="plain">Not a vote. The estimate method is your call. Whether to disclose past entries isn\'t: Maya\'s lawyer reviews that.</p><div class="mini"><button type="button" data-d="rec" aria-pressed="false">Record my decision</button><button type="button" data-d="ask" aria-pressed="false">Ask a follow-up</button><button type="button" data-d="hold" aria-pressed="false">Hold for more evidence</button></div><div class="dsel" hidden><button type="button" data-k="Tom">Use Tom\'s view</button><button type="button" data-k="Rosa">Use Rosa\'s view</button></div><p class="res" aria-live="polite"></p></div>'+'</div>':'<div class="sumi '+x[0]+'"><span class="lab">'+x[1]+'</span><p>'+x[2]+'</p><div class="mini"><button type="button" data-r="a" aria-pressed="false">Accept</button><button type="button" data-r="c" aria-pressed="false">Challenge</button><button type="button" data-r="q" aria-pressed="false">Ask a question</button></div><p class="res" aria-live="polite"></p></div>').join('')+'</div>',
+ '<button type="button" class="pri" data-a="pos">Draft my position for Maya</button>');paint();
+ const RS={a:'Accepted into your position.',c:'Challenge recorded for the reviewer.',q:'Question recorded for the reviewer.'};
+ d.querySelectorAll('.cmpd [data-d]').forEach(b=>b.onclick=()=>{const box=b.closest('.cmpd');box.querySelectorAll('[data-d]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));const k=b.dataset.d;box.querySelector('.dsel').hidden=k!=='rec';box.querySelector('.res').textContent=k==='ask'?'Follow-up question recorded for Tom and Rosa (practice). The disagreement stays open.':k==='hold'?'Held for more evidence: waiting on the planner\'s lot confirmation. The disagreement stays open.':'Choose which view your decision follows.'});
+ d.querySelectorAll('.cmpd [data-k]').forEach(b=>b.onclick=()=>{const k=b.dataset.k,o=k==='Tom'?'Rosa':'Tom';const box=b.closest('.cmpd');box.querySelector('.dsel').hidden=true;box.querySelector('.res').textContent='Decision recorded: Andre follows '+k+'\'s view on the split. '+o+'\'s dissent stays in the record with its evidence.'});
+ d.querySelectorAll('.sumi:not(.dis) .mini button').forEach(b=>b.onclick=()=>{const box=b.closest('.sumi');box.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));box.querySelector('.res').textContent=RS[b.dataset.r]});
+ on(d,'[data-a=pos]',()=>{d.querySelectorAll('.mini button,.dsel button').forEach(x=>x.disabled=true);lock(d,'Position drafted.');jump(b7())});return d.id}
+function b7(){const intro=st.who.includes('Rosa')?'Rosa, a trade attorney I work with':'a trade attorney I work with';const d=add('b-pos','Position','<div class="msg d"><div class="who"><b>Draft · your position · To Maya</b><span class="notsent">Not sent</span></div><div class="dbody">'+
+ '<p>Maya, I\'ve been through the records. The wool and the cost of shipping it to Loomhaven appear to belong in the declared value, and they haven\'t been included.</p>'+
+ '<p style="margin-top:6px"><b>Next shipment:</b> I\'ll share a draft letter you can send your broker, asking them to include the wool and freight from now on. Whether to send it is your call.</p>'+
+ '<p style="margin-top:6px"><b>Past 40 entries:</b> my estimate is $290K–$310K in extra duty. Whether to make a prior disclosure is a question for a lawyer (called counsel in trade work), and timing can matter. You can use your own, or I can introduce '+intro+'. You\'d engage and authorize them directly.</p><p>— Andre</p></div></div>',
+ '<button type="button" class="pri" data-a="ok">'+COPY.send+'</button><button type="button" data-a="ed">Edit first</button>');
+ wireEdit(d);
+ on(d,'[data-a=ok]',()=>{if(d._editing)return;sent(d);lock(d,COPY.sentNote);jump(b8())});return d.id}
+const LETTER='<div class="letter"><b>Draft letter for Maya\'s broker · not sent</b><p class="who2">You review it. Maya decides whether to send it.</p><p>Starting with our next shipment from Loomhaven, please add the value of the wool we supply, and the freight to ship it to Loomhaven, to the declared value. We\'ll send the per-shipment amounts with each shipment. — Vellin Quay Apparel</p></div>';
+function outc(){const c=[],p=[];
+ if(aDone())c.push('Next shipment: broker\'s updated entry received, with the wool and freight included');else p.push('Next shipment: waiting for the broker\'s updated entry');
+ if(bDone())c.push('Past entries: '+(st.tbk==='n'?'lawyer\'s written reasons for no disclosure on file':'lawyer\'s record that a disclosure was submitted, receipt on file'));else p.push('Past entries: waiting for the lawyer\'s documented outcome'+(st.tbk==='y'?'. The lawyer recommended a disclosure. That\'s a decision, not proof it was filed.':''));
+ return '<p class="lbl">Outcomes</p><p><b>Confirmed:</b> '+(c.length?'</p><ul>'+c.map(x=>'<li>'+x+'</li>').join('')+'</ul>':'No confirmed outcomes yet.</p>')+(p.length?'<p><b>Pending:</b></p><ul>'+p.map(x=>'<li>'+x+'</li>').join('')+'</ul>':'')+'<p class="hint2">No amount is shown until an outcome is confirmed. Estimates aren\'t counted as results.</p>'}
+function b8(){st.tracksOn=true;setQ();paint();
+ const d=add('b-tracks','Two tracks','<div class="msg k"><div class="who"><b>Two tracks · each needs a record of its outcome</b></div></div><div class="outc" aria-live="polite"></div><div class="two"><div class="tcard tA"></div><div class="tcard tB"></div></div>');
+ function card(el,name,goal,S,k,adv,extra){let h='<h4>'+name+'</h4><p class="goal">'+goal+'</p>'+(extra||'')+'<ol>'+S.map((s,i)=>'<li class="'+(i<k?'dn':'wt')+'">'+(i<k?s[1]:'Pending · '+s[2].replace('waiting on ',''))+'</li>').join('')+'</ol>';
+  if(k<S.length){h+=S[k][0]==='CHOICE'?'<div class="act"><button type="button" data-c="y">Record: lawyer recommends a disclosure</button><button type="button" data-c="n">Record: lawyer recommends no disclosure</button></div>':'<div class="act"><button type="button" class="pri" data-c="go">'+S[k][0]+'</button></div>'}else h+='<p class="done">Documented.</p>';
+  el.innerHTML=h;el.querySelectorAll('.act button').forEach(b=>b.onclick=()=>adv(b.dataset.c))}
+ function draw(){if(d.classList.contains('stale'))return;d.querySelector('.outc').innerHTML=outc();
+  card(d.querySelector('.tA'),'A · Next shipment','Next entry includes the wool and freight.',TA,st.ta,()=>{st.ta++;draw()},st.ta===0?LETTER:'');
+  card(d.querySelector('.tB'),'B · Past 40 entries','Maya\'s lawyer decides whether a disclosure is needed.',TB(),st.tb,c=>{if(c==='y'||c==='n')st.tbk=c;st.tb++;draw()},st.tb===1&&!st.tbk?'<div class="status"><b>Status</b> Maya\'s lawyer is reviewing whether a disclosure is needed. No disclosure has been filed.</div>':'');
+  setQ();paint();if(aDone()&&bDone()&&!d._ready){d._ready=1;jump(bReady(d))}}
+ draw();return d.id}
+function bReady(tr){const d=add('b-ready','','<div class="msg k"><div class="who"><b>Both tracks documented</b></div></div>','<button type="button" class="pri" data-a="cl">Close the case</button>');
+ on(d,'[data-a=cl]',()=>{lock(d,'Case closed.');jump(b9(tr))});return d.id}
+function b9(tr){st.closed=true;st.prio='Closed by Andre';st.wA='Closed by Andre · both tracks documented';st.wB='';paint();
+ const d=add('b-close','Closed','<div class="msg card"><div class="who"><b>Andre closed the case</b></div>'+
+ '<p><b>Next shipment:</b> resolved by the broker\'s updated entry, with the wool and freight included. <button type="button" class="lnk" data-j="'+tr.id+'">See the record</button></p>'+
+ '<p style="margin-top:4px"><b>Past 40 entries:</b> resolved by '+(st.tbk==='n'?'the lawyer\'s written reasons for no disclosure':'the lawyer\'s record that a disclosure was submitted')+'. <button type="button" class="lnk" data-j="'+tr.id+'">See the record</button></p>'+
+ '<p style="margin-top:6px">This closes the case, not the record. Retention isn\'t configured in this preview.</p>'+
+ '<p class="lbl">This was a practice case. No real messages were sent and no filings were made.</p></div>',
+ '<button type="button" data-a="r">Start the case over</button>');
+ d.querySelectorAll('.lnk').forEach(b=>b.onclick=()=>jump(b.dataset.j));on(d,'[data-a=r]',start);return d.id}
+function start(){th.innerHTML='';rail=[];st=fresh();act('New request from Maya','b-brief');paint();b1();th.scrollTop=0}
+start();
+
+})();
+</script>
+<script>
+(function(){const $=i=>document.getElementById(i);
+/* typewriter: pausable, never blocks the workspace */
+const LINES=['A client brings a question.','KAYO gathers the facts, the rules and what\'s still missing.','You decide what goes out.'];
+const tw=$('tw'),tp=$('twp');let li=0,ci=0,paused=false,timer;
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function full(){tw.innerHTML=LINES.join(' ')}
+function tick(){if(paused)return;const t=LINES.slice(0,li).join(' ')+(li?' ':'')+LINES[li].slice(0,ci);tw.innerHTML=t+'<span class="cur"></span>';
+ if(ci<LINES[li].length){ci++;timer=setTimeout(tick,32)}else if(li<LINES.length-1){li++;ci=0;timer=setTimeout(tick,500)}else{tw.innerHTML=t;tp.hidden=true}}
+if(reduce){full();tp.hidden=true}else tick();
+tp.onclick=()=>{paused=true;clearTimeout(timer);full();tp.hidden=true};
+/* sector stage: GT first; an explicit choice is never rotated back */
+let cur=0;const NM=['Global Trade <span>· interactive practice case</span>','Healthcare <span>· concept preview, not open yet</span>'];
+function show(i){cur=(i+2)%2;$('s0').hidden=cur!==0;$('s1').hidden=cur!==1;document.querySelectorAll('.dots2 button').forEach(b=>b.setAttribute('aria-current',String(+b.dataset.s===cur)));$('snm').innerHTML=NM[cur];
+ $('ft1').textContent=cur?'Fictional patients · concept only':'Fictional companies and people';try{sessionStorage.setItem('w7slide',cur)}catch(e){}}
+$('prev').onclick=()=>show(cur-1);$('next').onclick=()=>show(cur+1);document.querySelectorAll('.dots2 button').forEach(b=>b.onclick=()=>show(+b.dataset.s));
+$('goHC').onclick=e=>{e.preventDefault();show(1);$('scr').scrollIntoView({block:'start'})};
+try{const s=+sessionStorage.getItem('w7slide');if(s===1)show(1)}catch(e){}
+/* expand: same DOM, so the case, scroll and focus survive */
+const scr=$('scr'),ex=$('expand'),xc=$('xclose');let back=null;
+function setFull(on){scr.classList.toggle('full',on);ex.setAttribute('aria-pressed',String(on));xc.hidden=!on;document.body.style.overflow=on?'hidden':'';
+ if(on){back=document.activeElement;xc.focus()}else{(back&&document.contains(back)?back:ex).focus({preventScroll:true});scr.scrollIntoView({block:'start'})}}
+ex.onclick=()=>setFull(!scr.classList.contains('full'));xc.onclick=()=>setFull(false);
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&scr.classList.contains('full')&&!document.querySelector('.lang .pop:not([hidden])'))setFull(false)});
+/* one day/night setting for the site and the workspace */
+function syncWs(){const day=document.documentElement.dataset.mode==='day';$('app').classList.toggle('light',day);$('wsmode').textContent=day?'Night view':'Day view'}
+$('wsmode').onclick=()=>{document.getElementById('thm').click()};new MutationObserver(syncWs).observe(document.documentElement,{attributes:true,attributeFilter:['data-mode']});syncWs();
+try{const s=JSON.parse(sessionStorage.getItem('w7setup')||'null');if(s&&s.step>0)$('setl').textContent='Continue setup'}catch(e){}
+/* phone tabs */
+document.querySelectorAll('.ptabs button').forEach(b=>b.onclick=()=>{$('gt').dataset.v=b.dataset.v;document.querySelectorAll('.ptabs button').forEach(x=>x.setAttribute('aria-selected',String(x===b)))});
+/* scrollbar glow while scrolling */
+const th=$('thread');let st2;th.addEventListener('scroll',()=>{th.classList.add('scrolling');clearTimeout(st2);st2=setTimeout(()=>th.classList.remove('scrolling'),700)});
+/* healthcare timeline */
+(function(){const V=[[3,'ok'],[10,'drop'],[17,'none'],[24,'drop']],X=d=>30+(d-1)*540/29;let g='<line x1="30" y1="46" x2="570" y2="46" stroke="#9fb5aa" stroke-width="2"/>';
+ for(let d=1;d<=30;d+=7)g+='<text x="'+X(d)+'" y="84" font-size="11" fill="#55625f" text-anchor="middle">Day '+d+'</text>';
+ V.forEach(([d,s])=>{const x=X(d);if(s==='ok')g+='<circle cx="'+x+'" cy="46" r="10" fill="#2e8b67"/><text x="'+x+'" y="24" font-size="11" fill="#2e6b55" text-anchor="middle">connected</text>';else if(s==='drop')g+='<circle cx="'+x+'" cy="46" r="10" fill="#fff" stroke="#c0503a" stroke-width="3"/><text x="'+x+'" y="24" font-size="11" fill="#c0503a" text-anchor="middle">disconnected</text>';else g+='<circle cx="'+x+'" cy="46" r="10" fill="#fff" stroke="#7d8a86" stroke-width="2.5" stroke-dasharray="3 3"/><text x="'+x+'" y="24" font-size="11" fill="#55625f" text-anchor="middle">no record</text>'});
+ $('hcChart').innerHTML='<svg viewBox="0 0 600 92" role="img" aria-label="Remote visits over 30 days: day 3 connected, day 10 disconnected, day 17 no record, day 24 disconnected">'+g+'</svg>'})();
+$('hcA').onclick=()=>{$('hcDone').textContent='Recorded: follow-up needed.';$('hcC').innerHTML='<div class="hcdraft"><p class="who"><b>To: Sample Patient A · Scheduling draft · Not sent</b></p><p>Hi, we\'re reaching out to schedule your remote follow-up with the audiology team. Would Tuesday at 10 a.m. or Thursday at 2 p.m. work for you? If neither works, let us know a time that suits you.</p></div><p class="who">The coordinator reviews and sends it. Nothing is booked or sent in this concept.</p>'};
+$('hcB').onclick=()=>{$('hcDone').textContent='Recorded: no follow-up needed.';$('hcC').innerHTML='Nothing to schedule. The record keeps the audiologist\'s decision.'};
+})();
+</script>
+</body>
+</html>
