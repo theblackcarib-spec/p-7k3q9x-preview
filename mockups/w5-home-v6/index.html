@@ -1,0 +1,585 @@
+<!doctype html>
+<html lang="en" data-mode="night">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Mockup v6: Dashboarding.ai home</title>
+<link rel="stylesheet" href="../../r4/vendor/fonts.css">
+<style>
+:root{--bg:#f5efe3;--bg2:#ece4d4;--solid:#fffcf6;--ink:#17181b;--soft:#5a5e66;--line:#ddd2bf;--cu:#a4562c;--glass:rgba(255,252,246,.62);--shadow:rgba(60,40,20,.10);
+ --ok:#2f7d57;--warn:#a4562c;--miss:#b4472f;--scr:#10141a;--scr2:#161c24;--scrl:#252d38;--scri:#e9e3d6;--scrs:#98a0aa;--scru:#e39765}
+html[data-mode="night"]{--bg:#0b0e12;--bg2:#121820;--solid:#171d25;--ink:#efe7d6;--soft:#a5a9af;--line:#262d37;--cu:#e39765;--glass:rgba(24,28,35,.6);--shadow:rgba(0,0,0,.45);--ok:#6cc79a;--miss:#f08a6e}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+.mock{position:sticky;top:0;z-index:50;background:#1b1b1b;color:#fff;text-align:center;font:600 12.5px Archivo,sans-serif;padding:5px 10px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px)}
+header .hb{display:flex;align-items:center;gap:14px;padding:12px 0}
+.brand{display:flex;align-items:center;gap:9px;white-space:nowrap;font-family:Spectral,Georgia,serif;font-size:20px;text-decoration:none}
+.brand i{width:22px;height:22px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#f3c9a6,#a4562c 55%,#2a1a10);display:inline-block}
+.brand span{color:var(--cu)}
+nav.top{margin-left:auto;display:flex;gap:20px;font-size:14px}
+nav.top a{text-decoration:none;color:var(--soft)}nav.top a:hover{color:var(--ink)}
+.mode{border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:999px;padding:5px 11px;font:600 12px Archivo,system-ui,sans-serif;cursor:pointer;min-height:32px}
+@media (max-width:760px){nav.top{display:none}}
+
+/* hero */
+.hero{padding:14px 0 0;text-align:center}
+.hero h1{font-family:Spectral,Georgia,serif;font-weight:500;font-size:clamp(30px,4.2vw,52px);line-height:1.08;margin:0;letter-spacing:-.01em}
+.hero h1 em{color:var(--cu);font-style:italic}
+.hero p.sub{margin:10px auto 0;color:var(--soft);font-size:clamp(15px,1.4vw,18px);max-width:52ch}
+.ctrls{display:flex;justify-content:center;align-items:center;gap:10px;flex-wrap:wrap;margin:14px 0 10px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:12px;padding:3px;background:var(--bg2)}
+.seg button{border:0;background:transparent;color:var(--soft);font:600 13px Archivo,system-ui,sans-serif;padding:8px 13px;border-radius:9px;cursor:pointer;min-height:40px;display:flex;gap:7px;align-items:center}
+.seg button[aria-pressed="true"]{background:var(--solid);color:var(--ink);box-shadow:0 2px 8px var(--shadow)}
+.seg .tag{font-size:10.5px;font-weight:700;border-radius:999px;padding:2px 7px}
+.tag.s{background:var(--cu);color:#fff}.tag.c{border:1px dashed var(--soft);color:var(--soft)}
+.roles{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}
+.roles button{border:1px solid var(--line);background:transparent;color:var(--soft);border-radius:999px;font:600 12.5px Archivo,system-ui,sans-serif;padding:6px 12px;cursor:pointer;min-height:36px}
+.roles button[aria-pressed="true"]{border-color:var(--cu);color:var(--ink);background:var(--glass)}
+.roles[hidden]{display:none}
+
+/* the screen */
+.screen{text-align:left;max-width:1180px;margin:0 auto;border-radius:18px;padding:10px;background:linear-gradient(180deg,#2a2f37,#14181d);box-shadow:0 30px 80px var(--shadow),0 0 0 1px rgba(255,255,255,.06) inset}
+.app{border-radius:11px;overflow:hidden;background:var(--scr);color:var(--scri);font-size:13px;line-height:1.4}
+.chrome{display:flex;align-items:center;gap:10px;padding:8px 12px;background:#0c1015;border-bottom:1px solid var(--scrl)}
+.dots{display:flex;gap:5px}.dots i{width:9px;height:9px;border-radius:50%;background:#3a414c;display:block}
+.chrome .ttl{font-weight:600;font-size:12.5px;color:var(--scri)}.chrome .ttl span{color:var(--scrs);font-weight:500}
+.chrome .live{margin-left:auto;display:flex;align-items:center;gap:8px;font-size:11.5px;color:var(--scrs)}
+.chrome .live b{color:var(--scru);font-weight:600}
+.pp{border:1px solid var(--scrl);background:transparent;color:var(--scri);border-radius:7px;font:600 11.5px Archivo,system-ui,sans-serif;padding:4px 9px;cursor:pointer;min-height:30px}
+.body{display:grid;grid-template-columns:230px minmax(0,1fr) 290px;min-height:470px}
+.col{padding:12px;min-width:0}
+.col+.col{border-left:1px solid var(--scrl)}
+.h{font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--scrs);font-weight:700;margin:0 0 8px;display:flex;justify-content:space-between;gap:6px}
+.h span{letter-spacing:0;text-transform:none;font-weight:600}
+/* queue */
+.q{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.q button{width:100%;text-align:left;background:var(--scr2);border:1px solid var(--scrl);color:var(--scri);border-radius:9px;padding:8px 9px;display:grid;gap:3px;cursor:pointer;font:inherit}
+.q button[aria-current="true"]{border-color:var(--scru);background:#1b2129}
+.q .t{font-weight:600;font-size:12.5px}.q .m{font-size:11.5px;color:var(--scrs)}
+.pill{justify-self:start;font-size:10.5px;font-weight:700;border-radius:999px;padding:1px 7px;border:1px solid var(--scrl);color:var(--scrs)}
+.pill.d{border-color:var(--scru);color:var(--scru)}.pill.r{border-color:#7aa6d8;color:#9cc0ea}.pill.k{border-color:#6cc79a;color:#8fd7b2}.pill.p{border-style:dashed}
+.bars{margin-top:12px;display:grid;gap:7px}
+.bar{display:grid;grid-template-columns:1fr auto;gap:3px 8px;font-size:11.5px;color:var(--scrs)}
+.bar b{color:var(--scri);font-weight:600}.bar i{grid-column:1/-1;height:6px;border-radius:9px;background:var(--scrl);overflow:hidden;display:block}
+.bar i u{display:block;height:100%;background:var(--scru);border-radius:9px;transition:width .8s}
+/* case */
+.ch{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:10px}
+.ch h3{margin:0;font-family:Spectral,Georgia,serif;font-weight:500;font-size:21px;line-height:1.15;color:#fff}
+.ch p{margin:3px 0 0;color:var(--scrs);font-size:12px}
+.stat{font-size:11px;font-weight:700;border-radius:999px;padding:3px 9px;white-space:nowrap;border:1px solid var(--scru);color:var(--scru)}
+.steps{display:flex;gap:4px;margin:0 0 12px}
+.steps span{flex:1;height:4px;border-radius:9px;background:var(--scrl);transition:background .5s}
+.steps span.on{background:var(--scru)}
+.ev{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+.fact{background:var(--scr2);border:1px solid var(--scrl);border-radius:9px;padding:8px 9px;transition:border-color .4s,opacity .4s}
+.fact .k{font-size:10.5px;color:var(--scrs);text-transform:uppercase;letter-spacing:.08em;font-weight:700}
+.fact .v{font-size:13px;font-weight:600;margin-top:2px}
+.fact .s{font-size:10.5px;font-weight:700;margin-top:4px;display:flex;align-items:center;gap:5px}
+.fact .s:before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+.fact.ok .s{color:#6cc79a}.fact.miss{border-color:#c0583e}.fact.miss .s{color:#f08a6e}.fact.wait{opacity:.45}.fact.wait .s{color:var(--scrs)}
+.chart{margin-top:10px;background:var(--scr2);border:1px solid var(--scrl);border-radius:9px;padding:9px}
+.chart svg{width:100%;height:auto;display:block}
+.chart .cap{display:flex;justify-content:space-between;font-size:11.5px;color:var(--scrs)}.chart .cap b{color:var(--scri)}
+/* right */
+.feed{list-style:none;margin:0 0 12px;padding:0;display:flex;flex-direction:column;gap:7px;min-height:150px}
+.feed li{display:grid;grid-template-columns:18px 1fr;gap:7px;font-size:12px;opacity:0;transform:translateY(4px);transition:opacity .45s,transform .45s}
+.feed li.in{opacity:1;transform:none}
+.feed li i{width:18px;height:18px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#9ff,#2aa 60%,#044);display:block;margin-top:1px}
+.feed li.bench i{background:#3a2a20;border:1px solid var(--scru)}
+.feed li b{color:#fff;font-weight:600}
+.dec{background:#1b2129;border:1px solid var(--scru);border-radius:11px;padding:10px;opacity:.35;transition:opacity .5s}
+.dec.on{opacity:1}
+.dec h4{margin:0 0 3px;font-size:13px;color:#fff}.dec p{margin:0 0 8px;font-size:12px;color:var(--scrs)}
+.dec button{width:100%;margin-top:6px;min-height:36px;border-radius:8px;font:600 12.5px Archivo,system-ui,sans-serif;cursor:pointer;border:1px solid var(--scrl);background:transparent;color:var(--scri)}
+.dec button.pri{background:var(--scru);border-color:var(--scru);color:#1a120c}
+.dec button[aria-pressed="true"]{outline:2px solid #fff;outline-offset:1px}
+.done{margin-top:8px;font-size:12px;color:#8fd7b2;min-height:1.4em}
+.foot{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:7px 12px;border-top:1px solid var(--scrl);font-size:11px;color:var(--scrs);background:#0c1015}
+.ptabs{display:none}
+@media (max-width:980px){.body{grid-template-columns:200px minmax(0,1fr)}.body .col.r{grid-column:1/-1;border-left:0;border-top:1px solid var(--scrl)}}
+@media (max-width:640px){.screen{padding:6px;border-radius:14px}.ptabs{display:flex;gap:5px;padding:8px 10px 0}
+ .ptabs button{flex:1;min-height:38px;border:1px solid var(--scrl);background:transparent;color:var(--scri);border-radius:8px;font:600 12px Archivo}.ptabs button[aria-selected="true"]{border-color:var(--scru)}
+ .body{grid-template-columns:minmax(0,1fr);min-height:0}.body .col{display:none;border:0!important}.body[data-v="q"] .col.q0,.body[data-v="c"] .col.c,.body[data-v="r"] .col.r{display:block}
+ .ev{grid-template-columns:minmax(0,1fr)}.chrome .ttl span{display:none}}
+
+/* below the fold */
+.sec{padding:64px 0 0}
+.sec h2{font-family:Spectral,Georgia,serif;font-weight:500;font-size:clamp(26px,3vw,38px);margin:0 0 6px}
+.sec .lead{color:var(--soft);margin:0 0 22px;max-width:62ch}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.card{border:1px solid var(--line);border-radius:16px;padding:18px;background:var(--glass)}
+.card h3{margin:0 0 8px;font-size:17px}
+.card .ex{font-size:14px;color:var(--soft);margin:6px 0 0}.card .ex b{color:var(--ink);font-weight:600}
+.fields{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.field{border:1px solid var(--line);border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:6px}
+.field .st{font-size:11px;font-weight:700;border-radius:999px;padding:3px 9px;align-self:flex-start}
+.field .st.s{background:var(--cu);color:#fff}.field .st.c{border:1px dashed var(--soft);color:var(--soft)}.field .st.n{border:1px solid var(--line);color:var(--soft)}
+.field h3{margin:4px 0 0;font-size:18px}.field p{margin:0;color:var(--soft);font-size:14px}
+.field a{margin-top:auto;font-weight:600;color:var(--cu);font-size:14px}
+.quote{padding:70px 0 80px;text-align:center}
+.quote q{font-family:Spectral,Georgia,serif;font-size:clamp(24px,3vw,36px);quotes:none;display:block;max-width:24ch;margin:0 auto}
+.quote q em{color:var(--cu)}
+.quote a{display:inline-block;margin-top:16px;font-weight:600;color:var(--cu)}
+footer{border-top:1px solid var(--line);padding:22px 0 40px;color:var(--soft);font-size:13px}
+@media (max-width:860px){.three,.fields{grid-template-columns:minmax(0,1fr)}}
+@media (prefers-reduced-motion:reduce){.feed li,.fact,.dec,.bar i u,.steps span{transition:none}}
+
+.body[hidden]{display:none!important}
+.body{grid-template-columns:250px minmax(0,1fr) 290px;min-height:520px}
+.grp{margin-bottom:10px}.gh{margin:0 0 5px;font-size:10.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--scrs)}
+.row{width:100%;text-align:left;background:var(--scr2);border:1px solid var(--scrl);color:var(--scri);border-radius:9px;padding:8px 9px;display:grid;gap:3px;margin-bottom:6px;font:inherit;cursor:default}
+.row.cur{border-color:var(--scru);background:#1b2129}
+.row .t{font-weight:600;font-size:12.5px}.row .t em{font-style:normal;font-size:10.5px;font-weight:700;color:var(--scrs);border:1px dashed var(--scrl);border-radius:99px;padding:0 6px;margin-left:4px}
+.row .why{font-size:11.5px;color:var(--scrs);line-height:1.35}
+.row.cur .why{color:#f3c9a6}
+.stg{list-style:none;margin:0 0 12px;padding:0;display:flex;gap:4px;flex-wrap:wrap}
+.stg button{border:1px solid var(--scrl);background:transparent;color:var(--scrs);border-radius:99px;font:600 11px Archivo,system-ui,sans-serif;padding:4px 9px;min-height:28px;cursor:pointer}
+.stg button[disabled]{opacity:.35;cursor:default}
+.stg button[aria-current="step"]{border-color:var(--scru);color:#fff;background:#2a1d15}
+.brief{background:linear-gradient(180deg,#17232a,#141b22);border:1px solid #2f5a55;border-radius:12px;padding:12px 14px}
+.bk{display:flex;align-items:center;gap:8px;margin-bottom:6px;font-size:12px;color:#a4e9d8}
+.bk i{width:18px;height:18px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#9ff,#2aa 60%,#044);display:block}
+.brief p{margin:0 0 8px;font-size:14px;line-height:1.5;color:#f1ece4}
+.brief .why2,.brief .cert{font-size:12px;color:var(--scrs);margin:0 0 4px}.brief .why2 b,.brief .cert b{color:var(--scri)}
+.msg{margin-top:10px;border:1px solid var(--scrl);border-radius:11px;padding:10px 12px;background:var(--scr2)}
+.msg .who{font-size:11.5px;color:var(--scrs);margin-bottom:4px;display:flex;justify-content:space-between;gap:8px}
+.msg p{margin:0;font-size:13.5px;line-height:1.5}
+.msg.k{background:#15272a;border-color:#2f5a55}.msg.k .who{color:#a4e9d8}
+.msg.d{border-style:dashed;border-color:var(--scru)}.msg.d .who{color:#f3c9a6}
+.msg.b{border-color:#6a4a32;background:#1f1913}.msg.b .who{color:#f3c9a6}
+.msg.card{border-color:var(--scru);background:#1f1712}
+.chips{display:flex;gap:5px;flex-wrap:wrap;margin-top:7px}.chips span{font-size:11px;border:1px solid var(--scrl);border-radius:6px;padding:2px 7px;color:var(--scrs)}
+.act{display:flex;gap:7px;flex-wrap:wrap;margin-top:12px}
+.act button{min-height:38px;border-radius:9px;font:600 13px Archivo,system-ui,sans-serif;cursor:pointer;border:1px solid var(--scrl);background:transparent;color:var(--scri);padding:6px 14px}
+.act button.pri{background:var(--scru);border-color:var(--scru);color:#1a120c}
+.sent{font-size:11px;font-weight:700;color:#8fd7b2}.notsent{font-size:11px;font-weight:700;color:#f3c9a6}
+.evt .er{display:flex;justify-content:space-between;gap:8px;padding:7px 0;border-bottom:1px solid var(--scrl);font-size:12.5px}
+.evt .er span{color:var(--scrs)}.evt .er b{font-weight:600;text-align:right}
+.evt .er.miss b{color:#f08a6e}.evt .er.new b{color:#8fd7b2}.evt .er.est b{color:#f3c9a6}
+.cites,.files{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:5px;font-size:12px}
+.cites li{border-left:2px solid var(--scru);padding-left:8px;color:var(--scri)}.files li{color:var(--scrs)}
+.unv{font-size:11px;color:var(--scrs);margin:6px 0 0}
+.unv a{color:#f3c9a6}
+.wf{margin:4px 0 6px;padding-left:18px;font-size:13px}.wf li{margin:3px 0}
+.pick{border:1px solid var(--scrl);border-radius:11px;margin:10px 0 0;padding:8px 12px 10px}.pick legend{font-size:12px;color:var(--scrs);padding:0 4px}.pick label{display:flex;gap:9px;align-items:flex-start;margin-top:8px;font-size:13px;line-height:1.45;cursor:pointer}.pick input{width:18px;height:18px;margin-top:2px;accent-color:#e39765}
+.done{font-size:12.5px;color:#8fd7b2;min-height:1.4em;margin:8px 0 0}
+.bars2{display:grid;gap:6px;margin-top:8px}.b2{display:grid;grid-template-columns:1fr auto;gap:3px 8px;font-size:12px}.b2 i{grid-column:1/-1;height:7px;background:var(--scrl);border-radius:9px;overflow:hidden}.b2 i u{display:block;height:100%;background:var(--scru)}
+@media (max-width:980px){.body{grid-template-columns:210px minmax(0,1fr)}}
+
+.rail{display:flex;gap:4px;flex-wrap:wrap;margin:0 0 10px}
+.rail button{border:1px solid var(--scrl);background:transparent;color:var(--scrs);border-radius:99px;font:600 11px Archivo,system-ui,sans-serif;padding:4px 9px;min-height:28px;cursor:pointer}
+.rail button.now{border-color:var(--scru);color:#fff;background:#2a1d15}
+.thread{position:relative;max-height:620px;overflow-y:auto;padding-right:4px;scroll-behavior:smooth}
+.blk{margin-top:10px;animation:blkIn .45s ease both}
+.blk:first-child{margin-top:0}
+@keyframes blkIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.blk{animation:none}.thread{scroll-behavior:auto}}
+.brief details{border-top:1px solid #2a4a47;padding:7px 0}
+.brief details:last-of-type{border-bottom:1px solid #2a4a47}
+.brief summary{cursor:pointer;font:600 13px Archivo,system-ui,sans-serif;color:#a4e9d8;list-style:none;display:flex;justify-content:space-between;gap:8px;min-height:24px;align-items:center}
+.brief summary::-webkit-details-marker{display:none}
+.brief summary::after{content:"+";font-weight:700;color:#a4e9d8}
+.brief details[open] summary::after{content:"–"}
+.brief details p,.brief details li{font-size:13.5px}
+.brief ul{margin:6px 0 2px;padding-left:18px;color:#f1ece4;font-size:13.5px;line-height:1.5}
+.claim{margin:6px 0}
+.cite{display:inline-block;margin:3px 4px 0 0;font:600 11px Archivo,system-ui,sans-serif;border:1px solid #6a4a32;border-radius:6px;padding:1px 7px;color:#f3c9a6;text-decoration:none;unicode-bidi:isolate}
+a.cite:hover{background:#2a1d15}
+a.cite::after{content:" ↗"}
+.cite.nv{border-style:dashed;color:var(--scrs)}
+.vnote{font-size:11px;color:var(--scrs);margin:6px 0 0}
+.inl{margin-top:8px}
+.inl summary{cursor:pointer;font:600 12.5px Archivo,system-ui,sans-serif;color:var(--scri);min-height:28px;display:flex;align-items:center}
+.pick{display:grid;gap:7px;margin-top:8px}
+.pick label{display:grid;grid-template-columns:auto 1fr;gap:3px 9px;align-items:start;border:1px solid var(--scrl);border-radius:10px;padding:8px 10px;background:var(--scr2);cursor:pointer;font-size:13px}
+.pick label.off{opacity:.5;cursor:not-allowed}
+.pick input{margin-top:3px;width:16px;height:16px;accent-color:var(--scru)}
+.pick small{grid-column:2;color:var(--scrs);font-size:11.5px;line-height:1.4}
+.pick label:has(input:checked){border-color:var(--scru)}
+.prev{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.prev div{border:1px dashed var(--scrl);border-radius:10px;padding:8px 10px;font-size:12px;color:var(--scri)}
+.prev b{display:block;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--scrs);margin-bottom:4px}
+.prev ul{margin:0;padding-left:16px}
+.sumi{border:1px solid var(--scrl);border-radius:10px;padding:8px 10px;margin-top:7px;background:var(--scr2)}
+.sumi .lab{font:700 10.5px Archivo,system-ui,sans-serif;letter-spacing:.1em;text-transform:uppercase}
+.sumi.ag .lab{color:#8fd7b2}.sumi.ad .lab{color:#a4e9d8}.sumi.dis{border-color:#7a4a3a}.sumi.dis .lab{color:#f08a6e}
+.sumi p{margin:3px 0 0;font-size:13px}
+.sumi .mini{display:flex;gap:5px;flex-wrap:wrap;margin-top:6px}
+.sumi .mini button{min-height:30px;border-radius:8px;font:600 12px Archivo,system-ui,sans-serif;border:1px solid var(--scrl);background:transparent;color:var(--scri);padding:3px 10px;cursor:pointer}
+.sumi .mini button[aria-pressed="true"]{border-color:var(--scru);background:#2a1d15;color:#fff}
+.sumi .res{font-size:12px;color:#8fd7b2;margin:5px 0 0;min-height:0}
+.trk{border:1px solid var(--scrl);border-radius:10px;padding:8px 10px;margin-bottom:7px;font-size:12.5px}
+.trk b{display:block;font-size:12.5px}
+.trk span{color:var(--scrs);font-size:11.5px}
+.trk.on{border-color:var(--scru)}.trk.ok{border-color:#2f6b4f}.trk.ok span{color:#8fd7b2}
+.tcard{border:1px solid var(--scrl);border-radius:11px;padding:10px 12px;background:var(--scr2)}
+.tcard h4{margin:0 0 4px;font:700 13px Archivo,system-ui,sans-serif}
+.tcard ol{margin:4px 0 0;padding-left:18px;font-size:13px;line-height:1.55}
+.tcard li.dn{color:#8fd7b2}
+.tcard li.wt{color:var(--scrs)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.mode2{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.mode2 button{min-height:34px;border-radius:9px;font:600 12.5px Archivo,system-ui,sans-serif;border:1px solid var(--scrl);background:transparent;color:var(--scri);padding:5px 12px;cursor:pointer;text-align:left}
+.mode2 button[aria-pressed="true"]{border-color:var(--scru);background:#2a1d15;color:#fff}
+.act button[disabled]{opacity:.4;cursor:not-allowed}
+@media (max-width:980px){.thread{max-height:none;overflow:visible}}
+@media (max-width:620px){.two,.prev{grid-template-columns:1fr}}
+.hist{margin-top:10px;border:1px dashed var(--scrl);border-radius:9px;padding:7px 10px}.hist b{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--scrs)}.hist p{margin:4px 0 0;font-size:13px;color:var(--scri)}
+.vnote b{color:var(--scri)}
+@media (max-width:700px){.body{grid-template-columns:1fr!important}.ch{flex-wrap:wrap}}
+.brief summary>span{display:grid;gap:2px}.brief summary em{font-style:normal;font-weight:400;font-size:12.5px;color:#d9d3c8;line-height:1.4}
+.brief+.inl{margin-top:8px}
+.brief+.inl>summary{display:inline-flex;border:1px solid var(--scrl);border-radius:9px;padding:4px 12px;min-height:34px}.brief+.inl[open]>summary{border-color:var(--scru)}
+
+.rr{display:inline-flex;align-items:center;margin:4px 5px 0 0;font:600 11.5px Archivo,system-ui,sans-serif;border:1px solid #6a4a32;border-radius:7px;padding:3px 9px;min-height:28px;background:transparent;color:#f3c9a6;cursor:pointer;text-align:left}
+.rr[aria-expanded="true"]{background:#2a1d15;border-color:var(--scru)}
+.reader{margin:8px 0;border:1px solid var(--scru);border-radius:11px;padding:10px 12px;background:#14110e}
+.reader h4{margin:0 0 4px;font:700 13px Archivo,system-ui,sans-serif;color:#fff}
+.reader .src{font-size:11.5px;color:var(--scrs);margin:0 0 6px}.reader .src b{color:var(--scri)}
+.reader blockquote{margin:0;padding:8px 12px;border-left:3px solid #c9b48a;background:#1c1915;font:15px/1.5 Spectral,Georgia,serif;color:#f1ece4}
+.reader .sum{font-size:12.5px;color:var(--scri);margin:6px 0 0}
+.reader .kv{margin-top:8px;border:1px solid #2f5a55;background:#15272a;border-radius:9px;padding:7px 10px}.reader .kv b{font-size:11.5px;color:#a4e9d8}.reader .kv p{margin:3px 0 0;font-size:13px}
+.reader .qa{margin-top:8px;border:1px dashed #6a6a7a;background:#17171e;border-radius:9px;padding:7px 10px}.reader .qa b{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#c3c3d6}.reader .qa p{margin:4px 0 0;font-size:13px}.reader .qa .q{color:#fff;font-weight:600}
+.reader .back{margin-top:9px;min-height:36px;border-radius:9px;font:600 12.5px Archivo,system-ui,sans-serif;border:1px solid var(--scru);background:var(--scru);color:#1a120c;padding:5px 14px;cursor:pointer}
+.plain{font-size:13.5px;margin:6px 0}
+.nx{font-size:12.5px;color:#d9d3c8;margin:8px 0 0;border-top:1px dashed var(--scrl);padding-top:6px}.nx b{color:#f3c9a6}
+.chg{margin-left:8px;min-height:30px;border-radius:8px;font:600 12px Archivo,system-ui,sans-serif;border:1px solid var(--scrl);background:transparent;color:var(--scri);padding:3px 10px;cursor:pointer}
+.letter{border:1px dashed var(--scru);border-radius:9px;padding:7px 10px;margin:6px 0;font-size:12.5px}.letter b{color:#f3c9a6;font-size:11.5px}.letter p{margin:4px 0 0}
+.status{border:1px solid #6a4a32;background:#1f1913;border-radius:9px;padding:7px 10px;margin:6px 0;font-size:12.5px}.status b{color:#f3c9a6;margin-right:6px}
+.goal{font-size:12.5px;color:var(--scrs);margin:0 0 4px}
+.row .w2{color:var(--scrs);font-size:11px}
+.ms{margin-bottom:6px}
+*:focus-visible{outline:2px solid #f3c9a6;outline-offset:2px}
+.thread::after{content:"";display:block;height:540px}@media (max-width:980px){.thread::after{height:0}}
+.letter .who2{color:var(--scrs);font-size:11.5px;margin:2px 0 0}
+.rail .here{font-weight:700;color:#f3c9a6}
+.stale{opacity:.62}.stalebar{margin:0 0 6px;font:700 11.5px Archivo,system-ui,sans-serif;color:#f3c9a6;border:1px dashed var(--scru);border-radius:7px;padding:4px 8px}
+.lnk{background:none;border:0;color:#f3c9a6;text-decoration:underline;font:600 12.5px Archivo,system-ui,sans-serif;cursor:pointer;padding:0 2px;min-height:24px}
+.chose button.chg{margin-left:6px}
+</style>
+</head>
+<body>
+<div class="mock">Mockup v6 for review. A fictional sample case. Nothing here is connected, sent or filed.</div>
+<header><div class="wrap hb">
+  <a class="brand" href="#" aria-label="Dashboarding.ai home"><i aria-hidden="true"></i><span style="color:inherit">Dashboarding<span>.ai</span></span></a>
+  <nav class="top" aria-label="Main"><a href="../../r4/movement.html">The Movement</a><a href="../../r4/hearing.html">The Hearing</a><a href="../../r4/shape.html">Shape the platform</a></nav>
+  <button class="mode" id="mode" type="button">Day</button>
+</div></header>
+<main>
+<section class="hero" aria-labelledby="h1"><div class="wrap">
+  <h1 id="h1">Intelligent workspaces <em>for the work you do.</em></h1>
+  <p class="sub">See what's ready. Decide what moves forward. KAYO prepares the work inside your field's workspace; you make the call.</p>
+  <div class="ctrls">
+    <div class="seg" role="group" aria-label="Workspace">
+      <button type="button" id="fGT" aria-pressed="true">Global Trade <span class="tag s">Interactive sample</span></button>
+      <button type="button" id="fHC" aria-pressed="false">Healthcare <span class="tag c">Concept preview</span></button>
+    </div>
+  </div>
+
+  <div class="screen"><div class="app" id="app">
+    <div class="chrome"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="ttl" id="wsTitle"></span><span class="live" id="wsTag"></span></div>
+    <div class="ptabs" role="tablist" aria-label="Workspace sections"><button role="tab" data-v="q" aria-selected="false">Queue</button><button role="tab" data-v="c" aria-selected="true">Case</button><button role="tab" data-v="r" aria-selected="false">Evidence</button></div>
+
+    <!-- ===== Global Trade workspace ===== -->
+    <div class="body" id="gt" data-v="c">
+      <div class="col q0">
+        <p class="h">Your queue <span>by priority</span></p>
+        <div id="gq"></div>
+      </div>
+      <div class="col c">
+        <div class="ch"><div><h3>Velenque Apparel · wool suits</h3><p>Maya asks about the value on her suit imports · you're Andre, her trade consultant · all companies fictional</p></div><span class="stat" id="prio">Medium</span></div>
+        <nav class="rail" id="rail" aria-label="Jump to a moment in this case"></nav>
+        <div class="thread" id="thread"></div>
+      </div>
+      <div class="col r">
+        <p class="h">Two tracks <span>both must close</span></p>
+        <div id="tracks"></div>
+        <p class="h" style="margin-top:14px">Evidence <span id="evNote"></span></p>
+        <div id="evt"></div>
+        <p class="h" style="margin-top:14px">Files on record</p>
+        <ul class="files" id="files"></ul>
+      </div>
+    </div>
+
+    <!-- ===== Healthcare concept ===== -->
+    <div class="body" id="hc" data-v="c" hidden>
+      <div class="col q0">
+        <p class="h">Follow-up queue <span>by priority</span></p>
+        <div class="grp"><p class="gh">High</p>
+          <button class="row cur" type="button"><span class="t">Sample patient A</span><span class="why">High · 2 of 4 remote visits disconnected · one has no record</span></button>
+          <button class="row" type="button"><span class="t">Sample patient D <em>preview</em></span><span class="why">High · both remote visits disconnected</span></button></div>
+        <div class="grp"><p class="gh">Medium</p><button class="row" type="button"><span class="t">Sample patient B <em>preview</em></span><span class="why">Medium · waiting on the device log</span></button></div>
+        <div class="grp"><p class="gh">Low</p><button class="row" type="button"><span class="t">Sample patient E <em>preview</em></span><span class="why">Low · follow-up already scheduled</span></button></div>
+      </div>
+      <div class="col c">
+        <div class="ch"><div><h3>Sample patient A</h3><p>Remote care program · fictional example</p></div><span class="stat">High</span></div>
+        <div class="brief"><div class="bk"><i aria-hidden="true"></i><b>KAYO's brief</b></div>
+          <p>Sample patient A's hearing aids disconnected in 2 of their last 4 remote visits, and one visit has no connection record at all. I summarised the history below and prepared a scheduling message for the coordinator to review. Whether a follow-up is needed is the audiologist's call.</p>
+          <p class="why2"><b>Why it's high:</b> disconnections in half the recent visits · one visit unrecorded</p>
+          <p class="cert"><b>How sure KAYO is:</b> the dates are from the visit log; the day-17 record is missing</p>
+        </div>
+        <div class="chart" id="hcChart"></div>
+        <div class="act"><button type="button" class="pri" id="hcA">Audiologist: follow-up needed</button><button type="button" id="hcB">Audiologist: no follow-up needed</button></div>
+        <p class="done" id="hcDone" aria-live="polite"></p>
+      </div>
+      <div class="col r">
+        <p class="h">Visit history <span>neutral record</span></p>
+        <div class="evt">
+          <div class="er"><span>Day 3</span><b>Connected</b></div><div class="er miss"><span>Day 10</span><b>Disconnected</b></div>
+          <div class="er miss"><span>Day 17</span><b>No connection record</b></div><div class="er miss"><span>Day 24</span><b>Disconnected</b></div>
+          <div class="er"><span>Next step owner</span><b>Audiologist</b></div></div>
+        <p class="unv">Illustration only. No real patients, no clinical claims, nothing is sent. <a href="../../r4/shape.html">Help shape Healthcare</a></p>
+      </div>
+    </div>
+
+    <div class="foot"><span id="ft1"></span><span>Nothing here is sent. A person with authority makes every decision.</span></div>
+  </div></div>
+</div></section>
+
+<section class="sec" aria-labelledby="h2a"><div class="wrap">
+  <h2 id="h2a">What an intelligent workspace does</h2>
+  <p class="lead">Every field gets its own workspace. KAYO's job changes with the work; the rule doesn't: KAYO prepares, you decide.</p>
+  <div class="three">
+    <div class="card"><h3>Briefs you first</h3><p class="ex">What the client wants, what KAYO checked, its position with a source beside each claim, and what it has ready for you.</p></div>
+    <div class="card"><h3>Brings in the right people</h3><p class="ex">When a case needs a second opinion, KAYO suggests reviewers and says why. You choose, and it sums up where they agree and differ.</p></div>
+    <div class="card"><h3>Runs to a real close</h3><p class="ex">Nothing goes out until you approve it, and a case closes only when every part of the problem has a documented outcome.</p></div>
+  </div>
+</div></section>
+
+<section class="sec" aria-labelledby="h2b"><div class="wrap">
+  <h2 id="h2b">Fields</h2>
+  <p class="lead">Fields open one at a time, when professionals from that field help shape them and the work holds up under their review.</p>
+  <div class="fields">
+    <div class="field"><span class="st s">Interactive sample</span><h3>Global Trade</h3><p>Valuation, classification, export filings and the evidence behind them. Pricing lives on this field's page.</p><a href="#app">Use the Global Trade workspace</a></div>
+    <div class="field"><span class="st c">Concept preview · not open yet</span><h3>Healthcare</h3><p>Remote audiology follow-up: who needs a follow-up, what's missing, and who owns the next step.</p><a href="#app" id="goHC">See the concept</a></div>
+    <div class="field"><span class="st n">Not open yet</span><h3>Your field</h3><p>Tell us what your work needs.</p><a href="../../r4/shape.html">Shape the platform</a></div>
+  </div>
+</div></section>
+<section class="quote"><div class="wrap"><q>The system should carry the burden. <em>You should keep the power.</em></q><a href="../../r4/movement.html">Read the founder's letter</a></div></section>
+</main>
+<footer><div class="wrap">Dashboarding.ai · Preview mockup: nothing here is connected to a live account. Sample companies, people and numbers are made up; each sample case draws on a real one.</div></footer>
+
+<script>
+(function(){
+const $=i=>document.getElementById(i);
+/* ---------- rules: exact excerpts only; summaries are marked as summaries ---------- */
+const RULES={
+ h1A:{t:'19 U.S.C. 1401a(h)(1)(A)',n:'What counts as an assist',src:'Cornell LII copy of 19 U.S.C. 1401a · retrieved 19 Dec 2026',x:'any of the following if supplied directly or indirectly, and free of charge or at reduced cost, by the buyer',sum:'The list that follows starts with item (i): materials, components and parts incorporated into the imported merchandise.',why:'Velenque buys the wool and sends it to Loomhaven at no charge. The wool ends up in the suits. That looks like item (i).'},
+ b1C:{t:'19 U.S.C. 1401a(b)(1)(C)',n:'What goes into the declared value',src:'Cornell LII copy of 19 U.S.C. 1401a · retrieved 19 Dec 2026',x:'The transaction value of imported merchandise is the price actually paid or payable for the merchandise when sold for exportation',sum:'The section then lists amounts added to that price. Clause (C) is the value of any assist, apportioned as appropriate.',why:'The broker declared only Loomhaven\'s sewing charge. If the wool is an assist, its value gets added on top of that charge.'},
+ p102:{t:'19 CFR 152.102(a)(1)',n:'CBP\'s own definition of assist',src:'Cornell LII copy of 19 CFR 152.102 · retrieved 17 Dec 2026',x:'"Assist" means any of the following if supplied directly or indirectly, and free of charge or at reduced cost,',sum:'The same list as the law: materials, tools, things used up in making the goods, and design work done outside the US.',why:'CBP\'s rule uses the same definition, so the law and the rule point the same way here.'},
+ p103d:{t:'19 CFR 152.103(d)',n:'Valuing an assist, including its freight',src:'Cornell LII copy of 19 CFR 152.103 · retrieved 20 Dec 2026',x:'In either case, the value of the assist would include transportation costs to the place of production.',sum:'Paragraph (d) is about valuing an assist. Spreading that value across entries is paragraph (e). Correction: an earlier mockup cited (d) for spreading. That was wrong.',why:'The freight bills cover shipping the wool from Genoa to Loomhaven, which is the place of production. So that freight counts as part of the wool\'s value.',
+  qa:['Does freight count if it\'s already on the wool invoice?','Count it once. If Bellaverne\'s invoice already includes delivery to Loomhaven, the freight is inside the wool\'s cost, so you don\'t add it again. Here Maya\'s freight bills are separate from the wool invoices, so they\'re added separately. Worth checking: compare the wool invoice terms with the freight bills so nothing is counted twice.']},
+ p103e:{t:'19 CFR 152.103(e)(1)',n:'Spreading the assist across entries',src:'Cornell LII copy of 19 CFR 152.103 · retrieved 20 Dec 2026',x:'The apportionment of the value of assists to imported merchandise will be made in a reasonable manner appropriate to the',sum:'The sentence goes on; this excerpt is its opening words only.',why:'Maya\'s planner tagged each wool order to a shipment. That gives a reasonable way to spread the $1.8M across the 40 entries.'},
+ c4:{t:'19 U.S.C. 1592(c)(4)',n:'Prior disclosure',src:'Cornell LII copy of 19 U.S.C. 1592 · retrieved 15 Dec 2026',x:'If the person concerned discloses the circumstances of a violation of subsection (a) before, or without knowledge of,',sum:'The rest of the sentence says that, in that case, the goods aren\'t seized and the penalty is capped.',why:'This is why timing matters for the past entries. Whether to use it is the lawyer\'s call, not KAYO\'s.'}};
+const rr=k=>'<button type="button" class="rr" data-rule="'+k+'" aria-expanded="false">Read the rule · '+RULES[k].t+'</button>';
+const HIST='<div class="hist"><b>Historical context · not a rule for this case</b><p>A similar assist question went to court in 2014: United States v. Trek Leather. History, not a prediction. This case reference hasn\'t been checked yet, so there\'s no excerpt.</p></div>';
+const NOTCHK='<p class="plain">We haven\'t checked whether these rules fit Velenque\'s facts yet. That check is your review.</p>';
+const nxt=t=>'<p class="nx"><b>Next:</b> '+t+'</p>';
+/* rule reader: opens beside the citation, returns focus to the exact citation */
+document.addEventListener('click',e=>{const b=e.target.closest('button.rr');if(!b)return;const k=b.dataset.rule,R=RULES[k];
+ const host=b.closest('.claim,.ms,p,li')||b.parentNode;let pn=host.nextElementSibling;
+ if(pn&&pn.classList.contains('reader')){pn.remove();b.setAttribute('aria-expanded','false');b.focus();return}
+ document.querySelectorAll('.reader').forEach(r=>{const o=r._op;r.remove();o&&o.setAttribute('aria-expanded','false')});
+ const id='rd'+Math.random().toString(36).slice(2,8);const d=document.createElement('div');d.className='reader';d.setAttribute('role','region');d.setAttribute('aria-labelledby',id);d._op=b;
+ d.innerHTML='<h4 id="'+id+'" tabindex="-1">'+R.t+' · '+R.n+'</h4><p class="src">Source: '+R.src+'. <b>Excerpt, not the full rule.</b> Archived for this mockup; the real build loads the current official version, with its version date, from the source library.</p>'+
+  '<blockquote>"'+R.x+'"'+(R.x.endsWith(',')||R.x.endsWith('the')||R.x.endsWith('exportation')||R.x.endsWith('buyer')?' …':'')+'</blockquote>'+(R.sum?'<p class="sum"><b>Summary, not quoted:</b> '+R.sum+'</p>':'')+
+  '<div class="kv"><b>Why KAYO thinks it matters here · KAYO\'s view</b><p>'+R.why+'</p></div>'+
+  (R.qa?'<div class="qa"><b>Sample question and answer · not live legal research</b><p class="q">Andre asks: '+R.qa[0]+'</p><p class="a">KAYO: '+R.qa[1]+'</p></div>':'')+
+  '<button type="button" class="back">Back to the case</button>';
+ host.after(d);b.setAttribute('aria-expanded','true');d.querySelector('h4').focus({preventScroll:true});
+ d.querySelector('.back').onclick=()=>{d.remove();b.setAttribute('aria-expanded','false');b.focus({preventScroll:true});b.scrollIntoView({block:'center'})}});
+/* ---------- state (snapshotted so any choice can be changed) ---------- */
+let st;const fresh=()=>({ev:0,hi:false,mode:'',ta:0,tb:0,tbk:'',tracksOn:false,closed:false,counsel:'',prio:'Medium',wA:'Next shipment leaves in 21 days · declared value may be missing the wool',wB:''});
+/* ---------- queue: selected case shows both tracks, the one needing attention first ---------- */
+function drawQ(){const Q=[['High',[['Ridgeline Drives · drives for a buyer in China','Buyer needs an answer Friday · license check open',0]]],
+ ['Medium',[['Velenque Apparel · wool suits','',1],['Golden Comb Honey · origin question','CBP asked for origin proof · 30 days to respond',0]]],
+ ['Low',[['Ironbark Tools · drills, 3 entries','One invoice missing its currency · nothing due',0],['Bluepeak Shirts · records request','Documents requested · nothing due this month',0]]]];
+ if(st.hi){Q[0][1].unshift(Q[1][1].shift())}
+ $('gq').innerHTML=Q.map(g=>'<div class="grp"><p class="gh">'+g[0]+'</p>'+g[1].map(r=>'<button class="row'+(r[2]?' cur':'')+'" type="button"'+(r[2]?' aria-current="true"':'')+'><span class="t">'+r[0]+(r[2]?'':'<em>preview</em>')+'</span><span class="why">'+(r[2]?st.wA+(st.wB?'<br><span class="w2">'+st.wB+'</span>':''):r[1])+'</span></button>').join('')+'</div>').join('')}
+/* ---------- evidence ---------- */
+const EV0=[['Product','Men\'s wool suits',''],['Factory','Loomhaven Stitchworks, Vietnam',''],['Wool supplier','Bellaverne Wool Mill, Italy',''],['Entries, past 12 months','40 · duty finalized by customs on 11',''],['Declared value','$6.02M · Loomhaven\'s sewing charge only',''],['Wool invoices','Asked for · not received yet','miss'],['Freight bills to Loomhaven','Asked for · not received yet','miss'],['Which wool went into which shipment','Asked for · not received yet','miss']];
+const EV1=[['Product','Men\'s wool suits',''],['Factory','Loomhaven Stitchworks, Vietnam',''],['Wool supplier','Bellaverne Wool Mill, Italy',''],['Entries, past 12 months','40 · duty finalized by customs on 11',''],['Declared value','$6.02M · Loomhaven\'s sewing charge only',''],['Wool invoices','Received · Bellaverne wool invoices.pdf','new'],['Freight bills to Loomhaven','Received · Freight bills, Genoa to Loomhaven.pdf','new'],['Which wool went into which shipment','Received · Wool to shipment map.xlsx','new'],['Left out of the value','$1.80M · estimate, needs your review',''],['Estimated extra duty','$290K–$310K · needs your review','']];
+const F0=['Velenque entry list 2026.xlsx','Loomhaven invoices 2026.pdf'],F1=F0.concat(['Bellaverne wool invoices.pdf','Freight bills, Genoa to Loomhaven.pdf','Wool to shipment map.xlsx']);
+function drawEv(){$('evt').innerHTML='<div class="evt">'+(st.ev?EV1:EV0).map(e=>'<div class="er '+e[2]+'"><span>'+e[0]+'</span><b>'+e[1]+'</b></div>').join('')+'</div>';
+ $('evNote').textContent=st.ev?'all 3 records Maya was asked for are in':'from Maya\'s first two files';
+ $('files').innerHTML=(st.ev?F1:F0).map(f=>'<li>'+f+'</li>').join('')}
+/* ---------- tracks, plain English; a decision to act is not proof it happened ---------- */
+const TA=[['Share the draft letter with Maya (sample)','Andre shared the draft broker letter with Maya · with Maya for review, not sent to broker (sample)','waiting on you to review and share the draft letter with Maya'],
+ ['See what Maya decides (sample)','Maya sent the letter to her broker herself (sample)','with Maya for review · not sent to broker'],
+ ['See the broker\'s updated record (sample)','Broker\'s updated entry record received: the next entry includes the wool and freight (sample)','waiting on the broker\'s updated entry record']];
+const TB0=[['See which lawyer Maya chooses (sample)','Maya chose a lawyer and set up the engagement and authorization with them directly (sample)','waiting on Maya to choose a lawyer']];
+const TBC=['CHOICE','','waiting on the lawyer\'s recommendation'];
+const TBY=[['See the lawyer\'s first update (sample)','The lawyer shared a document: prepared by the lawyer for review, not filed (sample)','waiting on the lawyer: disclosure plan not yet filed'],['See the lawyer\'s next update (sample)','The lawyer reports the disclosure was submitted, with the receipt on record (sample)','waiting on the lawyer\'s record that it was submitted']];
+const TBN=[['See the lawyer\'s written reasons (sample)','Maya\'s lawyer advised no disclosure; the written reasons are on record (sample)','waiting on the lawyer\'s written reasons']];
+const TB=()=>TB0.concat([st.tbk==='y'?['CHOICE','The lawyer recommended a disclosure (sample)','']:st.tbk==='n'?['CHOICE','The lawyer recommended no disclosure (sample)','']:TBC],st.tbk==='y'?TBY:st.tbk==='n'?TBN:[]);
+const aDone=()=>st.ta>=TA.length,bDone=()=>st.tbk&&st.tb>=TB().length;
+const aPend=()=>aDone()?'Next shipment: documented':'Next shipment: '+TA[st.ta][2],bPend=()=>bDone()?'Past entries: documented':'Past entries: '+TB()[st.tb][2];
+function drawTracks(){const c=(on,ok)=>on?(ok?'ok':'on'):'';
+ $('tracks').innerHTML='<div class="trk '+c(st.tracksOn,aDone())+'"><b>A · Next shipment</b><span>'+(!st.tracksOn?'Starts once you send Maya your position':aDone()?'Documented: broker\'s updated entry record is in':'Pending: '+TA[st.ta][2])+'</span></div>'+
+ '<div class="trk '+c(st.tracksOn,bDone())+'"><b>B · Past 40 entries</b><span>'+(!st.tracksOn?'Starts once you send Maya your position':bDone()?'Documented: '+(st.tbk==='n'?'the lawyer\'s written reasons for no disclosure':'the lawyer\'s record of the submitted disclosure'):'Pending: '+TB()[st.tb][2])+'</span></div>'}
+function setQ(){if(st.closed)return;const a=aDone(),b=bDone();
+ if(a&&b){st.wA='Ready for you to close · both tracks documented';st.wB='';st.prio='Open · ready for you to close'}
+ else if(a){st.wA=bPend();st.wB=aPend();st.prio='Open · 1 track pending'}
+ else if(b){st.wA=aPend();st.wB=bPend();st.prio='Open · 1 track pending'}
+ else{const first=st.ta===0?aPend():bPend(),second=st.ta===0?bPend():aPend();st.wA=first;st.wB=second;st.prio='Open · 2 tracks pending'}}
+function paint(){drawQ();drawEv();drawTracks();$('prio').textContent=st.prio}
+/* ---------- thread engine ---------- */
+const th=$('thread');let rail=[];
+let seq=0;function add(id,label,html,acts,rebuild){const d=document.createElement('div');d.className='blk';d.id=$(id)?id+'-'+(++seq):id;id=d.id;
+ d._ctx={snap:JSON.stringify(st),railLen:rail.length,rebuild};
+ d.innerHTML=html+(acts?'<div class="act">'+acts+'</div><p class="done" aria-live="polite"></p>':'');th.appendChild(d);
+ if(label){rail.push([id,label]);drawRail(id)}return d}
+function jump(id){const el=$(id);if(!el)return;
+ if(getComputedStyle(th).overflowY==='auto'){th.scrollTop=el.offsetTop-4;const r=th.getBoundingClientRect();if(r.top<0||r.top>innerHeight*0.6)th.scrollIntoView({block:'start'})}
+ else{const m=document.querySelector('.mock');const off=(m?m.getBoundingClientRect().height:0)+12;const y=el.getBoundingClientRect().top+scrollY-off;scrollTo({top:y})}
+ const r=rail.find(x=>x[0]===id);if(r)drawRail(id);const h=el.querySelector('.who b,.bk b');if(h){h.setAttribute('tabindex','-1');h.focus({preventScroll:true})}}
+function drawRail(now){$('rail').innerHTML=rail.map(r=>'<button type="button" data-j="'+r[0]+'"'+(r[0]===now?' class="now" aria-current="location"':'')+'>'+r[1]+(r[0]===now?' <span class="here">· you\'re here</span>':'')+'</button>').join('');
+ document.querySelectorAll('#rail button').forEach(b=>b.onclick=()=>jump(b.dataset.j))}
+function lock(blk,chose){const a=blk.querySelector('.act');const n=blk.querySelector('p.done[aria-live]');if(n)n.remove();
+ if(blk._chg){if(a)a.hidden=true;let r=blk.querySelector('p.chose');if(!r){r=document.createElement('p');r.className='done chose';a.after(r)}
+  r.innerHTML=chose+' <button type="button" class="chg">Change my answer</button>';r.querySelector('.chg').onclick=()=>reopen(blk);return}
+ if(a)a.outerHTML='<p class="done">'+chose+'</p>'}
+/* Change my answer: reopen the choice; nothing below changes unless a different answer is saved */
+function reopen(blk){const a=blk.querySelector('.act'),r=blk.querySelector('p.chose');a.hidden=false;r.innerHTML='Pick an answer. Nothing below changes unless you pick a different one.';const f=a.querySelector('button');f&&f.focus()}
+function choose(blk,ans,go){if(blk._ans===ans&&blk._done){lock(blk,'You kept your answer. Nothing changed.');return}
+ const later=[];let n=blk.nextElementSibling;while(n){later.push(n);n=n.nextElementSibling}
+ if(blk._done&&later.length){st=JSON.parse(blk._ctx.snap);
+  later.forEach(x=>{if(x.classList.contains('stale'))return;x.classList.add('stale');const ban=document.createElement('p');ban.className='stalebar';ban.textContent='Needs review again · you changed your answer at an earlier step. Kept here for the record.';x.prepend(ban);
+   x.querySelectorAll('.act button,.mini button,.pick input,.mode2 button,.chg').forEach(b=>b.disabled=true)});
+  rail.forEach(r=>{if(later.some(x=>x.id===r[0])&&!/earlier/.test(r[1]))r[1]+=' (earlier)'})}
+ blk._ans=ans;blk._done=true;go()}
+function on(blk,sel,fn){blk.querySelectorAll(sel).forEach(b=>b.addEventListener('click',fn))}
+function note(blk,t){const n=blk.querySelector('p.done');if(n)n.textContent=t}
+/* ---------- the case ---------- */
+function b1(){const d=add('b-brief','KAYO\'s brief','<div class="brief"><div class="bk"><i aria-hidden="true"></i><b>KAYO\'s brief · Maya\'s question came in today</b></div>'+
+ '<details><summary><span>What Maya sent<em>Her question, her entry list for the past 12 months, and Loomhaven\'s invoices. Those invoices show sewing charges but no wool cost.</em></span></summary><p>Maya is the import manager at Velenque Apparel Velenque buys wool from Bellaverne Wool Mill in Italy and ships it to Loomhaven Stitchworks in Vietnam. Loomhaven sews the suits and bills Velenque only for cutting and sewing. Velenque\'s broker declares Loomhaven\'s invoice to US Customs. Maya wants to know if that\'s right, before the next shipment leaves in 21 days.</p><ul><li>Velenque entry list 2026.xlsx: 40 entries over the past 12 months</li><li>Loomhaven invoices 2026.pdf</li></ul></details>'+
+ '<details><summary><span>What I checked<em>I reviewed the 40 entries and Loomhaven\'s invoices. Every entry uses the sewing charge. None include the wool.</em></span></summary><ul><li>Valuation check: the 40 entries add up to $6.02M, and each one matches Loomhaven\'s sewing charge for that shipment</li><li>Entry review: no entry adds anything for the wool Velenque supplied. The list also shows customs has already finalized the duty calculation on 11 of the 40.</li><li>Screening of the companies involved: no matches on restricted-party lists</li></ul>'+
+ '<p class="claim">Velenque buys the wool and supplies it to the factory at no charge to make the suits. That looks like what customs calls an "assist". '+rr('h1A')+rr('p102')+'</p>'+
+ '<p class="claim">If the wool\'s value isn\'t already in the price paid for the suits, it must be added when that price is used to calculate customs value. '+rr('b1C')+'</p>'+
+ '<p class="plain"><b>KAYO\'s view:</b> so far, the wool looks missing from the value. I can\'t tell how much yet. I need the three records to check the amount and which entries it belongs on.</p>'+NOTCHK+HIST+'</details>'+
+ '<details><summary><span>What\'s still missing, and why it matters<em>Three records. Without them I can\'t calculate the amount.</em></span></summary><ul>'+
+ '<li class="ms"><b>Bellaverne\'s wool invoices</b> show what the wool cost. That\'s the main number to add.</li>'+
+ '<li class="ms"><b>Freight bills from Genoa to Loomhaven</b> matter because shipping the wool to the factory counts too. '+rr('p103d')+'</li>'+
+ '<li class="ms"><b>The wool-to-shipment record</b> shows which shipments used each wool lot, so the cost goes to the right entries. '+rr('p103e')+'</li></ul><p class="plain">Whether any of these costs belongs in the declared value still needs your review.</p></details>'+
+ '<details><summary><span>Ready for you<em>A draft asking Maya for those three records. Not sent.</em></span></summary><p>It asks for the three records above and doesn\'t state any new value yet. Nothing goes to Maya until you approve it.</p></details></div>'+
+ '<details class="inl"><summary>Read Maya\'s message</summary><div class="msg"><div class="who"><b>Maya · Velenque Apparel</b><span>Today</span></div><p>Hi Andre, quick one before our next shipment leaves in three weeks. Loomhaven in Vietnam sews our suits. We buy the wool ourselves from Bellaverne in Italy and ship it to them, so Loomhaven only bills us for cutting and sewing. Our broker declares the Loomhaven invoice. Over the past 12 months that came to 40 entries, about $6 million. Are we doing this right?</p><div class="chips"><span>Velenque entry list 2026.xlsx</span><span>Loomhaven invoices 2026.pdf</span></div></div></details>'+
+ nxt('review the draft request. Nothing goes to Maya until you approve it.'),
+ '<button type="button" class="pri" data-a="go">Review the draft</button>');
+ on(d,'[data-a=go]',()=>{lock(d,'You opened the draft.');jump(b2())});return d.id}
+function b2(){const d=add('b-draft1','Draft to Maya','<div class="msg d"><div class="who"><b>KAYO · draft for Andre to send · To Maya</b><span class="notsent">Draft · not sent</span></div><p>Maya, good call flagging this before the next shipment. Could you send me three things: Bellaverne\'s wool invoices, the freight bills for shipping the wool to Loomhaven, and the record of which wool orders went into each shipment? I\'ll use them to check whether the declared value needs to change. — Andre</p></div><p class="unv">How we got here: KAYO\'s brief found no wool cost in the 40 entries. This draft asks for what\'s needed to calculate it.</p>'+nxt('approve it, or edit it first. Then Maya replies.'),
+ '<button type="button" class="pri" data-a="ok">Approve and send (sample)</button><button type="button" data-a="ed">Edit first</button>',b2);
+ on(d,'[data-a=ed]',()=>note(d,'In the product you\'d edit the draft here. In this sample the text stays as KAYO prepared it.'));
+ on(d,'[data-a=ok]',()=>{d.querySelector('.notsent').outerHTML='<span class="sent">Sent by Andre (sample)</span>';lock(d,'You approved it and it went to Maya (sample).');
+  st.wA='Waiting on Maya · 3 records asked for';st.prio='Open · waiting on Maya';paint();jump(bWait1())});return d.id}
+function bWait1(){const w=add('b-wait1','','<div class="msg"><div class="who"><b>Waiting on Maya</b><span>3 records asked for</span></div><p>You sent the request. In a real case this waits for her reply.</p>'+nxt('Maya replies with the records.')+'</div>','<button type="button" class="pri" data-a="c">See Maya\'s reply (sample)</button>');
+ on(w,'[data-a=c]',()=>{lock(w,'Maya replied.');jump(b4())});return w.id}
+function b4(){st.ev=1;st.hi=true;st.wA='Extra duty estimated at $290K–$310K · needs your review';st.prio='High · amount estimated';paint();
+ const rp=add('b-reply','Maya replies','<div class="msg"><div class="who"><b>Maya · Velenque Apparel</b><span>Reply to your request</span></div><p>Here you go. Our planner tagged every wool order to a shipment, so all 40 are covered.</p><div class="chips"><span>Bellaverne wool invoices.pdf</span><span>Freight bills, Genoa to Loomhaven.pdf</span><span>Wool to shipment map.xlsx</span></div></div>');
+ add('b-brief2','KAYO\'s update','<div class="brief"><div class="bk"><i aria-hidden="true"></i><b>KAYO\'s update · after Maya\'s reply</b></div><p class="plain">My first brief stays above, unchanged. This is what her records change.</p>'+
+ '<details><summary><span>What changed<em>Maya sent all three records I asked for.</em></span></summary><ul><li>Wool invoices → Bellaverne wool invoices.pdf</li><li>Freight bills → Freight bills, Genoa to Loomhaven.pdf</li><li>Which wool went into which shipment → Wool to shipment map.xlsx</li></ul></details>'+
+ '<details><summary><span>What\'s still uncertain, then the estimate<em>Estimated extra duty: $290K–$310K. Needs your review.</em></span></summary>'+
+ '<p class="plain"><b>Why it\'s a range:</b> two shipments used wool from more than one lot, so I\'m not sure how much wool cost to assign to each of those shipments.</p>'+
+ '<p class="plain"><b>Also:</b> customs has already finalized the duty calculation on 11 of the 40 entries (it shows on the entry list). A lawyer needs to review what options are still available for those entries.</p>'+
+ '<div class="bars2"><div class="b2"><span>Wool from Bellaverne</span><b>$1.60M</b><i><u style="width:89%"></u></i></div><div class="b2"><span>Freight to Loomhaven</span><b>$0.20M</b><i><u style="width:11%"></u></i></div><div class="b2"><span>Left out of the value</span><b>$1.80M</b><i><u style="width:100%"></u></i></div></div>'+
+ '<p class="claim"><b>Estimated extra duty: $290K–$310K. Needs your review.</b> That\'s the wool and freight spread across the 40 entries by the wool each one used. '+rr('p103e')+'</p></details>'+
+ '<details><summary><span>My position<em>It held. The records back it up and now show the amount.</em></span></summary><p class="plain"><b>KAYO\'s view:</b> the wool and the freight to Loomhaven look like an assist that was left out of the value. '+rr('p103d')+'</p>'+NOTCHK+'</details>'+
+ '<details><summary><span>Ready for you<em>The Bench tested the estimate. Strongest objection: the mixed lots.</em></span></summary><p>The Bench\'s three tests are just below. Its strongest objection: the two mixed shipments could shift a few thousand dollars between entries. The total stays the same.</p></details></div>');
+ bBench();return rp.id}
+function bBench(){const d=add('b-bench','The Bench','<div class="msg b"><div class="who"><b>The Bench · KAYO checks its own first answer and looks for what might be wrong</b></div>'+
+ '<p class="claim"><b>Does the freight count?</b> Yes. Shipping the wool to the factory is part of its value. '+rr('p103d')+'</p>'+
+ '<p class="claim"><b>Did Loomhaven add fabric of its own?</b> Its invoices show only trims like buttons and thread, under 2% of the value. Too small to change the estimate.</p>'+
+ '<p class="claim"><b>Are some entries different?</b> Yes. Customs has already finalized the duty calculation on 11 of them. A lawyer needs to review what options are still available for those.</p>'+
+ '<p class="claim"><b>Strongest objection, kept visible:</b> the two mixed shipments. Their split is a range.</p></div>'+
+ '<div class="msg k"><div class="who"><b>KAYO</b></div><p>Want a second opinion before you take a position? A Hearing is independent people you choose from your network to review it. That\'s different from the Bench, which is me checking myself.</p>'+nxt('open a Hearing, or go straight to drafting your position for Maya.')+'</div>',
+ '<button type="button" class="pri" data-a="h">Open a Hearing</button><button type="button" data-a="n">Not now · draft my position</button>');d._chg=true;
+ on(d,'[data-a=h]',()=>choose(d,'h',()=>{lock(d,'You opened a Hearing.');paint();jump(b5())}));
+ on(d,'[data-a=n]',()=>choose(d,'n',()=>{lock(d,'You skipped the Hearing.');paint();jump(b7(false))}));return d.id}
+function b5(){const d=add('b-hearing','The Hearing','<div class="msg k"><div class="who"><b>KAYO · who I\'d suggest for a second opinion</b><span>you choose</span></div>'+
+ '<div class="pick"><label><input type="checkbox" value="Rosa"><span><b>Rosa</b> · trade attorney · free today</span><small>Why: the past entries depend on disclosure timing, and she has handled prior disclosures.</small></label>'+
+ '<label><input type="checkbox" value="Tom"><span><b>Tom</b> · valuation specialist · free tomorrow</span><small>Why: how to spread the wool cost across entries, especially the two mixed shipments.</small></label>'+
+ '<label class="off"><input type="checkbox" value="Lena" disabled><span><b>Lena</b> · customs broker · busy until next week</span><small>Why she\'d fit: the broker\'s standing instructions. Not free in time.</small></label></div>'+
+ '<p style="margin-top:10px;font-size:12.5px"><b>How should they review?</b></p><div class="mode2"><button type="button" data-m="ind" aria-pressed="false">Independent peer review · they see KAYO\'s position</button><button type="button" data-m="blind" aria-pressed="false">Blind check · they see KAYO\'s view only after recording their own</button></div>'+
+ '<div class="prev"></div>'+
+ '<p class="vnote"><b>In this sample, the reviewers and their answers are fictional. Nobody real is contacted.</b> Reviewers give input. They don\'t approve anything. Each first answer stays private until it\'s submitted, then stays on record as submitted.</p>'+nxt('pick reviewers and a review type, then approve the invite.')+'</div>',
+ '<button type="button" class="pri" data-a="inv" disabled>Approve the invite (simulated)</button>',b5);
+ const btn=d.querySelector('[data-a=inv]');
+ function pv(){const who=[...d.querySelectorAll('.pick input:checked')].map(i=>i.value);
+  const sh=['The facts, with Velenque named only as "an importer"','A summary of the three records','The rules, with excerpts','The question: is the wool an assist, and how should the past entries be handled?'];
+  const kp=['Maya\'s name and company','The full entry list','Your notes'];
+  if(st.mode==='ind')sh.push('KAYO\'s position and estimate');if(st.mode==='blind')kp.push('KAYO\'s view, until each reviewer records their own');
+  d.querySelector('.prev').innerHTML='<div><b>They receive'+(who.length?' · '+who.join(', '):'')+'</b><ul>'+sh.map(x=>'<li>'+x+'</li>').join('')+'</ul></div><div><b>Kept private</b><ul>'+kp.map(x=>'<li>'+x+'</li>').join('')+'</ul></div>';
+  btn.disabled=!(who.length&&st.mode);note(d,who.length&&st.mode?'':'Choose at least one reviewer and a review type.')}
+ d.querySelectorAll('.pick input').forEach(i=>i.onchange=pv);
+ d.querySelectorAll('.mode2 button').forEach(b=>b.onclick=()=>{st.mode=b.dataset.m;d.querySelectorAll('.mode2 button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));pv()});pv();
+ btn.onclick=()=>{const who=[...d.querySelectorAll('.pick input:checked')].map(i=>i.value);d.querySelectorAll('.pick input,.mode2 button').forEach(i=>i.disabled=true);
+  if(who.includes('Rosa'))st.counsel='Rosa, a trade attorney I work with';
+  lock(d,'You approved the invite for '+who.join(' and ')+' ('+(st.mode==='blind'?'blind check':'independent peer review')+'). Simulated: nobody was contacted.');
+  st.prio='High · Hearing open';st.wA='Hearing open · waiting on '+who.join(' and ');paint();
+  const w=add('b-wait2','','<div class="msg"><div class="who"><b>Waiting on the Hearing</b><span>'+who.join(', ')+'</span></div><p>Each reviewer answers on their own.</p>'+nxt('their answers arrive and KAYO sums them up.')+'</div>','<button type="button" class="pri" data-a="c">See the reviewers\' answers (sample)</button>');
+  on(w,'[data-a=c]',()=>{lock(w,'Answers submitted.');jump(b6(who))});jump(w.id)};return d.id}
+function b6(who){const R=who.includes('Rosa'),T=who.includes('Tom');const items=[];
+ items.push(['ag','Agreement',(R&&T?'Rosa and Tom agree':R?'Rosa agrees':'Tom agrees')+' the wool is an assist and belongs in the declared value.']);
+ if(R)items.push(['ad','Rosa adds','If Maya\'s lawyer decides a disclosure is needed, timing matters: before CBP opens an inquiry. Either way, the next entry shouldn\'t go out the old way.']);
+ if(T)items.push(['ad','Tom adds','Ask whether Velenque pays anyone outside the US for patterns or design work. That would be treated the same way as the wool.']);
+ if(R&&T)items.push(['dis','Disagreement · unresolved','Tom would split the mixed shipments by weight, which narrows the estimate to $295K–$305K. Rosa would keep the wider range until the planner confirms the lots. This stays visible until you settle it.']);
+ else items.push(['dis','KAYO\'s note','With one reviewer there\'s no second view to compare. Their answer is input, not a confirmation.']);
+ const d=add('b-resp','Answers','<div class="msg k"><div class="who"><b>KAYO · summary of the Hearing</b><span>'+(st.mode==='blind'?'blind check':'independent peer review')+'</span></div><p>'+(st.mode==='blind'?'Each reviewer recorded an answer before seeing my view. ':'Each reviewer answered on their own, after seeing my position. ')+'Their original answers are on record exactly as submitted.</p>'+
+ items.map((x,i)=>'<div class="sumi '+x[0]+'"><span class="lab">'+x[1]+'</span><p>'+x[2]+'</p><div class="mini"><button type="button" data-r="a" aria-pressed="false">Accept</button><button type="button" data-r="c" aria-pressed="false">Challenge</button><button type="button" data-r="q" aria-pressed="false">Ask a question</button></div><p class="res" aria-live="polite"></p></div>').join('')+nxt('accept, challenge or question each point, then draft your position for Maya.')+
+ '</div>','<button type="button" data-a="disc">Open a shared discussion</button><button type="button" class="pri" data-a="pos">Draft my position for Maya</button>',()=>b6(who));
+ const RS={a:'Accepted. Added to your position.',c:'Challenge recorded. KAYO would send it back to the reviewer with your reason.',q:'Question recorded for the reviewer.'};
+ d.querySelectorAll('.mini button').forEach(b=>b.onclick=()=>{const box=b.closest('.sumi');box.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));box.querySelector('.res').textContent=RS[b.dataset.r]});
+ on(d,'[data-a=disc]',()=>note(d,'Shared discussion opened (simulated). Each original answer stays on record as submitted, and any objection stays visible.'));
+ on(d,'[data-a=pos]',()=>{d.querySelectorAll('.mini button').forEach(x=>x.disabled=true);lock(d,'Going to your position.');jump(b7(true))});return d.id}
+function b7(heard){const intro=st.counsel||'a trade attorney I work with';const d=add('b-pos','Your position','<div class="msg d"><div class="who"><b>KAYO · draft of your position · To Maya</b><span class="notsent">Draft · not sent</span></div>'+
+ '<p>Maya, I\'ve been through the records. The wool and the cost of shipping it to Loomhaven belong in the declared value, and they haven\'t been included. Two things to do:</p>'+
+ '<p style="margin-top:6px"><b>Next shipment:</b> I\'ll share a draft letter you can send your broker, asking them to include the wool and freight in the value from now on. Whether to send it is your call. Let me know once your broker has it.</p>'+
+ '<p style="margin-top:6px"><b>Past 40 entries:</b> My estimate is $290K–$310K in extra duty on them. That\'s an estimate, not a final figure. Whether to make a prior disclosure is a question for a lawyer (in trade work this role is called counsel), and timing can matter. Please choose a lawyer: your own, or I can introduce '+intro+'. You\'d set up the engagement and authorization with them directly.</p><p style="margin-top:6px">— Andre</p></div>'+
+ '<p class="unv">How we got here: '+(heard?'the Hearing\'s answers are in, and the open disagreement stays on your file.':'you skipped the Hearing.')+' The estimate stays labelled as an estimate. A person with authority makes the decision.</p>'+nxt('approve it. Then two tracks open: the next shipment and the past entries.'),
+ '<button type="button" class="pri" data-a="ok">Approve and send (sample)</button><button type="button" data-a="ed">Edit first</button>',()=>b7(heard));
+ on(d,'[data-a=ed]',()=>note(d,'In the product you\'d edit the draft here. In this sample the text stays as KAYO prepared it.'));
+ on(d,'[data-a=ok]',()=>{d.querySelector('.notsent').outerHTML='<span class="sent">Sent by Andre (sample)</span>';lock(d,'You approved your position and it went to Maya (sample).');jump(b8())});return d.id}
+const LETTER='<div class="letter"><b>Draft letter for Maya\'s broker · not sent</b><p class="who2">Andre reviews the draft. Maya decides whether to send it to her broker.</p><p>Starting with our next shipment from Loomhaven, please add the value of the wool we supply, and the freight to ship it to Loomhaven, to the declared value. We\'ll send the per-shipment amounts with each shipment. — Velenque Apparel</p></div>';
+function b8(){st.tracksOn=true;setQ();paint();
+ const d=add('b-tracks','Two tracks','<div class="msg k"><div class="who"><b>KAYO · two tracks</b><span>both need a documented outcome</span></div><p>Your position went to Maya, so two things now have to happen. A decision to act isn\'t proof it happened, so each track stays open until the record showing the outcome is in. Then you close the case.</p></div><div class="two" style="margin-top:8px"><div class="tcard tA"></div><div class="tcard tB"></div></div>');
+ function card(el,name,goal,S,k,adv,extra){let h='<h4>'+name+'</h4><p class="goal">'+goal+'</p>'+(extra||'')+'<ol>'+S.map((s,i)=>s[0]==='CHOICE'&&i>=k?'<li class="wt">Pending · the lawyer\'s recommendation</li>':'<li class="'+(i<k?'dn':'wt')+'">'+(i<k?s[1]:'Pending · '+s[2].replace('waiting on ',''))+'</li>').join('')+'</ol>';
+  if(k<S.length){h+=S[k][0]==='CHOICE'?'<div class="act"><button type="button" data-c="y">Sample: the lawyer recommends a disclosure</button><button type="button" data-c="n">Sample: the lawyer recommends no disclosure</button></div>':'<div class="act"><button type="button" class="pri" data-c="go">'+S[k][0]+'</button></div>'}else h+='<p class="done">Documented.</p>';
+  el.innerHTML=h;el.querySelectorAll('.act button').forEach(b=>b.onclick=()=>adv(b.dataset.c))}
+ function draw(){if(d.classList.contains('stale'))return;card(d.querySelector('.tA'),'A · Next shipment','Make sure the next entry includes the wool and freight.',TA,st.ta,()=>{st.ta++;draw()},st.ta===0?LETTER:'');
+  card(d.querySelector('.tB'),'B · Past 40 entries','Maya\'s lawyer decides whether a disclosure is needed. KAYO only tracks what\'s pending.',TB(),st.tb,c=>{if(c==='y'||c==='n')st.tbk=c;st.tb++;draw()},st.tb===1&&!st.tbk?'<div class="status"><b>Status</b> Maya\'s lawyer is reviewing whether a disclosure is needed. No disclosure has been filed.</div>':'');
+  setQ();paint();if(aDone()&&bDone()&&!d._ready){d._ready=1;jump(bReady())}}
+ draw();return d.id}
+function bReady(){const d=add('b-ready','','<div class="msg k"><div class="who"><b>KAYO · both tracks documented</b></div><p>Next shipment: the broker\'s updated entry record is in. Past entries: '+(st.tbk==='n'?'the lawyer\'s written reasons for no disclosure are on record':'the lawyer\'s record of the submitted disclosure is in')+'.</p>'+nxt('close the case. That\'s your call.')+'</div>','<button type="button" class="pri" data-a="cl">Close the case</button>');
+ on(d,'[data-a=cl]',()=>{lock(d,'You closed the case.');jump(b9())});return d.id}
+function b9(){st.closed=true;st.prio='Closed by Andre';st.wA='Closed by Andre · both tracks documented (sample)';st.wB='';paint();
+ const tr=[...document.querySelectorAll('.blk[id^=b-tracks]:not(.stale)')].pop();
+ const d=add('b-close','Closed','<div class="msg card"><div class="who"><b>Andre closed the case</b><span class="sent">sample record</span></div>'+
+ '<p><b>Next shipment:</b> resolved by the broker\'s updated entry record, which includes the wool and freight. <button type="button" class="lnk" data-j="'+tr.id+'">See the record</button></p>'+
+ '<p style="margin-top:4px"><b>Past 40 entries:</b> resolved by '+(st.tbk==='n'?'the lawyer\'s written reasons for no disclosure':'the lawyer\'s record that the disclosure was submitted')+'. <button type="button" class="lnk" data-j="'+tr.id+'">See the record</button></p>'+
+ '<p style="margin-top:6px">The full record, including each reviewer\'s original answer, is kept for at least five years.</p>'+
+ '<p class="unv" style="margin-top:8px">This was a sample case. No real messages were sent and no filings were made.</p></div>',
+ '<button type="button" data-a="r">Start the sample over</button>');
+ d.querySelectorAll('.lnk').forEach(b=>b.onclick=()=>jump(b.dataset.j));
+ on(d,'[data-a=r]',start);return d.id}
+function start(){th.innerHTML='';rail=[];st=fresh();paint();b1();th.scrollTop=0}
+start();
+/* ---------- workspace switch ---------- */
+function ws(x){$('fGT').setAttribute('aria-pressed',String(x==='gt'));$('fHC').setAttribute('aria-pressed',String(x==='hc'));$('gt').hidden=x!=='gt';$('hc').hidden=x!=='hc';
+ $('wsTitle').innerHTML=x==='gt'?'Dashboarding.ai <span>· Global Trade workspace · Andre, trade consultant</span>':'Dashboarding.ai <span>· Remote Care workspace · audiology follow-up</span>';
+ $('wsTag').innerHTML=x==='gt'?'<b>Interactive sample</b> · fictional practice data':'<b>Concept preview</b> · fictional example';
+ $('ft1').textContent=x==='gt'?'Sample case drawn on a real one · companies and people are made up':'Fictional example · no real patients · not open yet'}
+$('fGT').onclick=()=>ws('gt');$('fHC').onclick=()=>ws('hc');$('goHC').onclick=()=>ws('hc');ws('gt');
+(function(){const V=[[3,'ok'],[10,'drop'],[17,'none'],[24,'drop']],X=d=>20+(d-1)*560/29;let g='<line x1="20" y1="50" x2="580" y2="50" stroke="#252d38"/>';
+ for(let d=1;d<=30;d+=7)g+='<text x="'+X(d)+'" y="82" font-size="10" fill="#98a0aa" text-anchor="middle">Day '+d+'</text>';
+ V.forEach(([d,s])=>{const x=X(d);if(s==='ok')g+='<circle cx="'+x+'" cy="50" r="9" fill="#6cc79a"/>';else if(s==='drop')g+='<circle cx="'+x+'" cy="50" r="8" fill="none" stroke="#f08a6e" stroke-width="3"/><path d="M'+(x-4)+' 46 L'+(x+4)+' 54 M'+(x+4)+' 46 L'+(x-4)+' 54" stroke="#f08a6e" stroke-width="2.4"/>';else g+='<circle cx="'+x+'" cy="50" r="8" fill="none" stroke="#98a0aa" stroke-width="2.4" stroke-dasharray="3 3"/><text x="'+x+'" y="30" font-size="10" fill="#98a0aa" text-anchor="middle">no record</text>'});
+ $('hcChart').innerHTML='<div class="cap"><b>Remote visits, last 30 days</b><span>connected · disconnected · no record</span></div><svg viewBox="0 0 600 90" role="img" aria-label="Remote visits: 1 connected, 2 disconnected, 1 with no connection record">'+g+'</svg>'})();
+$('hcA').onclick=()=>{$('hcDone').textContent='The audiologist decided a follow-up is needed. The coordinator schedules it. Nothing was sent.'};
+$('hcB').onclick=()=>{$('hcDone').textContent='Recorded as the audiologist\'s decision. Nothing was sent.'};
+document.querySelectorAll('.ptabs button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.body').forEach(x=>x.dataset.v=b.dataset.v);document.querySelectorAll('.ptabs button').forEach(x=>x.setAttribute('aria-selected',String(x===b)))});
+$('mode').onclick=()=>{const n=document.documentElement.dataset.mode==='night'?'day':'night';document.documentElement.dataset.mode=n;$('mode').textContent=n==='night'?'Day':'Night'};
+})();
+</script>
+</body>
+</html>
