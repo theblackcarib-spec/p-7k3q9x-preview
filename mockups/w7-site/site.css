@@ -497,5 +497,10 @@ html[data-mode="day"] .fakeb{color:#fff}.pvx{margin-top:8px}@media (min-width:76
 .clist{list-style:none;padding:0;margin:10px 0;display:grid;gap:8px}.cc{display:grid;grid-template-columns:1.2fr 1fr 1.4fr;gap:10px;border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--solid);align-items:start}
 .cc div{display:grid}.cc span{color:var(--soft);font-size:13.5px}.cc p{margin:0;font-size:14px;display:grid}.lb2{font:700 10.5px Archivo,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--soft)}
 @media (max-width:700px){.cc{grid-template-columns:1fr}}.invite{margin-top:18px}.invite h2:focus{outline:none}.ivw{border:2px dashed var(--line);border-radius:14px;padding:12px 16px;background:var(--solid)}.shp{margin:8px 0}
+.side{border:1px solid var(--line);border-radius:10px;padding:8px 12px}.callf{max-width:760px}.tomv{border:1px dashed var(--line);border-radius:10px;padding:8px 12px;margin:8px 0}
+.rt{min-width:0}.rec b{color:var(--ink)}#room .cardx,#after .cardx{max-width:760px}#room h2:focus,#after h2:focus{outline:none}
+@media (max-width:700px){.rt td:nth-of-type(1)::before{content:"Present"}.rt td:nth-of-type(2)::before{content:"Agreed to recording"}}
+.fchip{display:inline-block;border:1px solid var(--cu);border-radius:99px;padding:2px 10px;font-size:13px;margin:2px}.dirbar{display:flex;gap:12px;align-items:center;margin:10px 0 6px;flex-wrap:wrap}.dirbar select{font:inherit;padding:6px;border:1px solid var(--line);border-radius:8px;background:var(--solid);color:var(--ink)}
+.dir{list-style:none;padding:0;margin:0;display:grid;gap:6px}.dir li{display:grid;grid-template-columns:1.2fr 1.6fr 1fr auto;gap:8px;align-items:center;border:1px solid var(--line);border-radius:10px;padding:8px 12px}.dir li span{color:var(--soft);font-size:13.5px}@media (max-width:700px){.dir li{grid-template-columns:1fr}}
 
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}

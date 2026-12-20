@@ -25,7 +25,11 @@
     <div class="cardx"><h3>Import a list</h3><p>Creates draft client records from the minimum details: company name and one work contact. It doesn't give KAYO access to anything.</p><button type="button" class="btnx" id="imb">Import a sample list</button><p class="ok" id="imo" aria-live="polite"></p></div>
     <div class="cardx"><h3>Invite a client</h3><p>The client sees who's inviting them and what you're asking to see, and chooses each item.</p><button type="button" class="btnx" id="ivb">Preview the invite Vellin Quay would see</button></div>
     <div class="cardx"><h3>Connect a client's system</h3><p>Shows exactly what it could read and who authorized it, before anything connects.</p><button type="button" class="btnx" id="cnb" aria-expanded="false">See what a connection would read</button>
-      <div id="cnp" hidden><ul class="facts" style="color:var(--ink)"><li>Could read: entry summaries for Vellin Quay Apparel</li><li>Authorized by: nobody yet</li><li>Status: Not connected</li></ul><p class="hint">Nothing connects in this preview.</p></div></div>
+      <div id="cnp" hidden><div class="cmp">
+        <div class="side"><p class="lb">Andre sees</p><ul class="facts" style="color:var(--ink)"><li>Would read: entry summaries for wool suit imports, read-only</li><li>Authorized by: nobody yet at Vellin Quay</li><li>Who can use the data: you, for the wool suits case only</li><li>Imported copies kept: not configured in this preview</li><li>Expires: 30 days after authorization (fictional)</li></ul></div>
+        <div class="side"><p class="lb">Vellin Quay sees</p><ul class="facts" style="color:var(--ink)"><li>Would read: entry summaries for wool suit imports, read-only</li><li>Authorized by: nobody yet</li><li>Who can use the data: Andre, for the wool suits case only</li><li>Imported copies kept: not configured in this preview</li><li>Expires: 30 days after authorization (fictional)</li></ul></div></div>
+      <p class="hint">Read-only. If the scope grows or the authorization expires, Vellin Quay has to authorize again. Status: Not connected. Nothing connects in this preview.</p>
+      <button type="button" class="btnx sm" id="dcb">Preview Disconnect</button><div id="dco" aria-live="polite"></div></div></div>
   </div>
 </section>
 <section id="inv" hidden aria-labelledby="c4" class="invite">
@@ -49,6 +53,7 @@
 let C=[{n:'Vellin Quay Apparel',c:'Maya, import manager',st:'Client',acc:'No access granted yet'}];
 function draw(){$('clist').innerHTML=C.map(x=>'<li class="cc"><div><b>'+x.n+'</b><span>'+x.c+'</span></div><p><span class="lb2">Client status</span>'+x.st+'</p><p><span class="lb2">Access granted</span>'+x.acc+'</p></li>').join('')}draw();
 $('imb').onclick=()=>{if(C.length>1)return;C=C.concat([{n:'Golden Comb Honey',c:'Ops lead (sample contact)',st:'Draft client',acc:'No access granted'},{n:'Ironbark Tools',c:'Buyer (sample contact)',st:'Draft client',acc:'No access granted'}]);draw();$('imo').textContent='2 draft clients added from a sample list. No access granted: KAYO hasn\'t searched for, read or connected anything, and no invite was sent.';$('imb').disabled=true};
+$('dcb').onclick=()=>{$('dco').innerHTML='<p><b>If disconnected:</b> no new data will be read. Already imported: 0 entry summaries in this preview. Removing imported copies is a separate step. Either side can disconnect.</p><p class="hint">Practice only. Nothing was connected or disconnected.</p>'};
 $('cnb').onclick=()=>{const o=$('cnp').hidden;$('cnp').hidden=!o;$('cnb').setAttribute('aria-expanded',String(o))};
 const ALL=['Entry list','Factory invoices','Wool invoices','Wool-to-shipment record'];
 function sel(){return [...document.querySelectorAll('.ivc input:checked')].map(i=>i.value)}
@@ -61,7 +66,7 @@ $('iva').onclick=()=>{const s=sel();if(!s.length){$('ive').textContent='Choose a
  const miss=ALL.filter(x=>!s.includes(x));const need={'Wool invoices':'Estimate the wool cost','Wool-to-shipment record':'Spread the cost across entries','Entry list':'Review the 40 entries','Factory invoices':'Check what Loomhaven billed'};
  res('<h3>What Andre\'s case shows</h3><p><b>'+(part?'Partially accepted':'Accepted')+'.</b> Andre receives only what Vellin Quay approved: '+s.join(', ')+'.</p>'+(miss.length?'<p>Can\'t proceed yet:</p><ul class="facts" style="color:var(--ink)">'+miss.map(m=>'<li>'+need[m]+': needs the '+m.toLowerCase()+', which wasn\'t shared.</li>').join('')+'</ul>':'')+'<p class="hint">Practice only. Nothing was shared.</p>')};
 $('ivd').onclick=()=>{C[0].acc='Invite declined · no access';draw();res('<h3>What Andre\'s case shows</h3><p>Vellin Quay declined. No access was granted.</p><p class="hint">Practice only.</p>')};
-$('ivq').onclick=()=>{C[0].acc='Question asked · no access granted';draw();res('<h3>What Andre\'s case shows</h3><p>Vellin Quay asked a question. Asking grants no access.</p><p class="hint">Practice only.</p>')};
+$('ivq').onclick=()=>{const had=C[0].acc;const granted=/^(Partially accepted|Accepted)/.test(had);if(!granted)C[0].acc='Question asked · no access granted';draw();res('<h3>What Andre\'s case shows</h3><p>Vellin Quay asked a question. '+(granted?'Permissions are unchanged: '+had.replace(/^[^:]+: /,'')+'.':'Asking grants no access.')+'</p><p class="hint">Practice only.</p>')};
 })();
 </script>
 <script src="site.js"></script>

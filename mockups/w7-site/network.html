@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en" data-mode="night">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Network · Dashboarding.ai</title>
+<link rel="stylesheet" href="../../r4/vendor/fonts.css">
+<link rel="stylesheet" href="site.css">
+</head>
+<body data-page="network">
+<main id="main" class="wrap">
+<section class="pg" aria-labelledby="n1">
+  <p class="kick">Network · practice</p>
+  <h1 id="n1">Talk it through with a colleague.</h1>
+  <p class="lead">A call from a case shares only what you add to it. Recording and transcription start off. Nothing here uses your microphone.</p>
+</section>
+<section aria-labelledby="n0">
+  <h2 id="n0">Find a colleague</h2>
+  <div class="cardx"><p class="lb">KAYO suggests filters</p><p>This case could use: <span class="fchip">Valuation specialist</span> <span class="fchip">Speaks Spanish</span> <span class="fchip">Available this week</span></p>
+    <button type="button" class="btnx sm" id="apf">Apply these filters</button> <button type="button" class="btnx sm" id="clf">Clear filters</button>
+    <p class="hint">The case itself isn't shared with the directory. Filters guide the search; nothing about the case reaches anyone until you reach out.</p>
+    <div class="dirbar"><label>Order <select id="ord"><option value="az">Alphabetical</option><option value="soon">Soonest available</option></select></label><span id="dcount" aria-live="polite"></span></div>
+    <ul class="dir" id="dir"></ul>
+    <p class="hint">Directory only: same fields for everyone, in a neutral order. KAYO doesn't recommend or refer anyone, including attorneys. Shows only availability and services people chose to list.</p></div>
+</section>
+<section aria-labelledby="n2">
+  <h2 id="n2">Invite Tom to a call</h2>
+  <div class="cardx callf">
+    <label class="fl3">Meeting title<input id="mt" value="Wool cost split · mixed lots" autocomplete="off"></label>
+    <label class="fl3">Purpose<small>Tom sees exactly what you write here.</small><textarea id="mp" rows="2">Talk through how to split the wool cost for the two mixed shipments.</textarea></label>
+    <fieldset class="chk"><legend>Files to share with Tom · none by default</legend>
+      <label><input type="checkbox" value="Wool to shipment map.xlsx"> Wool to shipment map.xlsx</label><label><input type="checkbox" value="Bellavern wool invoices.pdf"> Bellavern wool invoices.pdf</label></fieldset>
+    <div class="tomv"><p class="lb">What Tom will see</p><div id="tomv"></div><p class="hint">Joining the call gives Tom no access to the rest of the case. Permissions from an earlier Hearing don't carry over to this call.</p></div>
+    <div class="nav2"><button type="button" class="btnx pri" id="snd">Simulate invite</button></div><p class="ok" id="sndo" aria-live="polite"></p>
+  </div>
+</section>
+<section aria-labelledby="n5">
+  <h2 id="n5">Messages</h2>
+  <div class="cmp">
+    <div class="cardx"><p class="lb">From a case</p><h3>Case message</h3><p>Case: Vellin Quay Apparel · wool suits<br>To: Tom</p><p class="hint">The case and recipients are shown before you send.</p></div>
+    <div class="cardx"><p class="lb">From the network</p><h3>Direct message</h3><p>To: Tom · not attached to a case</p><p class="hint">No case files are pulled in.</p>
+      <button type="button" class="btnx sm" id="mvb">Add one message to a case</button><div id="mvp" aria-live="polite"></div></div>
+  </div>
+</section>
+<section aria-labelledby="n3" id="room" hidden>
+  <h2 id="n3" tabindex="-1">Call room · static practice view</h2>
+  <div class="cardx">
+    <table class="dt rt"><thead><tr><th scope="col">Person</th><th scope="col">Present</th><th scope="col">Agreed to recording</th></tr></thead>
+    <tbody id="ppl"></tbody></table>
+    <p class="rec" id="rec"><b>Recording: off</b> · Transcription: off</p>
+    <div class="nav2"><button type="button" class="btnx" id="ask">Ask everyone about recording</button><button type="button" class="btnx" id="join">Simulate Rosa joining</button><button type="button" class="btnx" id="end">End the call</button></div>
+    <p class="hint" id="rn" aria-live="polite">No live transcript in this practice view.</p>
+  </div>
+</section>
+<section aria-labelledby="n4" id="after" hidden>
+  <h2 id="n4" tabindex="-1">After the call</h2>
+  <div class="msg2 cardx"><p class="lb">Draft summary · not shared · fictional</p><p>Tom suggested splitting the two mixed shipments by wool weight. Andre will check the lot record with Maya.</p><p class="lb" style="margin-top:8px">Draft action items</p><ul class="facts" style="color:var(--ink)"><li>Andre: confirm the lot split with Maya</li></ul>
+    <fieldset class="chk"><legend>Who can see this summary</legend><label><input type="checkbox" value="Tom"> Tom</label><label><input type="checkbox" value="Rosa"> Rosa</label></fieldset>
+    <div class="nav2"><button type="button" class="btnx pri" id="shr">Share summary (practice)</button></div><p class="ok" id="shro" aria-live="polite"></p></div>
+</section>
+</main>
+<script>
+(function(){const $=i=>document.getElementById(i);const esc=x=>String(x).replace(/&/g,'&amp;').replace(/</g,'&lt;');
+const files=()=>[...document.querySelectorAll('.callf input[type=checkbox]:checked')].map(i=>i.value);
+function tv(){const f=files();$('tomv').innerHTML='<ul class="facts" style="color:var(--ink)"><li><b>Title:</b> '+esc($('mt').value)+'</li><li><b>Purpose:</b> '+esc($('mp').value)+'</li><li><b>Files:</b> '+(f.length?f.join(', '):'None')+'</li></ul>'}
+['mt','mp'].forEach(i=>$(i).oninput=tv);document.querySelectorAll('.callf input[type=checkbox]').forEach(c=>c.onchange=tv);tv();
+const DIR=[['Alvarez, Lucía','Valuation specialist','English, Spanish','Tue 22 Dec',1],['Brandt, Owen','Customs broker','English','Availability not shared',0],['Castillo, Rosa','Trade attorney','English, Spanish','Wed 23 Dec',1],['Nguyen, Tom','Valuation specialist','English, Vietnamese','Mon 21 Dec',1],['Okoro, Ada','Valuation specialist','English, Spanish','Availability not shared',0]];
+let filt=false;function dir(){let L=DIR.slice();if(filt)L=L.filter(d=>d[1]==='Valuation specialist'&&/Spanish/.test(d[2])&&d[4]);
+ if($('ord').value==='soon'){const ord={'Mon 21 Dec':1,'Tue 22 Dec':2,'Wed 23 Dec':3};L.sort((a,b)=>(ord[a[3]]||99)-(ord[b[3]]||99))}else L.sort((a,b)=>a[0].localeCompare(b[0]));
+ $('dir').innerHTML=L.map(d=>'<li><b>'+d[0]+' (fictional)</b><span>'+d[1]+' · '+d[2]+'</span><span>'+(d[4]?'Available: '+d[3]:'Availability not shared')+'</span><button type="button" class="btnx sm">Contact</button></li>').join('')||'<li>No one matches these filters. <button type="button" class="btnx sm" id="clf2">Clear filters</button></li>';
+ $('dcount').textContent=L.length+' shown';$('dir').querySelectorAll('li button').forEach(b=>b.onclick=()=>{if(b.id==='clf2'){filt=false;dir();return}b.outerHTML='<span class="hint">Practice only: nothing sent. A real message would show what you share first.</span>'})}
+$('apf').onclick=()=>{filt=true;dir()};$('clf').onclick=()=>{filt=false;dir()};$('ord').onchange=dir;dir();
+$('mvb').onclick=()=>{$('mvp').innerHTML='<p>Choose the message: "Can you look at the mixed lots?" (one message, not the thread).</p><p><b>Who would gain access:</b> people on the wool suits case: you. Tom already wrote it.</p><p class="hint">Practice only. Nothing moved.</p>'};
+let P=[['Andre','Yes','Not asked'],['Tom','Yes','Not asked']];let asked=false;
+function room(){$('ppl').innerHTML=P.map(p=>'<tr><th scope="row">'+p[0]+'</th><td>'+p[1]+'</td><td>'+p[2]+'</td></tr>').join('')}
+$('snd').onclick=()=>{$('sndo').textContent='Invite simulated. Nothing was sent.';$('room').hidden=false;room();$('n3').focus()};
+$('ask').onclick=()=>{asked=true;P=P.map(p=>[p[0],p[1],p[0]==='Tom'?'Declined':'Agreed']);room();$('rn').textContent='Tom declined recording, so recording stays off. The call continues, with no hidden transcript.';$('ask').disabled=true};
+$('join').onclick=()=>{P.push(['Rosa','Yes',asked?'Not asked yet':'Not asked']);room();$('rn').textContent='Rosa joined. Recording stays off. Nothing was captured before or after she joined.';$('join').disabled=true};
+$('end').onclick=()=>{$('after').hidden=false;$('n4').focus()};
+$('shr').onclick=()=>{const w=[...document.querySelectorAll('#after input:checked')].map(i=>i.value);$('shro').textContent=w.length?'Practice only. Nothing shared. In a real case, '+w.join(' and ')+' would see this summary.':'Choose who can see it first. Until then it stays a draft only you can see.'};
+})();
+</script>
+<script src="site.js"></script>
+</body>
+</html>
