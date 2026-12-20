@@ -39,7 +39,7 @@ nav.main a:hover{color:var(--ink);background:var(--raised)}nav.main a small{font
 @media (max-width:620px){:root{--gut:20px}.seat{display:none}.ctl .t{display:none}.brand svg{width:48px;height:48px}.hb{gap:var(--s3)}}
 .sheet{display:none;border-top:1px solid var(--line);padding:var(--s3) 0 var(--s4)}.sheet.open{display:block}.sheet a{display:flex;align-items:center;min-height:48px;text-decoration:none;font-weight:500;border-bottom:1px solid var(--line)}.sheet a small{margin-left:var(--s2);font-size:12px;color:var(--soft)}
 /* hero */
-.hero{padding:var(--s9) 0 var(--s7);text-align:center;position:relative}
+.hero{padding:var(--s8) 0 var(--s6);text-align:center;position:relative}
 .hero::before{content:"";position:absolute;inset:-88px 0 auto;height:620px;z-index:-1;background:radial-gradient(800px 360px at 50% 0,var(--glow),transparent 70%)}
 h1{margin:0 auto;max-width:18ch;font:500 clamp(36px,4.6vw,56px)/1.08 Spectral,Georgia,serif;letter-spacing:-.02em}
 .chooser{margin:var(--s6) auto 0;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:var(--s3);font-size:22px;line-height:1.3}
@@ -93,6 +93,7 @@ h1{margin:0 auto;max-width:18ch;font:500 clamp(36px,4.6vw,56px)/1.08 Spectral,Ge
 .find small{display:block;color:var(--soft);font-size:12.5px;margin-top:2px}
 .work{display:flex;align-items:center;gap:var(--s2);font-size:13px;color:var(--soft);margin-top:var(--s4)}
 .bar{flex:1;height:4px;border-radius:2px;background:var(--line);overflow:hidden}.bar u{display:block;height:100%;width:0;background:var(--acc);transition:width .6s var(--ease)}
+.et{width:100%;border-collapse:collapse;font-size:13.5px;font-variant-numeric:tabular-nums}.et th,.et td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line)}.et thead th{font-size:12px;color:var(--soft);font-weight:600}.note2{font-size:13px;color:var(--soft);margin:8px 0 0}
 .acts{display:flex;gap:var(--s2);flex-wrap:wrap;margin-top:var(--s5)}
 .b{display:inline-flex;align-items:center;gap:var(--s2);min-height:44px;padding:0 var(--s4);border-radius:10px;border:1px solid var(--line);background:var(--surface);font-size:14.5px;font-weight:600;text-decoration:none}
 .b.pri{background:var(--acc);border-color:var(--acc);color:var(--acc-ink)}
@@ -109,7 +110,8 @@ h1{margin:0 auto;max-width:18ch;font:500 clamp(36px,4.6vw,56px)/1.08 Spectral,Ge
 .mv{display:grid;grid-template-columns:1.2fr 1fr;gap:var(--s7);align-items:center}.mv p{color:var(--soft);max-width:48ch}
 footer{border-top:1px solid var(--line);padding:var(--s7) 0;font-size:14px;color:var(--soft)}
 .fg{display:flex;flex-wrap:wrap;gap:var(--s4) var(--s6);align-items:baseline}.fg a{text-underline-offset:3px}.fg a:hover{color:var(--ink)}
-@media (max-width:620px){.hero{padding:var(--s6) 0 var(--s4)}.chooser{margin-top:var(--s4);font-size:17px;gap:var(--s2)}.combo input{min-height:48px;font-size:16px}.stagewrap{padding-top:var(--s3)}.ws aside.l{padding:var(--s4)}.ws aside.l .eyb,.ws aside.l .case{display:none}.hello{font-size:20px;margin:0}.ws section{padding:var(--s4)}.kcard{padding:var(--s4)}
+@media (max-width:620px){.ws section{display:flex;flex-direction:column}.ws section>.eyb{order:1}.ws section>.kcard{order:2}.ws section>.riskc{order:3;margin:var(--s4) 0 0}.ws section>.meta{order:4;margin:var(--s3) 0 0}.find{font-size:15px}.kh{margin-bottom:var(--s2)}.ws aside.l{display:none}
+.hero{padding:var(--s6) 0 var(--s4)}.chooser{margin-top:var(--s4);font-size:17px;gap:var(--s2)}.combo input{min-height:48px;font-size:16px}.stagewrap{padding-top:var(--s3)}.ws aside.l{padding:var(--s4)}.ws aside.l .eyb,.ws aside.l .case{display:none}.hello{font-size:20px;margin:0}.ws section{padding:var(--s4)}.kcard{padding:var(--s4)}
 .chrome{flex-wrap:wrap;height:auto;padding:var(--s2) var(--s4);gap:var(--s1) var(--s3)}.chrome .mark{margin-left:0;flex-basis:100%}}
 @media (max-width:900px){.ws{grid-template-columns:1fr}.ws aside.l,.ws aside.r{border:0;border-bottom:1px solid var(--line)}.ws aside.l .case:not([aria-current=true]){display:none}.skel{grid-template-columns:1fr}.skel div:not(:nth-child(2)){display:none}.steps{grid-template-columns:1fr}.seqt{grid-template-columns:1fr}.seqart{display:none}.chooser{font-size:19px}}
 @media (prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}}
@@ -219,15 +221,15 @@ function trade(ex){WH.textContent=ex?'Example · Global Trade':'Global Trade';SC
   <div class="case" aria-current="true"><b>Vellin Quay Apparel</b><span>Wool suits · new request</span></div>
   <div class="case quiet"><b>Ridgeline Drives</b><span>Buyer request · Friday</span></div>
   <div class="case quiet"><b>Golden Comb Honey</b><span>Origin question</span></div></aside>
- <section><p class="eyb">Client · Vellin Quay Apparel</p><div class="meta"><span>Contact <b>Maya, import manager</b></span><span>Next shipment <b>due in 21 days</b></span></div>
+ <section><p class="eyb">Client · Vellin Quay Apparel</p><div class="meta"><span>Contact <b>Maya, import manager</b></span><span>Next shipment <b>leaves in 21 days</b></span></div>
   <div class="riskc"><div><b>Needs review</b><small>40 entries show no separate wool cost. Whether it belongs in the declared value is still under review.</small></div></div>
   <div class="kcard"><div class="kh"><span class="kav" aria-hidden="true"></span><div><b>KAYO's case brief</b><span>Here's what the records show</span></div></div>
    <div id="finds"></div><div class="work" id="work"><span id="wtxt">Reading the 40 entries…</span><span class="bar"><u id="wbar"></u></span></div>
-   <div class="acts" id="acts" hidden><a class="b pri" href="global-trade.html">Explore Global Trade</a></div></div></section>
+   <div class="acts" id="acts" hidden><button type="button" class="b" id="evb" aria-expanded="false" aria-controls="evd">See the evidence</button></div><div id="evd" class="evd" hidden></div></div></section>
  <aside class="r"><p class="eyb">Two tracks</p><div class="trk"><b>Next shipment</b><span class="st concept">Needs your decision</span></div><div class="trk"><b>Past 40 entries</b><span class="st built">For Maya's lawyer</span></div></aside></div>`;
- const F=[['ok','40 entries declared $6.02M','Source: entry list'],['ok','No wool cost shown on any entry','Source: entry list'],['q','The wool may be missing from the declared value','KAYO\'s preliminary view · needs your review']];
+ const F=[['ok','40 entries show no separate wool cost','Source: entry list'],['ok','Declared total $6.02M across the 40 entries','Source: entry list'],['q','The wool may be missing from the declared value','KAYO\'s preliminary view · needs your review']];
  const fd=$('#finds'),reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;let i=0;
- const step=()=>{if(i<F.length){const f=F[i];fd.insertAdjacentHTML('beforeend',`<div class="find"><span class="ic ${f[0]==='q'?'q':''}" aria-hidden="true">${f[0]==='q'?'?':'✓'}</span><div>${f[1]}<small>${f[2]}</small></div></div>`);i++;$('#wbar').style.width=(i/F.length*100)+'%';setTimeout(step,reduce?0:650)}else{$('#work').innerHTML='<span>Ready for you · 3 points, 1 needs your review</span>';$('#acts').hidden=false}};
+ const step=()=>{if(i<F.length){const f=F[i];fd.insertAdjacentHTML('beforeend',`<div class="find"><span class="ic ${f[0]==='q'?'q':''}" aria-hidden="true">${f[0]==='q'?'?':'✓'}</span><div>${f[1]}<small>${f[2]}</small></div></div>`);i++;$('#wbar').style.width=(i/F.length*100)+'%';setTimeout(step,reduce?0:650)}else{$('#work').innerHTML='<span>Ready for you · 3 points, 1 needs your review</span>';$('#acts').hidden=false;$('#evb').onclick=()=>{const d=$('#evd'),o=d.hidden;d.hidden=!o;$('#evb').setAttribute('aria-expanded',o);$('#evb').textContent=o?'Hide the evidence':'See the evidence';if(o&&!d.innerHTML)d.innerHTML=`<p class="eyb" style="margin-top:16px">Entry list · 40 entries · fictional</p><table class="et"><thead><tr><th scope="col">Entry</th><th scope="col">Declared value</th><th scope="col">Wool cost shown</th><th scope="col">Status</th></tr></thead><tbody>${[['VQ-0001','$148,200','None','Finalized'],['VQ-0002','$151,900','None','Finalized'],['VQ-0039','$149,600','None','Open'],['VQ-0040','$153,100','None','Open']].map(r=>'<tr>'+r.map((c,i)=>i?'<td>'+c+'</td>':'<th scope="row">'+c+'</th>').join('')+'</tr>').join('')}</tbody></table><p class="note2">Showing 4 of 40. All 40 declare Loomhaven's invoice only. Total declared $6.02M; 11 entries finalized.</p>`}}};
  setTimeout(step,reduce?0:400)}
 function concept(w){WH.textContent=w[1]+' · concept';SC.innerHTML=`<div class="cpt"><p class="eyb">Concept</p><h2 style="font:500 30px/1.2 Spectral,Georgia,serif;margin:0">${greet()}, visitor</h2><p style="color:var(--soft)">A clinic follow-up queue where KAYO drafts next steps and the clinician decides. This is a concept, not an open workspace.</p><div class="skel" aria-hidden="true"><div></div><div></div><div></div></div></div>`}
 function built(w){WH.textContent=w[1]+' · being built';SC.innerHTML=`<div class="shell"><div><h2>${w[1]} is being built</h2><p>This workspace isn't open yet. Here's the shape it will take.</p><div class="skel" aria-hidden="true"><div></div><div></div><div></div></div></div></div>`}
