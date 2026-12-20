@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en" data-mode="night">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Shape the platform · Dashboarding.ai</title>
+<link rel="stylesheet" href="../../r4/vendor/fonts.css">
+<link rel="stylesheet" href="site.css">
+</head>
+<body data-page="shape">
+<main id="main" class="wrap">
+<section class="pg" aria-labelledby="s1x">
+  <p class="kick">Shape the platform</p>
+  <h1 id="s1x">Build it with the people who do the work.</h1>
+  <p class="lead">Global Trade is the first field. Every other field opens when professionals from that field help shape it and the work holds up under their review.</p>
+</section>
+<section aria-labelledby="s2x">
+  <h2 id="s2x">Who we build with</h2>
+  <div class="cards">
+    <div class="cardx"><h3>Practicing professionals</h3><p>Tell us what a hard week looks like. Your cases shape what gets built first.</p></div>
+    <div class="cardx"><h3>Field leads</h3><p>Help open a new field: name the sources that matter and test the first drafts.</p></div>
+    <div class="cardx"><h3>Partners</h3><p>Data sources, schools and associations that want their members to keep command of their work.</p></div>
+    <div class="cardx"><h3>Builders</h3><p>Developers and designers who want to build tools that answer to people.</p></div>
+  </div>
+</section>
+<section aria-labelledby="s3x">
+  <h2 id="s3x">Tell us about your field</h2>
+  <div class="note">This is a preview. Nothing you enter is sent or stored. You can fill it in to see how it works.</div>
+  <form class="form" id="shf" novalidate>
+    <label>Your field<select id="fld"><option>Global Trade</option><option>Healthcare</option><option>Construction</option><option>Manufacturing</option><option>Transportation and Warehousing</option><option>Finance and Insurance</option><option>Professional, Scientific, and Technical Services</option><option>Educational Services</option><option>Other</option></select></label>
+    <label>What you do<small>Your role, not client details. Example: "I manage imports for a retailer."</small><input id="role" autocomplete="off"></label>
+    <label>The work that takes too long<small>Leave out client names, shipment details and confidential information.</small><textarea id="slow" rows="4"></textarea></label>
+    <div><button type="submit" class="btnx pri">Preview what we'd receive</button></div>
+    <div id="shp" aria-live="polite"></div>
+  </form>
+</section>
+<section aria-labelledby="s4x">
+  <h2 id="s4x">What happens next</h2>
+  <p class="lead">When enough professionals from one field come forward, we invite them into a working group, build the first services with them, and open the field only after their review.</p>
+</section>
+</main>
+<script>
+document.getElementById('shf').onsubmit=e=>{e.preventDefault();const v=id=>document.getElementById(id).value.trim()||'(left blank)';
+ const box=document.getElementById('shp');box.innerHTML='<div class="cardx"><h3>Preview · not sent</h3><p><b>Field:</b> '+v('fld').replace(/</g,'&lt;')+'</p><p><b>Role:</b> '+v('role').replace(/</g,'&lt;')+'</p><p><b>What takes too long:</b> '+v('slow').replace(/</g,'&lt;')+'</p><p style="margin-top:6px">Nothing was sent or stored. Sign-ups open with the build.</p></div>';box.querySelector('h3').setAttribute('tabindex','-1');box.querySelector('h3').focus()};
+</script>
+<script src="site.js"></script>
+</body>
+</html>
