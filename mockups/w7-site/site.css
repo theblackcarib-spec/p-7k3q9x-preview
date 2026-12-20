@@ -532,5 +532,6 @@ html[data-mode="day"] .fakeb{color:#fff}.pvx{margin-top:8px}@media (min-width:76
  th,thead,.viewer *{position:static!important}
 }
 .twp{min-height:28px;padding:4px 10px}
+.pfx{display:flex;gap:10px;flex-wrap:wrap}.pfx label{display:flex;flex-direction:column;font-size:13px}.pfx input,.pfx select,#pnt{min-height:32px;font:inherit;padding:4px 6px}
 
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}

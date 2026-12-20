@@ -50,24 +50,34 @@
 <script>
 (function(){const $=i=>document.getElementById(i);
 const money=n=>'$'+n.toLocaleString('en-US',{minimumFractionDigits:n%1?2:0,maximumFractionDigits:2});
-function fees(amt){const inv=document.getElementById('fInv'),fee=document.getElementById('fFee');if(amt==null||isNaN(amt)){inv.textContent='Your invoice to Vellin Quay: price not readable from the proposal';fee.textContent='Dashboarding.ai platform fee: not calculated until the price is clear';return}const f=Math.max(25,Math.round(amt*20)/100);inv.textContent='Your invoice to Vellin Quay: '+money(amt)+' (fictional)';fee.textContent='Dashboarding.ai platform fee: 20% of your invoice, at least $25 = '+money(f)}
-const priceNow=()=>{const m=document.querySelectorAll('#prop .pdl dd')[2].textContent.match(/\$([\d,]+(?:\.\d+)?)/);return m?parseFloat(m[1].replace(/,/g,'')):null};
-const esc=x=>String(x).replace(/&/g,'&amp;').replace(/</g,'&lt;');const dds=()=>[...document.querySelectorAll('#prop .pdl dd')].filter(d=>!d.querySelector('i'));
+const fmt=P=>P.cur==='USD'?money(P.amount):P.amount.toLocaleString('en-US',{minimumFractionDigits:P.amount%1?2:0,maximumFractionDigits:2})+' '+P.cur;
+let P={amount:4800,cur:'USD',note:'fixed for the work above.'};
+const esc=x=>String(x).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');
+const priceText=Q=>fmt(Q)+' (fictional)'+(Q.note?', '+Q.note:'');
+function drawPrice(){$('ppr').textContent=priceText(P)}
+function fees(Q){const inv=$('fInv'),fee=$('fFee');inv.textContent='Your invoice to Vellin Quay: '+fmt(Q)+' (fictional)';
+ if(Q.cur!=='USD'){fee.textContent='Dashboarding.ai platform fee: not calculated in this preview for a price that isn\'t in US dollars';return}
+ fee.textContent='Dashboarding.ai platform fee: 20% of your invoice, at least $25 = '+money(Math.max(25,Math.round(Q.amount*20)/100))}
+const dds=()=>[...document.querySelectorAll('#prop .pdl dd')].filter(d=>!d.querySelector('i')&&d.id!=='ppr');
 $('ped').onclick=()=>{if($('prop').dataset.editing)return;$('prop').dataset.editing='1';$('pap').disabled=true;$('ped').disabled=true;
- dds().forEach((d,i)=>{d.dataset.orig=d.dataset.orig||d.innerHTML;const lab=d.previousElementSibling.textContent;d.innerHTML='<textarea rows="3" aria-label="'+esc(lab)+'" data-i="'+i+'">'+esc(d.textContent)+'</textarea>'});
- $('po').innerHTML='<span class="nav2"><button type="button" class="btnx pri sm" id="psave">Save changes</button><button type="button" class="btnx sm" id="pcan">Cancel</button></span>';dds()[0].querySelector('textarea').focus();
+ dds().forEach((d,i)=>{d.dataset.orig=d.dataset.orig||d.innerHTML;const lab=d.previousElementSibling.textContent;d.innerHTML='<textarea rows="3" aria-label="'+esc(lab)+'">'+esc(d.textContent)+'</textarea>'});
+ $('ppr').innerHTML='<span class="pfx"><label>Amount<input type="text" inputmode="decimal" id="pam" value="'+esc(String(P.amount))+'"></label><label>Currency<select id="pcu"><option'+(P.cur==='USD'?' selected':'')+'>USD</option><option'+(P.cur==='EUR'?' selected':'')+'>EUR</option></select></label></span><label class="fl3">Note beside the price<input type="text" id="pnt" value="'+esc(P.note)+'"></label><span class="hint">The fee uses the amount field only, never numbers in the note.</span>';
+ $('po').innerHTML='<span class="nav2"><button type="button" class="btnx pri sm" id="psave">Save changes</button><button type="button" class="btnx sm" id="pcan">Cancel</button></span><span id="pmsg" aria-live="polite"></span>';dds()[0].querySelector('textarea').focus();
  const end=()=>{delete $('prop').dataset.editing;$('pap').disabled=false;$('ped').disabled=false};
- $('psave').onclick=()=>{let ch=0;dds().forEach(d=>{const v=d.querySelector('textarea').value.trim();d.innerHTML=esc(v);if(d.innerHTML!==d.dataset.orig)ch=1});end();
-  fees(priceNow());if(ch){$('pst').textContent='Proposal · draft · edited by you · not sent';$('pap').textContent='Approve and send edited version';$('po').textContent='Edited by you. Still a draft until you approve it.'}else{$('po').textContent='No changes.'}};
- $('pcan').onclick=()=>{dds().forEach(d=>{d.innerHTML=esc(d.querySelector('textarea').defaultValue)});end();$('po').textContent='Edit cancelled. Nothing changed.'}};
+ $('psave').onclick=()=>{const raw=$('pam').value.trim().replace(/,/g,'');const amt=/^\d+(\.\d{1,2})?$/.test(raw)?parseFloat(raw):NaN;
+  if(!(amt>0)){$('pmsg').textContent=' Enter the price as one amount, like 4500 or 4500.00.';$('pam').focus();return}
+  let ch=0;dds().forEach(d=>{const v=d.querySelector('textarea').value.trim();d.innerHTML=esc(v);if(d.innerHTML!==d.dataset.orig)ch=1});
+  const NP={amount:amt,cur:$('pcu').value,note:$('pnt').value.trim()};if(NP.amount!==P.amount||NP.cur!==P.cur||NP.note!==P.note)ch=1;P=NP;drawPrice();end();fees(P);
+  if(ch){$('pst').textContent='Proposal · draft · edited by you · not sent';$('pap').textContent='Approve and send edited version';$('po').textContent='Edited by you. Still a draft until you approve it.'}else{$('po').textContent='No changes.'}};
+ $('pcan').onclick=()=>{dds().forEach(d=>{d.innerHTML=esc(d.querySelector('textarea').defaultValue)});drawPrice();end();$('po').textContent='Edit cancelled. Nothing changed.'}};
 $('pap').onclick=()=>{$('pst').textContent='Proposal · sent (practice) · waiting on Maya';$('pact').innerHTML='<button type="button" class="btnx" id="pma">Simulate Maya accepting</button>';$('po').textContent='Practice only. Nothing sent.';
- $('pma').onclick=()=>{const dd=[...document.querySelectorAll('#prop .pdl dd')];window.__v1={get:dd[0].textContent.trim(),price:dd[2].textContent.trim()};$('pst').textContent='Proposal · accepted by Maya (practice) · version 1';$('pact').innerHTML='';$('po').textContent='Accepted (simulated). Accepting doesn\'t charge her anything.';$('rev').hidden=false;$('p4').focus()}};
+ $('pma').onclick=()=>{const dd=[...document.querySelectorAll('#prop .pdl dd')];window.__v1={get:dd[0].textContent.trim(),price:priceText(P)};$('pst').textContent='Proposal · accepted by Maya (practice) · version 1';$('pact').innerHTML='';$('po').textContent='Accepted (simulated). Accepting doesn\'t charge her anything.';$('rev').hidden=false;$('p4').focus()}};
 $('pch').onclick=()=>{$('pch').disabled=true;$('pdo').innerHTML='<p class="lb">Revised proposal · version 2 · draft</p><table class="dt"><thead><tr><th scope="col"></th><th scope="col">Version 1 (accepted)</th><th scope="col">Version 2 (proposed)</th></tr></thead><tbody>'+
  '<tr><th scope="row">What you\'ll get</th><td>'+esc(window.__v1.get)+'</td><td>The same, <b class="flag">plus the buttons you supply to Loomhaven</b></td></tr>'+
  '<tr><th scope="row">Price</th><td>'+esc(window.__v1.price)+'</td><td><b class="flag">$5,600 (fictional)</b></td></tr>'+
  '<tr><th scope="row">Not included, who bills you, timing</th><td colspan="2">No change</td></tr></tbody></table>'+
  '<p class="hint">Version 1 stays in force until Maya approves version 2.</p><div class="nav2"><button type="button" class="btnx pri" id="psv">Approve and send the revision</button></div><p class="ok" id="pvo" aria-live="polite"></p>';
- $('psv').onclick=()=>{$('pvo').innerHTML='Practice only. Nothing sent. Maya would see exactly these changes and choose to approve or not.';$('psv').outerHTML='<button type="button" class="btnx" id="pva">Simulate Maya approving version 2</button>';$('pva').onclick=()=>{$('pvo').textContent='Version 2 approved (simulated). Both versions stay in the record.';fees(5600);$('pva').remove()}}};
+ $('psv').onclick=()=>{$('pvo').innerHTML='Practice only. Nothing sent. Maya would see exactly these changes and choose to approve or not.';$('psv').outerHTML='<button type="button" class="btnx" id="pva">Simulate Maya approving version 2</button>';$('pva').onclick=()=>{$('pvo').textContent='Version 2 approved (simulated). Both versions stay in the record.';fees({amount:5600,cur:'USD',note:''});$('pva').remove()}}};
 })();
 </script>
 <script src="site.js"></script>
