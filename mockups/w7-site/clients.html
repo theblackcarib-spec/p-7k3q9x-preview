@@ -26,6 +26,15 @@
     <p class="hint">Introductions are fee-free on the platform, including between consultants. Your invoice to the client and Dashboarding.ai's platform fee are separate and aren't changed by an introduction.</p>
     <button type="button" class="btnx sm" id="rfb">Reply to the introduction (practice)</button><p class="ok" id="rfo" aria-live="polite"></p></div>
 </section>
+<section aria-labelledby="c10">
+  <h2 id="c10">What a client's email notification shows</h2>
+  <div class="cardx" id="ntf"><p class="lb">Email preview · practice · nothing sent</p>
+    <p><b>Subject:</b> You have a new message on dashboarding.ai</p>
+    <p>Open dashboarding.ai and sign in to read it.</p>
+    <p class="hint">No client name, case title, excerpt, attachment or link. The same goes for the phone notification preview.</p>
+    <div class="nav2"><button type="button" class="btnx sm" id="nto">Simulate Maya opening it</button><button type="button" class="btnx sm" id="ntx">Simulate Maya's access ending first</button></div>
+    <p class="ok" id="ntr" aria-live="polite"></p></div>
+</section>
 <section aria-labelledby="c3" class="ways">
   <h2 id="c3">Add clients</h2>
   <div class="cards">
@@ -76,6 +85,7 @@ $('ivd').onclick=()=>{C[0].acc='Invite declined · no access';draw();res('<h3>Wh
 $('ivq').onclick=()=>{const had=C[0].acc;const granted=/^(Partially accepted|Accepted)/.test(had);if(!granted)C[0].acc='Question asked · no access granted';draw();res('<h3>What Andre\'s case shows</h3><p>Vellin Quay asked a question. '+(granted?'Permissions are unchanged: '+had.replace(/^[^:]+: /,'')+'.':'Asking grants no access.')+'</p><p class="hint">Practice only.</p>')};
 })();
 document.getElementById('rfb').onclick=()=>{document.getElementById('rfo').textContent='Practice only. Nothing sent. Golden Comb Honey stays a draft client with no access until they choose what to share.'};
+let ntOff=0;document.getElementById('ntx').onclick=()=>{ntOff=1;document.getElementById('ntr').textContent='Access ended (practice). Nothing else changed.'};document.getElementById('nto').onclick=()=>{document.getElementById('ntr').textContent=ntOff?'This message isn\'t available.':'After signing in (practice), Maya sees the message inside her case.'};
 </script>
 <script src="site.js"></script>
 </body>
