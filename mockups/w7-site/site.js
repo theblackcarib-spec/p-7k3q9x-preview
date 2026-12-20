@@ -1,7 +1,7 @@
 /* Shared header, footer, theme and language control for the w7 site mockup. */
 (function(){
 const here=(document.body.dataset.page||'home');
-const NAV=[['home','index.html','Workspaces'],['trade','global-trade.html','Global Trade'],['hearing','hearing.html','The Hearing'],['movement','../../r4/movement.html','The Movement'],['shape','shape.html','Shape the platform']];
+const NAV=[['home','index.html','Workspaces'],['trade','global-trade.html','Global Trade'],['hearing','hearing.html','The Hearing'],['movement','../../r4/movement.html','The Movement'],['shape','shape.html','Shape the platform'],['seat','seat.html','Take your seat']];
 const LANGS=['English','Español','Français','Português','العربية','中文','日本語','Deutsch','Kreyòl ayisyen','Kiswahili'];
 fetch('../../r4/logodefs.html').then(r=>r.ok?r.text():'').then(t=>{if(t){const d=document.createElement('div');d.innerHTML=t;document.body.prepend(d.firstElementChild||d)}}).catch(()=>{});
 const h=document.createElement('header');h.className='site';
