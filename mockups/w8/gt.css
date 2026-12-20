@@ -69,3 +69,6 @@ blockquote{margin:0;font-size:15.5px;line-height:1.65}
 .chacts{margin:var(--s2) 0 0}
 @media (max-width:760px){.map{max-height:40vh;width:auto;margin:0 auto}.ch h3{font-size:22px}}
 @media (max-width:760px){.ch{padding-bottom:88px}.chacts{position:fixed;left:0;right:0;bottom:0;z-index:2;margin:0;padding:var(--s3) var(--s4) calc(var(--s3) + env(safe-area-inset-bottom));background:#0b1018;border-top:1px solid #232a35;display:flex;gap:var(--s2)}.chacts .b{flex:1;justify-content:center}}
+
+.etw{max-height:420px;overflow:auto;border:1px solid var(--line);border-radius:10px;margin-top:var(--s2)}.etw .et thead th{position:sticky;top:0;background:var(--surface);z-index:1}.etw .et tfoot th,.etw .et tfoot td{position:sticky;bottom:0;background:var(--raised);font-weight:600}
+.et th[scope=row],.et td{white-space:nowrap}
