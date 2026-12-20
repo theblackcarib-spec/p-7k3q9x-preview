@@ -20,7 +20,7 @@ function chips(keys){$('#askk').innerHTML=keys.filter(k=>!asked.has(k)).slice(0,
  $('#askk').querySelectorAll('.chip').forEach(c=>c.onclick=()=>{const k=c.dataset.k;asked.add(k);const q=QA[k];c.remove();$('#askk').insertAdjacentHTML('beforebegin',`<div class="qa" tabindex="-1" id="qa-${k}"><b>${q[0]}</b>${q[1]}<small>${q[2]}</small></div>`);$('#qa-'+k).focus()})}
 const asked=new Set();chips(['free','why']);
 /* progress */
-function prog(step){const order=['brief','reply','wait','check','hear','call'];const i=order.indexOf(step);$('#prog').querySelectorAll('li').forEach((li,j)=>{li.classList.toggle('done',j<i);if(j===i)li.setAttribute('aria-current','step');else li.removeAttribute('aria-current')})}
+function prog(step){const order=['brief','reply','wait','check'];if(step==='check'){$('#prog').querySelectorAll('li').forEach(li=>{li.classList.add('done');li.removeAttribute('aria-current')});if(!$('#upnext'))$('#prog').insertAdjacentHTML('afterend','<p class="upnext" id="upnext">Up next: Check the evidence</p>');return}const i=order.indexOf(step);$('#prog').querySelectorAll('li').forEach((li,j)=>{li.classList.toggle('done',j<i);if(j===i)li.setAttribute('aria-current','step');else li.removeAttribute('aria-current')})}
 /* reply */
 const DRAFT="Hi Maya,\n\nThanks for the entry list. To answer this properly I need three records:\n\n1. Bellavern's wool invoices\n2. The freight bills for shipping the wool from Genoa to Loomhaven\n3. The record of which wool lots went into each shipment\n\nWith those I can tell you what belongs in the value before your next shipment.\n\nAndre";
 function reply(mode,text){$('#rch').hidden=true;const t=text!=null?text:(mode==='kayo'?DRAFT:'');
@@ -39,7 +39,7 @@ function wait(){prog('wait');saveCase({step:'wait'});
 function replied(){prog('check');saveCase({step:'replied'});
  $('#t-wait').innerHTML=`<div class="kcard"><h2 class="kt">Records from Maya</h2><ul class="trackr"><li>Bellavern's wool invoices<span class="s got">Received</span></li><li>Freight bills, Genoa to Loomhaven<span class="s got">Received</span></li><li>Wool-to-shipment record<span class="s got">Received</span></li></ul></div>`;
  $('#thread').insertAdjacentHTML('beforeend',`<li class="turn m" id="t-maya2"><div class="mcard"><div class="mh"><span class="mav" aria-hidden="true">M</span><div><h2 class="kt" tabindex="-1" id="m2h">Maya replied</h2><span>Maya, import manager</span></div></div><blockquote>Here are all three. The freight bills are separate from Bellavern's invoices.</blockquote><p class="att"><span>Bellavern wool invoices.pdf</span><span>Freight bills, Genoa to Loomhaven.pdf</span><span>Wool to shipment map.xlsx</span></p></div></li>
- <li class="turn k"><div class="kcard"><div class="kh"><span class="kav" aria-hidden="true"></span><div><h2 class="kt">Here's what changed</h2><span>KAYO · from the three new records</span></div></div><ul class="finds"><li class="find" style="--d:0"><span class="ic" aria-hidden="true">✓</span><div>The wool cost is now documented<small>Source: Bellavern wool invoices</small></div></li><li class="find" style="--d:1"><span class="ic q" aria-hidden="true">?</span><div>Freight is billed separately from the wool<small>Source: freight bills · whether it belongs in the value needs your review</small></div></li></ul><p class="note2">Next in this case: check the evidence. That step comes in the next build.</p></div></li>`);
+ <li class="turn k"><div class="kcard"><div class="kh"><span class="kav" aria-hidden="true"></span><div><h2 class="kt">Here's what changed</h2><span>KAYO · from the three new records</span></div></div><ul class="finds"><li class="find" style="--d:0"><span class="ic" aria-hidden="true">✓</span><div>The wool cost is now documented<small>Source: Bellavern wool invoices</small></div></li><li class="find" style="--d:1"><span class="ic q" aria-hidden="true">?</span><div>Freight is billed separately from the wool<small>Source: freight bills · whether it belongs in the value needs your review</small></div></li></ul></div></li>`);
  $('#recs').insertAdjacentHTML('beforeend','<li>Bellavern wool invoices.pdf<small>Received · from Maya</small></li><li>Freight bills, Genoa to Loomhaven.pdf<small>Received · from Maya</small></li><li>Wool to shipment map.xlsx<small>Received · from Maya</small></li>');
  chips([]);$('#m2h').focus()}
 /* restore: evidence from home, step from this tab (never draft text) */
@@ -58,7 +58,7 @@ bind($('#h1'),'l',1);bind($('#h2'),'r',-1);
 $('#reset').onclick=()=>{lay=Object.assign({},DEF);apply();save()};apply();addEventListener('resize',apply);
 /* trade flow overlay */
 const P=(lon,lat)=>{const l=lon*Math.PI/180,r=16.4*2*Math.sin((90-lat)*Math.PI/360);return[50+r*Math.sin(l),50+r*Math.cos(l)]};
-const PL={vq:[-74,40.7,'Vellin Quay Apparel, US'],bv:[8.05,45.57,'Bellavern Wool Mill, Italy'],gn:[8.93,44.41,'Genoa'],lh:[106.68,20.86,'Loomhaven Stitchworks, Vietnam']};
+const PL={vq:[-74,40.7,'Vellin Quay Apparel, US','Vellin Quay, US'],bv:[8.05,45.57,'Bellavern Wool Mill, Italy','Bellavern, Italy'],gn:[8.93,44.41,'Genoa','Genoa'],lh:[106.68,20.86,'Loomhaven Stitchworks, Vietnam','Loomhaven, Vietnam']};
 const CH=[
  {t:'Buy the wool',d:'Vellin Quay pays Bellavern for the wool.',x:'A payment, not a shipment.',routes:[['pay','vq','bv']],pins:['vq','bv']},
  {t:'Send it to the factory',d:'The wool ships from Genoa to Loomhaven, at no charge to Loomhaven.',x:'A shipment. Loomhaven never pays for the wool.',routes:[['ship','gn','lh']],pins:['gn','lh']},
@@ -72,7 +72,7 @@ function draw(){const c=CH[cur];let h=`<circle cx="50" cy="50" r="34" fill="#0f1
  CH.forEach((cc,i)=>{if(i<cur)cc.routes.forEach(r=>h+=`<path class="rt ${r[0]} dim" d="${arc(r[1],r[2])}"/>`)});
  c.routes.forEach(r=>h+=`<path class="rt ${r[0]} ${R?'':'draw'}" d="${arc(r[1],r[2])}"/>`);
  Object.keys(PL).forEach(k=>{const [x,y]=P(PL[k][0],PL[k][1]);const on=c.pins.includes(k);h+=`<circle class="pin ${c.hot===k&&!R?'hot':''}" cx="${x}" cy="${y}" r=".9" opacity="${on?1:.35}"/>`;
-  if(k!=='gn'||on){const left=k==='vq'||k==='lh';const dy=k==='gn'?3:k==='lh'?-1.8:k==='bv'?-1.4:-.6;h+=`<text class="plab ${on?'':'dim'}" x="${left?x-1.4:x+1.6}" y="${y+dy}" text-anchor="${left?'end':'start'}">${PL[k][2]}</text>`}});
+  if(k!=='gn'||on){const left=k==='vq'||k==='lh';const dy=k==='gn'?3:k==='lh'?-1.8:k==='bv'?-1.4:-.6;h+=`<text class="plab ${on?'':'dim'}" x="${left?x-1.4:x+1.6}" y="${y+dy}" text-anchor="${left?'end':'start'}">${PL[k][matchMedia('(max-width: 760px)').matches?3:2]}</text>`}});
  $('#map').innerHTML='<title id="mapt">Map of the trade flow. The steps are described beside it.</title>'+h;
  $('#map').querySelectorAll('.rt.draw').forEach(p=>p.style.setProperty('--len',p.getTotalLength()));
  $('#chn').textContent=`Step ${cur+1} of ${CH.length}`;$('#cht').textContent=c.t;$('#chd').textContent=c.d;
