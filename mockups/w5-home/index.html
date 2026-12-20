@@ -1,0 +1,52 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<title>Home page mockup: current and proposed</title>
+<style>
+:root{--bg:#f6f3ee;--ink:#1d1b18;--soft:#6a6258;--line:#ddd5c9;--cu:#c0703f;--card:#fff}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121110;--ink:#f1ece4;--soft:#a69d91;--line:#2e2a26;--card:#1b1917}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,Segoe UI,sans-serif}
+.wrap{max-width:1200px;margin:0 auto;padding:24px 16px 64px}
+h1{font-size:26px;margin:0 0 6px}h2{font-size:19px;margin:34px 0 10px}
+.note{color:var(--soft);font-size:14px}.tag{display:inline-block;font-size:12px;font-weight:700;border:1px solid var(--line);border-radius:999px;padding:2px 9px;margin-right:6px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:16px}.pair.ph{grid-template-columns:repeat(3,minmax(0,1fr))}
+figure{margin:0;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px}figure img{width:100%;height:auto;border-radius:8px;display:block}
+figcaption{font-size:13px;font-weight:600;margin:0 0 8px}
+ul{padding-left:20px}li{margin:4px 0}a{color:var(--cu)}
+@media (max-width:760px){.pair,.pair.ph{grid-template-columns:1fr}}
+</style></head><body><div class="wrap">
+<h1>Home page: current and proposed</h1>
+<p class="note">Mockup for review. Nothing here is live or connected, and nothing has launched. Your Global Trade build is unchanged and still being tested.</p>
+<p><a href="proposed.html">Open the proposed home and try the panel</a> (pause, back and next work; the panel plays once and settles on Global Trade).</p>
+
+<h2>Desktop</h2>
+<div class="pair">
+<figure><figcaption>Current</figcaption><img src="current-desktop.png" alt="Current home on desktop: the hero with a source card citing 19 CFR 152.102 on the right"></figure>
+<figure><figcaption>Proposed: Global Trade panel</figcaption><img src="proposed-desktop-trade.png" alt="Proposed home on desktop: the hero with a dashboard panel showing Global Trade, customs valuation review, marked Interactive sample"></figure>
+</div>
+<div class="pair" style="margin-top:16px">
+<figure><figcaption>Proposed: Healthcare panel</figcaption><img src="proposed-desktop-audiology.png" alt="Proposed home on desktop: the panel showing Healthcare, remote audiology follow-up, marked Concept preview, not open yet"></figure>
+<div></div></div>
+
+<h2>Phone</h2>
+<div class="pair ph">
+<figure><figcaption>Current</figcaption><img src="current-phone.png" alt="Current home on a phone"></figure>
+<figure><figcaption>Proposed: Global Trade panel</figcaption><img src="proposed-phone-trade.png" alt="Proposed panel on a phone: Global Trade, customs valuation review"></figure>
+<figure><figcaption>Proposed: Healthcare panel</figcaption><img src="proposed-phone-audiology.png" alt="Proposed panel on a phone: Healthcare, remote audiology follow-up"></figure>
+</div>
+
+<h2>What changes</h2>
+<ul>
+<li><b>The 19 CFR source card comes off the home page.</b> Trade detail appears only after someone chooses Global Trade.</li>
+<li><b>One dashboard panel</b> shows real lanes of work, sector first, then lane: <span class="tag">Global Trade · Customs valuation review · Interactive sample</span><span class="tag">Healthcare · Remote audiology follow-up · Concept preview, not open yet</span></li>
+<li><b>Line under the headline.</b> Current: "KAYO prepares the work, you review it, challenge it and approve what goes out." Proposed: "See what's ready, what's missing, and what needs your decision. KAYO prepares the work. You decide what goes out."</li>
+<li><b>Pricing moves into each sector's own page</b>, so the Pricing link leaves the top menu.</li>
+<li>Unchanged: your headline, your letter, The Hearing, Shape the platform, day and night.</li>
+</ul>
+<h2>Agreed with Dot</h2>
+<ul class="note">
+<li>Plays once per visit, then settles on Global Trade. Pause, back and next always visible, including on phones. With reduced motion it starts paused and doesn't slide.</li>
+<li>The healthcare story stops at arranging a follow-up: no patient data, no clinical claims, nothing about programming devices.</li>
+<li>Software QA as a third panel waits until these two feel like one platform.</li>
+</ul>
+<h2>What we need from you</h2>
+<p>Does this direction work? If yes, we build it into the next version, test it fully, and send you one review link.</p>
+</div></body></html>
