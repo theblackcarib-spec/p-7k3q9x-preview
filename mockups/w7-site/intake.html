@@ -18,6 +18,7 @@
 <section aria-labelledby="i2">
   <h2 id="i2">Incoming requests</h2>
   <div class="dirbar"><label>Show <select id="flt"><option value="all">All requests</option><option value="hc">Healthcare only</option></select></label><button type="button" class="btnx sm" id="emp">Preview an empty workspace</button></div>
+  <div class="cardx att" id="att"><p class="lb">Needs your attention</p><p><b>Golden Comb Honey · possible deadline 8 January</b> · client request, not confirmed. <a href="#dlr">Review it</a></p></div>
   <div id="emv" aria-live="polite"></div>
   <div id="reqs">
   <div class="cardx" id="rqu"><p class="lb">Unlinked request · not a case · fictional</p>
@@ -27,9 +28,15 @@
     <div id="uo" aria-live="polite"></div></div>
   <div class="cardx" id="rqk"><p class="lb">Request from a draft client · introduced by Tom · fictional</p><h3>Golden Comb Honey</h3>
     <div class="msg2 cardx"><p class="lb">KAYO's intake card · draft</p>
-      <p><b>What was sent:</b> a one-line question: "Do our glass jars from two suppliers change what we pay at entry?"</p>
+      <p><b>What was sent:</b> a short question: "Do our glass jars from two suppliers change what we pay at entry? We'd like an answer before our 8 January shipment."</p>
+      <div class="dlr" id="dlr"><p class="lb">Possible deadline · needs your review</p><p><b>8 January</b> · source: "before our 8 January shipment" in Golden Comb Honey's message</p><p>Looks like a client request, not a filing deadline. KAYO isn't certain: no time or time zone was given.</p>
+      <div class="nav2"><button type="button" class="btnx sm" id="dlc">Confirm as a deadline</button><button type="button" class="btnx sm" id="dln">Not a deadline</button></div><div id="dlo2" aria-live="polite"></div></div>
       <p><b>What's missing:</b> the supplier invoices, the country each jar shipment came from, and recent entry summaries.</p>
       <p><b>Who the client is:</b> draft client, no access granted. Introduced by Tom, no referral fee.</p></div>
+    <div class="bt" id="bt"><p class="lb">Billing type · not confirmed</p><p>You can review the request now. Invoicing is unavailable until you confirm what work this covers.</p>
+      <p class="hint">Why KAYO is unsure: the question could be advisory work on how the jars are valued, or entry work a customs broker would file, or both.</p>
+      <fieldset class="chk"><legend>What work does this cover? · nothing selected</legend><label><input type="checkbox" value="Advisory work"> Advisory work</label><label><input type="checkbox" value="Customs broker work"> Customs broker work</label></fieldset>
+      <button type="button" class="btnx sm" id="btc">Confirm the billing type</button><p class="ok" id="bto" aria-live="polite"></p></div>
     <div class="nav2"><button type="button" class="btnx pri" id="kac">Accept as a case</button><button type="button" class="btnx" id="kdc">Decline</button></div>
     <div id="ko" aria-live="polite"></div></div>
   <div class="cardx" id="rqd"><p class="lb">Possible duplicate · not combined · fictional</p>
@@ -39,6 +46,19 @@
     <div class="nav2"><button type="button" class="btnx" id="dcm">Compare requests</button></div>
     <div id="dco2" aria-live="polite"></div></div>
   </div>
+</section>
+<section aria-labelledby="i4">
+  <h2 id="i4">Party screening · simulated</h2>
+  <div class="cardx" id="scr"><p class="lb">Simulated screening · not a finding about any real party</p>
+    <p><b>Possible match · review needed</b></p>
+    <p>Kestrel Glassworks (fictional), a supplier on the Golden Comb Honey request, has a name similar to a listed name. We haven't confirmed they're the same. Casework is paused while an authorized reviewer checks the details.</p>
+    <table class="dt"><thead><tr><th scope="col">Detail</th><th scope="col">Supplier</th><th scope="col">Listed entry (fictional)</th><th scope="col">Result</th></tr></thead><tbody>
+      <tr><th scope="row">Name</th><td>Kestrel Glassworks</td><td>Kestrell Glass Works Ltd</td><td>Similar</td></tr>
+      <tr><th scope="row">Country</th><td>Country A (fictional)</td><td>Country A (fictional)</td><td>Matches</td></tr>
+      <tr><th scope="row">Address</th><td>12 Harbour Road</td><td>Industrial Zone 4</td><td>Differs</td></tr>
+      <tr><th scope="row">Registration number</th><td>Not provided</td><td>On file</td><td>Missing</td></tr></tbody></table>
+    <div class="nav2"><button type="button" class="btnx pri" id="srv">Review possible match</button></div>
+    <div id="sro" aria-live="polite"></div></div>
 </section>
 <section aria-labelledby="i3">
   <h2 id="i3">Adding files to a request</h2>
@@ -57,8 +77,12 @@ $('ulk').onclick=()=>{$('uo').innerHTML='<label class="fl3">Existing client<sele
  $('ulc').onclick=()=>{const v=$('ucl').value;if(!v){$('ulm').textContent='Choose a client first.';return}$('uo').innerHTML=after('Linked to '+v+'.');wire()}};
 $('udc').onclick=()=>{$('uo').innerHTML=after('Draft client created: Saltmarsh Ceramics (fictional), no access granted.');wire()};
 $('uds').onclick=()=>{$('uo').innerHTML='<p class="ok">Dismissed. Practice only. Nothing was sent to the sender.</p>'};
-$('kac').onclick=()=>{$('ko').innerHTML='<p class="ok">Practice only. Accepting would open a case with you as case lead. Golden Comb Honey would still have no access until they choose what to share.</p>'};
-$('kdc').onclick=()=>{$('ko').innerHTML='<p>Declined. Nothing is sent automatically.</p><button type="button" class="btnx sm" id="kdr">Draft a reply to Golden Comb Honey</button><p class="ok" id="kdo" aria-live="polite"></p>';$('kdr').onclick=()=>{$('kdo').textContent='Practice only. A real reply would open as a draft for you to edit and approve.'}};
+let kcase=0;$('kac').onclick=()=>{if(kcase){$('ko').innerHTML='<p class="ok">This request is already a case. No second case was created.</p><p class="hint">Case: Golden Comb Honey · glass jars (practice).</p>';return}kcase=1;$('kac').textContent='Open the case';$('kdc').disabled=true;$('ko').innerHTML='<p class="ok">Practice only. Case opened with you as case lead. Golden Comb Honey still has no access until they choose what to share.</p>'};
+$('kdc').onclick=()=>{$('ko').innerHTML='<label class="fl3">Reason for declining · only your team sees this<select id="kdr0"><option value="">Choose a reason</option><option>Outside the services I offer</option><option>Not enough time right now</option><option>Possible conflict</option></select></label><button type="button" class="btnx sm" id="kdg">Decline</button><p id="kdm" aria-live="polite"></p>';
+ $('kdg').onclick=()=>{const r=$('kdr0').value;if(!r){$('kdm').textContent='Choose a reason first. It stays internal.';return}$('kac').disabled=true;$('kdc').disabled=true;
+  $('ko').innerHTML='<p>Declined (practice). Internal reason: '+r+'. Nothing is sent automatically.</p><div class="nav2"><button type="button" class="btnx sm" id="kdr">Draft an optional reply</button><button type="button" class="btnx sm" id="kre">Simulate Golden Comb Honey replying</button></div><p class="ok" id="kdo" aria-live="polite"></p>';
+  $('kdr').onclick=()=>{$('kdo').textContent='Practice only. A reply opens as a separate draft for you to edit and approve. It doesn\'t include your internal reason.'};
+  $('kre').onclick=()=>{$('kdo').innerHTML='<b>Back in requests for your review.</b> The request wasn\'t reopened. Blocking: it was declined, and the new reply hasn\'t been reviewed. Who acts next: Andre.'}}};
 $('fer').onclick=()=>{$('fo').textContent='This file didn\'t upload. Nothing from it was saved. Try again, or add it later.'};
 $('fto').onclick=()=>{$('fo').textContent='The upload took too long and stopped. Nothing from it was saved. Try again when your connection is steadier.'};
 $('dcm').onclick=()=>{$('dco2').innerHTML='<table class="dt"><thead><tr><th scope="col"></th><th scope="col">First request</th><th scope="col">This request</th></tr></thead><tbody>'+
@@ -68,6 +92,15 @@ $('dcm').onclick=()=>{$('dco2').innerHTML='<table class="dt"><thead><tr><th scop
  '<p class="hint">Attachment names only. KAYO didn\'t open any files to compare them.</p><div class="nav2"><button type="button" class="btnx sm" id="dlk">Link to the first request</button><button type="button" class="btnx sm" id="dsp">Keep as a separate request</button></div><p class="ok" id="dlo" aria-live="polite"></p>';$('dcm').disabled=true;
  $('dlk').onclick=()=>{$('dlo').textContent='Practice only. Linked: both emails, their attachments and their receipt times are kept. The new file and the new question are added to the request, not merged into the first email.'};
  $('dsp').onclick=()=>{$('dlo').textContent='Practice only. Kept as its own request. Nothing was linked.'}};
+$('dlc').onclick=()=>{$('dlo2').innerHTML='<label class="fl3">Owner<select id="dlw"><option>Andre</option><option>Jun</option></select></label><button type="button" class="btnx sm" id="dlr2">Record the deadline</button>'; $('dlr2').onclick=()=>{$('dlo2').innerHTML='<p class="ok">Recorded (practice): 8 January · client request · source: Golden Comb Honey\'s message · owner: '+$('dlw').value+' · no time given (date only).</p>';$('att').innerHTML='<p class="lb">Needs your attention</p><p><b>Golden Comb Honey · 8 January</b> · client request, confirmed by you. Not a filing deadline.</p>'}};
+$('dln').onclick=()=>{$('dlo2').innerHTML='<p class="ok">Marked as not a deadline (practice). The source text stays in the request.</p>';$('att').hidden=true};
+$('btc').onclick=()=>{const v=[...document.querySelectorAll('#bt input:checked')].map(i=>i.value);$('bto').textContent=!v.length?'Choose at least one type of work first. Invoicing stays unavailable until you do.':(v.length>1?'Confirmed (practice): two services, kept separate: advisory work and customs broker work. Each is billed in its own way.':'Confirmed (practice): '+v[0].toLowerCase()+'.')+(v.length?' This doesn\'t approve an invoice or charge anyone.':'')};
+$('srv').onclick=()=>{$('sro').innerHTML='<p>Andre doesn\'t decide this alone, and neither does KAYO. A qualified second person reviews it. This is a platform safeguard, not a claim that the law always requires two people.</p><div class="nav2"><button type="button" class="btnx sm" id="srr">Request the registration number (draft)</button><button type="button" class="btnx sm" id="sra">Request an independent reviewer</button></div><div id="sro2" aria-live="polite"></div>';$('srv').disabled=true;
+ $('srr').onclick=()=>{$('sro2').innerHTML='<p class="ok">Practice only. A draft request opens for you to edit. Nothing sent. Casework stays paused.</p>'};
+ $('sra').onclick=()=>{$('sro2').innerHTML='<div class="cardx"><p class="lb">Packet for the reviewer · approve before anything is shared</p><ul class="facts" style="color:var(--ink)"><li>Supplier name, country and address</li><li>The listed entry and the match table above</li><li>Registration number: not provided</li></ul><p class="hint">Not shared: Golden Comb Honey\'s question, its files, or the rest of the request.</p><button type="button" class="btnx sm" id="spa">Approve the packet and request review (practice)</button><div id="spo" aria-live="polite"></div></div>';
+  $('spa').onclick=()=>{$('spo').innerHTML='<p>Practice only. Nothing shared. Pick what happens next in this practice:</p><div class="nav2"><button type="button" class="btnx sm" id="sn1">No reviewer available</button><button type="button" class="btnx sm" id="sn2">Reviewer records a decision</button></div><p id="sno" aria-live="polite"></p>';
+   $('sn1').onclick=()=>{$('sno').innerHTML='<b>On hold · waiting for an independent reviewer.</b> Casework stays paused.'};
+   $('sn2').onclick=()=>{$('sno').innerHTML='<b>Decision recorded (fictional):</b> Lucía Alvarez, independent reviewer, decided "not the same party". Evidence used: the different address and the registration number Kestrel later provided. Why: the registration numbers don\'t match. Casework can resume.'}}}};
 })();
 </script>
 <script src="site.js"></script>
