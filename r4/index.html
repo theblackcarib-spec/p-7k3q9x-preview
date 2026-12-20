@@ -270,6 +270,7 @@ footer p{max-width:70ch;margin:0}
   <p class="label">Pricing</p>
   <h2 id="pH">Practice for free. When you're ready for client work, pick how many cases you need.</h2>
   <p class="prod" style="margin:0 0 14px">Every pack gets the same case workflow. One case credit covers one agreed assignment with one deliverable, for example a tariff exposure review of 10 products. KAYO prepares the work and shows the sources it used and what still needs proof; you review, challenge and approve it. Clarifications and corrections within that scope don't use another credit; if follow-up work needs a new case, you're told why and asked first. Using the Hearing is included; an outside reviewer's time isn't, unless you agree it separately.</p>
+  <p class="note" id="noBuy" style="margin:0 0 10px"><b>Purchases aren't available yet.</b> These are the planned packs; there's nothing to buy in this preview.</p>
   <div class="packs">
     <div class="pack"><span>Single</span><b>1 case</b><b class="amt">$25 <small>USD</small></b><span>Try one real case</span></div>
     <div class="pack"><span>Starter</span><b>3 cases</b><b class="amt">$50 <small>USD</small></b><span>One time, to begin</span></div>
@@ -278,7 +279,7 @@ footer p{max-width:70ch;margin:0}
     <div class="pack"><span>Heavy</span><b>50 cases</b><b class="amt">$750 <small>USD</small></b><span>For high volume</span></div>
   </div>
   <div class="pnote"><span>No subscription.</span><span>Unused cases carry over for 12 months.</span><span>Your clients pay you directly; you set and bill your own fees.</span><span>Team plans are in development.</span></div>
-  <div class="act" style="margin-top:14px"><button class="btn pri" type="button" id="priceTry">Try a sample case</button><span class="note">Purchases aren't available yet.</span></div>
+  <div class="act" style="margin-top:14px"><button class="btn pri" type="button" id="priceTry">Try a sample case</button></div>
 </div></section>
 
 <section class="wrap"><div class="mv">
@@ -549,7 +550,7 @@ function renderPanel(){const P=$('#panel');document.querySelector('.hgrid').clas
  if(st.demo)openDemo(false)}
 function openDemo(push){st.demo=1;writeURL(push);document.querySelector('.hgrid').classList.add('demo-open');window.__dbaiSample={role:st.role,ck:st.ck};const B=$('#demoBox');if(!B)return;
  B.innerHTML=`<div class="demo"><div class="bar"><span id="demoH" tabindex="-1"><b>Sample case:</b> ${((CASES[st.role]||[]).find(x=>x.k===st.ck)||{}).title||''} · <span class="note">a simulation built on a real pattern, not live work</span></span><button class="btn" type="button" id="closeDemo" style="min-height:36px">Back to ${st.who==='we'?'the team view':'roles'}</button></div>
- <iframe title="Sample case demo" src="demo/KayoDemo.dc.html" loading="lazy" scrolling="no"></iframe><div class="after" hidden><p>That was one sample case. Real cases like it are <b>1 for $25 USD</b>, or <b>3 for $50 USD</b>. Unused cases carry over for 12 months, and you bill your clients directly.</p><div class="act"><a class="btn pri" href="seat.html">Start with one real case</a><a class="btn" href="#pricing">See all packs</a><button class="btn" type="button" id="backSvc">Back to services</button></div></div></div>`;
+ <iframe title="Sample case demo" src="demo/KayoDemo.dc.html" loading="lazy" scrolling="no"></iframe><div class="after" hidden><p><a href="#pricing">See pricing</a></p><div class="act"><button class="btn" type="button" id="backSvc">Back to services</button></div></div></div>`;
  {const fr=B.querySelector('iframe');const fit=()=>{try{const d=fr.contentDocument;if(!d||!d.documentElement)return;const h=Math.min(8000,Math.max(d.documentElement.scrollHeight,d.body?d.body.scrollHeight:0));if(h>200)fr.style.height=h+'px'}catch(e){}};fr.addEventListener('load',()=>{fit();try{new ResizeObserver(fit).observe(fr.contentDocument.body)}catch(e){}setTimeout(fit,600)})}
  if(push)requestAnimationFrame(()=>{const h=document.getElementById('demoH');h&&h.focus({preventScroll:true})});
  if(push)requestAnimationFrame(()=>B.scrollIntoView({block:'start',behavior:reduced?'auto':'smooth'}));
@@ -577,7 +578,7 @@ $('#browse').onclick=()=>{const o=$('#ind').hidden;$('#ind').hidden=!o;$('#brows
 $('#ind').addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#ind').hidden){e.stopPropagation();$('#ind').hidden=true;$('#browse').setAttribute('aria-expanded','false');$('#browse').focus({preventScroll:true})}});/* Browse: focus moves into search on open (intentional), Escape closes and returns focus to Browse (Dot 08:04) */
 $('#indq').oninput=e=>renderInd(e.target.value);
 $('#indl').onclick=e=>{const b=e.target.closest('button[data-f]');if(b)pick(b.dataset.f)};
-addEventListener('popstate',e=>{if(!e.state||!('dbai' in e.state))return;/* plain #anchor entries keep the current choices */readState(e.state);render()});
+addEventListener('popstate',e=>{if(!e.state||!('dbai' in e.state))return;/* coming back from an in-page link (e.g. See pricing) to the same choices: keep the page as it is, so the recap isn't replayed */const v=e.state.dbai||{};if(v.demo&&st.demo&&['who','field','role','ck','demo','sc'].every(k=>v[k]===st[k]))return;/* plain #anchor entries keep the current choices */readState(e.state);render()});
 /* every fresh load (refresh, reopened tab, restored session, pasted link) starts clean: ignore the URL query and any restored history entry */const wantTry=new URLSearchParams(location.search).get('try')==='1';readState(null);history.replaceState({dbai:null},'',location.pathname+(location.hash||''));if(st.field&&st.field!=='gt')$('#ind').hidden=false;render();/* links from other pages (?try=1) open the sample at step one; nothing else in the query is read */if(wantTry)startSample();
 /* closing action: opens Global Trade's sample in place of the chooser panel (user asked) */
 $('#panel').addEventListener('click',e=>{const a=e.target.closest('#shapeF');if(a){try{sessionStorage.setItem('dbai-shape-field',a.dataset.f)}catch(e){}}});
