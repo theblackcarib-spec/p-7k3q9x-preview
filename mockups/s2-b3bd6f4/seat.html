@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en" data-mode="night">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Take your seat · Dashboarding.ai</title>
+<link rel="stylesheet" href="../../r4/vendor/fonts.css">
+<link rel="stylesheet" href="site.css">
+</head>
+<body data-page="seat">
+<main id="main" class="wrap">
+<section class="pg" aria-labelledby="se1">
+  <p class="kick">Take your seat</p>
+  <h1 id="se1">Seats aren't open yet.</h1>
+  <p class="lead">You can walk through a practice setup to see how it would work. It uses a fictional profile. No email, passkey or upload is used, and no account is created.</p>
+  <p><button type="button" class="btnx pri" id="go">Try practice setup</button></p>
+</section>
+<section id="flow" class="setup" hidden aria-labelledby="se2">
+  <ol class="steps" id="steps" aria-label="Practice setup progress"><li>Role</li><li>Profile</li><li>Passkey</li><li>Credential</li><li>Done</li></ol>
+  <div class="pane" id="p0"><h2 id="se2" tabindex="-1">Which role fits your work?</h2>
+    <div class="roles" role="radiogroup" aria-label="Role">
+      <button type="button" role="radio" aria-checked="false" data-r="consultant"><b>Trade consultant</b><small>Advice and reviews for importers and exporters</small></button>
+      <button type="button" role="radio" aria-checked="false" data-r="broker"><b>Customs broker</b><small>Entries and customs business for importers</small></button>
+      <button type="button" role="radio" aria-checked="false" data-r="forwarder"><b>Freight forwarder</b><small>Moves goods and paperwork across borders</small></button>
+      <button type="button" role="radio" aria-checked="false" data-r="attorney"><b>Trade attorney</b><small>Legal work on trade matters</small></button>
+      <button type="button" role="radio" aria-checked="false" data-r="inhouse"><b>In-house trade team</b><small>Compliance inside an importer or exporter</small></button>
+    </div><p class="err" id="e0" aria-live="polite"></p>
+    <div class="nav2"><button type="button" class="btnx pri" data-n="1">Continue</button></div></div>
+  <div class="pane" id="p1" hidden><h2 tabindex="-1">Practice profile</h2><p class="lead">Filled in with fictional details. Nothing here is yours or saved.</p>
+    <dl class="prof"><dt>Name</dt><dd>Andre (fictional)</dd><dt>Practice</dt><dd>Harborpoint Trade Advisory (fictional)</dd><dt>Email</dt><dd>Not used in practice setup</dd><dt>Country</dt><dd>United States</dd></dl>
+    <div class="nav2"><button type="button" class="btnx" data-n="0">Back</button><button type="button" class="btnx pri" data-n="2">Continue</button></div></div>
+  <div class="pane" id="p2" hidden><h2 tabindex="-1">Sign-in with a passkey</h2><p class="lead">A real seat would ask your device to create a passkey. Here it's simulated. Your device isn't asked for anything.</p>
+    <button type="button" class="btnx" id="pk">Simulate creating a passkey</button><p class="ok" id="pko" aria-live="polite"></p>
+    <div class="nav2"><button type="button" class="btnx" data-n="1">Back</button><button type="button" class="btnx pri" data-n="3" id="pkn" disabled>Continue</button></div></div>
+  <div class="pane" id="p3" hidden><h2 tabindex="-1">Credential check</h2><p class="lead" id="crl"></p>
+    <button type="button" class="btnx" id="cr">Simulate the check</button><p class="ok" id="cro" aria-live="polite"></p>
+    <div class="nav2"><button type="button" class="btnx" data-n="2">Back</button><button type="button" class="btnx pri" data-n="4" id="crn" disabled>Continue</button></div></div>
+  <div class="pane" id="p4" hidden><h2 tabindex="-1">Practice complete. No account created.</h2><p class="lead" id="dn"></p>
+    <div class="nav2"><a class="btnx pri" href="setup.html">Set up your workspace</a><a class="btnx pri" id="ws" href="index.html#scr">Open workspace</a><button type="button" class="btnx" id="again">Start over</button></div></div>
+</section>
+</main>
+<script>
+(function(){const $=i=>document.getElementById(i);let role='',step=0;
+const CR={consultant:'Consultants don\'t need a licence check in this practice setup. A real seat would confirm your identity.',broker:'A real seat would check your customs broker licence against the official register.',forwarder:'A real seat would check your forwarder registration.',attorney:'A real seat would check your bar admission against the official register.',inhouse:'A real seat would confirm your company and role.'};
+const WS={consultant:'Your role opens the Global Trade workspace, with a practice case ready: Velenque Apparel\'s wool suits.',broker:'Your role would open a broker workspace. That preview comes in a later stage; for now you can see the consultant\'s practice case.',forwarder:'A forwarder workspace preview comes in a later stage; for now you can see the consultant\'s practice case.',attorney:'An attorney workspace preview comes in a later stage; for now you can see the consultant\'s practice case.',inhouse:'An in-house team workspace preview comes in a later stage; for now you can see the consultant\'s practice case.'};
+function show(n){step=n;document.querySelectorAll('.pane').forEach((p,i)=>p.hidden=i!==n);document.querySelectorAll('#steps li').forEach((l,i)=>{l.className=i<n?'dn':i===n?'on':'';l.setAttribute('aria-current',i===n?'step':'false')});
+ if(n===3)$('crl').textContent=CR[role];if(n===4){$('dn').textContent=WS[role];keepRole()}const h=document.querySelector('#p'+n+' h2');h.focus()}
+$('go').onclick=()=>{$('flow').hidden=false;show(0)};
+const keepRole=()=>{try{sessionStorage.setItem('w7role',role)}catch(e){}};
+document.querySelectorAll('.roles button').forEach(b=>b.onclick=()=>{role=b.dataset.r;document.querySelectorAll('.roles button').forEach(x=>x.setAttribute('aria-checked',String(x===b)));$('e0').textContent=''});
+document.querySelectorAll('[data-n]').forEach(b=>b.onclick=()=>{const n=+b.dataset.n;if(step===0&&n===1&&!role){$('e0').textContent='Choose a role to continue.';document.querySelector('.roles button').focus();return}show(n)});
+$('pk').onclick=()=>{$('pko').textContent='Passkey simulated. Nothing was created on your device.';$('pkn').disabled=false;$('pkn').focus()};
+$('cr').onclick=()=>{$('cro').textContent='Check simulated. No register was contacted.';$('crn').disabled=false;$('crn').focus()};
+$('again').onclick=()=>{role='';document.querySelectorAll('.roles button').forEach(x=>x.setAttribute('aria-checked','false'));$('pko').textContent=$('cro').textContent='';$('pkn').disabled=$('crn').disabled=true;show(0)};
+})();
+</script>
+<script src="site.js"></script>
+</body>
+</html>
