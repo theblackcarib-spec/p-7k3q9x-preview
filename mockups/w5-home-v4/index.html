@@ -279,7 +279,13 @@ const $=i=>document.getElementById(i);
 const Q=[['High',[['Sample Exporter D · drives for a buyer in China','High · buyer needs an answer Friday · license check open',0]]],
  ['Medium',[['Sample Importer B · wool suits','Medium · next shipment in 21 days · declared value may be understated',1],['Sample Importer F · honey origin question','Medium · CBP asked for origin proof · 30 days to respond',0]]],
  ['Low',[['Sample Importer P · drills, 3 entries','Low · one invoice missing its currency · no filing due',0],['Sample Importer H · shirts, records request','Low · documents requested · nothing due this month',0]]]];
-$('gq').innerHTML=Q.map(g=>'<div class="grp"><p class="gh">'+g[0]+'</p>'+g[1].map(r=>'<button class="row'+(r[2]?' cur':'')+'" type="button"'+(r[2]?' aria-current="true"':'')+'><span class="t">'+r[0]+(r[2]?'':'<em>preview</em>')+'</span><span class="why">'+r[1]+'</span></button>').join('')+'</div>').join('');
+function woolWhy(){const p=window.__pick;if(!p)return null;
+ if(p[2])return 'On hold · you decided to wait · next: the wool-to-shipment check and the mixed-lot shipments · open until those are in';
+ const d=[];if(p[0])d.push('advice for Maya');if(p[1])d.push('counsel review');
+ const nx=[];if(p[0])nx.push('you review the draft advice');if(p[1])nx.push('you send the request, then counsel reviews');
+ return 'Open · you decided: '+d.join(' + ')+' · next: '+nx.join('; ')+' · open until '+(p[1]?'counsel advises':'the advice goes out')}
+function gq(){$('gq').innerHTML=Q.map(g=>'<div class="grp"><p class="gh">'+g[0]+'</p>'+g[1].map(r=>{const w=r[2]&&woolWhy();return '<button class="row'+(r[2]?' cur':'')+'" type="button"'+(r[2]?' aria-current="true"':'')+'><span class="t">'+r[0]+(r[2]?'':'<em>preview</em>')+'</span><span class="why">'+(w||r[1])+'</span></button>'}).join('')+'</div>').join('')}
+gq();
 /* evidence: neutral labels; changes as the case moves */
 const EV0=[['Product','Men\'s wool suits',''],['Factory','Sample Factory C, Vietnam',''],['Entries last year','40',''],['Declared value','$6.02M',''],['Wool supplied by the importer','Yes · Maya\'s message',''],['Wool invoice','Not yet received','miss'],['Freight invoice','Not yet received','miss'],['Wool-to-shipment record','Not yet received','miss']];
 const EV1=[['Product','Men\'s wool suits',''],['Factory','Sample Factory C, Vietnam',''],['Entries last year','40',''],['Declared value','$6.02M',''],['Wool supplied by the importer','Yes · Maya\'s message',''],['Wool invoice','Received · Sample Mill A invoices.pdf','new'],['Freight invoice','Received · Freight bills, Genoa to Sample Factory C.pdf','new'],['Wool-to-shipment record','Received · Wool to shipment map.xlsx','new'],['Wool and freight cost','$1.80M · estimate, needs your review','est'],['Duty not paid','$290K–$310K · estimate, needs your review','est']];
@@ -308,13 +314,14 @@ function draw(){const st=S[cur];
  $('evNote').textContent=st.ev?'3 of 3 requested records received':'3 requested records not yet received';
  $('cites').innerHTML=(st.c===0?['None yet. KAYO cites sources once it states a position.']:(st.c===1?C1:C2)).map(c=>'<li>'+c+'</li>').join('');
  $('files').innerHTML=(st.ev?F1:F0).map(f=>'<li>'+f+'</li>').join('');
+ gq();if(cur===7&&window.__pick&&!window.__pick[2]){$('dFut').checked=window.__pick[0];$('dPast').checked=window.__pick[1]}
  $('prio').textContent=cur===8?((window.__pick||[])[2]?'On hold · case open':'Open · waiting on your review'):(cur>=7?'High · exposure sized':'Medium');
  document.querySelectorAll('#stage [data-go]').forEach(b=>b.onclick=()=>{const g=+b.dataset.go;
   if(g===-1){$('note').textContent='In the product you\'d edit the draft here. In this sample the text stays as KAYO prepared it.';return}
   if(g===-2){$('note').textContent='Pushed back. KAYO would rework the card with your reasons. Nothing was sent.';return}
   if(g===-3){window.__pick=[false,false,true];cur=8;reached=8;draw();return}
   if(g===8&&cur===7){const f=$('dFut').checked,pa=$('dPast').checked;if(!f&&!pa){$('note').textContent='Pick at least one, or choose Hold for more facts.';return}window.__pick=[f,pa,false]}
-  if(g===0&&cur===S.length-1){cur=0;reached=0;draw();return}
+  if(g===0&&cur===S.length-1){cur=0;reached=0;window.__pick=null;draw();return}
   cur=g;reached=Math.max(reached,g);draw();const f=document.querySelector('#stage .act button');f&&f.focus({preventScroll:true})});
  document.querySelectorAll('#stg button').forEach(b=>b.onclick=()=>{cur=+b.dataset.i;draw()})}
 draw();
