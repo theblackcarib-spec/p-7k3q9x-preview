@@ -49,7 +49,14 @@
 </main>
 <script>
 (function(){const $=i=>document.getElementById(i);
-$('ped').onclick=()=>{$('po').textContent='Practice only. In a real proposal you\'d edit the text here, and it stays a draft until you approve it.'};
+const esc=x=>String(x).replace(/&/g,'&amp;').replace(/</g,'&lt;');const dds=()=>[...document.querySelectorAll('#prop .pdl dd')].filter(d=>!d.querySelector('i'));
+$('ped').onclick=()=>{if($('prop').dataset.editing)return;$('prop').dataset.editing='1';$('pap').disabled=true;$('ped').disabled=true;
+ dds().forEach((d,i)=>{d.dataset.orig=d.dataset.orig||d.innerHTML;const lab=d.previousElementSibling.textContent;d.innerHTML='<textarea rows="3" aria-label="'+esc(lab)+'" data-i="'+i+'">'+esc(d.textContent)+'</textarea>'});
+ $('po').innerHTML='<span class="nav2"><button type="button" class="btnx pri sm" id="psave">Save changes</button><button type="button" class="btnx sm" id="pcan">Cancel</button></span>';dds()[0].querySelector('textarea').focus();
+ const end=()=>{delete $('prop').dataset.editing;$('pap').disabled=false;$('ped').disabled=false};
+ $('psave').onclick=()=>{let ch=0;dds().forEach(d=>{const v=d.querySelector('textarea').value.trim();d.innerHTML=esc(v);if(d.innerHTML!==d.dataset.orig)ch=1});end();
+  if(ch){$('pst').textContent='Proposal · draft · edited by you · not sent';$('pap').textContent='Approve and send edited version';$('po').textContent='Edited by you. Still a draft until you approve it.'}else{$('po').textContent='No changes.'}};
+ $('pcan').onclick=()=>{dds().forEach(d=>{d.innerHTML=esc(d.querySelector('textarea').defaultValue)});end();$('po').textContent='Edit cancelled. Nothing changed.'}};
 $('pap').onclick=()=>{$('pst').textContent='Proposal · sent (practice) · waiting on Maya';$('pact').innerHTML='<button type="button" class="btnx" id="pma">Simulate Maya accepting</button>';$('po').textContent='Practice only. Nothing sent.';
  $('pma').onclick=()=>{$('pst').textContent='Proposal · accepted by Maya (practice) · version 1';$('pact').innerHTML='';$('po').textContent='Accepted (simulated). Accepting doesn\'t charge her anything.';$('rev').hidden=false;$('p4').focus()}};
 $('pch').onclick=()=>{$('pch').disabled=true;$('pdo').innerHTML='<p class="lb">Revised proposal · version 2 · draft</p><table class="dt"><thead><tr><th scope="col"></th><th scope="col">Version 1 (accepted)</th><th scope="col">Version 2 (proposed)</th></tr></thead><tbody>'+
