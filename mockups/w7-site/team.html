@@ -57,6 +57,18 @@
     <div id="mgo" aria-live="polite"></div>
   </div>
 </section>
+<section aria-labelledby="t6">
+  <h2 id="t6">Access removed while work is in progress</h2>
+  <div class="cardx">
+    <p>Practice: Rosa has access to one practice case. Her case tab is open and an approval is waiting on her.</p>
+    <div class="cmp">
+      <div class="cardx" id="rv"><p class="lb">Rosa's open tab · practice</p><p id="rvc"><b>Vellin Quay Apparel · wool suits</b><br>Approval waiting: the draft letter for Maya's broker</p>
+        <div class="nav2"><button type="button" class="btnx sm" id="rva">Approve</button><button type="button" class="btnx sm" id="rvl">Reload the old link</button><button type="button" class="btnx sm" id="rvs">Search "wool"</button><button type="button" class="btnx sm" id="rve">Export case files</button></div>
+        <p class="ok" id="rvo" aria-live="polite"></p></div>
+      <div class="cardx"><p class="lb">Andre · case team</p><button type="button" class="btnx sm" id="rvp">Simulate: Rosa approved version 1 before removal</button> <button type="button" class="btnx" id="rvx">Remove Rosa's access now</button><div id="rvt" aria-live="polite"></div></div>
+    </div>
+  </div>
+</section>
 </main>
 <script>
 (function(){const $=i=>document.getElementById(i);
@@ -73,7 +85,11 @@ $('rmj').onclick=()=>{$('rmo').innerHTML='<div class="cmp"><div class="cardx"><p
  '<div class="cardx"><p class="lb">What Andre, the case lead, is told</p><p>2 open assignments need a new owner:</p><ul class="facts" style="color:var(--ink)"><li>Vellin Quay Apparel · review the wool split draft</li><li>Bluepeak Shirts · gather the freight invoices</li></ul><button type="button" class="btnx sm" id="reas">Reassign (practice)</button></div></div>'+
  '<ul class="facts" style="color:var(--ink)"><li>Past work stays under Jun\'s name.</li><li>Open tabs and saved links stop opening the case.</li></ul>'+
  '<div class="cardx"><p class="lb">Separate case access needs your review</p><p>Jun also has guest access to the Ridgeline Drives case, granted directly. It wasn\'t removed automatically.</p><div class="nav2"><button type="button" class="btnx sm" id="gk">Keep guest access</button><button type="button" class="btnx sm" id="gr">Remove guest access</button></div><p class="ok" id="go" aria-live="polite"></p></div>'+
- '<p class="hint">Practice only. Nobody was removed or notified.</p>';$('rmj').disabled=true;
+ '<div class="cardx"><p class="lb">A case Jun leads · open</p><p><b>Bluepeak Shirts · freight</b> · Open · no new owner yet</p><ul class="facts" style="color:var(--ink)"><li>Edits are frozen. The clock isn\'t: the 15 January deadline (confirmed, date only) stays visible.</li><li>Urgent items go to the workspace administrator, Andre.</li><li>Nobody has accepted this case yet.</li></ul>'+
+ '<p class="lb">What Bluepeak is told · draft</p><p>"If you have questions about your case, you can contact Andre at Harborpoint. A new case lead hasn\'t been assigned yet."</p>'+
+ '<div class="nav2"><button type="button" class="btnx sm" id="hof">Offer the case to Lena</button></div><p class="ok" id="hoo" aria-live="polite"></p></div>'+
+ '<p class="hint">Jun is signed out now. An unresolved handoff doesn\'t keep him signed in. Practice only. Nobody was removed or notified.</p>';$('rmj').disabled=true;
+ $('hof').onclick=()=>{$('hoo').textContent='Handoff offered (practice). Lena gets access only after she accepts and an administrator approves the handoff. Until then the case stays open with no owner.'};
  $('reas').onclick=()=>{$('reas').outerHTML='<span class="hint">Practice only. Pick a new owner on each case; nothing moved.</span>'};
  $('gk').onclick=()=>{$('go').textContent='Kept (practice). Jun keeps guest access to that one case only.'};$('gr').onclick=()=>{$('go').textContent='Removed (practice). Nothing changed in this preview.'}};
  $('mg').onclick=()=>{$('mgo').innerHTML='<p class="hint">Merging keeps each case\'s existing permissions and restrictions. Nobody\'s access widens.</p>'+
@@ -84,6 +100,10 @@ $('rmj').onclick=()=>{$('rmo').innerHTML='<div class="cmp"><div class="cardx"><p
  '</tbody></table><div class="nav2"><button type="button" class="btnx pri" id="mgc">Confirm merge without wider access</button><button type="button" class="btnx" id="mga">Ask Lena\'s former team owner to approve Andre</button></div><p class="ok" id="mgr" aria-live="polite"></p>';$('mg').disabled=true;
  $('mgc').onclick=()=>{$('mgr').textContent='Practice only. Nothing merged. In a real merge, Golden Comb Honey would join with its permissions unchanged, and Ironbark Tools would stay with the former team.'};
  $('mga').onclick=()=>{$('mgr').textContent='Practice only. No request sent. A wider grant needs approval from someone authorized to give it.'}};
+let rvOff=0;const rvMsg={rva:['Approval simulated (practice).','You no longer have access to this case. Your click was rejected. Nothing was approved.'],rvl:['The case opens (practice).','You don\'t have access to this page.'],rvs:['1 result: Vellin Quay Apparel · wool suits (practice).','No results.'],rve:['Export preview opens (practice). Nothing exported.','Export isn\'t available. Nothing was exported.']};
+['rva','rvl','rvs','rve'].forEach(k=>$(k).onclick=()=>{$('rvo').textContent=rvMsg[k][rvOff];if(rvOff&&k==='rvl')$('rvc').innerHTML='<b>No access</b>'});
+let rvPre=0;$('rvp').onclick=()=>{rvPre=1;$('rvp').disabled=true;$('rvo').textContent='Approved version 1 (practice), recorded before removal.'};
+$('rvx').onclick=()=>{rvOff=1;$('rvx').disabled=true;$('rvp').disabled=true;$('rvt').innerHTML='<p class="ok">Rosa\'s access removed (practice).</p><ul class="facts" style="color:var(--ink)"><li>The draft letter is kept with the case team.</li>'+(rvPre?'<li>Rosa\'s approval of version 1, recorded before removal, stays in the history.</li>':'<li>Rosa\'s pending approval was withdrawn. Nothing was approved.</li>')+'<li>Audit record: "Rosa\'s access removed by Andre · pending approval withdrawn" (no case contents).</li><li>Next owner for the approval: Andre.</li></ul>'+(rvPre?'<div class="nav2"><button type="button" class="btnx sm" id="rvd">Edit the draft</button><button type="button" class="btnx sm" id="rvsd">Send to Maya\'s broker</button></div><p class="ok" id="rvdo" aria-live="polite"></p>':'');if(rvPre){$('rvd').onclick=()=>{$('rvdo').textContent='Version 2 (practice) needs fresh approval from someone authorized now. Rosa\'s approval covers version 1 only.'};$('rvsd').onclick=()=>{$('rvdo').textContent='Sending needs its own authorization. Rosa\'s earlier approval doesn\'t grant it. Practice only. Nothing sent.'}}};
 })();
 </script>
 <script src="site.js"></script>
