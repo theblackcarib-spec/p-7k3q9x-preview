@@ -359,7 +359,7 @@ function b9(tr){st.closed=true;st.prio='Closed by Andre';st.wA='Closed by Andre 
  const d=add('b-close','Closed','<div class="msg card"><div class="who"><b>Andre closed the case</b></div>'+
  '<p><b>Next shipment:</b> resolved by the broker\'s updated entry, with the wool and freight included. <button type="button" class="lnk" data-j="'+tr.id+'">See the record</button></p>'+
  '<p style="margin-top:4px"><b>Past 40 entries:</b> resolved by '+(st.tbk==='n'?'the lawyer\'s written reasons for no disclosure':'the lawyer\'s record that a disclosure was submitted')+'. <button type="button" class="lnk" data-j="'+tr.id+'">See the record</button></p>'+
- '<p style="margin-top:6px">The full record, including each reviewer\'s original answer, is kept for at least five years.</p>'+
+ '<p style="margin-top:6px">This closes the case, not the record. Retention isn\'t configured in this preview.</p>'+
  '<p class="lbl">This was a practice case. No real messages were sent and no filings were made.</p></div>',
  '<button type="button" data-a="r">Start the case over</button>');
  d.querySelectorAll('.lnk').forEach(b=>b.onclick=()=>jump(b.dataset.j));on(d,'[data-a=r]',start);return d.id}
