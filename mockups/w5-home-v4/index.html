@@ -1,0 +1,331 @@
+<!doctype html>
+<html lang="en" data-mode="night">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Mockup v4: Dashboarding.ai home</title>
+<link rel="stylesheet" href="../../r4/vendor/fonts.css">
+<style>
+:root{--bg:#f5efe3;--bg2:#ece4d4;--solid:#fffcf6;--ink:#17181b;--soft:#5a5e66;--line:#ddd2bf;--cu:#a4562c;--glass:rgba(255,252,246,.62);--shadow:rgba(60,40,20,.10);
+ --ok:#2f7d57;--warn:#a4562c;--miss:#b4472f;--scr:#10141a;--scr2:#161c24;--scrl:#252d38;--scri:#e9e3d6;--scrs:#98a0aa;--scru:#e39765}
+html[data-mode="night"]{--bg:#0b0e12;--bg2:#121820;--solid:#171d25;--ink:#efe7d6;--soft:#a5a9af;--line:#262d37;--cu:#e39765;--glass:rgba(24,28,35,.6);--shadow:rgba(0,0,0,.45);--ok:#6cc79a;--miss:#f08a6e}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+.mock{position:sticky;top:0;z-index:50;background:#1b1b1b;color:#fff;text-align:center;font:600 12.5px Archivo,sans-serif;padding:5px 10px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px)}
+header .hb{display:flex;align-items:center;gap:14px;padding:12px 0}
+.brand{display:flex;align-items:center;gap:9px;white-space:nowrap;font-family:Spectral,Georgia,serif;font-size:20px;text-decoration:none}
+.brand i{width:22px;height:22px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#f3c9a6,#a4562c 55%,#2a1a10);display:inline-block}
+.brand span{color:var(--cu)}
+nav.top{margin-left:auto;display:flex;gap:20px;font-size:14px}
+nav.top a{text-decoration:none;color:var(--soft)}nav.top a:hover{color:var(--ink)}
+.mode{border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:999px;padding:5px 11px;font:600 12px Archivo,system-ui,sans-serif;cursor:pointer;min-height:32px}
+@media (max-width:760px){nav.top{display:none}}
+
+/* hero */
+.hero{padding:14px 0 0;text-align:center}
+.hero h1{font-family:Spectral,Georgia,serif;font-weight:500;font-size:clamp(30px,4.2vw,52px);line-height:1.08;margin:0;letter-spacing:-.01em}
+.hero h1 em{color:var(--cu);font-style:italic}
+.hero p.sub{margin:10px auto 0;color:var(--soft);font-size:clamp(15px,1.4vw,18px);max-width:52ch}
+.ctrls{display:flex;justify-content:center;align-items:center;gap:10px;flex-wrap:wrap;margin:14px 0 10px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:12px;padding:3px;background:var(--bg2)}
+.seg button{border:0;background:transparent;color:var(--soft);font:600 13px Archivo,system-ui,sans-serif;padding:8px 13px;border-radius:9px;cursor:pointer;min-height:40px;display:flex;gap:7px;align-items:center}
+.seg button[aria-pressed="true"]{background:var(--solid);color:var(--ink);box-shadow:0 2px 8px var(--shadow)}
+.seg .tag{font-size:10.5px;font-weight:700;border-radius:999px;padding:2px 7px}
+.tag.s{background:var(--cu);color:#fff}.tag.c{border:1px dashed var(--soft);color:var(--soft)}
+.roles{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}
+.roles button{border:1px solid var(--line);background:transparent;color:var(--soft);border-radius:999px;font:600 12.5px Archivo,system-ui,sans-serif;padding:6px 12px;cursor:pointer;min-height:36px}
+.roles button[aria-pressed="true"]{border-color:var(--cu);color:var(--ink);background:var(--glass)}
+.roles[hidden]{display:none}
+
+/* the screen */
+.screen{text-align:left;max-width:1180px;margin:0 auto;border-radius:18px;padding:10px;background:linear-gradient(180deg,#2a2f37,#14181d);box-shadow:0 30px 80px var(--shadow),0 0 0 1px rgba(255,255,255,.06) inset}
+.app{border-radius:11px;overflow:hidden;background:var(--scr);color:var(--scri);font-size:13px;line-height:1.4}
+.chrome{display:flex;align-items:center;gap:10px;padding:8px 12px;background:#0c1015;border-bottom:1px solid var(--scrl)}
+.dots{display:flex;gap:5px}.dots i{width:9px;height:9px;border-radius:50%;background:#3a414c;display:block}
+.chrome .ttl{font-weight:600;font-size:12.5px;color:var(--scri)}.chrome .ttl span{color:var(--scrs);font-weight:500}
+.chrome .live{margin-left:auto;display:flex;align-items:center;gap:8px;font-size:11.5px;color:var(--scrs)}
+.chrome .live b{color:var(--scru);font-weight:600}
+.pp{border:1px solid var(--scrl);background:transparent;color:var(--scri);border-radius:7px;font:600 11.5px Archivo,system-ui,sans-serif;padding:4px 9px;cursor:pointer;min-height:30px}
+.body{display:grid;grid-template-columns:230px minmax(0,1fr) 290px;min-height:470px}
+.col{padding:12px;min-width:0}
+.col+.col{border-left:1px solid var(--scrl)}
+.h{font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--scrs);font-weight:700;margin:0 0 8px;display:flex;justify-content:space-between;gap:6px}
+.h span{letter-spacing:0;text-transform:none;font-weight:600}
+/* queue */
+.q{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.q button{width:100%;text-align:left;background:var(--scr2);border:1px solid var(--scrl);color:var(--scri);border-radius:9px;padding:8px 9px;display:grid;gap:3px;cursor:pointer;font:inherit}
+.q button[aria-current="true"]{border-color:var(--scru);background:#1b2129}
+.q .t{font-weight:600;font-size:12.5px}.q .m{font-size:11.5px;color:var(--scrs)}
+.pill{justify-self:start;font-size:10.5px;font-weight:700;border-radius:999px;padding:1px 7px;border:1px solid var(--scrl);color:var(--scrs)}
+.pill.d{border-color:var(--scru);color:var(--scru)}.pill.r{border-color:#7aa6d8;color:#9cc0ea}.pill.k{border-color:#6cc79a;color:#8fd7b2}.pill.p{border-style:dashed}
+.bars{margin-top:12px;display:grid;gap:7px}
+.bar{display:grid;grid-template-columns:1fr auto;gap:3px 8px;font-size:11.5px;color:var(--scrs)}
+.bar b{color:var(--scri);font-weight:600}.bar i{grid-column:1/-1;height:6px;border-radius:9px;background:var(--scrl);overflow:hidden;display:block}
+.bar i u{display:block;height:100%;background:var(--scru);border-radius:9px;transition:width .8s}
+/* case */
+.ch{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:10px}
+.ch h3{margin:0;font-family:Spectral,Georgia,serif;font-weight:500;font-size:21px;line-height:1.15;color:#fff}
+.ch p{margin:3px 0 0;color:var(--scrs);font-size:12px}
+.stat{font-size:11px;font-weight:700;border-radius:999px;padding:3px 9px;white-space:nowrap;border:1px solid var(--scru);color:var(--scru)}
+.steps{display:flex;gap:4px;margin:0 0 12px}
+.steps span{flex:1;height:4px;border-radius:9px;background:var(--scrl);transition:background .5s}
+.steps span.on{background:var(--scru)}
+.ev{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+.fact{background:var(--scr2);border:1px solid var(--scrl);border-radius:9px;padding:8px 9px;transition:border-color .4s,opacity .4s}
+.fact .k{font-size:10.5px;color:var(--scrs);text-transform:uppercase;letter-spacing:.08em;font-weight:700}
+.fact .v{font-size:13px;font-weight:600;margin-top:2px}
+.fact .s{font-size:10.5px;font-weight:700;margin-top:4px;display:flex;align-items:center;gap:5px}
+.fact .s:before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+.fact.ok .s{color:#6cc79a}.fact.miss{border-color:#c0583e}.fact.miss .s{color:#f08a6e}.fact.wait{opacity:.45}.fact.wait .s{color:var(--scrs)}
+.chart{margin-top:10px;background:var(--scr2);border:1px solid var(--scrl);border-radius:9px;padding:9px}
+.chart svg{width:100%;height:auto;display:block}
+.chart .cap{display:flex;justify-content:space-between;font-size:11.5px;color:var(--scrs)}.chart .cap b{color:var(--scri)}
+/* right */
+.feed{list-style:none;margin:0 0 12px;padding:0;display:flex;flex-direction:column;gap:7px;min-height:150px}
+.feed li{display:grid;grid-template-columns:18px 1fr;gap:7px;font-size:12px;opacity:0;transform:translateY(4px);transition:opacity .45s,transform .45s}
+.feed li.in{opacity:1;transform:none}
+.feed li i{width:18px;height:18px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#9ff,#2aa 60%,#044);display:block;margin-top:1px}
+.feed li.bench i{background:#3a2a20;border:1px solid var(--scru)}
+.feed li b{color:#fff;font-weight:600}
+.dec{background:#1b2129;border:1px solid var(--scru);border-radius:11px;padding:10px;opacity:.35;transition:opacity .5s}
+.dec.on{opacity:1}
+.dec h4{margin:0 0 3px;font-size:13px;color:#fff}.dec p{margin:0 0 8px;font-size:12px;color:var(--scrs)}
+.dec button{width:100%;margin-top:6px;min-height:36px;border-radius:8px;font:600 12.5px Archivo,system-ui,sans-serif;cursor:pointer;border:1px solid var(--scrl);background:transparent;color:var(--scri)}
+.dec button.pri{background:var(--scru);border-color:var(--scru);color:#1a120c}
+.dec button[aria-pressed="true"]{outline:2px solid #fff;outline-offset:1px}
+.done{margin-top:8px;font-size:12px;color:#8fd7b2;min-height:1.4em}
+.foot{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:7px 12px;border-top:1px solid var(--scrl);font-size:11px;color:var(--scrs);background:#0c1015}
+.ptabs{display:none}
+@media (max-width:980px){.body{grid-template-columns:200px minmax(0,1fr)}.body .col.r{grid-column:1/-1;border-left:0;border-top:1px solid var(--scrl)}}
+@media (max-width:640px){.screen{padding:6px;border-radius:14px}.ptabs{display:flex;gap:5px;padding:8px 10px 0}
+ .ptabs button{flex:1;min-height:38px;border:1px solid var(--scrl);background:transparent;color:var(--scri);border-radius:8px;font:600 12px Archivo}.ptabs button[aria-selected="true"]{border-color:var(--scru)}
+ .body{grid-template-columns:minmax(0,1fr);min-height:0}.body .col{display:none;border:0!important}.body[data-v="q"] .col.q0,.body[data-v="c"] .col.c,.body[data-v="r"] .col.r{display:block}
+ .ev{grid-template-columns:minmax(0,1fr)}.chrome .ttl span{display:none}}
+
+/* below the fold */
+.sec{padding:64px 0 0}
+.sec h2{font-family:Spectral,Georgia,serif;font-weight:500;font-size:clamp(26px,3vw,38px);margin:0 0 6px}
+.sec .lead{color:var(--soft);margin:0 0 22px;max-width:62ch}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.card{border:1px solid var(--line);border-radius:16px;padding:18px;background:var(--glass)}
+.card h3{margin:0 0 8px;font-size:17px}
+.card .ex{font-size:14px;color:var(--soft);margin:6px 0 0}.card .ex b{color:var(--ink);font-weight:600}
+.fields{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.field{border:1px solid var(--line);border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:6px}
+.field .st{font-size:11px;font-weight:700;border-radius:999px;padding:3px 9px;align-self:flex-start}
+.field .st.s{background:var(--cu);color:#fff}.field .st.c{border:1px dashed var(--soft);color:var(--soft)}.field .st.n{border:1px solid var(--line);color:var(--soft)}
+.field h3{margin:4px 0 0;font-size:18px}.field p{margin:0;color:var(--soft);font-size:14px}
+.field a{margin-top:auto;font-weight:600;color:var(--cu);font-size:14px}
+.quote{padding:70px 0 80px;text-align:center}
+.quote q{font-family:Spectral,Georgia,serif;font-size:clamp(24px,3vw,36px);quotes:none;display:block;max-width:24ch;margin:0 auto}
+.quote q em{color:var(--cu)}
+.quote a{display:inline-block;margin-top:16px;font-weight:600;color:var(--cu)}
+footer{border-top:1px solid var(--line);padding:22px 0 40px;color:var(--soft);font-size:13px}
+@media (max-width:860px){.three,.fields{grid-template-columns:minmax(0,1fr)}}
+@media (prefers-reduced-motion:reduce){.feed li,.fact,.dec,.bar i u,.steps span{transition:none}}
+
+.body[hidden]{display:none!important}
+.body{grid-template-columns:250px minmax(0,1fr) 290px;min-height:520px}
+.grp{margin-bottom:10px}.gh{margin:0 0 5px;font-size:10.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--scrs)}
+.row{width:100%;text-align:left;background:var(--scr2);border:1px solid var(--scrl);color:var(--scri);border-radius:9px;padding:8px 9px;display:grid;gap:3px;margin-bottom:6px;font:inherit;cursor:default}
+.row.cur{border-color:var(--scru);background:#1b2129}
+.row .t{font-weight:600;font-size:12.5px}.row .t em{font-style:normal;font-size:10.5px;font-weight:700;color:var(--scrs);border:1px dashed var(--scrl);border-radius:99px;padding:0 6px;margin-left:4px}
+.row .why{font-size:11.5px;color:var(--scrs);line-height:1.35}
+.row.cur .why{color:#f3c9a6}
+.stg{list-style:none;margin:0 0 12px;padding:0;display:flex;gap:4px;flex-wrap:wrap}
+.stg button{border:1px solid var(--scrl);background:transparent;color:var(--scrs);border-radius:99px;font:600 11px Archivo,system-ui,sans-serif;padding:4px 9px;min-height:28px;cursor:pointer}
+.stg button[disabled]{opacity:.35;cursor:default}
+.stg button[aria-current="step"]{border-color:var(--scru);color:#fff;background:#2a1d15}
+.brief{background:linear-gradient(180deg,#17232a,#141b22);border:1px solid #2f5a55;border-radius:12px;padding:12px 14px}
+.bk{display:flex;align-items:center;gap:8px;margin-bottom:6px;font-size:12px;color:#a4e9d8}
+.bk i{width:18px;height:18px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#9ff,#2aa 60%,#044);display:block}
+.brief p{margin:0 0 8px;font-size:14px;line-height:1.5;color:#f1ece4}
+.brief .why2,.brief .cert{font-size:12px;color:var(--scrs);margin:0 0 4px}.brief .why2 b,.brief .cert b{color:var(--scri)}
+.msg{margin-top:10px;border:1px solid var(--scrl);border-radius:11px;padding:10px 12px;background:var(--scr2)}
+.msg .who{font-size:11.5px;color:var(--scrs);margin-bottom:4px;display:flex;justify-content:space-between;gap:8px}
+.msg p{margin:0;font-size:13.5px;line-height:1.5}
+.msg.k{background:#15272a;border-color:#2f5a55}.msg.k .who{color:#a4e9d8}
+.msg.d{border-style:dashed;border-color:var(--scru)}.msg.d .who{color:#f3c9a6}
+.msg.b{border-color:#6a4a32;background:#1f1913}.msg.b .who{color:#f3c9a6}
+.msg.card{border-color:var(--scru);background:#1f1712}
+.chips{display:flex;gap:5px;flex-wrap:wrap;margin-top:7px}.chips span{font-size:11px;border:1px solid var(--scrl);border-radius:6px;padding:2px 7px;color:var(--scrs)}
+.act{display:flex;gap:7px;flex-wrap:wrap;margin-top:12px}
+.act button{min-height:38px;border-radius:9px;font:600 13px Archivo,system-ui,sans-serif;cursor:pointer;border:1px solid var(--scrl);background:transparent;color:var(--scri);padding:6px 14px}
+.act button.pri{background:var(--scru);border-color:var(--scru);color:#1a120c}
+.sent{font-size:11px;font-weight:700;color:#8fd7b2}.notsent{font-size:11px;font-weight:700;color:#f3c9a6}
+.evt .er{display:flex;justify-content:space-between;gap:8px;padding:7px 0;border-bottom:1px solid var(--scrl);font-size:12.5px}
+.evt .er span{color:var(--scrs)}.evt .er b{font-weight:600;text-align:right}
+.evt .er.miss b{color:#f08a6e}.evt .er.new b{color:#8fd7b2}
+.cites,.files{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:5px;font-size:12px}
+.cites li{border-left:2px solid var(--scru);padding-left:8px;color:var(--scri)}.files li{color:var(--scrs)}
+.unv{font-size:11px;color:var(--scrs);margin:6px 0 0}
+.unv a{color:#f3c9a6}
+.done{font-size:12.5px;color:#8fd7b2;min-height:1.4em;margin:8px 0 0}
+.bars2{display:grid;gap:6px;margin-top:8px}.b2{display:grid;grid-template-columns:1fr auto;gap:3px 8px;font-size:12px}.b2 i{grid-column:1/-1;height:7px;background:var(--scrl);border-radius:9px;overflow:hidden}.b2 i u{display:block;height:100%;background:var(--scru)}
+@media (max-width:980px){.body{grid-template-columns:210px minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<div class="mock">Mockup v4 for review. Not the site; nothing here is connected or sent.</div>
+<header><div class="wrap hb">
+  <a class="brand" href="#" aria-label="Dashboarding.ai home"><i aria-hidden="true"></i><span style="color:inherit">Dashboarding<span>.ai</span></span></a>
+  <nav class="top" aria-label="Main"><a href="../../r4/movement.html">The Movement</a><a href="../../r4/hearing.html">The Hearing</a><a href="../../r4/shape.html">Shape the platform</a></nav>
+  <button class="mode" id="mode" type="button">Day</button>
+</div></header>
+<main>
+<section class="hero" aria-labelledby="h1"><div class="wrap">
+  <h1 id="h1">Intelligent workspaces <em>for the work you do.</em></h1>
+  <p class="sub">See what's ready. Decide what moves forward. KAYO prepares the work inside your field's workspace; you make the call.</p>
+  <div class="ctrls">
+    <div class="seg" role="group" aria-label="Workspace">
+      <button type="button" id="fGT" aria-pressed="true">Global Trade <span class="tag s">Interactive sample</span></button>
+      <button type="button" id="fHC" aria-pressed="false">Healthcare <span class="tag c">Concept preview</span></button>
+    </div>
+  </div>
+
+  <div class="screen"><div class="app" id="app">
+    <div class="chrome"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="ttl" id="wsTitle"></span><span class="live" id="wsTag"></span></div>
+    <div class="ptabs" role="tablist" aria-label="Workspace sections"><button role="tab" data-v="q" aria-selected="false">Queue</button><button role="tab" data-v="c" aria-selected="true">Case</button><button role="tab" data-v="r" aria-selected="false">Evidence</button></div>
+
+    <!-- ===== Global Trade workspace ===== -->
+    <div class="body" id="gt" data-v="c">
+      <div class="col q0">
+        <p class="h">Your queue <span>by priority</span></p>
+        <div id="gq"></div>
+      </div>
+      <div class="col c">
+        <div class="ch"><div><h3>Sample Importer B · wool suits</h3><p>Maya asks about the value on her suit imports · you're Andre, trade consultant</p></div><span class="stat" id="prio">Medium</span></div>
+        <ol class="stg" id="stg" aria-label="Case stages"></ol>
+        <div id="stage" aria-live="polite"></div>
+      </div>
+      <div class="col r">
+        <p class="h">Evidence <span id="evNote"></span></p>
+        <div id="evt"></div>
+        <p class="h" style="margin-top:14px">Sources KAYO used</p>
+        <ul class="cites" id="cites"></ul>
+        <p class="unv">Citations not yet verified against the official text.</p>
+        <p class="h" style="margin-top:14px">Files on record</p>
+        <ul class="files" id="files"></ul>
+      </div>
+    </div>
+
+    <!-- ===== Healthcare concept ===== -->
+    <div class="body" id="hc" data-v="c" hidden>
+      <div class="col q0">
+        <p class="h">Follow-up queue <span>by priority</span></p>
+        <div class="grp"><p class="gh">High</p>
+          <button class="row cur" type="button"><span class="t">Sample patient A</span><span class="why">High · 2 of 4 remote visits disconnected · one has no record</span></button>
+          <button class="row" type="button"><span class="t">Sample patient D <em>preview</em></span><span class="why">High · both remote visits disconnected</span></button></div>
+        <div class="grp"><p class="gh">Medium</p><button class="row" type="button"><span class="t">Sample patient B <em>preview</em></span><span class="why">Medium · waiting on the device log</span></button></div>
+        <div class="grp"><p class="gh">Low</p><button class="row" type="button"><span class="t">Sample patient E <em>preview</em></span><span class="why">Low · follow-up already scheduled</span></button></div>
+      </div>
+      <div class="col c">
+        <div class="ch"><div><h3>Sample patient A</h3><p>Remote care program · fictional example</p></div><span class="stat">High</span></div>
+        <div class="brief"><div class="bk"><i aria-hidden="true"></i><b>KAYO's brief</b></div>
+          <p>Sample patient A's hearing aids disconnected in 2 of their last 4 remote visits, and one visit has no connection record at all. I summarised the history below and prepared a scheduling message for the coordinator to review. Whether a follow-up is needed is the audiologist's call.</p>
+          <p class="why2"><b>Why it's high:</b> disconnections in half the recent visits · one visit unrecorded</p>
+          <p class="cert"><b>How sure KAYO is:</b> the dates are from the visit log; the day-17 record is missing</p>
+        </div>
+        <div class="chart" id="hcChart"></div>
+        <div class="act"><button type="button" class="pri" id="hcA">Audiologist: follow-up needed</button><button type="button" id="hcB">Audiologist: no follow-up needed</button></div>
+        <p class="done" id="hcDone" aria-live="polite"></p>
+      </div>
+      <div class="col r">
+        <p class="h">Visit history <span>neutral record</span></p>
+        <div class="evt">
+          <div class="er"><span>Day 3</span><b>Connected</b></div><div class="er miss"><span>Day 10</span><b>Disconnected</b></div>
+          <div class="er miss"><span>Day 17</span><b>No connection record</b></div><div class="er miss"><span>Day 24</span><b>Disconnected</b></div>
+          <div class="er"><span>Next step owner</span><b>Audiologist</b></div></div>
+        <p class="unv">Illustration only. No real patients, no clinical claims, nothing is sent. <a href="../../r4/shape.html">Help shape Healthcare</a></p>
+      </div>
+    </div>
+
+    <div class="foot"><span id="ft1"></span><span>Nothing here is sent. A person with authority makes every decision.</span></div>
+  </div></div>
+</div></section>
+
+<section class="sec" aria-labelledby="h2a"><div class="wrap">
+  <h2 id="h2a">What an intelligent workspace does</h2>
+  <p class="lead">Every field gets its own workspace. KAYO's job changes with the work; the rule doesn't: KAYO prepares, you decide.</p>
+  <div class="three">
+    <div class="card"><h3>Briefs you first</h3><p class="ex">What the client is asking, why it needs your eyes, and what to do next, in plain words.</p></div>
+    <div class="card"><h3>Shows its work</h3><p class="ex">The evidence, the sources it used, and what's still missing. Nothing hidden behind a score.</p></div>
+    <div class="card"><h3>Waits for you</h3><p class="ex">KAYO drafts; you edit and approve. Nothing goes out until you do.</p></div>
+  </div>
+</div></section>
+
+<section class="sec" aria-labelledby="h2b"><div class="wrap">
+  <h2 id="h2b">Fields</h2>
+  <p class="lead">Fields open one at a time, when professionals from that field help shape them and the work holds up under their review.</p>
+  <div class="fields">
+    <div class="field"><span class="st s">Interactive sample</span><h3>Global Trade</h3><p>Valuation, classification, export filings and the evidence behind them. Pricing lives on this field's page.</p><a href="#app">Use the Global Trade workspace</a></div>
+    <div class="field"><span class="st c">Concept preview · not open yet</span><h3>Healthcare</h3><p>Remote audiology follow-up: who needs a follow-up, what's missing, and who owns the next step.</p><a href="#app" id="goHC">See the concept</a></div>
+    <div class="field"><span class="st n">Not open yet</span><h3>Your field</h3><p>Tell us what your work needs.</p><a href="../../r4/shape.html">Shape the platform</a></div>
+  </div>
+</div></section>
+<section class="quote"><div class="wrap"><q>The system should carry the burden. <em>You should keep the power.</em></q><a href="../../r4/movement.html">Read the founder's letter</a></div></section>
+</main>
+<footer><div class="wrap">Dashboarding.ai · Preview mockup: nothing here is connected to a live account. Sample companies, people and numbers are made up; each sample case draws on a real one.</div></footer>
+
+<script>
+(function(){
+const $=i=>document.getElementById(i);
+/* queue: priority shows its reason on the row; priority is review order, not a conclusion */
+const Q=[['High',[['Sample Exporter D · drives for a buyer in China','High · buyer needs an answer Friday · license check open',0]]],
+ ['Medium',[['Sample Importer B · wool suits','Medium · next shipment in 21 days · declared value may be understated',1],['Sample Importer F · honey origin question','Medium · CBP asked for origin proof · 30 days to respond',0]]],
+ ['Low',[['Sample Importer P · drills, 3 entries','Low · one invoice missing its currency · no filing due',0],['Sample Importer H · shirts, records request','Low · documents requested · nothing due this month',0]]]];
+$('gq').innerHTML=Q.map(g=>'<div class="grp"><p class="gh">'+g[0]+'</p>'+g[1].map(r=>'<button class="row'+(r[2]?' cur':'')+'" type="button"'+(r[2]?' aria-current="true"':'')+'><span class="t">'+r[0]+(r[2]?'':'<em>preview</em>')+'</span><span class="why">'+r[1]+'</span></button>').join('')+'</div>').join('');
+/* evidence: neutral labels; changes as the case moves */
+const EV0=[['Product','Men\'s wool suits',''],['Factory','Sample Factory C, Vietnam',''],['Entries last year','40',''],['Declared value','$6.02M',''],['Wool supplied by the importer','Yes · Maya\'s message',''],['Wool invoice','Not yet received','miss'],['Freight invoice','Not yet received','miss'],['Wool-to-shipment record','Not yet received','miss']];
+const EV1=[['Product','Men\'s wool suits',''],['Factory','Sample Factory C, Vietnam',''],['Entries last year','40',''],['Declared value','$6.02M',''],['Wool supplied by the importer','Yes · Maya\'s message',''],['Wool and freight cost','$1.80M · received','new'],['Wool-to-shipment record','All 40 entries tagged · received','new']];
+const F0=['Entry list 2026.xlsx','Sample Factory C invoices 2026.pdf'],F1=F0.concat(['Sample Mill A invoices.pdf','Freight bills, Genoa to Sample Factory C.pdf','Wool to shipment map.xlsx']);
+const C1=['19 U.S.C. 1401a(h)(1)(A) · assists','19 CFR 152.102(a)','United States v. Trek Leather, 767 F.3d 1288 (Fed. Cir. 2014) · history, not a prediction'],C2=C1.concat(['19 CFR 152.103(d) · apportioning assists','19 U.S.C. 1592(c)(4) · prior disclosure']);
+/* stages: the original demo's steps, in its words; the visitor moves them, nothing auto-advances */
+const S=[
+ {n:'Brief',ev:0,c:0,html:()=>'<div class="brief"><div class="bk"><i aria-hidden="true"></i><b>KAYO\'s brief</b></div><p>Maya wants to know if she\'s declaring the right value for the suits. I reviewed all 40 entries. They use the factory sewing charges, but I don\'t see the cost of the wool her company supplied. I\'d start by asking for the wool and freight invoices.</p><p class="why2"><b>Why it\'s medium:</b> next shipment in 21 days · declared value may be understated · no CBP contact</p><p class="cert"><b>How sure KAYO is:</b> early. Three documents are missing, so nothing is concluded yet.</p></div>',a:[['Read Maya\'s message',1,'pri']]},
+ {n:'Maya\'s message',ev:0,c:0,html:()=>'<div class="msg"><div class="who"><b>Maya · Sample Importer B</b><span>Request</span></div><p>Hi Andre, quick one before our next shipment leaves in three weeks. Sample Factory C in Vietnam sews our suits. We buy the wool ourselves from Sample Mill A in Italy and ship it to them, so Sample Factory C only bills us for cutting and sewing. Our broker declares the Sample Factory C invoice. Last year that came to 40 entries, about $6 million. Are we doing this right?</p><div class="chips"><span>Entry list 2026.xlsx</span><span>Sample Factory C invoices 2026.pdf</span></div></div>',a:[['Review the evidence',2,'pri']]},
+ {n:'Evidence',ev:0,c:1,html:()=>'<div class="msg k"><div class="who"><b>KAYO · what I found</b><span>with sources →</span></div><p>Andre, the wool looks like the issue. Wool the importer supplies to the factory is an "assist", and its cost belongs in the declared value. I don\'t see it in any of the 40 entries. Whoever signs off on value carries this personally. Caught now, it\'s fixable. To size it, I need the wool and freight invoices and the record of which wool went into each shipment.</p></div><p class="unv" style="margin-top:8px">Draft reply ready. You\'ll see it next, before anything is sent.</p>',a:[['See KAYO\'s draft reply to Maya',3,'pri']]},
+ {n:'Draft reply',ev:0,c:1,html:()=>'<div class="msg d"><div class="who"><b>KAYO · draft for Andre · To Maya</b><span class="notsent">Draft · not sent</span></div><p>Maya, good instinct flagging this before the next shipment. Could you send the wool and freight invoices, plus the record showing which wool orders went into each shipment? I\'ll use those to check whether the declared value needs to change. — Andre</p></div><p class="unv" style="margin-top:8px">No corrected value is stated. That waits for the evidence.</p>',a:[['Approve and send (sample)',4,'pri'],['Edit first',-1,'']]},
+ {n:'Maya replies',ev:1,c:1,html:()=>'<div class="msg"><div class="who"><b>You → Maya</b><span class="sent">Sent by Andre</span></div><p>Could you send the wool and freight invoices, plus the record showing which wool orders went into each shipment?</p></div><div class="msg"><div class="who"><b>Maya · Sample Importer B</b><span>Reply</span></div><p>Here you go. Our planner tagged every wool order to a shipment, so all 40 are covered.</p><div class="chips"><span>Sample Mill A invoices.pdf</span><span>Freight bills, Genoa to Sample Factory C.pdf</span><span>Wool to shipment map.xlsx</span></div></div><div class="msg k"><div class="who"><b>KAYO · what\'s missing from the 40 entries</b></div><div class="bars2"><div class="b2"><span>Wool, Sample Mill A</span><b>$1.60M</b><i><u style="width:89%"></u></i></div><div class="b2"><span>Freight to Sample Factory C</span><b>$0.20M</b><i><u style="width:11%"></u></i></div><div class="b2"><span>Total left out of value</span><b>$1.80M</b><i><u style="width:100%"></u></i></div></div><p style="margin-top:8px;font-size:12.5px">Spread across entries by the wool each one used: $290K–$310K in duty unpaid. It\'s a range only because two shipments mixed wool lots.</p></div>',a:[['Put it to the check',5,'pri']]},
+ {n:'The check',ev:1,c:2,html:()=>'<div class="msg b"><div class="who"><b>The Bench · KAYO tests its own answer</b></div><p>Three ways this number could be wrong, tested. Freight in or out? In: delivery to the factory counts. Did Sample Factory C add fabric of its own? Its invoices show trims only, under 2% of value, so not material. Are some entries already final? 11 are, and a prior disclosure still reaches them. The number holds.</p></div>',a:[['Ask colleagues (optional)',6,''],['Go to your decision',7,'pri']]},
+ {n:'Colleagues',ev:1,c:2,html:()=>'<div class="msg"><div class="who"><b>Rosa · trade attorney</b><span>The Hearing</span></div><p>If Sample Importer B discloses before CBP opens an inquiry, a negligence case usually comes down to the duty plus interest. Timing is everything. Don\'t let the broker file the next entry the old way.</p></div><div class="msg"><div class="who"><b>Tom · valuation specialist</b><span>The Hearing</span></div><p>Ask whether they pay anyone outside the US for patterns or design work. Same treatment as the wool.</p></div><div class="msg k"><div class="who"><b>KAYO</b></div><p>Sharp catch, Tom. I asked Maya: all design work happens in-house in New York, so nothing more to add. The figure stands.</p></div>',a:[['Go to your decision',7,'pri']]},
+ {n:'Your decision',ev:1,c:2,html:()=>'<div class="msg card"><div class="who"><b>Review card · prepared by KAYO for Andre</b><span>Priority now: High · exposure sized</span></div><p><b>Wool left out of 40 entries.</b> Exposure: $290K–$310K in duty, plus personal risk for whoever signs off on value. Proposed: 1) add the wool and freight to the next shipment\'s value; 2) disclose before CBP asks, with Rosa; 3) send the broker new standing instructions.</p><p class="unv">KAYO\'s view. A person with authority makes the decision.</p></div>',a:[['Approve',8,'pri'],['Push back',-2,'']]},
+ {n:'Closed',ev:1,c:2,html:()=>'<div class="msg"><div class="who"><b>Case closed</b><span class="sent">Your decision</span></div><p>The next shipment goes out with the wool in its value. Sample Importer B discloses with Rosa. The full record is kept for at least five years.</p></div>',a:[['Start over',0,'']]}];
+let cur=0,reached=0;
+function draw(){const st=S[cur];
+ $('stg').innerHTML=S.map((x,i)=>'<li><button type="button" data-i="'+i+'"'+(i===cur?' aria-current="step"':'')+(i>reached?' disabled':'')+'>'+(i+1)+' · '+x.n+'</button></li>').join('');
+ $('stage').innerHTML=st.html()+'<div class="act">'+st.a.map(a=>'<button type="button" class="'+a[2]+'" data-go="'+a[1]+'">'+a[0]+'</button>').join('')+'</div><p class="done" id="note"></p>';
+ const ev=st.ev?EV1:EV0;$('evt').innerHTML='<div class="evt">'+ev.map(e=>'<div class="er '+e[2]+'"><span>'+e[0]+'</span><b>'+e[1]+'</b></div>').join('')+'</div>';
+ $('evNote').textContent=st.ev?'updated with Maya\'s files':'from the files on record';
+ $('cites').innerHTML=(st.c===0?['None yet. KAYO cites sources once it states a position.']:(st.c===1?C1:C2)).map(c=>'<li>'+c+'</li>').join('');
+ $('files').innerHTML=(st.ev?F1:F0).map(f=>'<li>'+f+'</li>').join('');
+ $('prio').textContent=cur>=7?'High · exposure sized':'Medium';
+ document.querySelectorAll('#stage [data-go]').forEach(b=>b.onclick=()=>{const g=+b.dataset.go;
+  if(g===-1){$('note').textContent='In the product you\'d edit the draft here. In this sample the text stays as KAYO prepared it.';return}
+  if(g===-2){$('note').textContent='Pushed back. KAYO would rework the card with your reasons. Nothing was sent.';return}
+  if(g===0&&cur===S.length-1){cur=0;reached=0;draw();return}
+  cur=g;reached=Math.max(reached,g);draw();const f=document.querySelector('#stage .act button');f&&f.focus({preventScroll:true})});
+ document.querySelectorAll('#stg button').forEach(b=>b.onclick=()=>{cur=+b.dataset.i;draw()})}
+draw();
+/* workspace switch */
+function ws(x){$('fGT').setAttribute('aria-pressed',String(x==='gt'));$('fHC').setAttribute('aria-pressed',String(x==='hc'));$('gt').hidden=x!=='gt';$('hc').hidden=x!=='hc';
+ $('wsTitle').innerHTML=x==='gt'?'Dashboarding.ai <span>· Global Trade workspace · Andre, trade consultant</span>':'Dashboarding.ai <span>· Remote Care workspace · audiology follow-up</span>';
+ $('wsTag').innerHTML=x==='gt'?'<b>Interactive sample</b> · fictional practice data':'<b>Concept preview</b> · fictional example';
+ $('ft1').textContent=x==='gt'?'Sample case drawn on a real one · companies and people are made up':'Fictional example · no real patients · not open yet'}
+$('fGT').onclick=()=>ws('gt');$('fHC').onclick=()=>ws('hc');$('goHC').onclick=()=>ws('hc');ws('gt');
+/* healthcare chart */
+(function(){const V=[[3,'ok'],[10,'drop'],[17,'none'],[24,'drop']],X=d=>20+(d-1)*560/29;let g='<line x1="20" y1="50" x2="580" y2="50" stroke="#252d38"/>';
+ for(let d=1;d<=30;d+=7)g+='<text x="'+X(d)+'" y="82" font-size="10" fill="#98a0aa" text-anchor="middle">Day '+d+'</text>';
+ V.forEach(([d,s])=>{const x=X(d);if(s==='ok')g+='<circle cx="'+x+'" cy="50" r="9" fill="#6cc79a"/>';else if(s==='drop')g+='<circle cx="'+x+'" cy="50" r="8" fill="none" stroke="#f08a6e" stroke-width="3"/><path d="M'+(x-4)+' 46 L'+(x+4)+' 54 M'+(x+4)+' 46 L'+(x-4)+' 54" stroke="#f08a6e" stroke-width="2.4"/>';else g+='<circle cx="'+x+'" cy="50" r="8" fill="none" stroke="#98a0aa" stroke-width="2.4" stroke-dasharray="3 3"/><text x="'+x+'" y="30" font-size="10" fill="#98a0aa" text-anchor="middle">no record</text>'});
+ $('hcChart').innerHTML='<div class="cap"><b>Remote visits, last 30 days</b><span>connected · disconnected · no record</span></div><svg viewBox="0 0 600 90" role="img" aria-label="Remote visits: 1 connected, 2 disconnected, 1 with no connection record">'+g+'</svg>'})();
+$('hcA').onclick=()=>{$('hcDone').textContent='The audiologist decided a follow-up is needed. The coordinator schedules it. Nothing was sent.'};
+$('hcB').onclick=()=>{$('hcDone').textContent='Recorded as the audiologist\'s decision. Nothing was sent.'};
+document.querySelectorAll('.ptabs button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.body').forEach(x=>x.dataset.v=b.dataset.v);document.querySelectorAll('.ptabs button').forEach(x=>x.setAttribute('aria-selected',String(x===b)))});
+$('mode').onclick=()=>{const n=document.documentElement.dataset.mode==='night'?'day':'night';document.documentElement.dataset.mode=n;$('mode').textContent=n==='night'?'Day':'Night'};
+})();
+</script>
+</body>
+</html>
