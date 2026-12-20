@@ -37,7 +37,7 @@
     <button type="button" class="btnx" id="cr">Simulate the check</button><p class="ok" id="cro" aria-live="polite"></p>
     <div class="nav2"><button type="button" class="btnx" data-n="2">Back</button><button type="button" class="btnx pri" data-n="4" id="crn" disabled>Continue</button></div></div>
   <div class="pane" id="p4" hidden><h2 tabindex="-1">Practice complete. No account created.</h2><p class="lead" id="dn"></p>
-    <div class="nav2"><a class="btnx pri" id="ws" href="index.html#scr">Open the workspace</a><button type="button" class="btnx" id="again">Start over</button></div></div>
+    <div class="nav2"><a class="btnx pri" href="setup.html">Set up your workspace</a><a class="btnx pri" id="ws" href="index.html#scr">Open workspace</a><button type="button" class="btnx" id="again">Start over</button></div></div>
 </section>
 </main>
 <script>
@@ -45,8 +45,9 @@
 const CR={consultant:'Consultants don\'t need a licence check in this practice setup. A real seat would confirm your identity.',broker:'A real seat would check your customs broker licence against the official register.',forwarder:'A real seat would check your forwarder registration.',attorney:'A real seat would check your bar admission against the official register.',inhouse:'A real seat would confirm your company and role.'};
 const WS={consultant:'Your role opens the Global Trade workspace, with a practice case ready: Velenque Apparel\'s wool suits.',broker:'Your role would open a broker workspace. That preview comes in a later stage; for now you can see the consultant\'s practice case.',forwarder:'A forwarder workspace preview comes in a later stage; for now you can see the consultant\'s practice case.',attorney:'An attorney workspace preview comes in a later stage; for now you can see the consultant\'s practice case.',inhouse:'An in-house team workspace preview comes in a later stage; for now you can see the consultant\'s practice case.'};
 function show(n){step=n;document.querySelectorAll('.pane').forEach((p,i)=>p.hidden=i!==n);document.querySelectorAll('#steps li').forEach((l,i)=>{l.className=i<n?'dn':i===n?'on':'';l.setAttribute('aria-current',i===n?'step':'false')});
- if(n===3)$('crl').textContent=CR[role];if(n===4)$('dn').textContent=WS[role];const h=document.querySelector('#p'+n+' h2');h.focus()}
+ if(n===3)$('crl').textContent=CR[role];if(n===4){$('dn').textContent=WS[role];keepRole()}const h=document.querySelector('#p'+n+' h2');h.focus()}
 $('go').onclick=()=>{$('flow').hidden=false;show(0)};
+const keepRole=()=>{try{sessionStorage.setItem('w7role',role)}catch(e){}};
 document.querySelectorAll('.roles button').forEach(b=>b.onclick=()=>{role=b.dataset.r;document.querySelectorAll('.roles button').forEach(x=>x.setAttribute('aria-checked',String(x===b)));$('e0').textContent=''});
 document.querySelectorAll('[data-n]').forEach(b=>b.onclick=()=>{const n=+b.dataset.n;if(step===0&&n===1&&!role){$('e0').textContent='Choose a role to continue.';document.querySelector('.roles button').focus();return}show(n)});
 $('pk').onclick=()=>{$('pko').textContent='Passkey simulated. Nothing was created on your device.';$('pkn').disabled=false;$('pkn').focus()};

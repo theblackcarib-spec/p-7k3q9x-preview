@@ -32,7 +32,7 @@
   <!-- slide 1: Global Trade -->
   <div class="slide" id="s0">
     <div class="chrome"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="ttl">Global Trade workspace <span>· Andre, trade consultant</span></span><span class="prac">Practice case · no real messages or filings</span><button type="button" class="wsmode" id="wsmode">Day view</button></div>
-    <div class="welc"><p class="hi" id="hi">Welcome to your workspace, Andre</p><div class="actv" aria-label="Recent activity in this practice case"><span class="fl2">Activity</span><ol id="actv"></ol></div></div>
+    <div class="welc"><p class="hi" id="hi">Welcome to your workspace, Andre</p><a class="setl" id="setl" href="setup.html">Set up your profile</a><div class="actv" aria-label="Recent activity in this practice case"><span class="fl2">Activity</span><ol id="actv"></ol></div></div>
     <div class="ptabs" role="tablist" aria-label="Workspace sections"><button role="tab" data-v="q" aria-selected="false">Queue</button><button role="tab" data-v="c" aria-selected="true">Case</button><button role="tab" data-v="r" aria-selected="false">Records</button></div>
     <div class="body" id="gt" data-v="c">
       <div class="col q0"><div class="attn"><p class="h">Needs your attention</p><p class="at1">Review the export license question before Friday's buyer deadline.</p><p class="at2"><span>Ridgeline Drives</span><span>Owner: you</span><span class="dt">Buyer request · Friday</span><span>Not a filing deadline</span></p><p class="at3">Preview case · opens in a later stage</p></div><p class="h">Your queue <span>by priority · why it's open</span></p><div id="gq"></div></div>
@@ -391,6 +391,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&scr.classList.conta
 /* one day/night setting for the site and the workspace */
 function syncWs(){const day=document.documentElement.dataset.mode==='day';$('app').classList.toggle('light',day);$('wsmode').textContent=day?'Night view':'Day view'}
 $('wsmode').onclick=()=>{document.getElementById('thm').click()};new MutationObserver(syncWs).observe(document.documentElement,{attributes:true,attributeFilter:['data-mode']});syncWs();
+try{const s=JSON.parse(sessionStorage.getItem('w7setup')||'null');if(s&&s.step>0)$('setl').textContent='Continue setup'}catch(e){}
 /* phone tabs */
 document.querySelectorAll('.ptabs button').forEach(b=>b.onclick=()=>{$('gt').dataset.v=b.dataset.v;document.querySelectorAll('.ptabs button').forEach(x=>x.setAttribute('aria-selected',String(x===b)))});
 /* scrollbar glow while scrolling */

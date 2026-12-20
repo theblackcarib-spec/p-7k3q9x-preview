@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en" data-mode="night">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Set up your workspace · Dashboarding.ai</title>
+<link rel="stylesheet" href="../../r4/vendor/fonts.css">
+<link rel="stylesheet" href="site.css">
+</head>
+<body data-page="setup">
+<main id="main" class="wrap">
+<section class="pg" aria-labelledby="su1">
+  <p class="kick">Set up your workspace · practice</p>
+  <h1 id="su1">Your profile, built with sample data.</h1>
+  <p class="lead">Try with sample data. Nothing here reads your real work, and nothing is connected.</p>
+  <p class="conn0" id="conn0"><b>No accounts connected</b></p>
+  <p><a class="btnx" href="index.html#scr" id="skip">Open workspace now</a> <span class="hint">Setup never blocks your first practice case.</span></p>
+</section>
+<section class="setup wide" aria-label="Setup steps">
+  <ol class="steps" id="steps2"><li><button type="button" data-g="0">Profile</button></li><li><button type="button" data-g="1">Suggestions</button></li><li><button type="button" data-g="2">Credential</button></li><li><button type="button" data-g="3">Connections</button></li><li><button type="button" data-g="4">Done</button></li></ol>
+
+  <div class="pane" id="q0"><h2 tabindex="-1">Profile basics</h2>
+    <dl class="prof"><dt>Role</dt><dd id="roleV">Trade consultant</dd><dt>Practice</dt><dd>Harborpoint Trade Advisory (fictional)</dd></dl>
+    <fieldset class="chk"><legend>Services you offer</legend>
+      <label><input type="checkbox" value="Customs valuation"> Customs valuation</label><label><input type="checkbox" value="Classification"> Classification</label><label><input type="checkbox" value="Export checks"> Export checks</label><label><input type="checkbox" value="Tariff exposure reviews"> Tariff exposure reviews</label></fieldset>
+    <label class="fl3">Languages you work in<input id="langs" autocomplete="off" placeholder="e.g. English, Spanish"></label>
+    <label class="fl3">Countries you serve<input id="ctry" autocomplete="off" placeholder="e.g. United States, Mexico"></label>
+    <p class="hint">All optional. You can change these later.</p>
+    <div class="nav2"><button type="button" class="btnx pri" data-n="1">Continue</button></div></div>
+
+  <div class="pane" id="q1" hidden><h2 tabindex="-1">Suggestions from sample documents</h2>
+    <p class="lead">KAYO suggests profile lines from fictional sample files. It hasn't read anything of yours. Keep, edit or dismiss each one.</p>
+    <ul class="sugg" id="sugg"></ul>
+    <div class="nav2"><button type="button" class="btnx" data-n="0">Back</button><button type="button" class="btnx pri" data-n="2">Continue</button></div></div>
+
+  <div class="pane" id="q2" hidden><h2 tabindex="-1">Credential</h2>
+    <p class="lead" id="credL">Consultants don't need a licence for advisory work. In a real seat you could add certifications, each checked before it shows on your practice page.</p>
+    <p class="cstat"><b>Status:</b> <span id="credS">Not checked · practice</span></p>
+    <button type="button" class="btnx" id="credB">Simulate a certification check</button><p class="ok" id="credO" aria-live="polite"></p>
+    <div class="nav2"><button type="button" class="btnx" data-n="1">Back</button><button type="button" class="btnx pri" data-n="3">Continue</button></div></div>
+
+  <div class="pane" id="q3" hidden><h2 tabindex="-1">Connections</h2>
+    <p class="lead">Everything starts off. Each permission is one action, so reading your calendar is separate from sending an invite.</p>
+    <div class="conns" id="conns"></div>
+    <p class="hint">In this preview nothing connects. "Try with sample data" shows what a connection would bring in, using fictional data.</p>
+    <div class="nav2"><button type="button" class="btnx" data-n="2">Back</button><button type="button" class="btnx pri" data-n="4">Continue</button></div></div>
+
+  <div class="pane" id="q4" hidden><h2 tabindex="-1">Practice setup saved</h2>
+    <div class="sum2" id="sum2"></div>
+    <p class="lead">Nothing was connected and no account exists. Live work isn't available in this preview.</p>
+    <div class="nav2"><a class="btnx pri" href="index.html#scr">Open workspace</a><button type="button" class="btnx" id="reset2">Clear practice setup</button></div></div>
+</section>
+</main>
+<script>
+(function(){const $=i=>document.getElementById(i);const K='w7setup';
+let S={step:0,services:[],langs:'',ctry:'',sugg:{},cred:false,perm:{},sample:{},done:[]};try{Object.assign(S,JSON.parse(sessionStorage.getItem(K)||'{}'))}catch(e){}
+const save=()=>{try{sessionStorage.setItem(K,JSON.stringify(S))}catch(e){}};
+const role=(()=>{try{return sessionStorage.getItem('w7role')||'consultant'}catch(e){return 'consultant'}})();
+const RN={consultant:'Trade consultant',broker:'Customs broker',forwarder:'Freight forwarder',attorney:'Trade attorney',inhouse:'In-house trade team'};$('roleV').textContent=RN[role]||RN.consultant;
+const SG=[['s1','Customs valuation reviews for apparel importers','Sample engagement letter (fictional)'],['s2','Works in English and Spanish','Sample client email thread (fictional)'],['s3','Serves importers in the United States and Mexico','Sample invoice list (fictional)']];
+const CN=[['Email','Read messages you forward to a case','Draft replies (you send)'],['Calendar','Read your availability','Send meeting invites'],['Invoicing tool','Read invoice status','Create draft invoices'],['Document storage','Read files you choose','Save case files']];
+function drawSugg(){$('sugg').innerHTML=SG.map(([id,t,src])=>{const v=S.sugg[id]||{st:'new',t};return '<li class="sg '+v.st+'" data-id="'+id+'"><p class="sgt">'+(v.st==='dismissed'?'<s>'+v.t+'</s>':v.t)+'</p><p class="src">Source: '+src+'</p><p class="sgs">'+(v.st==='kept'?'Kept':v.st==='edited'?'Edited by you':v.st==='dismissed'?'Dismissed':'Not decided')+'</p>'+
+ '<div class="sga"><button type="button" data-a="keep">Keep</button><button type="button" data-a="edit">Edit</button><button type="button" data-a="dis">Dismiss</button></div></li>'}).join('');
+ $('sugg').querySelectorAll('.sg').forEach(li=>{const id=li.dataset.id,base=SG.find(x=>x[0]===id);li.querySelectorAll('button').forEach(b=>b.onclick=()=>{const cur=S.sugg[id]||{st:'new',t:base[1]};
+  if(b.dataset.a==='keep'){S.sugg[id]={st:'kept',t:cur.t}}else if(b.dataset.a==='dis'){S.sugg[id]={st:'dismissed',t:cur.t}}else{const p=li.querySelector('.sgt');p.innerHTML='<label class="sr" for="e'+id+'">Edit suggestion</label><input id="e'+id+'" value="'+cur.t.replace(/"/g,'&quot;')+'"><button type="button" class="sv">Save</button>';const inp=p.querySelector('input');inp.focus();p.querySelector('.sv').onclick=()=>{const v=inp.value.trim()||cur.t;S.sugg[id]={st:v===base[1]?'kept':'edited',t:v};save();drawSugg();$('sugg').querySelector('[data-id='+id+'] [data-a=edit]').focus()};return}
+  save();drawSugg();$('sugg').querySelector('[data-id='+id+'] [data-a='+b.dataset.a+']').focus()})})}
+function drawConns(){$('conns').innerHTML=CN.map(([n,a1,a2],i)=>'<div class="cn"><h3>'+n+'</h3><p class="cst">Not connected</p>'+[a1,a2].map((a,j)=>{const k=i+'-'+j,v=S.perm[k]||'off';return '<div class="pm"><span>'+a+'</span><div class="seg2" role="radiogroup" aria-label="'+n+': '+a+'"><button type="button" role="radio" data-k="'+k+'" data-v="off" aria-checked="'+(v==='off')+'">Off</button><button type="button" role="radio" data-k="'+k+'" data-v="ask" aria-checked="'+(v==='ask')+'">Ask me each time</button></div></div>'}).join('')+
+ '<button type="button" class="btnx sm" data-s="'+i+'">'+(S.sample[i]?'Hide sample data':'Try with sample data')+'</button>'+(S.sample[i]?'<div class="smp">'+['Sample: 3 forwarded emails from a fictional client','Sample: free Tuesday 10:00, Thursday 14:00','Sample: 2 fictional invoices, both draft','Sample: 4 fictional case files'][i]+'<br><small>Fictional data. Nothing was connected.</small></div>':'')+'</div>').join('');
+ $('conns').querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{S.perm[b.dataset.k]=b.dataset.v;save();drawConns();$('conns').querySelector('[data-k="'+b.dataset.k+'"][data-v="'+b.dataset.v+'"]').focus()});
+ $('conns').querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{S.sample[b.dataset.s]=!S.sample[b.dataset.s];save();drawConns();$('conns').querySelector('[data-s="'+b.dataset.s+'"]').focus()})}
+function drawSum(){const kept=SG.filter(([id])=>S.sugg[id]&&S.sugg[id].st!=='dismissed').map(([id])=>S.sugg[id].t);const asks=Object.values(S.perm).filter(v=>v==='ask').length;
+ $('sum2').innerHTML='<dl class="prof"><dt>Services</dt><dd>'+(S.services.join(', ')||'None chosen')+'</dd><dt>Languages</dt><dd>'+(S.langs||'Not set')+'</dd><dt>Countries</dt><dd>'+(S.ctry||'Not set')+'</dd><dt>Profile lines</dt><dd>'+(kept.join('; ')||'None kept')+'</dd><dt>Credential</dt><dd>'+(S.cred?'Simulated check only':'Not checked')+'</dd><dt>Permissions</dt><dd>'+(asks?asks+' set to "Ask me each time" · nothing connected':'All off · nothing connected')+'</dd></dl>'}
+function show(n){S.step=n;if(!S.done.includes(n-1)&&n>0)S.done.push(n-1);save();document.querySelectorAll('.pane').forEach((p,i)=>p.hidden=i!==n);
+ document.querySelectorAll('#steps2 li').forEach((l,i)=>{l.className=i===n?'on':S.done.includes(i)?'dn':'';l.querySelector('button').setAttribute('aria-current',i===n?'step':'false')});
+ if(n===1)drawSugg();if(n===3)drawConns();if(n===4)drawSum();document.querySelector('#q'+n+' h2').focus()}
+document.querySelectorAll('#q0 input[type=checkbox]').forEach(c=>{c.checked=S.services.includes(c.value);c.onchange=()=>{S.services=[...document.querySelectorAll('#q0 input:checked')].map(x=>x.value);save()}});
+$('langs').value=S.langs;$('ctry').value=S.ctry;$('langs').oninput=e=>{S.langs=e.target.value;save()};$('ctry').oninput=e=>{S.ctry=e.target.value;save()};
+document.querySelectorAll('[data-n]').forEach(b=>b.onclick=()=>show(+b.dataset.n));document.querySelectorAll('#steps2 [data-g]').forEach(b=>b.onclick=()=>show(+b.dataset.g));
+$('credB').onclick=()=>{S.cred=true;save();$('credS').textContent='Simulated check · nothing verified';$('credO').textContent='Check simulated. No register or issuer was contacted.'};if(S.cred)$('credS').textContent='Simulated check · nothing verified';
+$('reset2').onclick=()=>{try{sessionStorage.removeItem(K)}catch(e){}location.reload()};
+show(S.step||0);
+})();
+</script>
+<script src="site.js"></script>
+</body>
+</html>
