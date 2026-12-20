@@ -1,0 +1,38 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<title>Home page mockup, version 2</title>
+<style>
+:root{--bg:#f6f3ee;--ink:#1d1b18;--soft:#6a6258;--line:#ddd5c9;--cu:#c0703f;--card:#fff}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121110;--ink:#f1ece4;--soft:#a69d91;--line:#2e2a26;--card:#1b1917}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,Segoe UI,sans-serif}
+.wrap{max-width:1200px;margin:0 auto;padding:24px 16px 64px}h1{font-size:26px;margin:0 0 6px}h2{font-size:19px;margin:34px 0 10px}
+.note{color:var(--soft);font-size:14px}.go{display:inline-block;margin:6px 0;padding:10px 16px;border-radius:10px;background:var(--cu);color:#fff;font-weight:600;text-decoration:none}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:16px}.pair.ph{grid-template-columns:repeat(3,minmax(0,1fr))}
+figure{margin:0;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px}figure img{width:100%;height:auto;border-radius:8px;display:block}figcaption{font-size:13px;font-weight:600;margin:0 0 8px}
+ul{padding-left:20px}li{margin:4px 0}a{color:var(--cu)}@media (max-width:760px){.pair,.pair.ph{grid-template-columns:1fr}}
+</style></head><body><div class="wrap">
+<h1>Home page mockup, version 2</h1>
+<p class="note">Mockup for review. Nothing here is live or connected, and nothing has launched.</p>
+<p><a class="go" href="proposed.html">Open the proposed home and use the dashboards</a></p>
+<h2>Desktop</h2>
+<div class="pair">
+<figure><figcaption>Current home</figcaption><img src="current-desktop.png" alt="Current home on desktop"></figure>
+<figure><figcaption>Proposed: Global Trade, the real dashboard demo</figcaption><img src="v2-desktop-trade.png" alt="Proposed: the Global Trade dashboard demo with roles, cases and an open-cases overview"></figure>
+</div>
+<div class="pair" style="margin-top:16px"><figure><figcaption>Proposed: Healthcare, audiology follow-up dashboard (concept)</figcaption><img src="v2-desktop-healthcare.png" alt="Proposed: a healthcare audiology follow-up dashboard with a queue, a connection history chart and next-step owners"></figure><div></div></div>
+<h2>Phone</h2>
+<div class="pair ph">
+<figure><figcaption>Current home</figcaption><img src="current-phone.png" alt="Current home on a phone"></figure>
+<figure><figcaption>Proposed: Global Trade</figcaption><img src="v2-phone-trade.png" alt="Proposed Global Trade dashboard on a phone"></figure>
+<figure><figcaption>Proposed: Healthcare</figcaption><img src="v2-phone-healthcare.png" alt="Proposed healthcare dashboard on a phone"></figure>
+</div>
+<h2>What changed from your notes</h2>
+<ul>
+<li><b>The stage is the real dashboard,</b> full width under the headline, not cards. Global Trade is the demo you liked: pick a role and a case, and watch it play out. Above it, an "open cases" chart shows what's holding cases up; "Needs documents" opens the wool case.</li>
+<li><b>Healthcare is its own dashboard:</b> a follow-up queue, each sample patient's remote visits over 30 days (connected, disconnected, no record), and who owns the next step. KAYO summarises the history and prepares a scheduling message; the audiologist decides; the coordinator schedules. Fictional example, marked concept preview.</li>
+<li><b>No pricing and no trade pitch on the home page.</b> Both move inside Global Trade.</li>
+<li><b>Line under the headline:</b> "see what's ready, decide what moves forward." Then: "Explore dashboards built around the work each field actually does."</li>
+<li>Switching dashboards pauses the trade case and keeps its place while the page is open. If someone picks a field above, that dashboard opens.</li>
+</ul>
+<h2>What we need from you</h2>
+<p>Does this direction work? If yes, we build it into the next version, test it fully, and send you one review link.</p>
+</div></body></html>
