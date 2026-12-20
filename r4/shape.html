@@ -136,7 +136,7 @@ footer p{max-width:70ch;margin:0}
  <div class="fld"><label for="f_role">What you do</label><span class="note" id="r_hint">Tell us your role or field, not client case details. Example: "I manage imports for a retailer."</span><input id="f_role" aria-describedby="r_hint"></div>
  <div class="fld"><label for="f_pain">The work that takes too long</label><span class="note" id="f_hint">Leave out client names, shipment details and confidential information. Example: "Classifying a new line of steel fasteners takes us two days per order."</span><textarea id="f_pain" rows="3" aria-describedby="f_hint"></textarea></div>
  <div class="fld"><label for="f_mail">Email, so we can reply</label><input id="f_mail" type="email" autocomplete="email"><span class="err" id="f_err" role="alert"></span></div>
- <label class="note"><input type="checkbox" id="f_notify"> Email me about progress in my field. I can stop these emails at any time.</label>
+ <p class="note">Field-opening notifications aren't available in this preview.</p>
  <div class="act"><button class="btn pri" type="submit">Send to the team</button></div>
  <p class="ok" id="f_ok" role="status">This form isn't connected yet, so nothing was sent.</p>
 </form>
@@ -254,9 +254,9 @@ if(rs&&new URL(rs.url,location.href).pathname===location.pathname){ss.del('dbai-
 const q=new URLSearchParams(location.search),s=document.getElementById('f_field');
 s.innerHTML=F.map(([c,n])=>`<option value="${c}">${c==='gt'?'':c+' · '}${n}</option>`).join('');
 if(q.get('field')){s.value=q.get('field');document.getElementById('formH').scrollIntoView()}
-if(q.get('notify'))document.getElementById('f_notify').checked=true;{let pf=null;try{pf=sessionStorage.getItem('dbai-shape-field');sessionStorage.removeItem('dbai-shape-field')}catch(e){}
+{let pf=null;try{pf=sessionStorage.getItem('dbai-shape-field');sessionStorage.removeItem('dbai-shape-field')}catch(e){}
  /* nothing typed or chosen here survives a reload, a reopened tab or a session restore: start clean, apply a one-time hand-off only */
- const F0=document.getElementById('shf');const start=v=>{try{F0.reset()}catch(e){}s.value=v||'gt';if(q.get('notify'))document.getElementById('f_notify').checked=true};
+ const F0=document.getElementById('shf');const start=v=>{try{F0.reset()}catch(e){}s.value=v||'gt'};
  let first=null;if(pf!==null){const o=[...s.options].find(o=>o.value===pf||o.value.split('-')[0]===pf);if(o)first=o.value}
  start(first);addEventListener('load',()=>setTimeout(()=>start(first),0),{once:true});addEventListener('pageshow',e=>{if(e.persisted){first=null;start(null)}})}
 document.getElementById('shf').onsubmit=e=>{e.preventDefault();const m=document.getElementById('f_mail'),er=document.getElementById('f_err');
