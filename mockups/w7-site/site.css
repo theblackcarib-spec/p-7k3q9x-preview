@@ -487,5 +487,7 @@ html[data-mode="day"] .fakeb{color:#fff}.pvx{margin-top:8px}@media (min-width:76
 .dt tbody th{font-weight:700}.dt .ns{color:var(--miss);font-weight:600}.mani{margin-top:12px}.mani h3:focus{outline:none}
 @media (max-width:700px){.dt,.dt thead,.dt tbody,.dt tr,.dt th,.dt td{display:block;min-width:0}.dt{min-width:0}.dt thead{display:none}.dt tr{border-top:1px solid var(--line);padding:8px 0}.dt td,.dt tbody th{border:0;padding:3px 12px}
 .dt td::before{display:block;font:700 10.5px Archivo,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--soft)}.dt td:nth-of-type(1)::before{content:"Where it's stored"}.dt td:nth-of-type(2)::before{content:"Who can open it, and why"}.dt td:nth-of-type(3)::before{content:"How long it's kept"}}
+.langl .t{white-space:nowrap}
+@media (max-width:420px){.fn2{display:none}.brand b{font-size:18px}}
 
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
