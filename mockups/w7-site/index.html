@@ -339,12 +339,16 @@ function b7(){const intro=st.who.includes('Rosa')?'Rosa, a trade attorney I work
  wireEdit(d);
  on(d,'[data-a=ok]',()=>{if(d._editing)return;sent(d);lock(d,COPY.sentNote);jump(b8())});return d.id}
 const LETTER='<div class="letter"><b>Draft letter for Maya\'s broker · not sent</b><p class="who2">You review it. Maya decides whether to send it.</p><p>Starting with our next shipment from Loomhaven, please add the value of the wool we supply, and the freight to ship it to Loomhaven, to the declared value. We\'ll send the per-shipment amounts with each shipment. — Vellin Quay Apparel</p></div>';
+function outc(){const c=[],p=[];
+ if(aDone())c.push('Next shipment: broker\'s updated entry received, with the wool and freight included');else p.push('Next shipment: waiting for the broker\'s updated entry');
+ if(bDone())c.push('Past entries: '+(st.tbk==='n'?'lawyer\'s written reasons for no disclosure on file':'lawyer\'s record that a disclosure was submitted, receipt on file'));else p.push('Past entries: waiting for the lawyer\'s documented outcome'+(st.tbk==='y'?'. The lawyer recommended a disclosure. That\'s a decision, not proof it was filed.':''));
+ return '<p class="lbl">Outcomes</p><p><b>Confirmed:</b> '+(c.length?'</p><ul>'+c.map(x=>'<li>'+x+'</li>').join('')+'</ul>':'No confirmed outcomes yet.</p>')+(p.length?'<p><b>Pending:</b></p><ul>'+p.map(x=>'<li>'+x+'</li>').join('')+'</ul>':'')+'<p class="hint2">No amount is shown until an outcome is confirmed. Estimates aren\'t counted as results.</p>'}
 function b8(){st.tracksOn=true;setQ();paint();
- const d=add('b-tracks','Two tracks','<div class="msg k"><div class="who"><b>Two tracks · each needs a record of its outcome</b></div></div><div class="two"><div class="tcard tA"></div><div class="tcard tB"></div></div>');
+ const d=add('b-tracks','Two tracks','<div class="msg k"><div class="who"><b>Two tracks · each needs a record of its outcome</b></div></div><div class="outc" aria-live="polite"></div><div class="two"><div class="tcard tA"></div><div class="tcard tB"></div></div>');
  function card(el,name,goal,S,k,adv,extra){let h='<h4>'+name+'</h4><p class="goal">'+goal+'</p>'+(extra||'')+'<ol>'+S.map((s,i)=>'<li class="'+(i<k?'dn':'wt')+'">'+(i<k?s[1]:'Pending · '+s[2].replace('waiting on ',''))+'</li>').join('')+'</ol>';
   if(k<S.length){h+=S[k][0]==='CHOICE'?'<div class="act"><button type="button" data-c="y">Record: lawyer recommends a disclosure</button><button type="button" data-c="n">Record: lawyer recommends no disclosure</button></div>':'<div class="act"><button type="button" class="pri" data-c="go">'+S[k][0]+'</button></div>'}else h+='<p class="done">Documented.</p>';
   el.innerHTML=h;el.querySelectorAll('.act button').forEach(b=>b.onclick=()=>adv(b.dataset.c))}
- function draw(){if(d.classList.contains('stale'))return;
+ function draw(){if(d.classList.contains('stale'))return;d.querySelector('.outc').innerHTML=outc();
   card(d.querySelector('.tA'),'A · Next shipment','Next entry includes the wool and freight.',TA,st.ta,()=>{st.ta++;draw()},st.ta===0?LETTER:'');
   card(d.querySelector('.tB'),'B · Past 40 entries','Maya\'s lawyer decides whether a disclosure is needed.',TB(),st.tb,c=>{if(c==='y'||c==='n')st.tbk=c;st.tb++;draw()},st.tb===1&&!st.tbk?'<div class="status"><b>Status</b> Maya\'s lawyer is reviewing whether a disclosure is needed. No disclosure has been filed.</div>':'');
   setQ();paint();if(aDone()&&bDone()&&!d._ready){d._ready=1;jump(bReady(d))}}

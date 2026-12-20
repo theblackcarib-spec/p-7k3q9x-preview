@@ -19,6 +19,13 @@
   <h2 id="c2">Your clients</h2>
   <ul class="clist" id="clist"></ul>
 </section>
+<section aria-labelledby="c9">
+  <h2 id="c9">Introductions</h2>
+  <div class="cardx ref"><p class="lb">Introduction · practice · fictional</p><h3>Golden Comb Honey</h3>
+    <ul class="facts" style="color:var(--ink)"><li><b>Introduced by:</b> Tom, independent valuation specialist</li><li><b>What Golden Comb Honey agreed to share:</b> company name, one work contact, and a one-line description of the question</li><li><b>Referral fee:</b> No referral fee</li></ul>
+    <p class="hint">Introductions are fee-free on the platform, including between consultants. Your invoice to the client and Dashboarding.ai's platform fee are separate and aren't changed by an introduction.</p>
+    <button type="button" class="btnx sm" id="rfb">Reply to the introduction (practice)</button><p class="ok" id="rfo" aria-live="polite"></p></div>
+</section>
 <section aria-labelledby="c3" class="ways">
   <h2 id="c3">Add clients</h2>
   <div class="cards">
@@ -68,6 +75,7 @@ $('iva').onclick=()=>{const s=sel();if(!s.length){$('ive').textContent='Choose a
 $('ivd').onclick=()=>{C[0].acc='Invite declined · no access';draw();res('<h3>What Andre\'s case shows</h3><p>Vellin Quay declined. No access was granted.</p><p class="hint">Practice only.</p>')};
 $('ivq').onclick=()=>{const had=C[0].acc;const granted=/^(Partially accepted|Accepted)/.test(had);if(!granted)C[0].acc='Question asked · no access granted';draw();res('<h3>What Andre\'s case shows</h3><p>Vellin Quay asked a question. '+(granted?'Permissions are unchanged: '+had.replace(/^[^:]+: /,'')+'.':'Asking grants no access.')+'</p><p class="hint">Practice only.</p>')};
 })();
+document.getElementById('rfb').onclick=()=>{document.getElementById('rfo').textContent='Practice only. Nothing sent. Golden Comb Honey stays a draft client with no access until they choose what to share.'};
 </script>
 <script src="site.js"></script>
 </body>

@@ -59,6 +59,21 @@
     <fieldset class="chk"><legend>Who can see this summary</legend><label><input type="checkbox" value="Tom"> Tom</label><label><input type="checkbox" value="Rosa"> Rosa</label></fieldset>
     <div class="nav2"><button type="button" class="btnx pri" id="shr">Share summary (practice)</button></div><p class="ok" id="shro" aria-live="polite"></p></div>
 </section>
+<section aria-labelledby="n6">
+  <h2 id="n6">Change the meeting</h2>
+  <div class="cardx" id="rs">
+    <table class="dt"><thead><tr><th scope="col"></th><th scope="col">Now</th><th scope="col">Proposed</th></tr></thead><tbody>
+      <tr><th scope="row">Time</th><td>Mon 21 Dec, 10:00 Panama (UTC−5)</td><td>Tue 22 Dec, 14:00 Panama (UTC−5)</td></tr>
+      <tr><th scope="row">Guests</th><td>Andre, Tom</td><td id="rsg">Andre, Tom</td></tr>
+      <tr><th scope="row">Meeting link</th><td>Practice link</td><td>No change</td></tr>
+      <tr><th scope="row">Attachments</th><td>None</td><td>No change</td></tr></tbody></table>
+    <label class="chk1"><input type="checkbox" id="rsl"> Add Lena as a guest</label>
+    <p class="hint" id="rslh" hidden>Lena joins the meeting only. She gets no case access unless you grant it separately.</p>
+    <div class="nav2"><button type="button" class="btnx pri" id="rsb">Reschedule this meeting</button><button type="button" class="btnx" id="rsc">Cancel this meeting</button></div>
+    <div id="rso" aria-live="polite"></div>
+    <div class="msg2 cardx" style="margin-top:12px"><p class="lb">Follow-up draft · private to you</p><p>New time for our wool cost call: Tue 22 Dec, 14:00 Panama (UTC−5).</p><button type="button" class="btnx sm" id="rsf">Share the follow-up (practice)</button><p class="ok" id="rsfo" aria-live="polite"></p></div>
+  </div>
+</section>
 </main>
 <script>
 (function(){const $=i=>document.getElementById(i);const esc=x=>String(x).replace(/&/g,'&amp;').replace(/</g,'&lt;');
@@ -75,10 +90,14 @@ $('mvb').onclick=()=>{$('mvp').innerHTML='<p>Choose the message: "Can you look a
 let P=[['Andre','Yes','Not asked'],['Tom','Yes','Not asked']];let asked=false;
 function room(){$('ppl').innerHTML=P.map(p=>'<tr><th scope="row">'+p[0]+'</th><td>'+p[1]+'</td><td>'+p[2]+'</td></tr>').join('')}
 $('snd').onclick=()=>{$('sndo').textContent='Invite simulated. Nothing was sent.';$('room').hidden=false;room();$('n3').focus()};
-$('ask').onclick=()=>{asked=true;P=P.map(p=>[p[0],p[1],p[0]==='Tom'?'Declined':'Agreed']);room();$('rn').textContent='Tom declined recording, so recording stays off. The call continues, with no hidden transcript.';$('ask').disabled=true};
+$('ask').onclick=()=>{asked=true;P=P.map(p=>[p[0],p[1],p[0]==='Tom'?'Declined':p[0]==='Andre'?'Agreed':'No response yet']);room();$('rn').textContent='Tom declined recording, so recording stays off. The call continues, with no hidden transcript.';$('ask').disabled=true};
 $('join').onclick=()=>{P.push(['Rosa','Yes',asked?'Not asked yet':'Not asked']);room();$('rn').textContent='Rosa joined. Recording stays off. Nothing was captured before or after she joined.';$('join').disabled=true};
 $('end').onclick=()=>{$('after').hidden=false;$('n4').focus()};
 $('shr').onclick=()=>{const w=[...document.querySelectorAll('#after input:checked')].map(i=>i.value);$('shro').textContent=w.length?'Practice only. Nothing shared. In a real case, '+w.join(' and ')+' would see this summary.':'Choose who can see it first. Until then it stays a draft only you can see.'};
+$('rsl').onchange=()=>{$('rsg').textContent=$('rsl').checked?'Andre, Tom, Lena (new · no case access)':'Andre, Tom';$('rslh').hidden=!$('rsl').checked};
+$('rsb').onclick=()=>{$('rso').innerHTML='<p><b>Reschedule requested.</b> Not moved yet: waiting for the calendar to confirm.</p><button type="button" class="btnx sm" id="rscf">Simulate calendar confirmation</button>';$('rscf').onclick=()=>{$('rso').innerHTML='<p class="ok">Calendar confirmed (simulated): the meeting moved to Tue 22 Dec, 14:00 Panama (UTC−5). Nothing real changed.</p>'}};
+$('rsc').onclick=()=>{$('rso').innerHTML='<p><b>Cancel this meeting?</b> This is different from rescheduling: the meeting would be removed for everyone.</p><div class="nav2"><button type="button" class="btnx sm" id="rscy">Cancel the meeting (practice)</button><button type="button" class="btnx sm" id="rscn">Keep the meeting</button></div>';$('rscy').onclick=()=>{$('rso').innerHTML='<p class="hint">Practice only. Nothing cancelled.</p>'};$('rscn').onclick=()=>{$('rso').innerHTML=''}};
+$('rsf').onclick=()=>{$('rsfo').textContent='Practice only. Nothing shared. Until you share it, only you can see this draft.'};
 })();
 </script>
 <script src="site.js"></script>

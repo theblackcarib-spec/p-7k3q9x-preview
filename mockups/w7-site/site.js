@@ -13,7 +13,7 @@ h.innerHTML='<div class="pbar">'+ver+' · preview mockup · practice data only �
  '<button type="button" class="ctl burger" id="burger" aria-label="Menu" aria-expanded="false" aria-controls="mnav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></div>';
 document.body.prepend(h);
 const f=document.createElement('footer');f.className='sfoot';
-f.innerHTML='<div class="wrap"><nav aria-label="Footer">'+NAV.map(n=>'<a href="'+n[1]+'">'+n[2]+'</a>').join('')+'<a href="clients.html">Clients</a><a href="network.html">Network</a><a href="data.html">Your data</a></nav><p>Dashboarding.ai · Preview mockup. Companies, people and numbers in the practice case are fictional. KAYO prepares the work; a person with authority makes every decision.</p></div>';
+f.innerHTML='<div class="wrap"><nav aria-label="Footer">'+NAV.map(n=>'<a href="'+n[1]+'">'+n[2]+'</a>').join('')+'<a href="clients.html">Clients</a><a href="network.html">Network</a><a href="team.html">Team</a><a href="data.html">Your data</a></nav><p>Dashboarding.ai · Preview mockup. Companies, people and numbers in the practice case are fictional. KAYO prepares the work; a person with authority makes every decision.</p></div>';
 document.body.append(f);
 const root=document.documentElement;
 function setMode(m){root.dataset.mode=m;const b=document.getElementById('thm');b.querySelector('.t').textContent=m==='night'?'Day':'Night';b.setAttribute('aria-label',m==='night'?'Switch to day mode':'Switch to night mode');try{localStorage.setItem('w7mode',m)}catch(e){}}
@@ -21,3 +21,10 @@ let m='night';try{m=localStorage.getItem('w7mode')||'night'}catch(e){}setMode(m)
 document.getElementById('thm').onclick=()=>setMode(root.dataset.mode==='night'?'day':'night');
 const bg=document.getElementById('burger'),nv=document.getElementById('mnav');bg.onclick=()=>{const o=!nv.classList.contains('open');nv.classList.toggle('open',o);bg.setAttribute('aria-expanded',String(o))};
 })();
+
+/* Security pause: one workspace-wide state. Blocks send and share controls on every page until both steps on Your data are done. */
+(function(){const SEND='[data-a=ok],#snd,#shr,#rsf,#rsb,#rfb,#dir li button,#mga,#reas';
+ const on=()=>{try{return !!sessionStorage.getItem('w7pause')}catch(e){return false}};
+ if(on()&&document.body.dataset.page!=='data'){const m=document.createElement('p');m.className='pausebar';m.setAttribute('role','status');m.innerHTML='Sending and exports are paused until you secure your account. <a href="data.html#d5">Finish the two steps on Your data</a>.';const mn=document.getElementById('main');if(mn)mn.prepend(m)}
+ document.addEventListener('click',e=>{if(!on())return;const b=e.target.closest(SEND);if(!b||b.closest('[data-page=data]'))return;if(document.body.dataset.page==='data')return;
+  e.preventDefault();e.stopImmediatePropagation();let n=b.nextElementSibling;if(!(n&&n.classList.contains('paused'))){n=document.createElement('p');n.className='paused';n.setAttribute('role','status');b.after(n)}n.textContent='Paused: sending is off until you secure your account. Nothing was sent.'},true)})();
