@@ -513,5 +513,6 @@ html[data-mode="day"] .fakeb{color:#fff}.pvx{margin-top:8px}@media (min-width:76
 .pdl{margin:8px 0}.pdl dt{font-weight:700;margin-top:10px}.pdl dd{margin:2px 0 0}
 .pdl dd textarea{width:100%;min-height:64px;font:inherit;padding:6px;border-radius:6px}
 .clsum{margin-top:10px;border-top:1px solid var(--line,rgba(255,255,255,.15));padding-top:8px}
+.fx{margin:8px 0}.fx summary{cursor:pointer;min-height:24px}
 
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
