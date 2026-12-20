@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en" data-mode="night">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Team · Dashboarding.ai</title>
+<link rel="stylesheet" href="../../r4/vendor/fonts.css">
+<link rel="stylesheet" href="site.css">
+</head>
+<body data-page="team">
+<main id="main" class="wrap">
+<section class="pg" aria-labelledby="t1">
+  <p class="kick">Team · practice</p>
+  <h1 id="t1">Who on your team can open a case.</h1>
+  <p class="lead">Roles set the starting point. Nobody gets into a case until you confirm it, and broader access is a separate choice for each person.</p>
+</section>
+<section aria-labelledby="t2">
+  <h2 id="t2">Confirm access · Vellin Quay Apparel · wool suits</h2>
+  <div class="cardx" id="conf">
+    <p class="hint">Nothing below is granted yet. Practice team, fictional people.</p>
+    <table class="dt"><thead><tr><th scope="col">Role</th><th scope="col">People</th><th scope="col">Can see</th><th scope="col">Can do</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Case lead</th><td>Andre</td><td>The whole case</td><td>Edit, approve and send, close the case</td></tr>
+      <tr><th scope="row">Associate</th><td>Jun</td><td>Case facts, files, drafts</td><td>Edit drafts. Can't send or close.</td></tr>
+      <tr><th scope="row">Coordinator</th><td>Mira</td><td>Case title, dates, tasks</td><td>Schedule and track tasks. No case files.</td></tr>
+    </tbody></table>
+    <fieldset class="chk"><legend>Broader access · a separate choice for each person · off by default</legend>
+      <label><input type="checkbox" data-p="Jun" value="Restricted files (Maya's lawyer communications)"> Jun: restricted files (Maya's lawyer communications)</label>
+      <label><input type="checkbox" data-p="Jun" value="Export case files"> Jun: export case files</label>
+      <label><input type="checkbox" data-p="Mira" value="Restricted files (Maya's lawyer communications)"> Mira: restricted files (Maya's lawyer communications)</label>
+      <label><input type="checkbox" data-p="Mira" value="Export case files"> Mira: export case files</label></fieldset>
+    <div class="nav2"><button type="button" class="btnx pri" id="cok">Confirm ordinary access</button></div>
+    <div id="coko" aria-live="polite"></div>
+  </div>
+</section>
+<section aria-labelledby="t3">
+  <h2 id="t3">Someone joins the team later</h2>
+  <div class="cardx">
+    <button type="button" class="btnx" id="addl">Simulate adding Lena as an associate</button>
+    <div id="addo" aria-live="polite"></div>
+  </div>
+</section>
+<section aria-labelledby="t4">
+  <h2 id="t4">Remove someone from the team</h2>
+  <div class="cardx">
+    <p>Jun · Associate · on 2 open cases</p>
+    <button type="button" class="btnx" id="rmj">Simulate removing Jun</button>
+    <div id="rmo" aria-live="polite"></div>
+  </div>
+</section>
+<section aria-labelledby="t5">
+  <h2 id="t5">Merge another team into yours</h2>
+  <div class="cardx">
+    <p>Practice: Lena's former team (2 cases) joins Harborpoint Trade Advisory.</p>
+    <button type="button" class="btnx" id="mg">Preview the merge</button>
+    <div id="mgo" aria-live="polite"></div>
+  </div>
+</section>
+</main>
+<script>
+(function(){const $=i=>document.getElementById(i);
+const ext=()=>[...document.querySelectorAll('#conf input:checked')].map(i=>i.dataset.p+': '+i.value);
+$('cok').onclick=()=>{const e=ext();$('coko').innerHTML='<p class="ok">Practice only. Nothing granted. In a real case, Andre, Jun and Mira would get the access shown for their role on this case only.</p>'+(e.length?'<p class="lb">Broader access · confirm each one</p><ul class="facts" style="color:var(--ink)">'+e.map((x,i)=>'<li>'+x+' <button type="button" class="btnx sm" data-i="'+i+'">Confirm for this person</button></li>').join('')+'</ul>':'<p class="hint">No broader access chosen. Restricted files and exports stay closed to Jun and Mira.</p>');
+ $('coko').querySelectorAll('button').forEach(b=>b.onclick=()=>{b.outerHTML='<span class="hint">Confirmed separately (practice). Nothing granted.</span>'})};
+const CS=[['Vellin Quay Apparel · wool suits','Case facts, files, drafts · edit drafts, can\'t send','Restricted: Maya\'s lawyer communications stay closed unless you approve them separately',1],['Bluepeak Shirts · freight','Case facts, files, drafts · edit drafts, can\'t send','Under a preservation hold: access needs separate approval from the workspace administrator',1],['Ironbark Tools · tariff review','','',0]];
+$('addl').onclick=()=>{$('addo').innerHTML='<p><b>Lena · Associate</b> · Not on any existing case.</p><p class="hint">Joining the team doesn\'t open existing cases.</p><fieldset class="chk" id="lcs"><legend>Add Lena to cases · none selected</legend>'+CS.map((c,i)=>'<label><input type="checkbox" value="'+i+'"> '+c[0]+'</label>').join('')+'</fieldset><div id="lcv"></div><div class="nav2"><button type="button" class="btnx pri" id="lcg">Grant the selected cases (practice)</button></div><div id="lco" aria-live="polite"></div>';$('addl').disabled=true;
+ const sel=()=>[...document.querySelectorAll('#lcs input:checked')].map(i=>+i.value);
+ const view=()=>{const S=sel();$('lcv').innerHTML=S.length?'<ul class="facts" style="color:var(--ink)">'+S.map(i=>'<li><b>'+CS[i][0]+'</b>: '+(CS[i][3]?CS[i][1]+'. <span class="flag">'+CS[i][2]+'</span>':'<span class="flag">Its permissions can\'t be verified, so it will be skipped.</span>')+'</li>').join('')+'</ul>':''};
+ document.querySelectorAll('#lcs input').forEach(c=>c.onchange=view);
+ $('lcg').onclick=()=>{const S=sel();if(!S.length){$('lco').innerHTML='<p class="hint">Choose at least one case. Lena stays on no existing cases until you do.</p>';return}const ok=S.filter(i=>CS[i][3]),sk=S.filter(i=>!CS[i][3]);$('lco').innerHTML='<p class="ok">Practice only. Nothing granted.</p>'+(ok.length?'<p>Would be granted: '+ok.map(i=>CS[i][0]).join('; ')+'. Restricted items stay closed until approved separately.</p>':'')+(sk.length?'<p>Skipped: '+sk.map(i=>CS[i][0]).join('; ')+'. Its permissions couldn\'t be verified.</p>':'')}};
+$('rmj').onclick=()=>{$('rmo').innerHTML='<div class="cmp"><div class="cardx"><p class="lb">What Jun is told</p><p>Your access to this workspace ended.</p><p class="hint">No case titles, client names or links.</p></div>'+
+ '<div class="cardx"><p class="lb">What Andre, the case lead, is told</p><p>2 open assignments need a new owner:</p><ul class="facts" style="color:var(--ink)"><li>Vellin Quay Apparel · review the wool split draft</li><li>Bluepeak Shirts · gather the freight invoices</li></ul><button type="button" class="btnx sm" id="reas">Reassign (practice)</button></div></div>'+
+ '<ul class="facts" style="color:var(--ink)"><li>Past work stays under Jun\'s name.</li><li>Open tabs and saved links stop opening the case.</li></ul>'+
+ '<div class="cardx"><p class="lb">Separate case access needs your review</p><p>Jun also has guest access to the Ridgeline Drives case, granted directly. It wasn\'t removed automatically.</p><div class="nav2"><button type="button" class="btnx sm" id="gk">Keep guest access</button><button type="button" class="btnx sm" id="gr">Remove guest access</button></div><p class="ok" id="go" aria-live="polite"></p></div>'+
+ '<p class="hint">Practice only. Nobody was removed or notified.</p>';$('rmj').disabled=true;
+ $('reas').onclick=()=>{$('reas').outerHTML='<span class="hint">Practice only. Pick a new owner on each case; nothing moved.</span>'};
+ $('gk').onclick=()=>{$('go').textContent='Kept (practice). Jun keeps guest access to that one case only.'};$('gr').onclick=()=>{$('go').textContent='Removed (practice). Nothing changed in this preview.'}};
+ $('mg').onclick=()=>{$('mgo').innerHTML='<p class="hint">Merging keeps each case\'s existing permissions and restrictions. Nobody\'s access widens.</p>'+
+ '<table class="dt"><thead><tr><th scope="col">Case</th><th scope="col">Person</th><th scope="col">Proposed change</th></tr></thead><tbody>'+
+ '<tr><th scope="row">Golden Comb Honey</th><td>Lena</td><td>No change (keeps current access)</td></tr>'+
+ '<tr><th scope="row">Golden Comb Honey</th><td>Andre</td><td>Add as case lead · needs separate approval</td></tr>'+
+ '<tr><th scope="row">Ironbark Tools</th><td>Everyone</td><td>Left out of the merge: its permissions couldn\'t be verified, so no new defaults were applied</td></tr>'+
+ '</tbody></table><div class="nav2"><button type="button" class="btnx pri" id="mgc">Confirm merge without wider access</button><button type="button" class="btnx" id="mga">Ask Lena\'s former team owner to approve Andre</button></div><p class="ok" id="mgr" aria-live="polite"></p>';$('mg').disabled=true;
+ $('mgc').onclick=()=>{$('mgr').textContent='Practice only. Nothing merged. In a real merge, Golden Comb Honey would join with its permissions unchanged, and Ironbark Tools would stay with the former team.'};
+ $('mga').onclick=()=>{$('mgr').textContent='Practice only. No request sent. A wider grant needs approval from someone authorized to give it.'}};
+})();
+</script>
+<script src="site.js"></script>
+</body>
+</html>
