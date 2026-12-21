@@ -14,7 +14,10 @@ body{background:var(--bgx);color:var(--inkx)}
 .betnote{margin:0;padding:6px 16px;text-align:center;font-size:13px;background:var(--panel);color:var(--softx)}.betnote:empty{display:none}
 .dirbar a{color:inherit;padding:4px 10px;border-radius:999px;border:1px solid currentColor;text-decoration:none;opacity:.7}.dirbar a[aria-current]{opacity:1;background:var(--acx);border-color:var(--acx);color:#fff}
 .hd{padding:72px 0 96px;position:relative;overflow:hidden}
-.hdg{display:grid;grid-template-columns:minmax(0,1fr);max-width:860px}
+.hdg{display:grid;grid-template-columns:minmax(0,1fr)}
+.hdg .desc{max-width:40em}
+/* full-width hero: the typed line runs on one line wherever it fits (wraps only on narrow screens) */
+@media (min-width:900px){.hd .hdg h1{white-space:nowrap;font-size:clamp(38px,4.4vw,66px);min-height:1.1em}}
 .kick{font:600 14px Inter,sans-serif;color:var(--acx);margin:0 0 14px}
 .hd h1{font:500 62px/1.04 Spectral,Georgia,serif;letter-spacing:-.02em;margin:0;color:var(--inkx);min-height:2.1em}
 .cur{display:inline-block;width:3px;height:.85em;margin-left:5px;vertical-align:-.06em;background:var(--acx);animation:bl 1s steps(1) infinite}@keyframes bl{50%{opacity:0}}
@@ -37,7 +40,7 @@ body{background:var(--bgx);color:var(--inkx)}
 .lines li{font-size:13px;color:var(--softx);border:1px solid var(--edgex);border-radius:999px;padding:5px 12px}
 /* comparison: same practitioner, two settings */
 .cmp{padding:96px 0;background:var(--panel);border-top:1px solid var(--edgex)}
-.cmp h2{font:500 42px/1.1 Spectral,Georgia,serif;margin:0;max-width:18em}
+.cmp h2{font:500 42px/1.1 Spectral,Georgia,serif;margin:0}
 .cmp .sub{color:var(--softx);font-size:17px;margin:14px 0 40px;max-width:40em}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:28px}
 .set{margin:0;background:var(--bgx);border:1px solid var(--edgex);border-radius:22px;overflow:hidden;box-shadow:0 1px 0 rgba(255,255,255,.6) inset,0 24px 48px -28px rgba(10,20,48,.35)}
