@@ -157,3 +157,6 @@ $('#ov').addEventListener('click',e=>{if(e.target.id==='ov')close()});
  c.addEventListener('click',e=>{if(e.target.closest('button')&&matchMedia('(max-width: 760px)').matches){set(false);b.focus()}});
  addEventListener('keydown',e=>{if(e.key==='Escape'&&c.classList.contains('open')){set(false);b.focus()}});
  const pad=()=>{const h=(document.querySelector('header')?.getBoundingClientRect().height||0)+(bar?.getBoundingClientRect().height||0)+12;document.documentElement.style.scrollPaddingTop=h+'px'};pad();addEventListener('resize',pad);new ResizeObserver(pad).observe(bar)})();
+
+/* never restore an approval or receipt from the back/forward cache: a page shown from bfcache reloads, which starts the reply over */
+addEventListener('pageshow',e=>{if(e.persisted)location.reload()});
