@@ -14,7 +14,7 @@ button{font:700 19px Inter;background:#b0623a;color:#fff;border:0;border-radius:
 <section class="s" id="ask"><div class="n" id="qn"></div><div class="q" id="qt"></div><button id="nx">Next story</button></section>
 <section class="s" id="end"><h1>Thank you.</h1><p>Please write down the answers in their own words.</p></section>
 <script>
-const S=[{k:'L',q:'What did Layla decline?',t:[3500,3500,4000]},{k:'M',q:'What did Mateo change?',t:[3500,4000,4000]},{k:'A',q:'What did Andre approve?',t:[4000,4000,6000]}];
+const S=[{k:'L',q:'What did Layla decline?',t:[5500,3500,4000]},{k:'M',q:'What did Mateo change?',t:[5000,4000,4000]},{k:'A',q:'What did Andre approve?',t:[5500,4000,6000]}];
 const show=id=>{document.querySelectorAll('.s').forEach(x=>x.classList.remove('on'));document.getElementById(id).classList.add('on')};
-function story(i){const st=S[i];let n=1;show('play');const step=()=>{if(n>3){show('ask');qn.textContent='Question '+(i+1)+' of 3';qt.textContent=st.q;nx.textContent=i<2?'Next story':'Finish';nx.onclick=()=>i<2?story(i+1):show('end');return}fr.src='seq.html?s='+st.k+'&n='+n;setTimeout(()=>{n++;step()},st.t[n-1])};step()}
+function story(i){const st=S[i];let n=1;show('play');const step=()=>{if(n>3){show('ask');qn.textContent='Question '+(i+1)+' of 3';qt.textContent=st.q;nx.textContent=i<2?'Next story':'Finish';nx.onclick=()=>i<2?story(i+1):show('end');return}const hold=st.t[n-1];fr.onload=()=>{requestAnimationFrame(()=>requestAnimationFrame(()=>setTimeout(()=>{n++;step()},hold)))};fr.src='seq.html?s='+st.k+'&n='+n};step()}
 </script></body></html>
