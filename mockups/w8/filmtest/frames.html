@@ -1,0 +1,56 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Film blind test frames</title>
+<style>
+:root{--teal:#0f5f5a;--copper:#b0623a;--ink:#14231f;--soft:#4b5a56;--edge:#d9d2c7;--bg:#fbf8f3}
+*{box-sizing:border-box}body{margin:0;font:16px/1.4 Inter,system-ui,sans-serif;color:var(--ink);background:linear-gradient(160deg,#2a2018,#0d1f1e)}
+.f{width:390px;height:844px;padding:56px 16px 24px;display:none;flex-direction:column;justify-content:center}
+.f.on{display:flex}
+.card{background:var(--bg);border-radius:20px;padding:20px;box-shadow:0 30px 60px -20px rgba(0,0,0,.6)}
+.tag{display:inline-block;font:600 12px Inter;padding:3px 9px;border-radius:999px;border:1px dashed var(--soft);color:var(--soft);margin-bottom:10px}
+h2{font:600 15px Inter;color:var(--soft);margin:0 0 4px;text-transform:uppercase;letter-spacing:.04em}
+h3{font:600 22px/1.2 Georgia,serif;margin:0 0 16px}
+.row{display:flex;gap:12px;align-items:flex-start;padding:14px;border-radius:14px;margin:10px 0;font-size:19px;font-weight:600}
+.yes{background:#e3f0ee;border:2px solid var(--teal)}.no{background:#f7e6de;border:2px solid var(--copper)}
+.ic{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:700}
+.yes .ic{background:var(--teal)}.no .ic{background:var(--copper)}
+.lbl{display:block;font:600 12px Inter;letter-spacing:.05em;text-transform:uppercase;margin-bottom:2px}
+.yes .lbl{color:var(--teal)}.no .lbl{color:var(--copper)}
+.strike{text-decoration:line-through;color:#8a8f8c;font-weight:500}
+.obj{background:#fff;border:1px solid var(--edge);border-left:5px solid var(--copper);border-radius:12px;padding:12px 14px;font-size:17px;margin:8px 0 14px}
+.to{font-size:15px;color:var(--soft);margin-bottom:8px}.to b{color:var(--ink)}
+.msg{background:#fff;border:1px solid var(--edge);border-radius:12px;padding:12px 14px;font-size:16px;margin-bottom:12px}
+.ck{display:flex;gap:10px;align-items:center;font-size:16px;font-weight:600;margin:6px 0}.ck i{width:22px;height:22px;border-radius:6px;background:var(--teal);color:#fff;display:grid;place-items:center;font-style:normal;font-size:14px}
+.btn{margin-top:16px;background:var(--teal);color:#fff;font:700 19px Inter;text-align:center;padding:16px;border-radius:14px;position:relative}
+.hand{position:absolute;right:26px;bottom:-26px;font-size:40px}
+.f{max-width:100%}
+@media (max-width:340px){.f{width:100%;padding:24px 10px}.card{padding:16px}#A h2,#A .tag,.hand{display:none}.msg{font-size:16px}}
+.dram{margin-top:34px;font:600 13px Inter;color:#e9e2d6;text-align:center;opacity:.9}
+</style></head><body>
+<!-- Frame L: Layla declines what's outside the agreed scope (concept field) -->
+<section class="f" id="L"><div class="card">
+ <span class="tag">Concept · Consulting</span>
+ <h2>Agreed scope</h2><h3>Second client site visit</h3>
+ <div class="row yes"><span class="ic">✓</span><div><span class="lbl">Included</span>Review two sites</div></div>
+ <div class="row no"><span class="ic">✕</span><div><span class="lbl">Not included</span>Network-wide rollout</div></div>
+</div><p class="dram">Dramatization</p></section>
+<!-- Frame M: Mateo's peer objection changes the next step (concept field) -->
+<section class="f" id="M"><div class="card">
+ <span class="tag">Concept · Insurance claims</span>
+ <h2>Peer review</h2><h3>Water damage claim</h3>
+ <div class="obj">Objection: “No photo of the hallway.”</div>
+ <div class="row no"><span class="ic">✕</span><div><span class="lbl">Was</span><span class="strike">Approve $8,400 estimate</span></div></div>
+ <div class="row yes"><span class="ic">✓</span><div><span class="lbl">Next step</span>Request hall photo · Claim stays open</div></div>
+</div><p class="dram">Dramatization</p></section>
+<!-- Frame A: Andre approves his edited reply (the longest hold) -->
+<section class="f" id="A"><div class="card">
+ <span class="tag">Practice · Global Trade</span>
+ <h2>Review and send</h2>
+ <div class="to">To: <b>Maya</b> (sample client)</div>
+ <div class="msg">Maya, the next shipment can go as planned. For the older entries, please send these three records first.</div>
+ <div class="ck"><i>✓</i>Commercial invoice</div>
+ <div class="ck"><i>✓</i>Wool supplier declaration</div>
+ <div class="ck"><i>✓</i>Freight statement</div>
+ <div class="btn">Approve practice reply<span class="hand" aria-hidden="true">👆</span></div>
+</div><p class="dram">Dramatization · Practice only. Nothing is sent.</p></section>
+<script>const k=new URLSearchParams(location.search).get('f')||'A';document.getElementById(k).classList.add('on')</script>
+</body></html>
