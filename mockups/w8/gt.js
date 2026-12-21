@@ -133,7 +133,7 @@ $('#ov').addEventListener('click',e=>{if(e.target.id==='ov')close()});
  set('l',!!p.l);set('r',!!p.r);$('#tgl').onclick=()=>set('l',!p.l,1);$('#tgr').onclick=()=>set('r',!p.r,1)})();
 /* every card in the conversation can collapse; header button, keyboard native */
 (function(){let n=0,booted=false,keepOpen=false;try{keepOpen=localStorage.getItem('w8cards')==='open'}catch(e){}
- const setC=(b,body,t,open)=>{b.setAttribute('aria-expanded',open);body.hidden=!open;b.setAttribute('aria-label',(open?'Collapse ':'Expand ')+t)};
+ const setC=(b,body,t,open)=>{b.setAttribute('aria-expanded',open);body.hidden=!open;b.setAttribute('aria-label',(open?'Collapse ':'Expand ')+t);const h=b.closest('.kcard,.mcard,.rcard');const cs=h&&h.querySelector(':scope > .csum');if(cs)cs.hidden=open};
  const all=open=>document.querySelectorAll('#thread .cxb').forEach(b=>{const body=document.getElementById(b.getAttribute('aria-controls'));setC(b,body,b.getAttribute('aria-label').replace(/^(Collapse|Expand) /,''),open)});
  const ca=$('#cardsAll'),ko=$('#keepOpen');if(ko){ko.checked=keepOpen;ko.onchange=()=>{keepOpen=ko.checked;try{localStorage.setItem('w8cards',keepOpen?'open':'closed')}catch(e){}if(keepOpen)all(true)}}
  if(ca)ca.onclick=()=>{const anyClosed=[...document.querySelectorAll('#thread .cxb')].some(b=>b.getAttribute('aria-expanded')==='false');all(anyClosed);ca.textContent=anyClosed?'Collapse all':'Expand all'};
@@ -141,8 +141,12 @@ $('#ov').addEventListener('click',e=>{if(e.target.id==='ov')close()});
   const rest=[...card.children].filter(c=>c!==head);if(!rest.length)return;card.dataset.cx=1;const body=document.createElement('div');body.className='cbody';body.id='cb'+(++n);rest.forEach(c=>body.appendChild(c));card.appendChild(body);
   const t=(head.querySelector('h2')||head).textContent.trim();const b=document.createElement('button');b.type='button';b.className='cxb';b.setAttribute('aria-expanded','true');b.setAttribute('aria-controls',body.id);b.setAttribute('aria-label','Collapse '+t);
   b.innerHTML='<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 15 6-6 6 6"/></svg>';
-  b.onclick=()=>setC(b,body,t,b.getAttribute('aria-expanded')!=='true');if(!booted&&!keepOpen&&!(body.querySelector('#evd:not([hidden])')))setC(b,body,t,false);
-  if(head.tagName==='H2'){const w=document.createElement('div');w.className='cxh';head.replaceWith(w);w.append(head,b)}else{head.classList.add('cxh');head.appendChild(b)}};
+  b.onclick=()=>setC(b,body,t,b.getAttribute('aria-expanded')!=='true');
+  if(head.tagName==='H2'){const w=document.createElement('div');w.className='cxh';head.replaceWith(w);w.append(head,b)}else{head.classList.add('cxh');head.appendChild(b)}
+  const src=body.querySelector('.find div')||body.querySelector('blockquote')||body.querySelector('.trackr li');let sum=card.querySelector('#finds')?'None of the 40 entries lists the wool separately · 1 thing still to check':src?(src.tagName==='BLOCKQUOTE'?src.textContent.replace(/^\s*Hi [^,]+,\s*/,'').replace(/\s+/g,' ').trim():src.childNodes[0].textContent.trim()):'';
+  if(!sum&&card.classList.contains('rcard'))sum='Not started: write your own, or draft with KAYO';
+  if(sum){const p=document.createElement('p');p.className='csum';p.textContent=sum.length>120?sum.slice(0,117)+'…':sum;p.hidden=true;card.insertBefore(p,body)}
+  if(!booted&&!keepOpen&&!(body.querySelector('#evd:not([hidden])')))setC(b,body,t,false)};
  const run=()=>document.querySelectorAll('#thread .kcard, #thread .mcard, #thread .rcard').forEach(enh);run();booted=true;new MutationObserver(run).observe($('#thread'),{childList:true,subtree:true})})();
 /* keep the workspace bar (Show cases / Show side panel) reachable under the sticky header */
 (function(){const h=document.querySelector('header');if(!h)return;const set=()=>document.documentElement.style.setProperty('--hdrh',h.getBoundingClientRect().height+'px');set();addEventListener('resize',set)})();
