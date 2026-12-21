@@ -10,6 +10,7 @@
 body{background:var(--bgx);color:var(--inkx)}
 #hdr .lang{white-space:nowrap}
 .dirbar{position:sticky;top:0;z-index:50;display:flex;gap:8px;justify-content:center;padding:8px;background:var(--inkx);color:var(--bgx);font-size:13px}
+.betnote{margin:0;padding:6px 16px;text-align:center;font-size:13px;background:var(--panel);color:var(--softx)}.betnote:empty{display:none}
 .dirbar a{color:inherit;padding:4px 10px;border-radius:999px;border:1px solid currentColor;text-decoration:none;opacity:.7}.dirbar a[aria-current]{opacity:1;background:var(--acx);border-color:var(--acx);color:#fff}
 .hd{padding:72px 0 96px;position:relative;overflow:hidden}
 .hdg{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:56px;align-items:center}
@@ -59,7 +60,7 @@ body{background:var(--bgx);color:var(--inkx)}
 <header id="hdr"></header>
 <script src="w8.js"></script>
 <script>document.documentElement.dataset.dir=new URLSearchParams(location.search).get('d')||'a'</script>
-<nav class="dirbar" aria-label="Direction"><span>Direction study:</span><a href="?d=a" id="da">Brass and cobalt</a><a href="?d=b" id="db">Copper and deep teal</a><a href="?d=c" id="dc">Hybrid: cobalt system, human scene</a></nav>
+<nav class="dirbar" aria-label="Direction"><span>Compare:</span><a href="?d=a" id="da">1 · Brass and cobalt</a><a href="?d=c" id="dc">2 · Cobalt system, human scene</a><span aria-hidden="true">·</span><a href="?d=b" id="db">Third bet · Copper and deep teal</a></nav><p class="betnote" id="betnote"></p>
 <main id="main">
 <section class="hd"><div class="wrap hdg">
  <div>
@@ -91,7 +92,7 @@ body{background:var(--bgx);color:var(--inkx)}
 </div></section>
 </main>
 <script>{
-const d=document.documentElement.dataset.dir;document.getElementById('d'+d).setAttribute('aria-current','page');
+const d=document.documentElement.dataset.dir;document.getElementById('d'+d).setAttribute('aria-current','page');if(d==='b')document.getElementById('betnote').textContent='Third bet, not one of the two agreed directions: it tests whether warmth across the whole page (colour, light, softer clock) earns more trust than precision with warmth only in the scene.';
 const ST=["Purpose cannot be automated.","Wake up. Your future is still yours.","Do not outsource your destiny.","Your mind is not obsolete.","Own the vision. Command the machine.","No algorithm outranks human dignity.","We do not fear the future. We shape it."];
 const el=document.getElementById('typed');
 if(!matchMedia('(prefers-reduced-motion: reduce)').matches){let i=0,j=ST[0].length,del=true;const go=()=>{if(del){j--;el.textContent=ST[i].slice(0,j);if(j<=0){del=false;i=(i+1)%ST.length}setTimeout(go,j<=0?300:28)}else{j++;el.textContent=ST[i].slice(0,j);if(j>=ST[i].length){del=true;setTimeout(go,2600)}else setTimeout(go,55)}};setTimeout(go,2600)}
