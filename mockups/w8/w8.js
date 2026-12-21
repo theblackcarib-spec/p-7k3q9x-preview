@@ -42,5 +42,5 @@ document.addEventListener('click',e=>{if(!lang.contains(e.target)){lang.classLis
 function caseState(){try{return JSON.parse(sessionStorage.getItem('w8case')||'{}')}catch(e){return{}}}
 function saveCase(p){try{sessionStorage.setItem('w8case',JSON.stringify(Object.assign(caseState(),p)))}catch(e){}}
 
-/* shared fictional entry list: 40 entries, $6,020,000, 11 finalized */
-var ENTRIES=(()=>{const d=[-2300,1400,-900,2600,-1700,600,-400,1900,-2100,500];const r=[];let sum=0;for(let i=0;i<40;i++){let v=150500+d[i%10]+(i%2?100:-100);if(i===39)v=6020000-sum;sum+=v;r.push(['VQ-'+String(i+1).padStart(4,'0'),'$'+v.toLocaleString('en-US'),'None',i<11?'Finalized':'Open'])}return r})();
+/* shared demo entry list: 40 entries, $6,020,000, 11 liquidated */
+var ENTRIES=(()=>{const d=[-2300,1400,-900,2600,-1700,600,-400,1900,-2100,500];const r=[];let sum=0;for(let i=0;i<40;i++){let v=150500+d[i%10]+(i%2?100:-100);if(i===39)v=6020000-sum;sum+=v;r.push(['VQ-'+String(i+1).padStart(4,'0'),'$'+v.toLocaleString('en-US'),'None',i<11?'Liquidated':'Unliquidated'])}return r})();
