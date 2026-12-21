@@ -17,7 +17,7 @@
  </div>
 </section>
 <div class="wrap stagewrap"><div class="stage" id="stage" aria-live="polite">
- <div class="chrome"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="where" id="where">Your workspace</span><span class="mark">Practice workspace · no messages, filings or payments leave this preview</span></div>
+ <div class="chrome"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="where" id="where">Your workspace</span></div>
  <div class="screen" id="screen"></div>
 </div></div>
 <section class="sec" id="how"><div class="wrap">
@@ -41,7 +41,6 @@
 </main>
 <footer><div class="wrap fg">
  <b style="color:var(--ink)">Dashboarding.ai</b>
- <span>What this preview keeps: your day or night choice, in this browser until you clear it. Everything else ends when you close the tab.</span>
  <span>No public contact set up yet</span>
 </div></footer>
 <script>
@@ -66,7 +65,7 @@ function pick(k){const w=W.find(x=>x[0]===k);q.value=w[1];openC(false);
  if(k==='gt')trade();else if(k==='hc')concept(w);else built(w);
  if(innerWidth<900)$('#stage').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'})}
 const XROWS=[0,1,38,39].map(i=>ENTRIES[i]);
-const evHTML=()=>`<p class="eyb" style="margin-top:16px">Entry list preview · 4 of 40 entries · fictional</p><table class="et"><thead><tr><th scope="col">Entry</th><th scope="col">Declared value</th><th scope="col">Wool cost shown</th><th scope="col">Status</th></tr></thead><tbody>${XROWS.map(r=>'<tr>'+r.map((c,i)=>i?'<td>'+c+'</td>':'<th scope="row">'+c+'</th>').join('')+'</tr>').join('')}</tbody></table><p class="note2">Showing 4 of 40. All 40 declare Loomhaven's invoice only. Total declared $6.02M; 11 entries finalized.</p><p><button type="button" class="b" id="evback">Back to KAYO's brief</button></p>`;
+const evHTML=()=>`<p class="eyb" style="margin-top:16px">Entry list preview · 4 of 40 entries</p><table class="et"><thead><tr><th scope="col">Entry</th><th scope="col">Declared value</th><th scope="col">Wool cost shown</th><th scope="col">Status</th></tr></thead><tbody>${XROWS.map(r=>'<tr>'+r.map((c,i)=>i?'<td>'+c+'</td>':'<th scope="row">'+c+'</th>').join('')+'</tr>').join('')}</tbody></table><p class="note2">Showing 4 of 40. All 40 declare Loomhaven's invoice only. Total declared $6.02M; 11 entries finalized.</p><p><button type="button" class="b" id="evback">Back to KAYO's brief</button></p>`;
 function trade(ex){WH.textContent=ex?'Example · Global Trade':'Global Trade';const CS=caseState();
  const F=[['ok','40 entries show no separate wool cost','Source: entry list'],['ok','Declared total $6.02M across the 40 entries','Source: entry list'],['q','The wool may be missing from the declared value','KAYO\'s preliminary view · needs your review']];
  SC.innerHTML=`<div class="ws">

@@ -1,6 +1,6 @@
 const HDR=`<div class="wrap hb">
  <a class="brand" href="index.html" aria-label="Dashboarding.ai home"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#clock"/></svg><b>Dashboarding<i>.ai</i></b></a>
- <nav class="main" aria-label="Main"><a href="../../r4/movement.html">The Movement<small>Why people stay in command</small></a><a href="hearing.html">The Hearing</a><a href="shape.html">Shape the platform</a></nav>
+ <nav class="main" aria-label="Main"><a href="../../r4/movement.html">The Movement</a><a href="hearing.html">The Hearing</a><a href="shape.html">Shape the platform</a></nav>
  <div class="tools">
   <div class="lang" id="lang"><button type="button" class="ctl" aria-haspopup="true" aria-expanded="false" aria-label="Language: English"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18"/></svg><span class="t">English</span></button>
    <div class="pop"><input type="search" placeholder="Search languages" aria-label="Search languages" autocomplete="off"><ul></ul></div></div>
@@ -8,7 +8,7 @@ const HDR=`<div class="wrap hb">
   <a class="seat" href="seat.html">Take your seat</a>
   <button type="button" class="ctl burger" id="burger" aria-expanded="false" aria-controls="sheet" aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
  </div></div>
- <div class="wrap sheet" id="sheet"><a href="../../r4/movement.html">The Movement<small>Why people stay in command</small></a><a href="hearing.html">The Hearing</a><a href="shape.html">Shape the platform</a><a href="seat.html">Take your seat</a></div>
+ <div class="wrap sheet" id="sheet"><a href="../../r4/movement.html">The Movement</a><a href="hearing.html">The Hearing</a><a href="shape.html">Shape the platform</a><a href="seat.html">Take your seat</a></div>
 `;
 
 const $=s=>document.querySelector(s);
@@ -19,7 +19,7 @@ const proj=(lon,lat)=>{const l=lon*Math.PI/180,r=16.4*2*Math.sin((90-lat)*Math.P
 function tick(){const d=new Date(),utc=d.getUTCHours()+d.getUTCMinutes()/60,doy=(d-Date.UTC(d.getUTCFullYear(),0,0))/864e5,dec=23.44*Math.sin(2*Math.PI*(doy-81)/365);
  let sl=-(utc-12)*15;sl=((sl+540)%360)-180;const s=proj(sl,dec),a=proj(sl+180,-dec),g=id=>document.getElementById(id);if(!g('day'))return;
  g('day').setAttribute('cx',s[0]);g('day').setAttribute('cy',s[1]);g('night').setAttribute('cx',a[0]);g('night').setAttribute('cy',a[1]);
- const an=Math.atan2(s[0]-50,s[1]-50);g('sunG').setAttribute('transform',`translate(${50+Math.sin(an)*38.6} ${50+Math.cos(an)*38.6})`);g('moonG').setAttribute('transform',`translate(${50-Math.sin(an)*38.6} ${50-Math.cos(an)*38.6})`);
+ const an=Math.atan2(s[0]-50,s[1]-50);g('sunG').setAttribute('transform',`translate(${50+Math.sin(an)*24} ${50+Math.cos(an)*24})`);g('moonG').setAttribute('transform',`translate(${50-Math.sin(an)*24} ${50-Math.cos(an)*24})`);
  const ph=((d-Date.UTC(2000,0,6,18,14))/864e5/29.530588)%1;g('moonShade').setAttribute('cx',(Math.cos(ph*2*Math.PI)*2.6*(ph<.5?1:-1)).toFixed(2));
  g('hH').setAttribute('transform',`rotate(${(d.getHours()%12+d.getMinutes()/60)*30} 50 50)`);g('hM').setAttribute('transform',`rotate(${d.getMinutes()*6} 50 50)`)}
 setInterval(tick,30000);
