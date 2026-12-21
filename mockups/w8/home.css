@@ -147,3 +147,5 @@ a.src{color:var(--acc)}a.src:hover{border-color:var(--acc)}
 @media (max-width:1060px){.hmg,.misg{grid-template-columns:1fr}.hmv{display:none}.vs{grid-template-columns:1fr}.hm h1{font-size:46px}.box h2{font-size:34px}.ticker{height:220px}}
 @media (max-width:620px){.hm{padding:var(--s5) 0 var(--s7)}.hm h1{font-size:34px}.you{font-size:20px}.hm .lede{font-size:16px}.box,.mis{padding:var(--s7) 0}.box h2{font-size:28px}.mis blockquote p{font-size:22px}.curve{padding:var(--s3)}}
 @media (prefers-reduced-motion:reduce){.cur{animation:none}.ticker ul{animation:none}}
+:root[data-mode=night] .ptag b{color:color-mix(in srgb,var(--acc) 50%,#fff)}
+.cpanel[inert]{pointer-events:none}
