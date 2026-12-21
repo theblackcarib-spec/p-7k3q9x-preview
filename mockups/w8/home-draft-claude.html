@@ -1,0 +1,157 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+<title>Dashboarding.ai</title>
+<link rel="stylesheet" href="w8.css"><link rel="stylesheet" href="home.css"></head>
+<body data-page="home">
+<a class="skip" href="#main">Skip to content</a>
+<header id="hdr"></header>
+<script src="w8.js"></script><script src="kayo-face.js"></script>
+<main id="main">
+<section class="hm"><div class="wrap hmg">
+ <div class="hmt">
+  <p class="kick">A movement to keep humans in command</p>
+  <h1 class="typed" aria-label="Purpose cannot be automated."><span id="typed" aria-hidden="true">Purpose cannot be automated.</span><span class="cur" aria-hidden="true"></span></h1>
+  <p class="you">Artificial intelligence is not the movement. <em>You are.</em></p>
+  <p class="lede">Dashboarding.ai gives independent professionals the workspace a whole department would: KAYO prepares the work and names every source, and you make the call.</p>
+  <div class="chooser">
+   <span class="seg" role="group" aria-label="Speaking for"><button type="button" id="wI" aria-pressed="true">I</button><button type="button" id="wWe" aria-pressed="false">We</button></span>
+   <span id="verb">work in</span>
+   <div class="combo" id="combo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+    <input id="q" role="combobox" aria-expanded="false" aria-controls="opts" aria-autocomplete="list" placeholder="Trade, healthcare, logistics…" autocomplete="off" aria-label="Search your work" value="Global Trade">
+    <ul class="opts" id="opts" role="listbox" aria-label="Workspaces"></ul></div>
+  </div>
+  <p class="pnote" id="pnote" role="status"></p>
+ </div>
+ <div class="hmv" aria-hidden="true"><svg viewBox="0 0 100 100"><use href="#clock"/></svg></div>
+</div></section>
+
+<section class="box" id="why" aria-labelledby="whyT"><div class="wrap">
+ <h2 id="whyT">Your expertise built someone else's company. It can build yours.</h2>
+ <p class="sub">Inside a corporation, your knowledge becomes theirs. On your own, it compounds for you. Dashboarding.ai does the back-office work that used to keep good people in the box.</p>
+ <div class="vs">
+  <figure class="side in"><svg class="scene" viewBox="0 0 400 230" role="img" aria-labelledby="inT"><title id="inT">Rows of identical grey cubicles under fluorescent light</title><g id="cub"></g></svg>
+   <figcaption><b>Inside the box</b>
+    <ul><li>Your ideas belong to the company</li><li>You live where the job is</li><li>Your calendar is theirs</li><li>Your ceiling is a pay band</li></ul></figcaption></figure>
+  <figure class="side out"><svg class="scene" viewBox="0 0 400 230" role="img" aria-labelledby="outT"><title id="outT">A consultant working from a terrace by the sea, with routes to clients across a map</title><g id="opn"></g></svg>
+   <figcaption><b>Running your own practice</b>
+    <ul><li>Your knowledge stays yours</li><li>Live anywhere you can work</li><li>Time for family and life</li><li>Your ceiling is your reach</li></ul></figcaption></figure>
+ </div>
+ <figure class="curve"><svg id="cv" viewBox="0 0 800 260" role="img" aria-labelledby="cvT"><title id="cvT">Two career paths: one rises and levels off, the other keeps climbing</title></svg>
+  <figcaption>An illustration of two paths, not measured data.</figcaption></figure>
+</div></section>
+
+<section class="mis" aria-labelledby="misT"><div class="wrap misg">
+ <div class="misq"><h2 id="misT" class="vh">From the mission</h2>
+  <blockquote><p>Your life is not corporate inventory. Your business is not training material. Your knowledge is not an invisible payment you owe for participating in the future.</p>
+  <p class="turn">Dashboarding.ai is being built to turn the tables.</p></blockquote>
+  <p class="by">Kayode Modeste, founder</p>
+  <a class="b gold" href="../../r4/movement.html">Read the mission</a></div>
+ <div class="ticker" aria-label="Movement lines"><ul id="tick"></ul></div>
+</div></section>
+<section class="flow" id="how"><div class="wrap">
+ <h2>From request to decision</h2>
+ <p class="sub">One piece of work, three moments, in any field. KAYO does the preparation. A person makes the call.</p>
+ <div class="tabs" role="tablist" aria-label="Examples by field" id="ctabs"></div>
+ <div class="car" id="car" tabindex="-1"></div>
+ <div class="carnav"><button type="button" class="b" id="cprev" aria-label="Previous field">Previous</button><button type="button" class="b" id="cnext" aria-label="Next field">Next</button></div>
+</div></section>
+</main>
+<footer><div class="wrap fg">
+ <b style="color:var(--ink)">Dashboarding.ai</b>
+ <span>No public contact set up yet</span>
+</div></footer>
+<script>
+/* I / We */
+const setWho=w=>{$('#wI').setAttribute('aria-pressed',w==='i');$('#wWe').setAttribute('aria-pressed',w==='we')};$('#wI').onclick=()=>setWho('i');$('#wWe').onclick=()=>setWho('we');
+/* workspace search */
+const W=[['gt','Global Trade','open','trade import export customs tariff broker shipping logistics'],['hc','Healthcare','concept','health hospital clinic audiology hearing care audiologist medical patient'],
+['11','Agriculture & Fishing','built','farming forestry fishing'],['22','Utilities','built','power energy water'],['23','Construction','built','building contractor'],['31','Manufacturing','built','factory production'],['44','Retail','built','store ecommerce shop'],['48','Transportation & Warehousing','built','logistics freight warehouse'],['51','Information & Media','built','software publishing telecom'],['52','Finance & Insurance','built','banking bank insurance'],['53','Real Estate','built','property leasing'],['54','Legal & Professional Services','built','law legal accounting consulting engineering'],['61','Education','built','school university teaching'],['71','Arts & Recreation','built','arts sports museum'],['72','Hospitality & Food','built','hotel restaurant tourism'],['92','Public Administration','built','government agency civic']];
+const STL={open:'Open now',concept:'Concept',built:'Being built'};
+const combo=$('#combo'),q=$('#q'),opts=$('#opts');let act=-1,list=[];
+function ropts(){let f=fold(q.value.trim());if(W.some(w=>fold(w[1])===f))f='';list=W.filter(w=>!f||fold(w[1]+' '+w[3]).includes(f));act=list.length?0:-1;
+ opts.innerHTML=list.length?list.map((w,i)=>`<li role="option" id="o${i}" aria-selected="${i===act}" data-k="${w[0]}"><span>${w[1]}</span><span class="st ${w[2]}">${STL[w[2]]}</span></li>`).join(''):'<li aria-disabled="true">No workspace matches yet</li>';
+ q.setAttribute('aria-activedescendant',act>=0?'o'+act:'');opts.querySelectorAll('li[data-k]').forEach(li=>li.onmousedown=e=>{e.preventDefault();pick(li.dataset.k)})}
+const openC=o=>{combo.classList.toggle('open',o);q.setAttribute('aria-expanded',o)};
+q.onfocus=()=>{q.select();ropts();openC(true)};q.oninput=()=>{ropts();openC(true)};q.onblur=()=>setTimeout(()=>openC(false),120);
+q.onkeydown=e=>{if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();if(!list.length)return;act=(act+(e.key==='ArrowDown'?1:-1)+list.length)%list.length;opts.querySelectorAll('li[data-k]').forEach((li,i)=>li.setAttribute('aria-selected',i===act));q.setAttribute('aria-activedescendant','o'+act)}
+ else if(e.key==='Enter'&&act>=0){e.preventDefault();pick(list[act][0])}else if(e.key==='Escape'){openC(false)}};
+/* chooser: jump to the field's example, or say it's being built */
+const CMAP={gt:'trade',hc:'audiology','48':'logistics'};
+function pick(k){const w=W.find(x=>x[0]===k);q.value=w[1];openC(false);const n=$('#pnote');
+ if(CMAP[k]&&window.carShow){n.textContent=w[2]==='open'?'':`${w[1]} is a concept. Here is how it would work.`;window.carShow(CMAP[k]);$('#how').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})}
+ else n.textContent=`${w[1]} is being built. Global Trade is open to try now.`}
+/* typed lines from the movement */
+(()=>{const ST=["Purpose cannot be automated.","Wake up. Your future is still yours.","The machine has no soul. You do.","AI serves humanity. Never the reverse.","Guard the human. Master the tool.","Do not outsource your destiny.","Your mind is not obsolete.","Your humanity is the advantage.","Own the vision. Command the machine.","Create before you consume.","Truth before speed.","No algorithm outranks human dignity.","We do not fear the future. We shape it."];
+ const el=$('#typed');$('#tick').innerHTML=ST.concat(ST).map(t=>`<li>${t}</li>`).join('');
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;let i=0,j=ST[0].length,del=true;
+ const go=()=>{const t=ST[i];if(del){j--;el.textContent=t.slice(0,j);if(j<=0){del=false;i=(i+1)%ST.length}setTimeout(go,j<=0?300:28)}else{j++;el.textContent=ST[i].slice(0,j);if(j>=ST[i].length){del=true;setTimeout(go,2600)}else setTimeout(go,55)}};
+ setTimeout(go,2600)})();
+/* scenes and curve, drawn once */
+(()=>{const g=$('#cub');let h='';for(let r=0;r<3;r++)for(let c=0;c<5;c++){const x=22+c*74,y=40+r*62;h+=`<rect x="${x}" y="${y}" width="66" height="48" rx="2" class="cw"/><rect x="${x+8}" y="${y+14}" width="24" height="16" class="cs"/><circle cx="${x+44}" cy="${y+26}" r="7" class="cp"/><rect x="${x+37}" y="${y+33}" width="14" height="15" rx="4" class="cp"/>`}
+ g.innerHTML=`<rect width="400" height="230" class="cbg"/>${[60,200,340].map(x=>`<rect x="${x-40}" y="12" width="80" height="6" rx="3" class="cl"/>`).join('')}${h}`;
+ $('#opn').innerHTML=`<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3aa0e8"/><stop offset=".62" stop-color="#9fd6f5"/><stop offset=".62" stop-color="#1f8fb5"/><stop offset="1" stop-color="#0d6a8c"/></linearGradient></defs>
+  <rect width="400" height="230" fill="url(#sky)"/><circle cx="320" cy="58" r="26" fill="#ffd36b"/><path d="M0 142 Q60 128 120 140 T240 136 T400 140 V150 H0Z" fill="#1a7a9e" opacity=".5"/>
+  <path d="M30 70 Q120 20 210 62 T370 48" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="5 6" opacity=".9"/><circle cx="30" cy="70" r="4" fill="#fff"/><circle cx="210" cy="62" r="4" fill="#fff"/><circle cx="370" cy="48" r="4" fill="#fff"/>
+  <rect x="0" y="176" width="400" height="54" fill="#e9b872"/><rect x="0" y="172" width="400" height="6" fill="#c99a3b"/>
+  <rect x="150" y="132" width="110" height="8" rx="3" fill="#7a4a24"/><rect x="160" y="140" width="6" height="36" fill="#7a4a24"/><rect x="244" y="140" width="6" height="36" fill="#7a4a24"/>
+  <rect x="176" y="110" width="46" height="24" rx="3" fill="#233b63"/><rect x="180" y="114" width="38" height="16" fill="#9cbaf2"/>
+  <circle cx="122" cy="102" r="12" fill="#6b3f22"/><path d="M104 176 L108 128 Q122 112 138 128 L142 176Z" fill="#ff7a59"/><path d="M134 132 L170 120" stroke="#6b3f22" stroke-width="7" stroke-linecap="round"/>
+  <circle cx="318" cy="122" r="9" fill="#6b3f22"/><path d="M306 176 L308 136 Q318 126 330 136 L332 176Z" fill="#2fb3a3"/><circle cx="348" cy="146" r="7" fill="#6b3f22"/><path d="M340 176 L341 156 Q348 149 356 156 L357 176Z" fill="#ffd36b"/>
+  <path d="M36 176 Q42 120 58 96" stroke="#2f7a3e" stroke-width="5" fill="none"/><path d="M58 96 q-24 -4 -34 8 M58 96 q20 -14 36 -6 M58 96 q-6 -22 6 -32 M58 96 q16 4 24 20" stroke="#2f9e4f" stroke-width="5" fill="none" stroke-linecap="round"/>`;
+ const sv=$('#cv'),W0=800,H0=260,x=t=>40+t*720,y=v=>220-v*190;
+ const P1=[...Array(41)].map((_,i)=>{const t=i/40;return[x(t),y(.42*(1-Math.exp(-t*4)))]}),P2=[...Array(41)].map((_,i)=>{const t=i/40;return[x(t),y(.08+.9*(Math.exp(t*2.4)-1)/(Math.exp(2.4)-1))]});
+ const d=P=>'M'+P.map(p=>p.map(n=>n.toFixed(1)).join(' ')).join(' L');
+ sv.innerHTML=`<line x1="40" y1="220" x2="770" y2="220" class="ax"/><line x1="40" y1="30" x2="40" y2="220" class="ax"/>
+  <text x="44" y="246" class="al">Start</text><text x="766" y="246" class="al" text-anchor="end">Years of work</text><text x="50" y="40" class="al">What your expertise earns you</text>
+  <path d="${d(P1)}" class="l1" pathLength="1"/><path d="${d(P2)}" class="l2" pathLength="1"/>
+  <text x="${x(1)-6}" y="${y(.42)-10}" class="lb1" text-anchor="end">Inside the box: levels off</text><text x="${x(.86)}" y="${y(.82)}" class="lb2" text-anchor="end">Your own practice: keeps climbing</text>`;
+ const f=$('#why');if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion: reduce)').matches){f.classList.add('armed');const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){f.classList.add('seen');io.disconnect()}},{threshold:.25});io.observe(f)}})();
+/* request-to-decision carousel: named tabs, manual, native scroller */
+(()=>{const SEC=[
+ {k:'trade',name:'Global Trade',acc:'#2f5fb3',concept:0,
+  req:{who:'Maya · import manager',av:'M',t:'Are we declaring the right value on our suits? Entry list attached.',file:['XLS','Entry list · 40 entries'],cap:'The deadline comes with it: the next shipment leaves in 21 days.'},
+  brief:{t:'None of the 40 entries lists the wool as a separate cost.',src:['Entry list, 40 of 40'],law:['19 U.S.C. 1401a','https://www.law.cornell.edu/uscode/text/19/1401a'],draft:'Hi Maya, thanks for the entry list. I can\'t say yet whether the value\'s right. I need three things from you first…'},
+  dec:{who:'Andre · trade consultant',av:'A',t:'Reads the brief, edits the draft, and approves what goes to Maya.',ok:'Approved by Andre · request for 3 records',cap:'Nothing goes out until someone with authority approves it.'},
+  cta:['Work the full case in Global Trade','global-trade.html']},
+ {k:'audiology',name:'Audiology',acc:'#0f8a7e',concept:1,
+  req:{who:'Rosa · patient',av:'R',t:'Her follow-up call dropped halfway. Voicemail: "Calling back about my fitting. The left one whistles."',file:['MP3','Voicemail · 0:38'],cap:'Her two-week check after the fitting is due this week.'},
+  brief:{t:'Known: fitted on 2 Dec, left aid whistling. Unknown: whether it\'s the fit or wax, and when Rosa can come in.',src:['Fitting record','Voicemail'],draft:'Hi Rosa, sorry the call dropped. Could you come in Thursday morning so we can check the left aid?'},
+  dec:{who:'Sam · clinic coordinator',av:'S',t:'Checks with the audiologist before rebooking, then sends the invite.',ok:'Rebooked after Dr. Okafor agreed · feedback check, Thursday 10:00',cap:'The coordinator books; the audiologist decides what the visit is.'}},
+ {k:'logistics',name:'Logistics',acc:'#c0721a',concept:1,
+  req:{who:'Store 14 · receiving',av:'S',t:'Our dock is under repair Tuesday. We can\'t take deliveries until Wednesday.',file:['PDF','Delivery manifest · 3 loads'],cap:'Three loads are routed to Store 14 on Tuesday.'},
+  brief:{t:'Three loads affected. One is frozen and can\'t wait a day. Next free dock slot: Wednesday 07:00. Driver hours allow it.',src:['Manifest','Dock schedule'],draft:'Frozen load moves to the Store 9 cross-dock Tuesday. Dry loads deliver to Store 14 Wednesday 07:00.'},
+  dec:{who:'Ana · dispatcher',av:'A',t:'Checks the plan against the trucks and drivers, then reschedules.',ok:'Rescheduled by Ana · frozen to Store 9, dry Wednesday 07:00',cap:'KAYO proposes the plan; the dispatcher commits the trucks.'}},
+ {k:'claims',name:'Insurance claims',acc:'#7a4fc2',concept:1,
+  req:{who:'Policyholder · water damage',av:'P',t:'A pipe burst under the kitchen sink. Photos and the repair estimate are attached.',file:['ZIP','6 photos · estimate $8,400'],cap:'The claim was filed this morning.'},
+  brief:{t:'The policy covers sudden escape of water. Missing: a plumber\'s report showing the cause and the date. The photos show two rooms; the estimate covers three.',src:['Policy wording','Photos','Estimate'],draft:'Thanks for the photos. To move your claim forward, please send the plumber\'s report on the burst pipe.'},
+  dec:{who:'Priya · adjuster',av:'P',t:'Decides what proof is still needed before anything is paid.',ok:'Requested by Priya · plumber\'s report; claim stays open',cap:'KAYO finds the gap; the adjuster decides what to ask for.'}},
+ {k:'legal',name:'Legal intake',acc:'#9a3b4f',concept:1,
+  req:{who:'New client · tenancy dispute',av:'N',t:'My landlord kept my deposit and won\'t answer. Can you help?',file:['PDF','Lease · 12 pages'],cap:'Intake form received; no advice given yet.'},
+  brief:{t:'The landlord\'s company name matches a party in an existing client matter. Unknown: whether it\'s the same company.',src:['Intake form','Matter list'],draft:'Thank you for reaching out. Before we can discuss your situation, we need to complete a standard check.'},
+  dec:{who:'James · attorney',av:'J',t:'Pauses intake until the conflict check clears.',ok:'Paused by James · conflict check opened',cap:'No advice goes out until the lawyer clears the conflict.'}}];
+ const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ const T=$('#ctabs'),C=$('#car');
+ T.innerHTML=SEC.map((s,i)=>`<button type="button" role="tab" id="ct-${s.k}" aria-controls="cp-${s.k}" aria-selected="${i?'false':'true'}" tabindex="${i?-1:0}" style="--acc:${s.acc}">${esc(s.name)}${s.concept?' <small>Concept</small>':''}</button>`).join('');
+ C.innerHTML=SEC.map(s=>`<div class="cpanel" role="tabpanel" id="cp-${s.k}" aria-labelledby="ct-${s.k}" style="--acc:${s.acc}">
+  <p class="ptag"><b>${esc(s.name)}</b>${s.concept?'<span class="cpt-l">Concept</span>':'<span class="live-l">Open to try</span>'}</p>
+  <ol class="st3">
+   <li class="sc"><span class="n">1 · The request</span><h3>Work arrives with its files</h3>
+    <div class="mini"><div class="who"><span class="av">${esc(s.req.av)}</span>${esc(s.req.who)}</div>${esc(s.req.t)}<div class="att" style="margin-top:8px"><i>${esc(s.req.file[0])}</i>${esc(s.req.file[1])}</div></div>
+    <p class="cap">${esc(s.req.cap)}</p></li>
+   <li class="sc"><span class="n">2 · The brief</span><h3>KAYO prepares it, with sources</h3>
+    <div class="mini"><div class="who"><kayo-face size="26"></kayo-face>KAYO</div>${esc(s.brief.t)}<div class="srcs">${s.brief.src.map(x=>`<span class="src">${esc(x)}</span>`).join('')}${s.brief.law?`<a class="src" href="${s.brief.law[1]}" target="_blank" rel="noopener">${esc(s.brief.law[0])}</a>`:''}</div></div>
+    <div class="mini"><div class="who">Draft · editable</div>${esc(s.brief.draft)}</div></li>
+   <li class="sc"><span class="n">3 · The decision</span><h3>A person makes the call</h3>
+    <div class="mini"><div class="who"><span class="av">${esc(s.dec.av)}</span>${esc(s.dec.who)}</div>${esc(s.dec.t)}</div>
+    <div class="signed"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m7.5 12.5 3 3 6-6.5"/></svg><span>${esc(s.dec.ok)}</span></div>
+    <p class="cap">${esc(s.dec.cap)}</p></li>
+  </ol>${s.cta?`<div class="go"><a class="b pri" href="${s.cta[1]}">${esc(s.cta[0])}</a></div>`:'<p class="cnote">A concept: this field\'s workspace isn\'t open yet.</p>'}</div>`).join('');
+ const tabs=[...T.children],panels=[...C.children];let cur=0;
+ const show=(i,scroll=true,focus=false)=>{cur=(i+SEC.length)%SEC.length;tabs.forEach((t,j)=>{t.setAttribute('aria-selected',j===cur);t.tabIndex=j===cur?0:-1});
+  panels.forEach((p,j)=>p.setAttribute('aria-hidden',j!==cur));if(scroll)C.scrollTo({left:panels[cur].offsetLeft-C.offsetLeft,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
+  if(focus)tabs[cur].focus();tabs[cur].scrollIntoView({block:'nearest',inline:'nearest'})};
+ tabs.forEach((t,i)=>{t.onclick=()=>show(i);t.onkeydown=e=>{const m={ArrowRight:1,ArrowLeft:-1}[e.key];if(m){e.preventDefault();show(cur+m,true,true)}if(e.key==='Home'){e.preventDefault();show(0,true,true)}if(e.key==='End'){e.preventDefault();show(SEC.length-1,true,true)}}});
+ $('#cprev').onclick=()=>show(cur-1);$('#cnext').onclick=()=>show(cur+1);
+ let st;C.addEventListener('scroll',()=>{clearTimeout(st);st=setTimeout(()=>{const i=Math.round(C.scrollLeft/C.clientWidth);if(i!==cur)show(i,false)},120)});
+ window.carShow=k=>{const i=SEC.findIndex(x=>x.k===k);if(i>=0)show(i)};show(0,false)})();
+</script>
+</body></html>
