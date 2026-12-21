@@ -8,7 +8,7 @@ const HDR=`<div class="wrap hb">
   <a class="seat" href="seat.html">Take your seat</a>
   <button type="button" class="ctl burger" id="burger" aria-expanded="false" aria-controls="sheet" aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
  </div></div>
- <div class="wrap sheet" id="sheet"><a href="../../r4/movement.html">The Movement</a><a href="hearing.html">The Hearing</a><a href="shape.html">Shape the platform</a><a href="seat.html">Take your seat</a></div>
+ <div class="wrap sheet" id="sheet"><a href="../../r4/movement.html">The Movement</a><a href="hearing.html">The Hearing</a><a href="shape.html">Shape the platform</a><a href="seat.html">Take your seat</a><button type="button" class="sthm" id="sthm">Switch to night</button></div>
 `;
 
 const $=s=>document.querySelector(s);
@@ -28,6 +28,7 @@ const SUN='<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1
 function setMode(m,save){document.documentElement.dataset.mode=m;const b=$('#thm');b.querySelector('svg').innerHTML=m==='day'?MOON:SUN;b.setAttribute('aria-label',m==='day'?'Switch to night':'Switch to day');if(save)try{localStorage.setItem('w8mode',m)}catch(e){}}
 let m0='day';try{m0=localStorage.getItem('w8mode')||(matchMedia('(prefers-color-scheme: dark)').matches?'night':'day')}catch(e){}setMode(m0);
 $('#thm').onclick=()=>setMode(document.documentElement.dataset.mode==='day'?'night':'day',true);
+{const st=$('#sthm');if(st){st.onclick=()=>{$('#thm').click();st.textContent=document.documentElement.dataset.mode==='day'?'Switch to night':'Switch to day'};new MutationObserver(()=>{st.textContent=document.documentElement.dataset.mode==='day'?'Switch to night':'Switch to day'}).observe(document.documentElement,{attributes:true,attributeFilter:['data-mode']});st.textContent=document.documentElement.dataset.mode==='day'?'Switch to night':'Switch to day'}}
 $('#burger').onclick=()=>{const o=$('#sheet').classList.toggle('open');$('#burger').setAttribute('aria-expanded',o)};
 /* language */
 const L=[['en','English','English',''],['es','Español','Spanish','espanol'],['fr','Français','French','francais'],['pt','Português','Portuguese','portugues'],['ar','العربية','Arabic','arabi'],['yo','Yorùbá','Yoruba','yoruba'],['sw','Kiswahili','Swahili',''],['ht','Kreyòl ayisyen','Haitian Creole','kreyol'],['hi','हिन्दी','Hindi',''],['zh','中文','Chinese','mandarin'],['ja','日本語','Japanese',''],['de','Deutsch','German','']];

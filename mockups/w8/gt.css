@@ -86,3 +86,4 @@ body.wsfull{overflow:hidden}
 .wsx{box-shadow:0 1px 2px rgba(14,17,22,.05),0 18px 48px -16px rgba(23,41,74,.18)}
 .pl,.pr{background:linear-gradient(var(--raised),var(--surface))}
 @media (min-width:1101px){.wsx-wrap.full{overflow:hidden}.wsx-wrap.full .wsx{min-height:0;height:100%}.wsx-wrap.full .pl,.wsx-wrap.full .pc,.wsx-wrap.full .pr{overflow:auto;min-height:0}}
+.sendq{margin:0;padding:var(--s3) var(--s4);border-left:3px solid var(--acc);background:var(--raised);border-radius:0 10px 10px 0;font-size:14.5px;line-height:1.55;white-space:normal}
