@@ -117,3 +117,10 @@ body.wsfull{overflow:hidden}
 @keyframes pulse{0%{r:2.4}50%{r:6.5;opacity:.5}100%{r:2.4;opacity:1}}
 @media (prefers-reduced-motion:reduce){#map .sweep{display:none}}
 .tchk{display:inline-flex;align-items:center;gap:6px;min-height:36px;font-size:13px;color:var(--soft);cursor:pointer}.tchk input{width:16px;height:16px;accent-color:var(--acc)}
+/* 21 Dec (Dot): wide centre lets cards, tables and the map breathe; long text keeps a reading measure */
+#thread>li,.wsx.nol.nor #thread>li,.wsx.nol.nor #thread>li:has(#evd:not([hidden])){width:100%;max-width:1120px;margin-inline:auto}
+#thread .kcard,#thread .mcard,#thread .rcard{max-width:none}
+#thread .cbody :is(p,blockquote,.ask,.finds,.mq,.rta,.appr,.trackr),.wsx.nol.nor #thread>li:has(#evd:not([hidden])) .cbody>*:not(#evd){max-width:72ch}
+#thread .cbody #evd{max-width:none}
+.wsx-wrap.full .ovd{max-width:min(1400px,96vw)}
+.wsx-wrap.full .wsx{width:100%;margin:0}

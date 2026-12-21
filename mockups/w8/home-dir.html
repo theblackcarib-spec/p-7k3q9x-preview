@@ -1,0 +1,114 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<title>Dashboarding.ai · home direction study</title>
+<link rel="stylesheet" href="w8.css">
+<style>
+/* Two art directions, one copy and layout. ?d=a brass+cobalt (default), ?d=b copper+deep teal */
+:root[data-dir=a],:root[data-dir=c]{--bgx:#ffffff;--inkx:#0f1d3a;--softx:#55627a;--acx:#1f4fd8;--acx2:#3c6cff;--metal:#b58a3a;--metal2:#e3c27a;--panel:#f5f7fb;--edgex:#dbe2ee;--mute:#9aa4b5}
+:root[data-dir=a][data-mode=night],:root[data-dir=c][data-mode=night]{--bgx:#0a1430;--inkx:#e8eefc;--softx:#9fb0d0;--acx:#5b8cff;--acx2:#86a9ff;--panel:#101d42;--edgex:#22325e;--mute:#5d6b8c}
+:root[data-dir=b]{--bgx:#fffaf5;--inkx:#1d2a2a;--softx:#5d6b68;--acx:#0f6b66;--acx2:#c8693a;--metal:#c8693a;--metal2:#e8a77d;--panel:#f6efe7;--edgex:#e6d9cb;--mute:#a7a29b}
+:root[data-dir=b][data-mode=night]{--bgx:#0f1c1c;--inkx:#f2ece4;--softx:#b4bdb8;--acx:#36b3a8;--acx2:#e8875a;--panel:#152827;--edgex:#25403e;--mute:#5f706d}
+body{background:var(--bgx);color:var(--inkx)}
+#hdr .lang{white-space:nowrap}
+.dirbar{position:sticky;top:0;z-index:50;display:flex;gap:8px;justify-content:center;padding:8px;background:var(--inkx);color:var(--bgx);font-size:13px}
+.dirbar a{color:inherit;padding:4px 10px;border-radius:999px;border:1px solid currentColor;text-decoration:none;opacity:.7}.dirbar a[aria-current]{opacity:1;background:var(--acx);border-color:var(--acx);color:#fff}
+.hd{padding:72px 0 96px;position:relative;overflow:hidden}
+.hdg{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:56px;align-items:center}
+.kick{font:600 14px Inter,sans-serif;color:var(--acx);margin:0 0 14px}
+.hd h1{font:500 62px/1.04 Spectral,Georgia,serif;letter-spacing:-.02em;margin:0;color:var(--inkx);min-height:2.1em}
+.cur{display:inline-block;width:3px;height:.85em;margin-left:5px;vertical-align:-.06em;background:var(--acx);animation:bl 1s steps(1) infinite}@keyframes bl{50%{opacity:0}}
+.state{font:500 26px/1.3 Spectral,Georgia,serif;margin:22px 0 0}
+.state em{font-style:normal;color:var(--acx)}
+.desc{font-size:18px;line-height:1.6;color:var(--softx);max-width:33em;margin:16px 0 0}
+.ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.bx{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:12px;font:600 15.5px Inter,sans-serif;text-decoration:none;border:1px solid var(--edgex);color:var(--inkx);background:transparent}
+.bx.p{background:var(--acx);border-color:var(--acx);color:#fff;box-shadow:0 10px 24px -10px var(--acx)}
+/* instrument (a) / warm object (b) */
+.inst{position:relative;aspect-ratio:1;max-width:460px;margin:auto;width:100%}
+.inst .ring{position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 210deg,var(--metal2),var(--metal) 30%,#7a5a22 55%,var(--metal2) 80%,var(--metal));padding:14px;box-shadow:0 40px 80px -30px rgba(10,20,48,.55),inset 0 2px 6px rgba(255,255,255,.4)}
+.inst .face{width:100%;height:100%;border-radius:50%;background:#0b1530;display:grid;place-items:center;overflow:hidden;box-shadow:inset 0 0 0 2px rgba(0,0,0,.4),inset 0 20px 40px rgba(0,0,0,.5)}
+.inst svg.logo{width:104%;height:104%}
+.ticks{position:absolute;inset:14px;border-radius:50%;pointer-events:none;background:repeating-conic-gradient(from 0deg,rgba(255,255,255,.55) 0 .4deg,transparent .4deg 6deg);-webkit-mask:radial-gradient(circle,transparent 46%,#000 46.5%,#000 49%,transparent 49.5%);mask:radial-gradient(circle,transparent 46%,#000 46.5%,#000 49%,transparent 49.5%)}
+:root[data-dir=b] .inst .ring{border-radius:38% 38% 42% 42%/40%;background:linear-gradient(160deg,var(--metal2),var(--metal) 45%,#8a4322);}
+:root[data-dir=b] .inst .face{border-radius:36% 36% 40% 40%/38%;background:radial-gradient(circle at 40% 30%,#1d3a38,#0d1f1e)}
+:root[data-dir=b] .ticks{display:none}
+.lines{list-style:none;margin:18px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.lines li{font-size:13px;color:var(--softx);border:1px solid var(--edgex);border-radius:999px;padding:5px 12px}
+/* comparison: same practitioner, two settings */
+.cmp{padding:96px 0;background:var(--panel);border-top:1px solid var(--edgex)}
+.cmp h2{font:500 42px/1.1 Spectral,Georgia,serif;margin:0;max-width:18em}
+.cmp .sub{color:var(--softx);font-size:17px;margin:14px 0 40px;max-width:40em}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.set{margin:0;background:var(--bgx);border:1px solid var(--edgex);border-radius:22px;overflow:hidden;box-shadow:0 1px 0 rgba(255,255,255,.6) inset,0 24px 48px -28px rgba(10,20,48,.35)}
+.set svg{display:block;width:100%;height:auto}
+.set figcaption{padding:22px 24px 24px}.set h3{font:500 24px/1.2 Spectral,Georgia,serif;margin:0 0 14px}
+.ctrl{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.ctrl li{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:center;padding:12px 14px;border-radius:14px;border:1px solid var(--edgex)}
+.ctrl b{font:600 13px Inter,sans-serif;padding:4px 10px;border-radius:999px;white-space:nowrap}
+.ctrl span{font-size:15px}
+.off .ctrl b{background:transparent;color:var(--mute);border:1px dashed var(--mute)}.off .ctrl span{color:var(--softx)}.off h3{color:var(--softx)}
+.on .ctrl li{border-color:color-mix(in srgb,var(--acx) 40%,var(--edgex));background:color-mix(in srgb,var(--acx) 6%,var(--bgx))}
+.on .ctrl b{background:var(--acx);color:#fff}
+.on h3{color:var(--acx)}
+.note{font-size:13px;color:var(--softx);margin-top:18px}
+@media (max-width:980px){.hdg{grid-template-columns:1fr}.inst{max-width:300px}.two{grid-template-columns:1fr}.hd h1{font-size:46px}}
+@media (max-width:620px){.hd{padding:32px 0 56px}.hd h1{font-size:36px}.state{font-size:21px}.desc{font-size:16px}.inst{max-width:220px}.cmp{padding:56px 0}.cmp h2{font-size:30px}.lines{display:none}}
+@media (prefers-reduced-motion:reduce){.cur{animation:none}}
+</style></head>
+<body data-page="home">
+<header id="hdr"></header>
+<script src="w8.js"></script>
+<script>document.documentElement.dataset.dir=new URLSearchParams(location.search).get('d')||'a'</script>
+<nav class="dirbar" aria-label="Direction"><span>Direction study:</span><a href="?d=a" id="da">Brass and cobalt</a><a href="?d=b" id="db">Copper and deep teal</a><a href="?d=c" id="dc">Hybrid: cobalt system, human scene</a></nav>
+<main id="main">
+<section class="hd"><div class="wrap hdg">
+ <div>
+  <p class="kick">A movement to keep humans in command</p>
+  <h1 aria-label="Purpose cannot be automated."><span id="typed" aria-hidden="true">Purpose cannot be automated.</span><span class="cur" aria-hidden="true"></span></h1>
+  <p class="state">Intelligent workspaces <em>for the work you do.</em></p>
+  <p class="desc">Your expertise deserves a full back office. Dashboarding.ai is the workspace where you and your team take on the work, check every source, and decide what goes out. KAYO prepares it. You stay in command.</p>
+  <div class="ctas"><a class="bx p" href="global-trade.html">Try the Global Trade workspace</a><a class="bx" href="../../r4/movement.html">Read the mission</a></div>
+ </div>
+ <div class="inst" aria-hidden="true"><div class="ring"><div class="face"><svg class="logo" viewBox="0 0 100 100"><use href="#clock"/></svg></div></div><div class="ticks"></div></div>
+</div></section>
+
+<section class="cmp" aria-labelledby="cmpT"><div class="wrap">
+ <h2 id="cmpT">Same expertise. Different person in command.</h2>
+ <p class="sub">The work doesn't change. Who decides does. Here is one practitioner, in two settings.</p>
+ <div class="two">
+  <figure class="set off"><svg viewBox="0 0 400 200" aria-hidden="true" id="s1"></svg>
+   <figcaption><h3>Inside someone else's system</h3><ul class="ctrl">
+    <li><b>Assigned</b><span>Which work to take: handed down from a queue</span></li>
+    <li><b>Scheduled</b><span>When to review: set by someone else's calendar</span></li>
+    <li><b>Routed up</b><span>What to approve: signed off above you</span></li></ul></figcaption></figure>
+  <figure class="set on"><svg viewBox="0 0 400 200" aria-hidden="true" id="s2"></svg>
+   <figcaption><h3>In your own practice</h3><ul class="ctrl">
+    <li><b>You choose</b><span>Which work to take, and which to turn down</span></li>
+    <li><b>You set</b><span>When to review, around the life you want</span></li>
+    <li><b>You approve</b><span>What goes out, with KAYO's sources in front of you</span></li></ul></figcaption></figure>
+ </div>
+ <p class="note" id="cnote"></p><p class="note">Direction study: same copy and layout in both directions, so only art and colour differ.</p>
+</div></section>
+</main>
+<script>{
+const d=document.documentElement.dataset.dir;document.getElementById('d'+d).setAttribute('aria-current','page');
+const ST=["Purpose cannot be automated.","Wake up. Your future is still yours.","Do not outsource your destiny.","Your mind is not obsolete.","Own the vision. Command the machine.","No algorithm outranks human dignity.","We do not fear the future. We shape it."];
+const el=document.getElementById('typed');
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches){let i=0,j=ST[0].length,del=true;const go=()=>{if(del){j--;el.textContent=ST[i].slice(0,j);if(j<=0){del=false;i=(i+1)%ST.length}setTimeout(go,j<=0?300:28)}else{j++;el.textContent=ST[i].slice(0,j);if(j>=ST[i].length){del=true;setTimeout(go,2600)}else setTimeout(go,55)}};setTimeout(go,2600)}
+/* one practitioner, two settings: same figure, same desk; colour marks what she controls */
+const P=(acc,on)=>`<g transform="translate(150 70)"><rect x="-6" y="70" width="112" height="8" rx="3" fill="${on?'#6b4a2e':'#8b919b'}"/><rect x="18" y="44" width="54" height="30" rx="4" fill="${on?'#1b2a4a':'#6f7682'}"/><rect x="22" y="48" width="46" height="20" fill="${on?acc:'#9aa1ab'}" opacity="${on?.9:.6}"/>
+ <circle cx="-8" cy="22" r="13" fill="${on?'#6b3f22':'#80858e'}"/><path d="M-28 76 L-26 46 Q-8 30 10 46 L12 76Z" fill="${on?acc:'#9aa1ab'}"/><path d="M6 52 L26 60" stroke="${on?'#6b3f22':'#80858e'}" stroke-width="7" stroke-linecap="round"/></g>`;
+if(d==='c')document.getElementById('cnote').textContent='Andre, a trade consultant, approves his request to Maya from home on a Tuesday morning. The decision on his screen is the Global Trade practice example: nothing is sent or filed.';
+const css=getComputedStyle(document.documentElement),acc=css.getPropertyValue('--acx').trim(),m=css.getPropertyValue('--metal').trim();
+document.getElementById('s1').innerHTML=`<rect width="400" height="200" fill="#d9dde3"/>${[40,120,280,360].map(x=>`<rect x="${x-26}" y="62" width="52" height="78" rx="3" fill="#c5cad2"/>`).join('')}<rect x="0" y="0" width="400" height="18" fill="#c9ced6"/>
+ <g font-family="Inter" font-size="10" fill="#7d8592"><rect x="250" y="26" width="128" height="22" rx="11" fill="#eef0f3"/><text x="262" y="41">Queue: 14 assigned</text><rect x="22" y="26" width="120" height="22" rx="11" fill="#eef0f3"/><text x="34" y="41">Review: Thu 4pm</text></g>${P('#9aa1ab',false)}`;
+if(d==='c'){document.getElementById('s2').innerHTML=`<rect width="400" height="200" fill="#f3e3d2"/><rect x="0" y="150" width="400" height="50" fill="#e2c4a4"/>
+ <rect x="22" y="22" width="76" height="96" rx="4" fill="#fff" opacity=".85"/><rect x="28" y="28" width="64" height="84" rx="2" fill="#bfe0dc"/><path d="M28 92 q16 -10 32 -4 t32 -6 V112 H28Z" fill="#6aa79f"/><circle cx="76" cy="48" r="7" fill="#c8693a"/>
+ <rect x="118" y="40" width="190" height="104" rx="8" fill="#0f1d3a"/><rect x="124" y="46" width="178" height="92" rx="4" fill="#ffffff"/>
+ <text x="134" y="64" font-family="Inter" font-size="9" fill="#55627a">Reply to Maya · Vellin Quay</text><text x="134" y="80" font-family="Inter" font-size="10" font-weight="600" fill="#0f1d3a">Request 3 records before</text><text x="134" y="93" font-family="Inter" font-size="10" font-weight="600" fill="#0f1d3a">the next shipment</text>
+ <rect x="134" y="104" width="112" height="24" rx="7" fill="${acc}"/><text x="146" y="120" font-family="Inter" font-size="10" font-weight="700" fill="#fff">Approve and send</text>
+ <rect x="196" y="144" width="66" height="6" fill="#0f1d3a"/><rect x="104" y="150" width="240" height="8" rx="3" fill="#7a4a24"/>
+ <circle cx="336" cy="86" r="15" fill="#5a3520"/><path d="M314 158 L316 116 Q336 98 356 116 L358 158Z" fill="${acc}"/><path d="M318 126 Q290 128 246 118" stroke="#5a3520" stroke-width="8" stroke-linecap="round" fill="none"/>
+ <rect x="350" y="138" width="30" height="20" rx="3" fill="#c8693a"/><text x="352" y="134" font-family="Inter" font-size="8" fill="#7a5a3a">Tue 9:10</text><rect x="248" y="52" width="48" height="16" rx="8" fill="#fff" stroke="#55627a" stroke-dasharray="2 2"/><text x="255" y="63" font-family="Inter" font-size="7.5" font-weight="600" fill="#55627a">Practice</text>`}else document.getElementById('s2').innerHTML=`<rect width="400" height="200" fill="${d==='b'?'#f3e3d2':'#e8efff'}"/><rect x="0" y="150" width="400" height="50" fill="${d==='b'?'#e7cdb2':'#d3defa'}"/><rect x="296" y="26" width="80" height="92" rx="6" fill="#fff" opacity=".85"/><rect x="302" y="32" width="68" height="80" rx="3" fill="${d==='b'?'#bfe0dc':'#bcd3ff'}"/><path d="M302 92 q18 -10 34 -4 t34 -6 V112 H302Z" fill="${d==='b'?'#6aa79f':'#7f9fe6'}"/><circle cx="352" cy="52" r="8" fill="${m}"/><line x1="336" y1="32" x2="336" y2="112" stroke="#fff" stroke-width="3"/>
+ <g font-family="Inter" font-size="10" font-weight="600" fill="#fff"><rect x="20" y="26" width="118" height="22" rx="11" fill="${acc}"/><text x="32" y="41">Take this work</text><rect x="20" y="54" width="118" height="22" rx="11" fill="${acc}"/><text x="32" y="69">Review Tue 9am</text><rect x="20" y="82" width="118" height="22" rx="11" fill="${acc}"/><text x="32" y="97">Approve and send</text></g>${P(acc,true)}`;
+}</script>
+</body></html>

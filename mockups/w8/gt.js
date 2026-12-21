@@ -141,7 +141,7 @@ $('#ov').addEventListener('click',e=>{if(e.target.id==='ov')close()});
   const rest=[...card.children].filter(c=>c!==head);if(!rest.length)return;card.dataset.cx=1;const body=document.createElement('div');body.className='cbody';body.id='cb'+(++n);rest.forEach(c=>body.appendChild(c));card.appendChild(body);
   const t=(head.querySelector('h2')||head).textContent.trim();const b=document.createElement('button');b.type='button';b.className='cxb';b.setAttribute('aria-expanded','true');b.setAttribute('aria-controls',body.id);b.setAttribute('aria-label','Collapse '+t);
   b.innerHTML='<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 15 6-6 6 6"/></svg>';
-  b.onclick=()=>setC(b,body,t,b.getAttribute('aria-expanded')!=='true');if(!booted&&!keepOpen)setC(b,body,t,false);
+  b.onclick=()=>setC(b,body,t,b.getAttribute('aria-expanded')!=='true');if(!booted&&!keepOpen&&!(body.querySelector('#evd:not([hidden])')))setC(b,body,t,false);
   if(head.tagName==='H2'){const w=document.createElement('div');w.className='cxh';head.replaceWith(w);w.append(head,b)}else{head.classList.add('cxh');head.appendChild(b)}};
  const run=()=>document.querySelectorAll('#thread .kcard, #thread .mcard, #thread .rcard').forEach(enh);run();booted=true;new MutationObserver(run).observe($('#thread'),{childList:true,subtree:true})})();
 /* keep the workspace bar (Show cases / Show side panel) reachable under the sticky header */
