@@ -90,3 +90,4 @@ body.wsfull{overflow:hidden}
 .ask .mq{display:block;font:500 17px/1.45 Spectral,Georgia,serif;color:var(--ink);quotes:'\201C' '\201D'}.ask .mq+a{font-size:13px;color:var(--acc)}.ask .rd{display:block;margin-top:var(--s3)}
 .ask .fm{display:block;margin-top:4px;font-size:13px;color:var(--acc)}
 .rq{border:1px solid var(--line);border-radius:12px;margin:var(--s3) 0 0;padding:var(--s3) var(--s4)}.rq legend{font-size:13px;font-weight:600;padding:0 6px}.rq label{display:flex;align-items:center;gap:10px;min-height:40px;font-size:14.5px}.rq input{width:18px;height:18px;accent-color:var(--acc)}
+.pconf{margin:var(--s3) 0 0;font-size:13px;color:var(--soft)}
