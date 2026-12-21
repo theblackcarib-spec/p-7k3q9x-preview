@@ -15,7 +15,10 @@ h3{font:600 22px/1.2 Georgia,serif;margin:0 0 16px}
 .yes .ic{background:var(--teal)}.no .ic{background:var(--copper)}
 .lbl{display:block;font:600 12px Inter;letter-spacing:.05em;text-transform:uppercase;margin-bottom:2px}
 .yes .lbl{color:var(--teal)}.no .lbl{color:var(--copper)}
-.strike{text-decoration:line-through;color:#8a8f8c;font-weight:500}
+.strike{text-decoration:line-through;color:#4b5a56;font-weight:500}
+.was{background:#efece6;border:2px solid #9aa39f}.was .ic{background:#6b7773}.was .lbl{color:#4b5a56}
+.req{font:600 12px Inter;letter-spacing:.05em;text-transform:uppercase;color:var(--teal);margin:4px 0 2px}
+.btn.down{background:#0a4642;box-shadow:inset 0 3px 8px rgba(0,0,0,.35);transform:translateY(1px)}
 .obj{background:#fff;border:1px solid var(--edge);border-left:5px solid var(--copper);border-radius:12px;padding:12px 14px;font-size:17px;margin:8px 0 14px}
 .to{font-size:15px;color:var(--soft);margin-bottom:8px}.to b{color:var(--ink)}
 .msg{background:#fff;border:1px solid var(--edge);border-radius:12px;padding:12px 14px;font-size:16px;margin-bottom:12px}
@@ -37,20 +40,21 @@ h3{font:600 22px/1.2 Georgia,serif;margin:0 0 16px}
 <section class="f" id="M"><div class="card">
  <span class="tag">Concept · Insurance claims</span>
  <h2>Peer review</h2><h3>Water damage claim</h3>
- <div class="row no"><span class="ic">✕</span><div><span class="lbl">Mateo's finding</span><span class="strike">Hall damage not supported</span></div></div>
- <div class="obj">Peer challenge: “Not supported yet. Nobody has photographed the hall.”</div>
+ <div class="row was"><span class="ic">↺</span><div><span class="lbl">Mateo's first finding · withdrawn</span><span class="strike">Hall damage not supported</span></div></div>
+ <div class="obj">Peer: “You can't rule out the hall without a photo.”</div>
  <div class="row yes"><span class="ic">✓</span><div><span class="lbl">Next step</span>Request hall photo and room-by-room estimate · Claim stays open</div></div>
 </div><p class="dram">Dramatization</p></section>
 <!-- Frame A: Andre approves his edited reply (the longest hold) -->
 <section class="f" id="A"><div class="card">
  <span class="tag">Practice · Global Trade</span>
- <h2>Review and send</h2>
+ <h2>Review your reply</h2>
  <div class="to">To: <b>Maya</b> (sample client)</div>
  <div class="msg">Maya, could you send the wool invoices, the Genoa to Loomhaven freight bills, and the record linking wool to shipments? I'll review the next shipment first.</div>
+ <div class="req">Requesting from Maya</div>
  <div class="ck"><i>✓</i>Wool invoices</div>
  <div class="ck"><i>✓</i>Genoa to Loomhaven freight bills</div>
  <div class="ck"><i>✓</i>Record linking wool to shipments</div>
- <div class="btn">Approve practice reply<svg class="cur" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 2l15 9-6.5 1.6L15 20l-3 1.4-3.4-7.3L3 18z" fill="#fff" stroke="#14231f" stroke-width="1.4" stroke-linejoin="round"/></svg></div>
+ <div class="btn down">Approve practice reply<svg class="cur" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 2l15 9-6.5 1.6L15 20l-3 1.4-3.4-7.3L3 18z" fill="#fff" stroke="#14231f" stroke-width="1.4" stroke-linejoin="round"/></svg></div>
 </div><p class="dram">Dramatization · Practice only. Nothing is sent.</p></section>
 <script>const k=new URLSearchParams(location.search).get('f')||'A';document.getElementById(k).classList.add('on')</script>
 </body></html>
