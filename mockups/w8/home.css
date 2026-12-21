@@ -18,7 +18,6 @@
 .pbody{padding:var(--s5) var(--s5) var(--s4)}
 .kline{display:grid;grid-template-columns:52px 1fr;gap:var(--s4);align-items:start}
 .kface{position:relative;width:52px;height:52px;border-radius:50%;background:var(--raised) url(kayo-face.png) center/cover;box-shadow:0 0 0 2px var(--surface),0 0 0 3.5px var(--gold);animation:look 7s ease-in-out infinite}
-.kface::after{content:"";position:absolute;right:0;bottom:2px;width:12px;height:12px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 2px var(--surface)}
 @keyframes look{0%,100%{transform:rotate(0) translateY(0)}30%{transform:rotate(-4deg) translateY(-1px)}60%{transform:rotate(3deg)}}
 .kwho{font-size:12.5px;font-weight:600;letter-spacing:.02em;color:var(--soft);margin:2px 0 4px}
 .ksay{font:500 22px/1.38 Spectral,Georgia,serif;color:var(--ink);margin:0;text-wrap:pretty}

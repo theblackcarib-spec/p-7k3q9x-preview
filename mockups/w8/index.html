@@ -73,11 +73,10 @@ function trade(){const CS=caseState();
    <p class="ksay" id="hf0" tabindex="-1">I reviewed the 40 entries Maya shared. None of them lists the wool as a separate cost.</p>
    <div class="srcs"><span class="src">${FILE}Entry list, 40 of 40</span><a class="src" href="https://www.law.cornell.edu/uscode/text/19/1401a" target="_blank" rel="noopener">${LAW}19 U.S.C. 1401a(h)</a></div>
    <div class="pact"><button type="button" class="b" id="evb" aria-expanded="false" aria-controls="evd">See 4 of the 40</button><a class="b pri" href="global-trade.html">Open the full case</a></div>
-   <div class="open"><b>Still to check</b>Vellin Quay buys the wool and ships it to the factory at no charge. Wool supplied that way can belong in the declared value. We need Bellavern's invoices to see whether it was included.</div></div></div>
+   <div class="open"><b>Still to check</b>Wool the buyer supplies to the factory at no charge can belong in the declared value. Bellavern's invoices will show whether it was included.</div></div></div>
   <div class="evx" id="evd" hidden></div>
-  <div class="req"><span class="av" aria-hidden="true">M</span><div><span class="who">Maya, import manager, asked</span><p>“Our broker declares Loomhaven's sewing invoice on every suit. We buy the wool ourselves. Are we declaring the right value?”</p><span class="att"><i>XLS</i>Entry list · 40 entries</span></div></div>
  </div>
- <div class="pfoot"><span class="dec"><b>Andre</b>, her trade consultant, decides what goes back.</span></div>`;
+ <div class="pfoot"><span class="dec"><b>Andre</b>, Vellin Quay's trade consultant, decides what goes back to Maya.</span></div>`;
  const setEv=o=>{const d=$('#evd');d.hidden=!o;$('#evb').setAttribute('aria-expanded',o);$('#evb').textContent=o?'Hide the entries':'See 4 of the 40';
   if(o&&!d.innerHTML){d.innerHTML=`<table class="et"><caption class="eyb" style="text-align:left;padding:0 0 8px">4 of 40 entries</caption><thead><tr><th scope="col">Entry</th><th scope="col">Declared value</th><th scope="col">Wool cost shown</th><th scope="col">Entry status</th></tr></thead><tbody>${XROWS.map(r=>'<tr>'+r.map((c,i)=>i?'<td>'+c+'</td>':'<th scope="row">'+c+'</th>').join('')+'</tr>').join('')}</tbody></table><p class="note2">All 40 declare Loomhaven's sewing invoice only. Total declared $6,020,000. 11 entries are liquidated; 29 are still open to correction.</p>`}
   saveCase({evidence:o})};
