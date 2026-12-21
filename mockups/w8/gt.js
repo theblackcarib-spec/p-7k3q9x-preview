@@ -86,23 +86,28 @@ function bind(h,k,sign){h.addEventListener('pointerdown',e=>{e.preventDefault();
 bind($('#h1'),'l',1);bind($('#h2'),'r',-1);
 $('#reset').onclick=()=>{lay=Object.assign({},DEF);apply();save()};apply();addEventListener('resize',apply);
 /* trade flow overlay */
-const P=(lon,lat)=>{const l=lon*Math.PI/180,r=16.4*2*Math.sin((90-lat)*Math.PI/360);return[50+r*Math.sin(l),50+r*Math.cos(l)]};
+const TOPL=84,P=(lon,lat)=>[lon+180,TOPL-lat];
 const PL={vq:[-74,40.7,'Vellin Quay Apparel, US','Vellin Quay, US'],bv:[8.05,45.57,'Bellavern Wool Mill, Italy','Bellavern, Italy'],gn:[8.93,44.41,'Genoa','Genoa'],lh:[106.68,20.86,'Loomhaven Stitchworks, Vietnam','Loomhaven, Vietnam']};
 const CH=[
  {t:'Wool bought',d:'Vellin Quay pays Bellavern for the wool.',x:'A payment, not a shipment.',routes:[['pay','vq','bv']],pins:['vq','bv']},
  {t:'Wool shipped to the factory',d:'The wool ships from Genoa to Loomhaven, at no charge to Loomhaven.',x:'A shipment. Loomhaven never pays for the wool.',routes:[['ship','gn','lh']],pins:['gn','lh']},
  {t:'Sewing paid for',d:'Vellin Quay pays Loomhaven for cutting and sewing only.',x:'A payment. This is the only invoice the broker sees.',routes:[['pay','vq','lh']],pins:['vq','lh']},
  {t:'Suits entered in the US',d:'The finished suits ship to the US, and the broker declares Loomhaven\'s invoice. The US entries don\'t show a separate wool cost.',x:'',routes:[['ship','lh','vq']],pins:['lh','vq'],hot:'vq',entries:true}];
-let cur=0,lastFocus=null,land='';
-fetch('land.txt').then(r=>r.ok?r.text():'').then(t=>{land=t;if(!$('#ov').hidden)draw()}).catch(()=>{});
-function arc(a,b){const [x1,y1]=P(PL[a][0],PL[a][1]),[x2,y2]=P(PL[b][0],PL[b][1]);const mx=(x1+x2)/2,my=(y1+y2)/2,dx=x2-x1,dy=y2-y1,k=.22;return `M${x1.toFixed(2)} ${y1.toFixed(2)} Q${(mx-dy*k).toFixed(2)} ${(my+dx*k).toFixed(2)} ${x2.toFixed(2)} ${y2.toFixed(2)}`}
-function draw(){const c=CH[cur];let h=`<circle cx="50" cy="50" r="34" fill="#0f1621" stroke="#2a3443" stroke-width=".2"/><g fill="none" stroke="#1c2431" stroke-width=".15"><circle cx="50" cy="50" r="8.5"/><circle cx="50" cy="50" r="16.4"/><circle cx="50" cy="50" r="23.2"/><circle cx="50" cy="50" r="28.4"/></g>`;
- if(land)h+=`<path d="${land}" fill="#18212d" stroke="#33425a" stroke-width=".12"/>`;
+let cur=0,lastFocus=null;const land=window.LANDR||'';
+function arc(a,b){const [x1,y1]=P(PL[a][0],PL[a][1]),[x2,y2]=P(PL[b][0],PL[b][1]);const mx=(x1+x2)/2,my=(y1+y2)/2,dx=x2-x1,dy=y2-y1,k=-.18;return `M${x1.toFixed(2)} ${y1.toFixed(2)} Q${(mx-dy*k).toFixed(2)} ${(my+dx*k).toFixed(2)} ${x2.toFixed(2)} ${y2.toFixed(2)}`}
+function draw(){const c=CH[cur];const VW=360,VH=142;let h=`<defs><pattern id="dots" width="2.4" height="2.4" patternUnits="userSpaceOnUse"><circle cx="1.2" cy="1.2" r=".42" fill="#5f86c9" opacity=".55"/></pattern>
+  <linearGradient id="lg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#20304a"/><stop offset="1" stop-color="#16233a"/></linearGradient>
+  <linearGradient id="sw" x1="0" x2="1"><stop offset="0" stop-color="#5fd0ff" stop-opacity="0"/><stop offset=".85" stop-color="#5fd0ff" stop-opacity=".08"/><stop offset="1" stop-color="#9fe6ff" stop-opacity=".3"/></linearGradient>
+  <filter id="glow" x="-5%" y="-5%" width="110%" height="110%"><feGaussianBlur stdDeviation=".9"/></filter><clipPath id="landc"><path d="${land}"/></clipPath></defs>
+  <rect width="${VW}" height="${VH}" fill="#0a1220"/>
+  <g stroke="#1b2a40" stroke-width=".35">${[30,60,90,120,150,180,210,240,270,300,330].map(x=>`<line x1="${x}" y1="0" x2="${x}" y2="${VH}"/>`).join('')}${[-30,0,30,60].map(l=>`<line x1="0" y1="${TOPL-l}" x2="${VW}" y2="${TOPL-l}" ${l===0?'stroke="#26405f" stroke-dasharray="2 2"':''}/>`).join('')}</g>`;
+ if(land)h+=`<path d="${land}" fill="none" stroke="#3f7fd0" stroke-width="1.6" opacity=".45" filter="url(#glow)"/><path d="${land}" fill="url(#lg)"/><rect width="${VW}" height="${VH}" fill="url(#dots)" clip-path="url(#landc)"/><path d="${land}" fill="none" stroke="#6f9be0" stroke-width=".32"/>`;
+ if(!R)h+=`<rect class="sweep" x="-60" y="0" width="60" height="${VH}" fill="url(#sw)"/>`;
  CH.forEach((cc,i)=>{if(i<cur)cc.routes.forEach(r=>h+=`<path class="rt ${r[0]} dim" d="${arc(r[1],r[2])}"/>`)});
- c.routes.forEach((r,i)=>{const d=arc(r[1],r[2]);if(r[0]==='pay'&&!R){h+=`<mask id="pm${cur}${i}" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="100"><path class="rt mk draw" d="${d}"/></mask><path class="rt pay" d="${d}" mask="url(#pm${cur}${i})"/>`}else h+=`<path class="rt ${r[0]} ${R?'':'draw'}" d="${d}"/>`});
- Object.keys(PL).forEach(k=>{const [x,y]=P(PL[k][0],PL[k][1]);const on=c.pins.includes(k);h+=`<circle class="pin ${c.hot===k&&!R?'hot':''}" cx="${x}" cy="${y}" r=".9" opacity="${on?1:.35}"/>`;
-  if(k!=='gn'||on){const left=k==='vq'||k==='lh';const dy=k==='gn'?3:k==='lh'?-1.8:k==='bv'?-1.4:-.6;h+=`<text class="plab ${on?'':'dim'}" x="${left?x-1.4:x+1.6}" y="${y+dy}" text-anchor="${left?'end':'start'}">${PL[k][matchMedia('(max-width: 760px)').matches?3:2]}</text>`}});
- $('#map').innerHTML='<title id="mapt">Map of the trade flow. The steps are described beside it.</title>'+h;
+ c.routes.forEach((r,i)=>{const d=arc(r[1],r[2]);if(r[0]==='pay'&&!R){h+=`<mask id="pm${cur}${i}" maskUnits="userSpaceOnUse" x="0" y="0" width="360" height="142"><path class="rt mk draw" d="${d}"/></mask><path class="rt pay" d="${d}" mask="url(#pm${cur}${i})"/>`}else h+=`<path class="rt ${r[0]} ${R?'':'draw'}" d="${d}"/>`});
+ Object.keys(PL).forEach(k=>{const [x,y]=P(PL[k][0],PL[k][1]);const on=c.pins.includes(k);h+=`<circle class="pin ${c.hot===k&&!R?'hot':''}" cx="${x}" cy="${y}" r="2.4" opacity="${on?1:.35}"/>`;
+  if(k!=='gn'||on){const left=k==='vq'||k==='lh';const dy=k==='gn'?9:k==='lh'?-5:k==='bv'?-4.5:-2;h+=`<text class="plab ${on?'':'dim'}" x="${left?x-4:x+4.5}" y="${y+dy}" text-anchor="${left?'end':'start'}">${PL[k][matchMedia('(max-width: 760px)').matches?3:2]}</text>`}});
+ $('#map').setAttribute('viewBox','0 0 360 142');$('#map').innerHTML='<title id="mapt">Map of the trade flow. The steps are described beside it.</title>'+h;
  $('#map').querySelectorAll('.rt.draw').forEach(p=>p.style.setProperty('--len',p.getTotalLength()));
  $('#chn').textContent=`Step ${cur+1} of ${CH.length}`;$('#cht').textContent=c.t;$('#chd').textContent=c.d;
  $('#chx').textContent=c.x;$('#chx').hidden=!c.x;
@@ -127,12 +132,17 @@ $('#ov').addEventListener('click',e=>{if(e.target.id==='ov')close()});
   b.setAttribute('aria-expanded',on);b.textContent=(on?'Hide ':'Show ')+(k==='l'?'cases':'side panel');if(save)try{localStorage.setItem('w8panes',JSON.stringify(p))}catch(e){}};
  set('l',!!p.l);set('r',!!p.r);$('#tgl').onclick=()=>set('l',!p.l,1);$('#tgr').onclick=()=>set('r',!p.r,1)})();
 /* every card in the conversation can collapse; header button, keyboard native */
-(function(){let n=0;const enh=card=>{if(card.dataset.cx)return;const head=card.querySelector(':scope > .kh, :scope > .mh')||card.querySelector(':scope > h2.kt');if(!head)return;
+(function(){let n=0,booted=false,keepOpen=false;try{keepOpen=localStorage.getItem('w8cards')==='open'}catch(e){}
+ const setC=(b,body,t,open)=>{b.setAttribute('aria-expanded',open);body.hidden=!open;b.setAttribute('aria-label',(open?'Collapse ':'Expand ')+t)};
+ const all=open=>document.querySelectorAll('#thread .cxb').forEach(b=>{const body=document.getElementById(b.getAttribute('aria-controls'));setC(b,body,b.getAttribute('aria-label').replace(/^(Collapse|Expand) /,''),open)});
+ const ca=$('#cardsAll'),ko=$('#keepOpen');if(ko){ko.checked=keepOpen;ko.onchange=()=>{keepOpen=ko.checked;try{localStorage.setItem('w8cards',keepOpen?'open':'closed')}catch(e){}if(keepOpen)all(true)}}
+ if(ca)ca.onclick=()=>{const anyClosed=[...document.querySelectorAll('#thread .cxb')].some(b=>b.getAttribute('aria-expanded')==='false');all(anyClosed);ca.textContent=anyClosed?'Collapse all':'Expand all'};
+ const enh=card=>{if(card.dataset.cx)return;const head=card.querySelector(':scope > .kh, :scope > .mh')||card.querySelector(':scope > h2.kt');if(!head)return;
   const rest=[...card.children].filter(c=>c!==head);if(!rest.length)return;card.dataset.cx=1;const body=document.createElement('div');body.className='cbody';body.id='cb'+(++n);rest.forEach(c=>body.appendChild(c));card.appendChild(body);
   const t=(head.querySelector('h2')||head).textContent.trim();const b=document.createElement('button');b.type='button';b.className='cxb';b.setAttribute('aria-expanded','true');b.setAttribute('aria-controls',body.id);b.setAttribute('aria-label','Collapse '+t);
   b.innerHTML='<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 15 6-6 6 6"/></svg>';
-  b.onclick=()=>{const o=b.getAttribute('aria-expanded')==='true';b.setAttribute('aria-expanded',!o);body.hidden=o;b.setAttribute('aria-label',(o?'Expand ':'Collapse ')+t)};
+  b.onclick=()=>setC(b,body,t,b.getAttribute('aria-expanded')!=='true');if(!booted&&!keepOpen)setC(b,body,t,false);
   if(head.tagName==='H2'){const w=document.createElement('div');w.className='cxh';head.replaceWith(w);w.append(head,b)}else{head.classList.add('cxh');head.appendChild(b)}};
- const run=()=>document.querySelectorAll('#thread .kcard, #thread .mcard, #thread .rcard').forEach(enh);run();new MutationObserver(run).observe($('#thread'),{childList:true,subtree:true})})();
+ const run=()=>document.querySelectorAll('#thread .kcard, #thread .mcard, #thread .rcard').forEach(enh);run();booted=true;new MutationObserver(run).observe($('#thread'),{childList:true,subtree:true})})();
 /* keep the workspace bar (Show cases / Show side panel) reachable under the sticky header */
 (function(){const h=document.querySelector('header');if(!h)return;const set=()=>document.documentElement.style.setProperty('--hdrh',h.getBoundingClientRect().height+'px');set();addEventListener('resize',set)})();

@@ -108,3 +108,12 @@ body.wsfull{overflow:hidden}
 .wsx-bar{position:sticky;top:var(--hdrh,88px);z-index:30;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
 .wsx-wrap.full .wsx-bar{top:0}
 @media (max-width:560px){.et td,.et th[scope=row]{white-space:normal}}
+/* rectangular radar map (21 Dec) */
+#map .rt{stroke-width:1.5}#map .rt.pay{stroke-width:1.9;stroke-dasharray:4.5 3}#map .rt.mk{stroke-width:4.5}
+#map .plab{font-size:7.2px;stroke-width:1.6px}
+#map .pin{stroke:#0a1220;stroke-width:.8}
+#map .sweep{animation:sweep 7s linear infinite}
+@keyframes sweep{from{transform:translateX(0)}to{transform:translateX(420px)}}
+@keyframes pulse{0%{r:2.4}50%{r:6.5;opacity:.5}100%{r:2.4;opacity:1}}
+@media (prefers-reduced-motion:reduce){#map .sweep{display:none}}
+.tchk{display:inline-flex;align-items:center;gap:6px;min-height:36px;font-size:13px;color:var(--soft);cursor:pointer}.tchk input{width:16px;height:16px;accent-color:var(--acc)}
