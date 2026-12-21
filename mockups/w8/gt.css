@@ -124,3 +124,4 @@ body.wsfull{overflow:hidden}
 #thread .cbody #evd{max-width:none}
 .wsx-wrap.full .ovd{max-width:min(1400px,96vw)}
 .wsx-wrap.full .wsx{width:100%;margin:0}
+.evhd{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:16px}.evhd .eyb{margin:0}.b.sm{min-height:36px;padding:0 12px;font-size:13.5px}
