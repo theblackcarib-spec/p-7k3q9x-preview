@@ -38,7 +38,7 @@ a.src{color:var(--acc)}a.src:hover{border-color:var(--acc)}
 .pfoot .dec{font-size:13.5px;color:var(--soft);flex:1 1 100%}.pfoot #evb{margin-left:auto}
 .pfoot .dec b{color:var(--ink)}
 .b.pri{background:var(--acc);color:var(--acc-ink);border-color:var(--acc)}
-.evx{padding:0 var(--s5) var(--s4)}.evx .note2{font-size:13px;color:var(--soft)}
+.pact{display:flex;flex-wrap:wrap;gap:var(--s2);margin-top:var(--s4)}.evx{padding:var(--s4) 0 0 68px}@media (max-width:620px){.evx{padding-left:0}}.evx .note2{font-size:13px;color:var(--soft)}
 
 /* healthcare agenda / sector shells */
 .ag{list-style:none;margin:var(--s4) 0 0;padding:0;border:1px solid var(--line);border-radius:14px;overflow:hidden}
@@ -73,5 +73,5 @@ a.src{color:var(--acc)}a.src:hover{border-color:var(--acc)}
 .go{margin-top:var(--s7);display:flex;justify-content:center}
 
 @media (max-width:1060px){.hx{grid-template-columns:1fr;gap:var(--s6);padding:var(--s6) 0 var(--s7)}.hx h1{font-size:48px}.st3{grid-template-columns:1fr;gap:var(--s4)}.st3 svg.thread{display:none}}
-@media (max-width:620px){.hx{padding-top:var(--s5)}.hx h1{font-size:34px}.hx .lede{font-size:16px;margin-top:var(--s3)}.hx .chooser{margin-top:var(--s4)}.pbar{flex-wrap:wrap;row-gap:2px}.pbar>*{white-space:nowrap}.pbar .due{margin-left:0}.ksay{font-size:19px}.pbody{padding:var(--s4)}.pbar,.pfoot{padding-left:var(--s4);padding-right:var(--s4)}.kline,.req{grid-template-columns:40px 1fr;gap:var(--s3)}.kface{width:40px;height:40px}.av{width:32px;height:32px;margin:0 4px;font-size:13px}.flow{padding:var(--s7) 0}.flow h2{font-size:30px}.ag li{grid-template-columns:52px 1fr}.ag .tag{grid-column:2;justify-self:start}}
+@media (max-width:620px){.hx{padding-top:var(--s5)}.hx h1{font-size:34px}.hx .lede{font-size:16px;margin-top:var(--s3)}.hx .chooser{margin-top:var(--s4)}.pbar{flex-wrap:wrap;row-gap:2px}.pbar>*{white-space:nowrap}.pbar .due{margin-left:0}.ksay{font-size:19px}.pbody{padding:var(--s4)}.pbar,.pfoot{padding-left:var(--s4);padding-right:var(--s4)}.kline,.req{grid-template-columns:40px 1fr;gap:var(--s3)}.kline>div{display:contents}.kline .kwho{align-self:center;margin:0}.kline>div>*:not(.kwho){grid-column:1/-1}.kface{width:40px;height:40px}.av{width:32px;height:32px;margin:0 4px;font-size:13px}.flow{padding:var(--s7) 0}.flow h2{font-size:30px}.ag li{grid-template-columns:52px 1fr}.ag .tag{grid-column:2;justify-self:start}}
 @media (prefers-reduced-motion:reduce){.proof,.kface{animation:none}.sc{opacity:1;transform:none;transition:none}.thread path{stroke-dashoffset:0}}
