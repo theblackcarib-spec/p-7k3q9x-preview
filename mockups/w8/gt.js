@@ -28,8 +28,13 @@ function prog(step){const order=['brief','reply','wait','check'];if(step==='chec
 const DRAFT="Hi Maya,\n\nThanks for the entry list. I can't say yet whether the value's right. I need three things from you first:\n\n1. Bellavern's wool invoices\n2. The freight bills for shipping the wool from Genoa to Loomhaven\n3. The record of which wool lots went into each shipment\n\nOnce I have those, I'll tell you what belongs in the value before the next shipment goes out.\n\nAndre";
 function reply(mode,text){$('#rch').hidden=true;
  const t=text!=null?text:(mode==='kayo'?DRAFT:'');
- $('#rbody').innerHTML=`${mode==='kayo'?'<p class="kdraft"><kayo-face size="32" state="draftready" labelled></kayo-face><span class="tag2">Drafted by KAYO · edit freely</span></p>':''}<label class="sr" for="rta">Your reply to Maya</label><textarea class="rta" id="rta">${esc(t)}</textarea><div class="acts"><button type="button" class="b pri" id="rrev">Review and send</button><button type="button" class="b" id="rcan">Start again</button></div><div id="rap"></div>`;
- $('#rta').focus();$('#rcan').onclick=()=>{$('#rbody').innerHTML='';$('#rch').hidden=false;$('#wmr').focus()};
+ $('#rbody').innerHTML=`${mode==='kayo'?'<p class="kdraft"><kayo-face size="32" state="draftready" labelled></kayo-face><span class="tag2">Drafted by KAYO · edit freely</span></p>':'<p class="kdraft"><span class="tag2">Writing your own reply</span></p>'}<label class="sr" for="rta">Your reply to Maya</label><textarea class="rta" id="rta">${esc(t)}</textarea><div class="acts"><button type="button" class="b pri" id="rrev">Review and send</button><button type="button" class="b" id="rcan">Start again</button></div><div id="rap"></div>`;
+ $('#rta').focus();
+ {const init=t,back=()=>{$('#rbody').innerHTML='';$('#rch').hidden=false;$('#wmr').focus()},chg=()=>$('#rta').value!==init;
+  $('#rta').addEventListener('input',()=>{$('#rcan').textContent=chg()?'Discard reply':'Start again';const kf=$('#rbody .kdraft kayo-face'),tg=$('#rbody .kdraft .tag2');if(kf&&mode==='kayo'){kf.setAttribute('state',chg()?'rest':'draftready');tg.textContent=chg()?"KAYO's draft · edited by you":'Drafted by KAYO · edit freely'}});
+  $('#rcan').onclick=()=>{if(!chg())return back();if($('#dcf'))return;
+   $('#rcan').insertAdjacentHTML('afterend','<div class="dcf" id="dcf" role="alertdialog" aria-labelledby="dcft"><p id="dcft">Discard your edits to this reply?</p><button type="button" class="b" id="dcy">Discard</button><button type="button" class="b pri" id="dcn">Keep editing</button></div>');
+   $('#dcn').focus();$('#dcn').onclick=()=>{$('#dcf').remove();$('#rta').focus()};$('#dcy').onclick=back}}
  $('#rrev').onclick=()=>{const v=$('#rta').value.trim();if(!v){$('#rap').innerHTML='<p class="note2" role="status">Write your reply first.</p>';$('#rta').focus();return}
   $('#rap').innerHTML=`<div class="appr"><h3 id="aph" tabindex="-1">Send to Maya</h3><p class="note2" style="margin:0">To: Maya, import manager · Vellin Quay Apparel (sample client)</p><p class="note2" style="margin:8px 0 4px">Exactly what Maya will receive:</p><blockquote class="sendq">${esc(v).replace(/\n/g,'<br>')}</blockquote><fieldset class="rq"><legend>Records you're asking Maya for</legend>${Object.keys(RECS).map(k=>`<label><input type="checkbox" value="${k}" ${v===DRAFT.trim()?'checked':''}> ${RECS[k][0]}</label>`).join('')}<p class="note2" style="margin:6px 0 0">Tick what your message asks for. Nothing is ticked for you unless you sent KAYO's draft unchanged.</p></fieldset><div class="acts"><button type="button" class="b pri" id="snd">Send to Maya</button><button type="button" class="b" id="ked">Keep editing</button></div></div>`;
   $('#aph').focus();$('#ked').onclick=()=>{$('#rap').innerHTML='';$('#rta').focus()};
@@ -115,3 +120,17 @@ $('#ov').addEventListener('click',e=>{if(e.target.id==='ov')close()});
 (function(){const b=$('#expand'),w=document.querySelector('.wsx-wrap');if(!b)return;
  const set=o=>{w.classList.toggle('full',o);document.body.classList.toggle('wsfull',o);b.setAttribute('aria-pressed',o);b.textContent=o?'Exit full screen':'Expand workspace';if(o)w.scrollTop=0};
  b.onclick=()=>set(!w.classList.contains('full'));addEventListener('keydown',e=>{if(e.key==='Escape'&&w.classList.contains('full')&&$('#ov').hidden){set(false);b.focus()}})})();
+
+/* show / hide the side panes (buttons, keyboard native) */
+(function(){const W=$('#wsx');let p={l:1,r:1};try{p=Object.assign(p,JSON.parse(localStorage.getItem('w8panes')||'{}'))}catch(e){}
+ const set=(k,on,save)=>{p[k]=on?1:0;W.classList.toggle('no'+k,!on);const b=$('#tg'+k),pane=$(k==='l'?'#pl':'#pr');pane.hidden=!on;$(k==='l'?'#h1':'#h2').hidden=!on;
+  b.setAttribute('aria-expanded',on);b.textContent=(on?'Hide ':'Show ')+(k==='l'?'cases':'side panel');if(save)try{localStorage.setItem('w8panes',JSON.stringify(p))}catch(e){}};
+ set('l',!!p.l);set('r',!!p.r);$('#tgl').onclick=()=>set('l',!p.l,1);$('#tgr').onclick=()=>set('r',!p.r,1)})();
+/* every card in the conversation can collapse; header button, keyboard native */
+(function(){let n=0;const enh=card=>{if(card.dataset.cx)return;const head=card.querySelector(':scope > .kh, :scope > .mh')||card.querySelector(':scope > h2.kt');if(!head)return;
+  const rest=[...card.children].filter(c=>c!==head);if(!rest.length)return;card.dataset.cx=1;const body=document.createElement('div');body.className='cbody';body.id='cb'+(++n);rest.forEach(c=>body.appendChild(c));card.appendChild(body);
+  const t=(head.querySelector('h2')||head).textContent.trim();const b=document.createElement('button');b.type='button';b.className='cxb';b.setAttribute('aria-expanded','true');b.setAttribute('aria-controls',body.id);b.setAttribute('aria-label','Collapse '+t);
+  b.innerHTML='<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 15 6-6 6 6"/></svg>';
+  b.onclick=()=>{const o=b.getAttribute('aria-expanded')==='true';b.setAttribute('aria-expanded',!o);body.hidden=o;b.setAttribute('aria-label',(o?'Expand ':'Collapse ')+t)};
+  if(head.tagName==='H2'){const w=document.createElement('div');w.className='cxh';head.replaceWith(w);w.append(head,b)}else{head.classList.add('cxh');head.appendChild(b)}};
+ const run=()=>document.querySelectorAll('#thread .kcard, #thread .mcard, #thread .rcard').forEach(enh);run();new MutationObserver(run).observe($('#thread'),{childList:true,subtree:true})})();
