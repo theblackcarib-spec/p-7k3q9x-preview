@@ -154,6 +154,6 @@ $('#ov').addEventListener('click',e=>{if(e.target.id==='ov')close()});
 /* phone: secondary workspace controls live behind one menu button; focus targets clear the sticky header + bar */
 (function(){const b=$('#wsopt'),c=$('#wsctl'),bar=document.querySelector('.wsx-bar');if(!b)return;
  const set=o=>{b.setAttribute('aria-expanded',o);c.classList.toggle('open',o)};b.onclick=()=>set(b.getAttribute('aria-expanded')!=='true');
- c.addEventListener('click',e=>{if(e.target.closest('button')&&matchMedia('(max-width: 760px)').matches)set(false)});
+ c.addEventListener('click',e=>{if(e.target.closest('button')&&matchMedia('(max-width: 760px)').matches){set(false);b.focus()}});
  addEventListener('keydown',e=>{if(e.key==='Escape'&&c.classList.contains('open')){set(false);b.focus()}});
  const pad=()=>{const h=(document.querySelector('header')?.getBoundingClientRect().height||0)+(bar?.getBoundingClientRect().height||0)+12;document.documentElement.style.scrollPaddingTop=h+'px'};pad();addEventListener('resize',pad);new ResizeObserver(pad).observe(bar)})();
