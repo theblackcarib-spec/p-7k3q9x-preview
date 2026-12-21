@@ -2,20 +2,20 @@
 (()=>{const $=s=>document.querySelector(s);if(!$('#ctabs'))return;
 (()=>{const SEC=[
  {k:'trade',name:'Global Trade',acc:'#2f5fb3',concept:0,
-  req:{who:'Maya · import manager',av:'M',t:'Are we declaring the right value on our suits? Entry list attached.',file:['XLS','Entry list · 40 entries'],cap:'The deadline comes with it: the next shipment leaves in 21 days.'},
+  req:{who:'Maya · import manager',av:'M',t:'Are we declaring the right value on our suits? Entry list attached.',file:['ERP','Sample ERP record · 40 entries'],cap:'The deadline comes with it: the next shipment leaves in 21 days.'},
   brief:{t:'None of the 40 entries lists the wool as a separate cost.',src:['Entry list, 40 of 40'],law:['19 U.S.C. 1401a','https://www.law.cornell.edu/uscode/text/19/1401a'],draft:'Hi Maya, thanks for the entry list. I can\'t say yet whether the value\'s right. I need three things from you first…'},
   dec:{who:'Andre · trade consultant',av:'A',t:'Reads the brief, edits the draft, and approves what goes to Maya.',ok:'Approved by Andre · request for 3 records',cap:'Nothing goes out until someone with authority approves it.'},
   cta:['Work the full case in Global Trade','global-trade.html']},
  {k:'audiology',name:'Audiology',acc:'#0b6b62',concept:1,
-  req:{who:'Rosa · patient',av:'R',t:'Her follow-up call dropped halfway. Voicemail: "Calling back about my fitting. The left one whistles."',file:['MP3','Voicemail · 0:38'],cap:'Her two-week check after the fitting is due this week.'},
+  req:{who:'Rosa · patient',av:'R',t:'Her follow-up call dropped halfway. Voicemail: "Calling back about my fitting. The left one whistles."',file:['EHR','Sample patient record · voicemail 0:38'],cap:'Her two-week check after the fitting is due this week.'},
   brief:{t:'Known: fitted on 2 Dec, left aid whistling. Unknown: whether it\'s the fit or wax, and when Rosa can come in.',src:['Fitting record','Voicemail'],draft:'Hi Rosa, sorry the call dropped. Could you come in Thursday morning so we can check the left aid?'},
   dec:{who:'Sam · clinic coordinator',av:'S',t:'Checks with the audiologist before rebooking, then sends the invite.',ok:'Rebooked after Dr. Okafor agreed · feedback check, Thursday 10:00',cap:'The coordinator books; the audiologist decides what the visit is.'}},
  {k:'logistics',name:'Logistics',acc:'#9a5212',concept:1,
-  req:{who:'Store 14 · receiving',av:'S',t:'Our dock is under repair Tuesday. We can\'t take deliveries until Wednesday.',file:['PDF','Delivery manifest · 3 loads'],cap:'Three loads are routed to Store 14 on Tuesday.'},
+  req:{who:'Store 14 · receiving',av:'S',t:'Our dock is under repair Tuesday. We can\'t take deliveries until Wednesday.',file:['TMS','Sample dispatch queue · 3 loads'],cap:'Three loads are routed to Store 14 on Tuesday.'},
   brief:{t:'Three loads affected. One is frozen and can\'t wait a day. Next free dock slot: Wednesday 07:00. Driver hours allow it.',src:['Manifest','Dock schedule'],draft:'Frozen load moves to the Store 9 cross-dock Tuesday. Dry loads deliver to Store 14 Wednesday 07:00.'},
   dec:{who:'Ana · dispatcher',av:'A',t:'Checks the plan against the trucks and drivers, then reschedules.',ok:'Rescheduled by Ana · frozen to Store 9, dry Wednesday 07:00',cap:'KAYO proposes the plan; the dispatcher commits the trucks.'}},
  {k:'claims',name:'Insurance claims',acc:'#7a4fc2',concept:1,
-  req:{who:'Policyholder · water damage',av:'P',t:'A pipe burst under the kitchen sink. Photos and the repair estimate are attached.',file:['ZIP','6 photos · estimate $8,400'],cap:'The claim was filed this morning.'},
+  req:{who:'Policyholder · water damage',av:'P',t:'A pipe burst under the kitchen sink. Photos and the repair estimate are attached.',file:['API','Sample claims feed · 6 photos, $8,400 estimate'],cap:'The claim was filed this morning.'},
   brief:{t:'The policy covers sudden escape of water. Missing: a plumber\'s report showing the cause and the date. The photos show two rooms; the estimate covers three.',src:['Policy wording','Photos','Estimate'],draft:'Thanks for the photos. To move your claim forward, please send the plumber\'s report on the burst pipe.'},
   dec:{who:'Priya · adjuster',av:'P',t:'Decides what proof is still needed before anything is paid.',ok:'Requested by Priya · plumber\'s report; claim stays open',cap:'KAYO finds the gap; the adjuster decides what to ask for.'}},
  {k:'legal',name:'Legal intake',acc:'#9a3b4f',concept:1,
@@ -42,10 +42,20 @@
  const tabs=[...T.children],panels=[...C.children];let cur=0;
  const show=(i,scroll=true,focus=false)=>{cur=(i+SEC.length)%SEC.length;tabs.forEach((t,j)=>{t.setAttribute('aria-selected',j===cur);t.tabIndex=j===cur?0:-1});
   panels.forEach((p,j)=>{const off=j!==cur;p.inert=off;p.toggleAttribute('inert',off);p.setAttribute('aria-hidden',off)});if(scroll)C.scrollTo({left:panels[cur].offsetLeft-C.offsetLeft,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
-  if(focus)tabs[cur].focus();tabs[cur].scrollIntoView({block:'nearest',inline:'nearest'})};
+  if(focus)tabs[cur].focus();{const t=tabs[cur];T.scrollTo({left:t.offsetLeft-T.offsetLeft-8,behavior:'auto'})}};
  tabs.forEach((t,i)=>{t.onclick=()=>show(i);t.onkeydown=e=>{const m={ArrowRight:1,ArrowLeft:-1}[e.key];if(m){e.preventDefault();show(cur+m,true,true)}if(e.key==='Home'){e.preventDefault();show(0,true,true)}if(e.key==='End'){e.preventDefault();show(SEC.length-1,true,true)}}});
  $('#cprev').onclick=()=>show(cur-1);$('#cnext').onclick=()=>show(cur+1);
  let st;C.addEventListener('scroll',()=>{clearTimeout(st);st=setTimeout(()=>{const i=Math.round(C.scrollLeft/C.clientWidth);if(i!==cur)show(i,false)},120)});
- window.carShow=k=>{const i=SEC.findIndex(x=>x.k===k);if(i>=0)show(i)};show(0,false)})();
+ window.carShow=k=>{const i=SEC.findIndex(x=>x.k===k);if(i>=0)show(i)};show(0,false);
+ /* plays by itself; Pause/Play always available; holds while hovered, focused or off screen; off under reduced motion */
+ const RM=matchMedia('(prefers-reduced-motion: reduce)').matches,nav=$('.carnav');let playing=!RM,hold=false,vis=false,timer;
+ const pb=document.createElement('button');pb.type='button';pb.className='b';pb.id='cplay';nav.prepend(pb);
+ const label=()=>{pb.textContent=playing?'Pause':'Play';pb.setAttribute('aria-label',playing?'Pause the examples':'Play the examples')};label();
+ const tick=()=>{clearTimeout(timer);if(playing)timer=setTimeout(()=>{if(playing&&!hold&&vis&&!document.hidden){const y=scrollY;show(cur+1);if(scrollY!==y)scrollTo(0,y)}tick()},9000)};
+ pb.onclick=()=>{playing=!playing;label();tick()};
+ const box=$('#how');box.addEventListener('mouseenter',()=>hold=true);box.addEventListener('mouseleave',()=>hold=false);
+ box.addEventListener('focusin',()=>hold=true);box.addEventListener('focusout',e=>{if(!box.contains(e.relatedTarget))hold=false});
+ if('IntersectionObserver' in window)new IntersectionObserver(es=>{vis=es.some(e=>e.isIntersecting)}).observe(box);else vis=true;
+ tick()})();
 
 })();
