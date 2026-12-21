@@ -4,7 +4,10 @@ const esc=x=>String(x).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'
 const greet=()=>{try{const h=new Date().getHours();return h<5?'Good evening':h<12?'Good morning':h<18?'Good afternoon':'Good evening'}catch(e){return 'Welcome'}};
 $('#hello').textContent=greet();
 /* findings: in the DOM at once; motion is CSS only */
-const F=[['ok','40 entries show no separate wool cost','Source: entry list'],['ok','Declared total $6.02M across the 40 entries','Source: entry list'],['q','The wool may be missing from the declared value','KAYO\'s preliminary view · needs your review']];
+const LAW='<a href="https://www.law.cornell.edu/uscode/text/19/1401a" target="_blank" rel="noopener">19 U.S.C. 1401a(h)(1)(A)</a>';
+const F=[['ok','I reviewed the 40 entries Maya sent. None of them lists the wool as a separate cost.','Source: entry list, 40 of 40 · declared total $6,020,000'],
+ ['ok','Vellin Quay buys the wool from Bellavern and ships it to Loomhaven at no charge. Wool supplied that way can belong in the declared value.','Source: Maya\'s message · rule: '+LAW],
+ ['q','Still to check: whether the wool, and the freight from Genoa to Loomhaven, were already counted in Loomhaven\'s price.','Needs Bellavern\'s invoices and the freight bills · KAYO\'s view, not a determination']];
 $('#finds').innerHTML=F.map((f,i)=>`<li class="find" tabindex="-1" id="f${i}" style="--d:${i}"><span class="ic ${f[0]==='q'?'q':''}" aria-hidden="true">${f[0]==='q'?'?':'✓'}</span><div>${f[1]}<small>${f[2]}</small></div></li>`).join('');
 /* evidence with a way back */
 
@@ -18,11 +21,11 @@ const QA={free:['What do we still need to check about freight?','Whether the fre
  why:['Why does the wool matter?','Materials a buyer supplies free to the factory can be part of the value declared at entry. The entries show only Loomhaven\'s sewing invoice.','Based on: 19 U.S.C. 1401a(h)(1)(A), <a href="https://www.law.cornell.edu/uscode/text/19/1401a" target="_blank" rel="noopener">read the statute</a>']};
 function chips(keys){$('#askk').innerHTML=keys.filter(k=>!asked.has(k)).slice(0,3).map(k=>`<button type="button" class="chip" data-k="${k}">${QA[k][0]}</button>`).join('');
  $('#askk').querySelectorAll('.chip').forEach(c=>c.onclick=()=>{const k=c.dataset.k;asked.add(k);const q=QA[k];c.remove();$('#askk').insertAdjacentHTML('beforebegin',`<div class="qa" tabindex="-1" id="qa-${k}"><b>${q[0]}</b>${q[1]}<small>${q[2]}</small></div>`);$('#qa-'+k).focus()})}
-const asked=new Set();chips(['free','why']);
+const asked=new Set();
 /* progress */
 function prog(step){const order=['brief','reply','wait','check'];if(step==='check'){$('#prog').querySelectorAll('li').forEach(li=>{li.classList.add('done');li.removeAttribute('aria-current')});if(!$('#upnext'))$('#prog').insertAdjacentHTML('afterend','<p class="upnext" id="upnext">Up next: Check the evidence</p>');return}const i=order.indexOf(step);$('#prog').querySelectorAll('li').forEach((li,j)=>{li.classList.toggle('done',j<i);if(j===i)li.setAttribute('aria-current','step');else li.removeAttribute('aria-current')})}
 /* reply */
-const DRAFT="Hi Maya,\n\nThanks for sending the entry list. Before I can tell you whether the value is right, I need three things from you:\n\n1. Bellavern's wool invoices\n2. The freight bills for shipping the wool from Genoa to Loomhaven\n3. The record of which wool lots went into each shipment\n\nWith those I can tell you what belongs in the value before your next shipment.\n\nAndre";
+const DRAFT="Hi Maya,\n\nThanks for the entry list. I can't say yet whether the value's right. I need three things from you first:\n\n1. Bellavern's wool invoices\n2. The freight bills for shipping the wool from Genoa to Loomhaven\n3. The record of which wool lots went into each shipment\n\nOnce I have those, I'll tell you what belongs in the value before the next shipment goes out.\n\nAndre";
 function reply(mode,text){$('#rch').hidden=true;const t=text!=null?text:(mode==='kayo'?DRAFT:'');
  $('#rbody').innerHTML=`${mode==='kayo'?'<span class="tag2">Drafted by KAYO · edit freely</span>':''}<label class="sr" for="rta">Your reply to Maya</label><textarea class="rta" id="rta">${esc(t)}</textarea><div class="acts"><button type="button" class="b pri" id="rrev">Review your reply</button><button type="button" class="b" id="rcan">Start again</button></div><div id="rap"></div>`;
  $('#rta').focus();$('#rcan').onclick=()=>{$('#rbody').innerHTML='';$('#rch').hidden=false;$('#wmr').focus()};
@@ -60,10 +63,10 @@ $('#reset').onclick=()=>{lay=Object.assign({},DEF);apply();save()};apply();addEv
 const P=(lon,lat)=>{const l=lon*Math.PI/180,r=16.4*2*Math.sin((90-lat)*Math.PI/360);return[50+r*Math.sin(l),50+r*Math.cos(l)]};
 const PL={vq:[-74,40.7,'Vellin Quay Apparel, US','Vellin Quay, US'],bv:[8.05,45.57,'Bellavern Wool Mill, Italy','Bellavern, Italy'],gn:[8.93,44.41,'Genoa','Genoa'],lh:[106.68,20.86,'Loomhaven Stitchworks, Vietnam','Loomhaven, Vietnam']};
 const CH=[
- {t:'Buy the wool',d:'Vellin Quay pays Bellavern for the wool.',x:'A payment, not a shipment.',routes:[['pay','vq','bv']],pins:['vq','bv']},
- {t:'Send it to the factory',d:'The wool ships from Genoa to Loomhaven, at no charge to Loomhaven.',x:'A shipment. Loomhaven never pays for the wool.',routes:[['ship','gn','lh']],pins:['gn','lh']},
- {t:'Pay for sewing',d:'Vellin Quay pays Loomhaven for cutting and sewing only.',x:'A payment. This is the only invoice the broker sees.',routes:[['pay','vq','lh']],pins:['vq','lh']},
- {t:'Check the US entries',d:'The finished suits ship to the US, and the broker declares Loomhaven\'s invoice. The US entries don\'t show a separate wool cost.',x:'',routes:[['ship','lh','vq']],pins:['lh','vq'],hot:'vq',entries:true}];
+ {t:'Wool bought',d:'Vellin Quay pays Bellavern for the wool.',x:'A payment, not a shipment.',routes:[['pay','vq','bv']],pins:['vq','bv']},
+ {t:'Wool shipped to the factory',d:'The wool ships from Genoa to Loomhaven, at no charge to Loomhaven.',x:'A shipment. Loomhaven never pays for the wool.',routes:[['ship','gn','lh']],pins:['gn','lh']},
+ {t:'Sewing paid for',d:'Vellin Quay pays Loomhaven for cutting and sewing only.',x:'A payment. This is the only invoice the broker sees.',routes:[['pay','vq','lh']],pins:['vq','lh']},
+ {t:'Suits entered in the US',d:'The finished suits ship to the US, and the broker declares Loomhaven\'s invoice. The US entries don\'t show a separate wool cost.',x:'',routes:[['ship','lh','vq']],pins:['lh','vq'],hot:'vq',entries:true}];
 let cur=0,lastFocus=null,land='';
 fetch('land.txt').then(r=>r.ok?r.text():'').then(t=>{land=t;if(!$('#ov').hidden)draw()}).catch(()=>{});
 function arc(a,b){const [x1,y1]=P(PL[a][0],PL[a][1]),[x2,y2]=P(PL[b][0],PL[b][1]);const mx=(x1+x2)/2,my=(y1+y2)/2,dx=x2-x1,dy=y2-y1,k=.22;return `M${x1.toFixed(2)} ${y1.toFixed(2)} Q${(mx-dy*k).toFixed(2)} ${(my+dx*k).toFixed(2)} ${x2.toFixed(2)} ${y2.toFixed(2)}`}
@@ -86,3 +89,8 @@ $('#chp').onclick=()=>{if(cur>0){cur--;draw()}};$('#chnx').onclick=()=>{if(cur<C
 $('#ov').addEventListener('keydown',e=>{if(e.key==='Escape'){e.preventDefault();close()}if(e.key==='Tab'){const f=[...$('#ov').querySelectorAll('button:not([disabled])')];const a=f[0],z=f[f.length-1];if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}}});
 $('#ov').addEventListener('click',e=>{if(e.target.id==='ov')close()});
 })();
+
+/* expand workspace: keeps case state, Escape or the same button returns */
+(function(){const b=$('#expand'),w=document.querySelector('.wsx-wrap');if(!b)return;
+ const set=o=>{w.classList.toggle('full',o);document.body.classList.toggle('wsfull',o);b.setAttribute('aria-pressed',o);b.textContent=o?'Exit full screen':'Expand workspace';if(o)w.scrollTop=0};
+ b.onclick=()=>set(!w.classList.contains('full'));addEventListener('keydown',e=>{if(e.key==='Escape'&&w.classList.contains('full')&&$('#ov').hidden){set(false);b.focus()}})})();

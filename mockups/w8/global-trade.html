@@ -7,13 +7,14 @@
 <script src="w8.js"></script>
 <main id="main">
 <section class="gthero wrap">
- <p class="crumb"><a href="index.html">Workspaces</a> <span aria-hidden="true">/</span> Global Trade</p>
- <h1 class="gth">For global trade work, KAYO organizes the evidence, the applicable rules and the drafts, so you make the call.</h1>
+ <h1 class="gtt">Global Trade</h1>
+ <p class="gtl">For global trade work, KAYO organizes the evidence, the applicable rules and the drafts, so you make the call.</p>
+ <p class="role"><span class="av" aria-hidden="true">A</span><span>You're <b>Andre</b>, Vellin Quay Apparel's trade consultant. Maya, their import manager, needs an answer before the next shipment leaves in 21 days.</span></p>
  <p class="jump"><a href="#packs">See case packs</a></p>
 </section>
 
 <div class="wsx-wrap">
- <div class="wsx-bar wrap"><span class="where">Example · Vellin Quay Apparel · wool suits</span><button type="button" class="tbtn" id="reset">Reset layout</button></div>
+ <div class="wsx-bar wrap"><span class="where">Vellin Quay Apparel · wool suits</span><button type="button" class="tbtn" id="reset">Reset layout</button><button type="button" class="tbtn" id="expand" aria-pressed="false">Expand workspace</button></div>
  <div class="wsx" id="wsx">
   <aside class="pl" id="pl" aria-label="Cases">
    <p class="hello" id="hello"></p>
@@ -29,18 +30,17 @@
    <p class="eyb">Client · Vellin Quay Apparel</p>
    <ol class="thread" id="thread">
     <li class="turn k" id="t-brief">
-     <div class="kcard"><div class="kh"><span class="kav" aria-hidden="true"></span><div><h2 class="kt">KAYO's case brief</h2><span>Here's what the records show</span></div></div>
+     <div class="kcard"><div class="kh"><span class="kav" role="img" aria-label="KAYO"></span><div><h2 class="kt">KAYO's case brief</h2><span>Prepared from the entry list Maya sent</span></div></div>
       <p class="ask"><span class="lbl3">Maya's ask, summarized by KAYO</span><a href="#t-maya">Is Vellin Quay declaring the right value for its wool suits before the next shipment?</a></p>
       <ul class="finds" id="finds"></ul>
       <div class="acts"><button type="button" class="b" id="evb" aria-expanded="false" aria-controls="evd">See the evidence</button><button type="button" class="b" id="flowb" aria-haspopup="dialog">See the trade flow</button></div>
       <div id="evd" class="evd" hidden></div>
       <div class="askk" id="askk" aria-label="Ask KAYO"></div>
      </div>
-     <div class="riskc"><div><b>Needs review</b><small>40 entries show no separate wool cost. Whether it belongs in the declared value is still under review.</small></div></div>
     </li>
     <li class="turn m" id="t-maya">
      <div class="mcard"><div class="mh"><span class="mav" aria-hidden="true">M</span><div><h2 class="kt">Maya's message</h2><span>Maya, import manager · Vellin Quay Apparel</span></div></div>
-      <blockquote>Hi Andre, our broker declares Loomhaven's invoice on every suit entry, but we buy the wool ourselves from Bellavern in Italy and ship it to the factory. Are we declaring the right value? I'd like to know before our next shipment, which leaves in 21 days.</blockquote>
+      <blockquote>Hi Andre,<br><br>Quick question. Our broker has been using Loomhaven's invoice for the value on every suit, but that invoice is only the sewing. We buy the wool ourselves from Bellavern and send it over to Loomhaven.<br><br>Should the wool be in there too? Next shipment goes out in three weeks, so I'd like to sort it before then. Entry list attached.<br><br>Thanks,<br>Maya</blockquote>
       <p class="att"><span>Vellin Quay entry list 2026.xlsx</span><span>Loomhaven invoice sample.pdf</span></p></div>
     </li>
     <li class="turn a" id="t-reply">
@@ -52,9 +52,9 @@
   </section>
   <div class="hnd" id="h2" role="separator" aria-orientation="vertical" tabindex="0" aria-label="Resize tracks panel" aria-controls="pr" aria-valuemin="220" aria-valuemax="400"></div>
   <aside class="pr" id="pr" aria-label="Tracks and records">
-   <p class="eyb">Two tracks</p>
-   <div class="trk"><b>Next shipment</b><span class="st concept">Needs your decision</span><small>Leaves in 21 days</small></div>
-   <div class="trk"><b>Past 40 entries</b><span class="st built">For Maya's lawyer</span><small>11 entries finalized</small></div>
+   <p class="eyb">Decisions ahead</p>
+   <div class="trk"><b>Next shipment</b><span class="st concept">Your call</span><small>Leaves in 21 days. Waiting on Bellavern's wool invoices.</small></div>
+   <div class="trk"><b>The 40 past entries</b><span class="st built">Your call</span><small>29 unliquidated can still be corrected; 11 are liquidated. Waiting on the same records.</small></div>
    <p class="eyb" style="margin-top:24px">Records</p>
    <ul class="recs" id="recs"><li>Vellin Quay entry list 2026.xlsx<small>Received · from Maya</small></li><li>Loomhaven invoice sample.pdf<small>Received · from Maya</small></li></ul>
   </aside>

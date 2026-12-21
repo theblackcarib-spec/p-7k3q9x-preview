@@ -72,3 +72,17 @@ blockquote{margin:0;font-size:15.5px;line-height:1.65}
 
 .etw{max-height:420px;overflow:auto;border:1px solid var(--line);border-radius:10px;margin-top:var(--s2)}.etw .et thead th{position:sticky;top:0;background:var(--surface);z-index:1}.etw .et tfoot th,.etw .et tfoot td{position:sticky;bottom:0;background:var(--raised);font-weight:600}
 .et th[scope=row],.et td{white-space:nowrap}
+
+.gtt{font:500 52px/1.05 Spectral,Georgia,serif;letter-spacing:-.02em;color:var(--head,#17294a);margin:0}
+:root[data-mode=night] .gtt{color:#dfe8f7}
+.gtl{font-size:18px;color:var(--soft);max-width:40em;margin:var(--s3) 0 0}
+.role{display:flex;align-items:center;gap:var(--s3);margin:var(--s5) 0 0;padding:var(--s3) var(--s4);border:1px solid var(--line);border-radius:14px;background:var(--raised);max-width:46em;font-size:15px}
+.role .av{flex:none;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font-weight:600;background:color-mix(in srgb,var(--acc) 14%,var(--surface));color:var(--acc)}
+.kav{background:var(--raised) url(kayo-face.png) center/cover !important;box-shadow:0 0 0 2px var(--surface),0 0 0 3.5px var(--gold)}
+.find a{color:var(--acc)}
+.wsx-wrap.full{position:fixed;inset:0;z-index:60;background:var(--bg);overflow:auto;display:flex;flex-direction:column}
+.wsx-wrap.full .wsx{flex:1;max-width:none;min-height:0}
+body.wsfull{overflow:hidden}
+.wsx{box-shadow:0 1px 2px rgba(14,17,22,.05),0 18px 48px -16px rgba(23,41,74,.18)}
+.pl,.pr{background:linear-gradient(var(--raised),var(--surface))}
+@media (min-width:1101px){.wsx-wrap.full{overflow:hidden}.wsx-wrap.full .wsx{min-height:0;height:100%}.wsx-wrap.full .pl,.wsx-wrap.full .pc,.wsx-wrap.full .pr{overflow:auto;min-height:0}}
