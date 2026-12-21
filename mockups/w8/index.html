@@ -4,7 +4,7 @@
 <body data-page="home">
 <a class="skip" href="#main">Skip to content</a>
 <header id="hdr"></header>
-<script src="w8.js"></script>
+<script src="w8.js"></script><script src="kayo-face.js"></script>
 <main id="main">
 <div class="wrap"><section class="hx">
  <div>
@@ -69,7 +69,7 @@ const LAW='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-wid
 function trade(){const CS=caseState();
  P.innerHTML=`<div class="pbar"><b>Global Trade</b><span>Vellin Quay Apparel · wool suits</span><span class="due">Shipment in 21 days</span></div>
  <div class="pbody">
-  <div class="kline"><span class="kface" role="img" aria-label="KAYO"></span><div><p class="kwho">KAYO · case brief</p>
+  <div class="kline"><kayo-face class="kfx" size="52"></kayo-face><div><p class="kwho">KAYO · case brief</p>
    <p class="ksay" id="hf0" tabindex="-1">I reviewed the 40 entries Maya shared. None of them lists the wool as a separate cost.</p>
    <div class="srcs"><span class="src">${FILE}Entry list, 40 of 40</span><a class="src" href="https://www.law.cornell.edu/uscode/text/19/1401a" target="_blank" rel="noopener">${LAW}19 U.S.C. 1401a(h)</a></div>
    <div class="pact"><button type="button" class="b" id="evb" aria-expanded="false" aria-controls="evd">See 4 of the 40</button><a class="b pri" href="global-trade.html">Open the full case</a></div>
@@ -82,7 +82,7 @@ function trade(){const CS=caseState();
   saveCase({evidence:o})};
  $('#evb').onclick=()=>setEv($('#evd').hidden);if(CS.evidence)setEv(true)}
 function health(){P.innerHTML=`<div class="pbar"><b>Healthcare</b><span>Audiology clinic · Tuesday</span><span class="cpt-l">Concept</span></div>
- <div class="pbody"><div class="kline"><span class="kface" role="img" aria-label="KAYO"></span><div><p class="kwho">KAYO · today's agenda</p>
+ <div class="pbody"><div class="kline"><kayo-face class="kfx" size="52"></kayo-face><div><p class="kwho">KAYO · today's agenda</p>
   <p class="ksay">Two of today's five visits are missing paperwork. I've drafted the requests; the audiologist decides what goes out.</p></div></div>
   <ol class="ag">
    <li><time>9:00</time><span>Rosa<small>Hearing aid fitting · next: audiologist</small></span><span class="tag ok">Ready</span></li>
