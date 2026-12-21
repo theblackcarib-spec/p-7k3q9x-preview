@@ -28,6 +28,10 @@ h3{font:600 22px/1.2 Georgia,serif;margin:0 0 16px}
 .f{max-width:100%}
 @media (max-width:340px){.f{width:100%;padding:24px 10px}.card{padding:16px}#A h2,#A .tag{display:none}.msg{font-size:16px}}
 .dram{margin-top:34px;font:600 13px Inter;color:#e9e2d6;text-align:center;opacity:.9}
+.qs{position:fixed;left:0;right:0;bottom:0;background:#1d2422;border-top:1px solid #3a4441;color:#e9e6e0;text-align:center;padding:18px 16px 22px;font:600 20px/1.3 Inter,system-ui,sans-serif}
+.qs small{display:block;font:500 12px Inter;letter-spacing:.08em;text-transform:uppercase;color:#9aa39f;margin-bottom:4px}
+body.hasq .f{padding-bottom:110px;justify-content:center}
+@media (max-width:340px),(max-height:700px){.qs{position:static}body.hasq .f{padding-bottom:16px;height:auto;min-height:0}}
 </style></head><body>
 <!-- Frame L: Layla declines what's outside the agreed scope (concept field) -->
 <section class="f" id="L"><div class="card">
@@ -56,5 +60,7 @@ h3{font:600 22px/1.2 Georgia,serif;margin:0 0 16px}
  <div class="ck"><i>✓</i>Record linking wool to shipments</div>
  <div class="btn down">Approve practice reply<svg class="cur" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 2l15 9-6.5 1.6L15 20l-3 1.4-3.4-7.3L3 18z" fill="#fff" stroke="#14231f" stroke-width="1.4" stroke-linejoin="round"/></svg></div>
 </div><p class="dram">It's a dramatization. Practice only. Nothing is sent.</p></section>
+<div class="qs" id="qs" hidden><small>Question</small><span id="qt"></span></div>
+<script>const Q={L:'What did Layla decline?',M:'What did Mateo change?',A:'What did Andre approve?'};const k0=new URLSearchParams(location.search);if(k0.get('q')){document.body.classList.add('hasq');const f=k0.get('f')||'A';document.getElementById('qt').textContent=Q[f];document.getElementById('qs').hidden=false}</script>
 <script>const k=new URLSearchParams(location.search).get('f')||'A';document.getElementById(k).classList.add('on')</script>
 </body></html>
