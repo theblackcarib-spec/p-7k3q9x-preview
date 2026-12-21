@@ -106,3 +106,5 @@ body.wsfull{overflow:hidden}
 .wsx.nol.nor #thread>li:has(#evd:not([hidden])){max-width:min(1180px,calc(100cqw - 64px))}
 .wsx.nol.nor #thread>li:has(#evd:not([hidden])) .kcard{max-width:none}
 .wsx.nol.nor #thread>li:has(#evd:not([hidden])) .cbody>*:not(#evd){max-width:732px}}
+.wsx-bar{position:sticky;top:var(--hdrh,88px);z-index:30;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.wsx-wrap.full .wsx-bar{top:0}

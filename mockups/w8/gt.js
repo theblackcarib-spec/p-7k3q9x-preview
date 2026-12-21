@@ -12,7 +12,7 @@ $('#finds').innerHTML=F.map((f,i)=>`<li class="find" tabindex="-1" id="f${i}" st
 /* evidence with a way back */
 
 function setEv(o,focus){const d=$('#evd'),b=$('#evb');d.hidden=!o;b.setAttribute('aria-expanded',o);b.textContent=o?'Hide the evidence':'See the evidence';
- if(o&&!d.innerHTML){d.innerHTML=`<h3 class="eyb" style="margin-top:16px" id="evh" tabindex="-1">Entry list · 40 entries</h3><div class="etw" tabindex="0" role="region" aria-labelledby="evh"><table class="et"><thead><tr><th scope="col">Entry</th><th scope="col">Declared value</th><th scope="col">Wool cost shown</th><th scope="col">Entry status</th></tr></thead><tbody>${ENTRIES.map(r=>'<tr>'+r.map((c,i)=>i?'<td>'+c+'</td>':'<th scope="row">'+c+'</th>').join('')+'</tr>').join('')}</tbody><tfoot><tr><th scope="row">Total, 40 entries</th><td>$6,020,000</td><td>None</td><td>11 liquidated</td></tr></tfoot></table></div><p class="note2">All 40 declare Loomhaven's invoice only.</p><p><button type="button" class="b" id="evback">Back to KAYO's brief</button></p>`;
+ if(o&&!d.innerHTML){d.innerHTML=`<h3 class="eyb" style="margin-top:16px" id="evh" tabindex="-1">Entry list · 40 entries</h3><div class="etw" tabindex="0" role="region" aria-labelledby="evh"><table class="et"><thead><tr><th scope="col">Entry</th><th scope="col">Declared value</th><th scope="col">Wool cost shown</th><th scope="col">Entry status</th></tr></thead><tbody>${ENTRIES.map(r=>'<tr>'+r.map((c,i)=>i?'<td>'+c+'</td>':'<th scope="row">'+c+'</th>').join('')+'</tr>').join('')}</tbody><tfoot><tr><th scope="row">Total, 40 entries</th><td>$6,020,000</td><td>Not listed separately</td><td>11 liquidated</td></tr></tfoot></table></div><p class="note2">All 40 declare Loomhaven's invoice only.</p><p><button type="button" class="b" id="evback">Back to KAYO's brief</button></p>`;
   $('#evback').onclick=()=>{setEv(false);$('#f0').focus()}}
  saveCase({evidence:o});if(o&&focus)$('#evh').focus()}
 $('#evb').onclick=()=>setEv($('#evd').hidden,true);
@@ -134,3 +134,5 @@ $('#ov').addEventListener('click',e=>{if(e.target.id==='ov')close()});
   b.onclick=()=>{const o=b.getAttribute('aria-expanded')==='true';b.setAttribute('aria-expanded',!o);body.hidden=o;b.setAttribute('aria-label',(o?'Expand ':'Collapse ')+t)};
   if(head.tagName==='H2'){const w=document.createElement('div');w.className='cxh';head.replaceWith(w);w.append(head,b)}else{head.classList.add('cxh');head.appendChild(b)}};
  const run=()=>document.querySelectorAll('#thread .kcard, #thread .mcard, #thread .rcard').forEach(enh);run();new MutationObserver(run).observe($('#thread'),{childList:true,subtree:true})})();
+/* keep the workspace bar (Show cases / Show side panel) reachable under the sticky header */
+(function(){const h=document.querySelector('header');if(!h)return;const set=()=>document.documentElement.style.setProperty('--hdrh',h.getBoundingClientRect().height+'px');set();addEventListener('resize',set)})();
