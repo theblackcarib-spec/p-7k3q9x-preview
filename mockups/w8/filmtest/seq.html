@@ -1,0 +1,97 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Film test sequences</title>
+<style>
+:root{--teal:#0f5f5a;--copper:#b0623a;--ink:#14231f;--soft:#4b5a56;--edge:#d9d2c7;--bg:#fbf8f3}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%}body{font:16px/1.4 Inter,system-ui,sans-serif;color:var(--ink);background:linear-gradient(160deg,#2a2018,#0d1f1e)}
+.fr{display:none;min-height:100vh;padding:40px 16px 120px;flex-direction:column;justify-content:center;max-width:430px;margin:0 auto}.fr.on{display:flex}
+.card{background:var(--bg);border-radius:20px;padding:20px;box-shadow:0 30px 60px -20px rgba(0,0,0,.6)}
+.tag{display:inline-block;font:600 12px Inter;padding:3px 9px;border-radius:999px;border:1px dashed var(--soft);color:var(--soft);margin-bottom:12px}
+.app{font:600 13px Inter;letter-spacing:.05em;text-transform:uppercase;color:var(--soft);margin:0 0 10px}
+.bub{background:#fff;border:1px solid var(--edge);border-radius:16px 16px 16px 4px;padding:14px 16px;font-size:19px;line-height:1.4}
+.from{display:flex;gap:10px;align-items:center;margin-bottom:10px;font-weight:600}
+.av{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;color:#fff;font:700 16px Inter;background:#6b7773}
+.av.me{background:var(--copper)}
+.li{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:11px 12px;border:1px solid var(--edge);border-radius:12px;margin:7px 0;background:#fff;font-size:17px}
+.li.pick{border:2px solid var(--teal);background:#e3f0ee;font-weight:600}
+.li.dim{color:#8a8f8c}
+.li.miss{border:2px solid var(--copper);background:#f7e6de;font-weight:600}
+.pill{font:700 12px Inter;padding:4px 9px;border-radius:999px;white-space:nowrap}
+.ok{background:var(--teal);color:#fff}.no{background:var(--copper);color:#fff}.grey{background:#e4e0d8;color:var(--soft)}
+.row{display:flex;gap:12px;align-items:flex-start;padding:14px;border-radius:14px;margin:10px 0;font-size:18px;font-weight:600}
+.yes{background:#e3f0ee;border:2px solid var(--teal)}.nop{background:#f7e6de;border:2px solid var(--copper)}.was{background:#efece6;border:2px solid #9aa39f}
+.ic{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:700}
+.yes .ic{background:var(--teal)}.nop .ic{background:var(--copper)}.was .ic{background:#6b7773}
+.lbl{display:block;font:600 12px Inter;letter-spacing:.05em;text-transform:uppercase;margin-bottom:2px}
+.yes .lbl{color:var(--teal)}.nop .lbl{color:var(--copper)}.was .lbl{color:var(--soft)}
+.strike{text-decoration:line-through;color:#4b5a56;font-weight:500}
+.msg{background:#fff;border:1px solid var(--edge);border-radius:12px;padding:12px 14px;font-size:15px;margin-bottom:10px}
+.req{font:600 12px Inter;letter-spacing:.05em;text-transform:uppercase;color:var(--teal);margin:4px 0 2px}
+.ck{display:flex;gap:10px;align-items:center;font-size:15px;font-weight:600;margin:6px 0}.ck i{flex:none;width:22px;height:22px;border-radius:6px;background:var(--teal);color:#fff;display:grid;place-items:center;font-style:normal;font-size:14px}
+.btn{margin-top:14px;background:#0a4642;box-shadow:inset 0 3px 8px rgba(0,0,0,.35);color:#fff;font:700 19px Inter;text-align:center;padding:16px;border-radius:14px;position:relative}
+.btn .cur{position:absolute;right:40px;bottom:-14px;width:34px;height:34px;filter:drop-shadow(0 2px 3px rgba(0,0,0,.4))}
+.kayo{border-left:5px solid var(--teal);background:#fff;border-radius:12px;padding:12px 14px;margin-bottom:10px;font-size:15px}
+.kayo b{display:block;font:700 12px Inter;letter-spacing:.05em;text-transform:uppercase;color:var(--teal);margin-bottom:4px}
+.step{color:#c9d6d2;font:600 12px Inter;letter-spacing:.08em;text-align:center;margin:14px 0 0}
+.dram{margin-top:8px;font:600 13px Inter;color:#e9e2d6;text-align:center}
+</style></head><body>
+
+<!-- LAYLA -->
+<section class="fr" data-s="L" data-n="1"><div class="card"><span class="tag">Concept · Consulting</span>
+ <div class="from"><span class="av">C</span>Client · warehouse company</div>
+ <div class="bub">Layla, can you review all 12 of our warehouses this month?</div></div><p class="step">1 / 3</p></section>
+<section class="fr" data-s="L" data-n="2"><div class="card"><span class="tag">Concept · Consulting</span>
+ <p class="app">Layla's plan</p>
+ <div class="li pick">Warehouse 1 · Colón <span class="pill ok">✓ Picked</span></div>
+ <div class="li pick">Warehouse 2 · Panamá <span class="pill ok">✓ Picked</span></div>
+ <div class="li dim">Warehouse 3 · David <span class="pill grey">Not now</span></div>
+ <div class="li dim">Warehouse 4 · Chitré <span class="pill grey">Not now</span></div>
+ <div class="li dim">+ 8 more <span class="pill grey">Not now</span></div>
+</div><p class="step">2 / 3</p></section>
+<section class="fr" data-s="L" data-n="3"><div class="card"><span class="tag">Concept · Consulting</span>
+ <p class="app">Agreed with the client</p>
+ <div class="row yes"><span class="ic">✓</span><div><span class="lbl">Included</span>Review 2 warehouses</div></div>
+ <div class="row nop"><span class="ic">✕</span><div><span class="lbl">Not included</span>All 12 warehouses</div></div>
+</div><p class="dram">It's a dramatization.</p><p class="step">3 / 3</p></section>
+
+<!-- MATEO -->
+<section class="fr" data-s="M" data-n="1"><div class="card"><span class="tag">Concept · Insurance claims</span>
+ <p class="app">Repair estimate · flooded home</p>
+ <div class="li">Kitchen <span class="pill ok">📷 Photo</span></div>
+ <div class="li">Living room <span class="pill ok">📷 Photo</span></div>
+ <div class="li miss">Hallway <span class="pill no">No photo</span></div>
+ <div class="li">Bedroom <span class="pill ok">📷 Photo</span></div>
+</div><p class="step">1 / 3</p></section>
+<section class="fr" data-s="M" data-n="2"><div class="card"><span class="tag">Concept · Insurance claims</span>
+ <p class="app">Mateo's note</p>
+ <div class="row was"><span class="ic">✎</span><div><span class="lbl">Mateo wrote</span>Hallway damage: not supported</div></div>
+ <div class="from" style="margin-top:12px"><span class="av">P</span>Peer reviewer</div>
+ <div class="bub">There's no photo of the hallway. We can't rule it out yet.</div>
+</div><p class="step">2 / 3</p></section>
+<section class="fr" data-s="M" data-n="3"><div class="card"><span class="tag">Concept · Insurance claims</span>
+ <p class="app">Mateo's next step</p>
+ <div class="row was"><span class="ic">↺</span><div><span class="lbl">Withdrawn</span><span class="strike">Hallway damage: not supported</span></div></div>
+ <div class="row yes"><span class="ic">✓</span><div><span class="lbl">Now</span>Ask for a hallway photo and a room-by-room estimate. Claim stays open.</div></div>
+</div><p class="dram">It's a dramatization.</p><p class="step">3 / 3</p></section>
+
+<!-- ANDRE -->
+<section class="fr" data-s="A" data-n="1"><div class="card"><span class="tag">Practice · Global Trade</span>
+ <div class="from"><span class="av">M</span>Maya · his client</div>
+ <div class="bub">Can our next shipment go ahead? And should the wool be counted in the value too?</div></div><p class="step">1 / 3</p></section>
+<section class="fr" data-s="A" data-n="2"><div class="card"><span class="tag">Practice · Global Trade</span>
+ <div class="kayo"><b>KAYO's brief</b>To answer Maya, these 3 records are missing:</div>
+ <div class="li miss">Wool invoices <span class="pill no">Missing</span></div>
+ <div class="li miss">Genoa to Loomhaven freight bills <span class="pill no">Missing</span></div>
+ <div class="li miss">Record linking wool to shipments <span class="pill no">Missing</span></div>
+</div><p class="step">2 / 3</p></section>
+<section class="fr" data-s="A" data-n="3"><div class="card"><span class="tag">Practice · Global Trade</span>
+ <p class="app">Andre's reply · To: Maya (sample client)</p>
+ <div class="msg">Maya, could you send the wool invoices, the Genoa to Loomhaven freight bills, and the record linking wool to shipments? I'll review the next shipment first.</div>
+ <div class="req">Requesting from Maya</div>
+ <div class="ck"><i>✓</i>Wool invoices</div><div class="ck"><i>✓</i>Genoa to Loomhaven freight bills</div><div class="ck"><i>✓</i>Record linking wool to shipments</div>
+ <div class="btn">Approve practice reply<svg class="cur" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 2l15 9-6.5 1.6L15 20l-3 1.4-3.4-7.3L3 18z" fill="#fff" stroke="#14231f" stroke-width="1.4" stroke-linejoin="round"/></svg></div>
+</div><p class="dram">It's a dramatization. Practice only. Nothing is sent.</p><p class="step">3 / 3</p></section>
+
+<script>
+const q=new URLSearchParams(location.search),s=q.get('s')||'A',n=q.get('n')||'1';
+const el=document.querySelector(`.fr[data-s="${s}"][data-n="${n}"]`);el&&el.classList.add('on');
+</script></body></html>
