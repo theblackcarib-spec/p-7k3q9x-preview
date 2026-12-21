@@ -45,7 +45,7 @@ class KayoFace extends HTMLElement{
   this.$('.kf-br').setAttribute('d',`M4 ${-7+st.brow[1]} L11 ${-7+st.brow[0]}`);
   this.$('.kf-m').setAttribute('d',st.mouth);
   this.lids(st.lid);this.gaze(st.gaze);
-  const lab=this.$('.kf-label');lab.textContent=this.hasAttribute('labelled')?st.l:'';lab.style.color=st.c;
+  const lab=this.$('.kf-label');lab.textContent=this.hasAttribute('labelled')?st.l:'';lab.style.color='var(--ink,#17294a)';
   this.$('svg').setAttribute('aria-label',st.l?'KAYO, '+st.l.toLowerCase():'KAYO')}
  _blink(){this._tb=setTimeout(()=>{if(!this.isConnected)return;this.lids(1);setTimeout(()=>this.lids(this.st().lid),120);this._blink()},3800+Math.random()*3400)}
  _glance(){this._tg=setTimeout(()=>{if(!this.isConnected)return;const b=this.st().gaze,d=[[1.4,0],[-1.4,0],[0,-1],[0,.9]][Math.floor(Math.random()*4)];
