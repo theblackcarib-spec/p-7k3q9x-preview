@@ -30,19 +30,14 @@ function reply(mode,text){$('#rch').hidden=true;const t=text!=null?text:(mode===
  $('#rbody').innerHTML=`${mode==='kayo'?'<span class="tag2">Drafted by KAYO · edit freely</span>':''}<label class="sr" for="rta">Your reply to Maya</label><textarea class="rta" id="rta">${esc(t)}</textarea><div class="acts"><button type="button" class="b pri" id="rrev">Review your reply</button><button type="button" class="b" id="rcan">Start again</button></div><div id="rap"></div>`;
  $('#rta').focus();$('#rcan').onclick=()=>{$('#rbody').innerHTML='';$('#rch').hidden=false;$('#wmr').focus()};
  $('#rrev').onclick=()=>{const v=$('#rta').value.trim();if(!v){$('#rap').innerHTML='<p class="note2" role="status">Write your reply first.</p>';$('#rta').focus();return}
-  $('#rap').innerHTML=`<div class="appr"><h3 id="aph" tabindex="-1">Send to Maya</h3><p class="note2" style="margin:0">To: Maya, import manager · Vellin Quay Apparel (sample client)</p><p class="note2" style="margin:8px 0 4px">Exactly what Maya will receive:</p><blockquote class="sendq">${esc(v).replace(/\n/g,'<br>')}</blockquote><div class="acts"><button type="button" class="b pri" id="snd">Send to Maya</button><button type="button" class="b" id="ked">Keep editing</button></div></div>`;
+  $('#rap').innerHTML=`<div class="appr"><h3 id="aph" tabindex="-1">Send to Maya</h3><p class="note2" style="margin:0">To: Maya, import manager · Vellin Quay Apparel (sample client)</p><p class="note2" style="margin:8px 0 4px">Exactly what Maya will receive:</p><blockquote class="sendq">${esc(v).replace(/\n/g,'<br>')}</blockquote><fieldset class="rq"><legend>Records you're asking Maya for</legend>${Object.keys(RECS).map(k=>`<label><input type="checkbox" value="${k}" ${v===DRAFT.trim()?'checked':''}> ${RECS[k][0]}</label>`).join('')}<p class="note2" style="margin:6px 0 0">Tick what your message asks for. Nothing is ticked for you unless you sent KAYO's draft unchanged.</p></fieldset><div class="acts"><button type="button" class="b pri" id="snd">Send to Maya</button><button type="button" class="b" id="ked">Keep editing</button></div></div>`;
   $('#aph').focus();$('#ked').onclick=()=>{$('#rap').innerHTML='';$('#rta').focus()};
   $('#rta').addEventListener('input',()=>{if($('#snd')){$('#rap').innerHTML='<p class="note2" role="status">Your reply changed. Review it again before sending.</p>'}},{once:true});
-  $('#snd').onclick=()=>{const sent=$('#rta').value;ASKED=asks(sent);$('#t-reply').innerHTML=`<div class="rcard"><h2 class="kt">Your reply to Maya</h2><blockquote style="white-space:pre-wrap">${esc(sent)}</blockquote></div>`;wait()}}}
+  $('#snd').onclick=()=>{const sent=$('#rta').value;ASKED=[...document.querySelectorAll('.rq input:checked')].map(i=>i.value);$('#t-reply').innerHTML=`<div class="rcard"><h2 class="kt">Your reply to Maya</h2><blockquote style="white-space:pre-wrap">${esc(sent)}</blockquote></div>`;wait()}}}
 $('#wmr').onclick=()=>reply('own');$('#dwk').onclick=()=>reply('kayo');
 /* waiting, then Maya replied: only what Andre actually asked for */
 const RECS={inv:["Bellavern's wool invoices",'Bellavern wool invoices.pdf'],frt:['Freight bills, Genoa to Loomhaven','Freight bills, Genoa to Loomhaven.pdf'],map:['Wool-to-shipment record','Wool to shipment map.xlsx']};
 let ASKED=[];
-function asks(t){const s=t.toLowerCase(),a=[];
- if(/bellavern|wool\s+invoice|invoices?\s+(for|from)\s+(the\s+)?wool/.test(s))a.push('inv');
- if(/freight|shipping\s+(bill|cost|invoice)/.test(s))a.push('frt');
- if(/\blots?\b|which wool|wool[- ]to[- ]shipment|shipment\s+(map|record)|record of which/.test(s))a.push('map');
- return a}
 function wait(){prog('wait');saveCase({step:'wait'});
  const items=ASKED.length?ASKED.map(k=>`<li>${RECS[k][0]}<span class="s need">Asked for</span></li>`).join(''):'<li>No specific records named in your message<span class="s need">Waiting</span></li>';
  $('#thread').insertAdjacentHTML('beforeend',`<li class="turn k" id="t-wait"><div class="kcard"><h2 class="kt" tabindex="-1" id="wth">Waiting for Maya's reply</h2><ul class="trackr">${items}</ul><div class="acts"><button type="button" class="b pri" id="cont">Continue to Maya's reply</button></div></div></li>`);
