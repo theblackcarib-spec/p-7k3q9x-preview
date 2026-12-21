@@ -73,7 +73,7 @@ function replied(){saveCase({step:'replied'});
  $('#m2h').focus()}
 /* restore: evidence from home, step from this tab (never draft text) */
 const CS=caseState();prog('brief');
-if(CS.evidence){setEv(true,false);requestAnimationFrame(()=>{$('#evd').scrollIntoView({block:'center'});$('#evh').focus({preventScroll:true})})}
+if(CS.evidence){setEv(true,false);requestAnimationFrame(()=>requestAnimationFrame(()=>{$('#evh').scrollIntoView({block:'start'});$('#evh').focus({preventScroll:true})}))}
 /* resizable panes */
 const W=$('#wsx'),LIM={l:[200,380],r:[220,400]},DEF={l:260,r:300};
 let lay=DEF;try{lay=Object.assign({},DEF,JSON.parse(localStorage.getItem('w8layout')||'{}'))}catch(e){}
@@ -150,3 +150,10 @@ $('#ov').addEventListener('click',e=>{if(e.target.id==='ov')close()});
  const run=()=>document.querySelectorAll('#thread .kcard, #thread .mcard, #thread .rcard').forEach(enh);run();booted=true;new MutationObserver(run).observe($('#thread'),{childList:true,subtree:true})})();
 /* keep the workspace bar (Show cases / Show side panel) reachable under the sticky header */
 (function(){const h=document.querySelector('header');if(!h)return;const set=()=>document.documentElement.style.setProperty('--hdrh',h.getBoundingClientRect().height+'px');set();addEventListener('resize',set)})();
+
+/* phone: secondary workspace controls live behind one menu button; focus targets clear the sticky header + bar */
+(function(){const b=$('#wsopt'),c=$('#wsctl'),bar=document.querySelector('.wsx-bar');if(!b)return;
+ const set=o=>{b.setAttribute('aria-expanded',o);c.classList.toggle('open',o)};b.onclick=()=>set(b.getAttribute('aria-expanded')!=='true');
+ c.addEventListener('click',e=>{if(e.target.closest('button')&&matchMedia('(max-width: 760px)').matches)set(false)});
+ addEventListener('keydown',e=>{if(e.key==='Escape'&&c.classList.contains('open')){set(false);b.focus()}});
+ const pad=()=>{const h=(document.querySelector('header')?.getBoundingClientRect().height||0)+(bar?.getBoundingClientRect().height||0)+12;document.documentElement.style.scrollPaddingTop=h+'px'};pad();addEventListener('resize',pad);new ResizeObserver(pad).observe(bar)})();

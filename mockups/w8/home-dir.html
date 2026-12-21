@@ -22,7 +22,6 @@ body{background:var(--bgx);color:var(--inkx)}
 .desc{font-size:18px;line-height:1.6;color:var(--softx);max-width:33em;margin:16px 0 0}
 .ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
 .bx{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:12px;font:600 15.5px Inter,sans-serif;text-decoration:none;border:1px solid var(--edgex);color:var(--inkx);background:transparent}
-.flowlink{display:none}@media (max-width:620px){.flowlink{display:inline-flex}}
 .bx.p{background:var(--acx);border-color:var(--acx);color:#fff;box-shadow:0 10px 24px -10px var(--acx)}
 /* instrument (a) / warm object (b) */
 .inst{position:relative;aspect-ratio:1;max-width:460px;margin:auto;width:100%}
@@ -68,7 +67,7 @@ body{background:var(--bgx);color:var(--inkx)}
   <h1 aria-label="Purpose cannot be automated."><span id="typed" aria-hidden="true">Purpose cannot be automated.</span><span class="cur" aria-hidden="true"></span></h1>
   <p class="state">Intelligent workspaces <em>for the work you do.</em></p>
   <p class="desc">Your expertise deserves a full back office. Dashboarding.ai is the workspace where you and your team take on the work, check every source, and decide what goes out. KAYO prepares it. You stay in command.</p>
-  <div class="ctas"><a class="bx p" href="global-trade.html">Try the Global Trade workspace</a><a class="bx" href="../../r4/movement.html">Read the mission</a><a class="bx flowlink" href="index.html#how">See how the work flows</a></div>
+  <div class="ctas"><a class="bx p" href="index.html#how">See how the work flows</a><a class="bx" href="../../r4/movement.html">Read the mission</a></div>
  </div>
  <div class="inst" aria-hidden="true"><div class="ring"><div class="face"><svg class="logo" viewBox="0 0 100 100"><use href="#clock"/></svg></div></div><div class="ticks"></div></div>
 </div></section>
@@ -88,7 +87,7 @@ body{background:var(--bgx);color:var(--inkx)}
     <li><b>You set</b><span>When to review, around the life you want</span></li>
     <li><b>You approve</b><span>What goes out, with KAYO's sources in front of you</span></li></ul></figcaption></figure>
  </div>
- <p class="note" id="cnote"></p><p class="note">Direction study: same copy and layout in both directions, so only art and colour differ.</p>
+ <p class="note" id="cnote"></p><p class="note"><a id="trylink" hidden href="global-trade.html" style="color:var(--acx);font-weight:600">Work Andre's practice case in Global Trade</a></p><p class="note">Direction study: same copy and layout in both directions, so only art and colour differ.</p>
 </div></section>
 </main>
 <script>{
@@ -121,6 +120,6 @@ const scene=(id,warm)=>{const L=warm?{wall1:'#f4e2cc',wall2:'#e9cfb0',floor1:'#c
   <rect x="113" y="104" width="12" height="12" fill="${L.skin}"/><ellipse cx="119" cy="92" rx="13" ry="15" fill="${L.skin}"/><path d="M106 88 q2 -18 14 -18 q14 0 13 18 q-3 -9 -13 -10 q-10 1 -14 10Z" fill="${L.hair}"/><ellipse cx="129" cy="94" rx="2" ry="3" fill="${L.skin}"/>
   ${warm?'':`<rect x="300" y="18" width="92" height="20" rx="10" fill="#eef0f3"/><text x="311" y="32" font-family="Inter" font-size="8.5" fill="#7d8592">Review: Thu 4pm</text>`}`};
 scene('s1',false);scene('s2',true);
-if(d==='c')document.getElementById('cnote').textContent='Andre, a trade consultant, in both settings. On the right he approves his practice reply to Maya from home. This is an illustration; the real interaction is in Global Trade, and nothing is sent or filed.';
+if(d==='c')document.getElementById('cnote').textContent='Andre, a trade consultant, in both settings. On the right he approves his practice reply to Maya from home. This is an illustration; nothing is sent or filed.';document.getElementById('trylink').hidden=false;
 }</script>
 </body></html>
