@@ -30,21 +30,46 @@ function reply(mode,text){$('#rch').hidden=true;const t=text!=null?text:(mode===
  $('#rbody').innerHTML=`${mode==='kayo'?'<span class="tag2">Drafted by KAYO · edit freely</span>':''}<label class="sr" for="rta">Your reply to Maya</label><textarea class="rta" id="rta">${esc(t)}</textarea><div class="acts"><button type="button" class="b pri" id="rrev">Review your reply</button><button type="button" class="b" id="rcan">Start again</button></div><div id="rap"></div>`;
  $('#rta').focus();$('#rcan').onclick=()=>{$('#rbody').innerHTML='';$('#rch').hidden=false;$('#wmr').focus()};
  $('#rrev').onclick=()=>{const v=$('#rta').value.trim();if(!v){$('#rap').innerHTML='<p class="note2" role="status">Write your reply first.</p>';$('#rta').focus();return}
-  $('#rap').innerHTML=`<div class="appr"><h3 id="aph" tabindex="-1">Send to Maya</h3><p class="note2" style="margin:0">To: Maya, import manager · Vellin Quay Apparel</p><p class="note2" style="margin:8px 0 4px">Exactly what Maya will receive:</p><blockquote class="sendq">${esc(v).replace(/\n/g,'<br>')}</blockquote><div class="acts"><button type="button" class="b pri" id="snd">Send to Maya</button><button type="button" class="b" id="ked">Keep editing</button></div></div>`;
+  $('#rap').innerHTML=`<div class="appr"><h3 id="aph" tabindex="-1">Send to Maya</h3><p class="note2" style="margin:0">To: Maya, import manager · Vellin Quay Apparel (sample client)</p><p class="note2" style="margin:8px 0 4px">Exactly what Maya will receive:</p><blockquote class="sendq">${esc(v).replace(/\n/g,'<br>')}</blockquote><div class="acts"><button type="button" class="b pri" id="snd">Send to Maya</button><button type="button" class="b" id="ked">Keep editing</button></div></div>`;
   $('#aph').focus();$('#ked').onclick=()=>{$('#rap').innerHTML='';$('#rta').focus()};
   $('#rta').addEventListener('input',()=>{if($('#snd')){$('#rap').innerHTML='<p class="note2" role="status">Your reply changed. Review it again before sending.</p>'}},{once:true});
-  $('#snd').onclick=()=>{const sent=$('#rta').value;$('#t-reply').innerHTML=`<div class="rcard"><h2 class="kt">Your reply to Maya</h2><blockquote style="white-space:pre-wrap">${esc(sent)}</blockquote></div>`;wait()}}}
+  $('#snd').onclick=()=>{const sent=$('#rta').value;ASKED=asks(sent);$('#t-reply').innerHTML=`<div class="rcard"><h2 class="kt">Your reply to Maya</h2><blockquote style="white-space:pre-wrap">${esc(sent)}</blockquote></div>`;wait()}}}
 $('#wmr').onclick=()=>reply('own');$('#dwk').onclick=()=>reply('kayo');
-/* waiting, then Maya replied */
+/* waiting, then Maya replied: only what Andre actually asked for */
+const RECS={inv:["Bellavern's wool invoices",'Bellavern wool invoices.pdf'],frt:['Freight bills, Genoa to Loomhaven','Freight bills, Genoa to Loomhaven.pdf'],map:['Wool-to-shipment record','Wool to shipment map.xlsx']};
+let ASKED=[];
+function asks(t){const s=t.toLowerCase(),a=[];
+ if(/bellavern|wool\s+invoice|invoices?\s+(for|from)\s+(the\s+)?wool/.test(s))a.push('inv');
+ if(/freight|shipping\s+(bill|cost|invoice)/.test(s))a.push('frt');
+ if(/\blots?\b|which wool|wool[- ]to[- ]shipment|shipment\s+(map|record)|record of which/.test(s))a.push('map');
+ return a}
 function wait(){prog('wait');saveCase({step:'wait'});
- $('#thread').insertAdjacentHTML('beforeend',`<li class="turn k" id="t-wait"><div class="kcard"><h2 class="kt" tabindex="-1" id="wth">Waiting for Maya's reply</h2><ul class="trackr"><li>Bellavern's wool invoices<span class="s need">Still needed</span></li><li>Freight bills, Genoa to Loomhaven<span class="s need">Still needed</span></li><li>Wool-to-shipment record<span class="s need">Still needed</span></li></ul><div class="acts"><button type="button" class="b pri" id="cont">Continue to Maya's reply</button></div></div></li>`);
+ const items=ASKED.length?ASKED.map(k=>`<li>${RECS[k][0]}<span class="s need">Asked for</span></li>`).join(''):'<li>No specific records named in your message<span class="s need">Waiting</span></li>';
+ $('#thread').insertAdjacentHTML('beforeend',`<li class="turn k" id="t-wait"><div class="kcard"><h2 class="kt" tabindex="-1" id="wth">Waiting for Maya's reply</h2><ul class="trackr">${items}</ul><div class="acts"><button type="button" class="b pri" id="cont">Continue to Maya's reply</button></div></div></li>`);
  $('#wth').focus();$('#cont').onclick=replied}
-function replied(){prog('check');saveCase({step:'replied'});
- $('#t-wait').innerHTML=`<div class="kcard"><h2 class="kt">Records from Maya</h2><ul class="trackr"><li>Bellavern's wool invoices<span class="s got">Received</span></li><li>Freight bills, Genoa to Loomhaven<span class="s got">Received</span></li><li>Wool-to-shipment record<span class="s got">Received</span></li></ul></div>`;
- $('#thread').insertAdjacentHTML('beforeend',`<li class="turn m" id="t-maya2"><div class="mcard"><div class="mh"><span class="mav" aria-hidden="true">M</span><div><h2 class="kt" tabindex="-1" id="m2h">Maya replied</h2><span>Maya, import manager</span></div></div><blockquote>Here are all three. The freight bills are separate from Bellavern's invoices.</blockquote><p class="att"><span>Bellavern wool invoices.pdf</span><span>Freight bills, Genoa to Loomhaven.pdf</span><span>Wool to shipment map.xlsx</span></p></div></li>
- <li class="turn k"><div class="kcard"><div class="kh"><span class="kav" aria-hidden="true"></span><div><h2 class="kt">Here's what changed</h2><span>KAYO · from the three new records</span></div></div><ul class="finds"><li class="find" style="--d:0"><span class="ic" aria-hidden="true">✓</span><div>The wool cost is now documented<small>Source: Bellavern wool invoices</small></div></li><li class="find" style="--d:1"><span class="ic q" aria-hidden="true">?</span><div>Freight is billed separately from the wool<small>Source: freight bills · whether it belongs in the value needs your review</small></div></li></ul></div></li>`);
- $('#recs').insertAdjacentHTML('beforeend','<li>Bellavern wool invoices.pdf<small>Received · from Maya</small></li><li>Freight bills, Genoa to Loomhaven.pdf<small>Received · from Maya</small></li><li>Wool to shipment map.xlsx<small>Received · from Maya</small></li>');
- chips([]);$('#m2h').focus()}
+function replied(){saveCase({step:'replied'});
+ const got=ASKED,miss=Object.keys(RECS).filter(k=>!got.includes(k));
+ if(!got.length){
+  $('#t-wait').remove();
+  $('#thread').insertAdjacentHTML('beforeend',`<li class="turn m" id="t-maya2"><div class="mcard"><div class="mh"><span class="mav" aria-hidden="true">M</span><div><h2 class="kt" tabindex="-1" id="m2h">Maya replied</h2><span>Maya, import manager</span></div></div><blockquote>Happy to help. Which records do you need from us exactly?</blockquote></div></li>
+  <li class="turn a" id="t-reply2"><div class="rcard"><h2 class="kt">Reply to Maya</h2><div class="acts"><button type="button" class="b" id="again">Write another reply</button></div></div></li>`);
+  $('#again').onclick=()=>{$('#t-reply2').remove();$('#t-maya2').remove();$('#thread').insertAdjacentHTML('beforeend','<li class="turn a" id="t-reply"><div class="rcard"><h2 class="kt">Reply to Maya</h2><div class="acts" id="rch"><button type="button" class="b" id="wmr">Write my reply</button><button type="button" class="b" id="dwk">Draft with KAYO</button></div><div id="rbody"></div></div></li>');const old=document.querySelectorAll('#t-reply');if(old.length>1)old[0].id='t-reply-sent';$('#wmr').onclick=()=>reply('own');$('#dwk').onclick=()=>reply('kayo');$('#wmr').focus()};
+  $('#m2h').focus();return}
+ prog('check');
+ const SAY={inv:"Bellavern's invoices for the wool",frt:'the freight bills from Genoa',map:'our list of which wool went into each shipment'};
+ const names=got.map(k=>SAY[k]);
+ const said=got.length===3?"Here are all three.":got.length===1?(got[0]==='map'?`Here's ${names[0]}.`:`Here are ${names[0]}.`):`Here are ${names[0]} and ${names[1]}.`;
+ const extra=got.includes('frt')?' The freight is billed separately from the wool.':'';
+ $('#t-wait').innerHTML=`<div class="kcard"><h2 class="kt">Records from Maya</h2><ul class="trackr">${got.map(k=>`<li>${RECS[k][0]}<span class="s got">Received</span></li>`).join('')}${miss.map(k=>`<li>${RECS[k][0]}<span class="s need">Not asked for</span></li>`).join('')}</ul></div>`;
+ const F2=[];
+ if(got.includes('inv'))F2.push(['ok','The wool cost is now documented','Source: Bellavern wool invoices']);else F2.push(['q','The wool cost is still undocumented','Needs Bellavern\'s invoices, which weren\'t requested']);
+ if(got.includes('frt'))F2.push(['q','Freight is billed separately from the wool','Source: freight bills · whether it belongs in the value needs your review']);
+ if(got.includes('map'))F2.push(['ok','Each shipment can now be matched to its wool lots','Source: wool-to-shipment record']);
+ if(miss.length)F2.push(['q','Still missing: '+miss.map(k=>RECS[k][0]).join('; '),'Ask Maya for these before you decide']);
+ $('#thread').insertAdjacentHTML('beforeend',`<li class="turn m" id="t-maya2"><div class="mcard"><div class="mh"><span class="mav" aria-hidden="true">M</span><div><h2 class="kt" tabindex="-1" id="m2h">Maya replied</h2><span>Maya, import manager</span></div></div><blockquote>${said}${extra}</blockquote><p class="att">${got.map(k=>`<span>${RECS[k][1]}</span>`).join('')}</p></div></li>
+ <li class="turn k"><div class="kcard"><div class="kh"><span class="kav" role="img" aria-label="KAYO"></span><div><h2 class="kt">Here's what changed</h2><span>KAYO · from the records Maya sent</span></div></div><ul class="finds">${F2.map((f,i)=>`<li class="find" style="--d:${i}"><span class="ic ${f[0]==='q'?'q':''}" aria-hidden="true">${f[0]==='q'?'?':'✓'}</span><div>${f[1]}<small>${f[2]}</small></div></li>`).join('')}</ul></div></li>`);
+ $('#recs').insertAdjacentHTML('beforeend',got.map(k=>`<li>${RECS[k][1]}<small>Received · from Maya</small></li>`).join(''));
+ $('#m2h').focus()}
 /* restore: evidence from home, step from this tab (never draft text) */
 const CS=caseState();prog('brief');
 if(CS.evidence){setEv(true,false);requestAnimationFrame(()=>{$('#evd').scrollIntoView({block:'center'});$('#evh').focus({preventScroll:true})})}
