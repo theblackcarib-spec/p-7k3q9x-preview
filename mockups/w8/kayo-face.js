@@ -1,55 +1,59 @@
 /* <kayo-face state="rest|listening|thinking|draftready|done|concerned" size="48" labelled>
-   Live KAYO face, unframed. Expression lives in the lids and the gaze, not glowing dots.
-   Calm at rest. Non-rest states show colour + a text label and are set only by real events.
-   Reduced motion: no blink or glance; colour, label and lids still change. */
+   The approved KAYO robot (r4 model), head only, no frame. The locs glow in the state colour
+   (approved palette); the visor shows KAYO's light eyes, drawn live: blink, glance, expression.
+   Calm at rest. Non-rest states show a text label and are set only by real events.
+   Reduced motion: no blink or glance; image, eyes and label still change. */
 (()=>{
+const BASE=(document.currentScript&&document.currentScript.src)?document.currentScript.src.replace(/[^/]*$/,''):'';
 const S={
- rest:      {c:'#9fbfff',l:'',            lid:.34,slant:0,gaze:[0,0],     brow:[0,0],  mouth:'M-6 9.5 Q0 11.5 6 9.5'},
- listening: {c:'#5aa9ff',l:'Listening',   lid:.12,slant:0,gaze:[0,0],     brow:[-2,-2],mouth:'M-5 9.5 Q0 11 5 9.5'},
- thinking:  {c:'#f0b54a',l:'Thinking',    lid:.42,slant:0,gaze:[1.4,-1.2],brow:[0,-2], mouth:'M-4 10 Q1 9.4 5 10'},
- draftready:{c:'#7fd1ff',l:'Draft ready', lid:.26,slant:0,gaze:[0,.6],    brow:[-1,-1],mouth:'M-6 9 Q0 12 6 9'},
- done:      {c:'#3ccf8e',l:'Done',        lid:.3, slant:0,gaze:[0,0],     brow:[-1,-1],mouth:'M-6 9 Q0 11.5 6 9'},
- concerned: {c:'#ff8a6a',l:'Needs you',   lid:.36,slant:1,gaze:[0,.4],    brow:[2,-3], mouth:'M-5 11 Q0 9 5 11'}};
+ rest:      {img:'idle',  l:'',               E:{open:1,happy:.35,smile:.7,concern:0,lx:0,ly:0}},
+ listening: {img:'listen',l:'Listening',      E:{open:1,happy:.5,smile:.6,concern:0,lx:0,ly:-.1}},
+ thinking:  {img:'think', l:'Thinking',       E:{open:.8,happy:.2,smile:.3,concern:0,lx:.45,ly:-.45}},
+ draftready:{img:'done',  l:'Draft ready',    E:{open:1,happy:.5,smile:.75,concern:0,lx:0,ly:.2}},
+ done:      {img:'done',  l:'Done',           E:{open:1,happy:.45,smile:.7,concern:0,lx:0,ly:0}},
+ concerned: {img:'alert', l:'Needs attention',E:{open:1,happy:.1,smile:0,concern:.8,lx:0,ly:.15}}};
+['idle','listen','think','done','alert'].forEach(n=>{const i=new Image();i.src=BASE+'kayo-'+n+'.png'});
 const RM=matchMedia('(prefers-reduced-motion: reduce)');
-const HEAD='#1a2d55';
 class KayoFace extends HTMLElement{
  static get observedAttributes(){return['state']}
  connectedCallback(){
   if(this._built)return;this._built=1;
-  const s=+this.getAttribute('size')||48,id=this._id=Math.random().toString(36).slice(2,7);
-  this.style.display='inline-flex';this.style.alignItems='center';this.style.gap='8px';
-  const eye=(cx,k)=>`<g transform="translate(${cx} 0)"><clipPath id="kc${k}${id}"><path d="M-4.6 0 Q0 -4.4 4.6 0 Q0 4 -4.6 0Z"/></clipPath>
-    <g clip-path="url(#kc${k}${id})"><rect x="-5" y="-5" width="10" height="10" fill="#e9f0ff"/>
-     <g class="kf-iris"><circle r="2.5" class="kf-ic"/><circle r="1.05" fill="#0b1426"/><circle cx=".8" cy="-.8" r=".45" fill="#fff"/></g>
-     <rect class="kf-lid" x="-6" y="-5" width="12" height="4" fill="${HEAD}"/></g>
-    <path d="M-4.6 0 Q0 -4.4 4.6 0" fill="none" stroke="#0b1426" stroke-width=".7" opacity=".6"/></g>`;
-  this.innerHTML=`<svg viewBox="-24 -24 48 48" width="${s}" height="${s}" role="img" aria-label="KAYO" style="overflow:visible;flex:none">
-   <defs><radialGradient id="kfh${id}" cx="40%" cy="30%" r="80%"><stop offset="0" stop-color="#2c4673"/><stop offset="1" stop-color="#0f1b33"/></radialGradient></defs>
-   <g stroke="#c99a3b" stroke-width="2.6" stroke-linecap="round" fill="none" opacity=".95">${[[-13,-5,-6,26],[-15,-4,-7,22],[-11,-4,-3,30],[13,5,6,26],[15,4,7,22],[11,4,3,30]].map(([x,a,b,l])=>`<path d="M${x} -14 q${a} 12 ${b} ${l}"/>`).join('')}<path d="M-12 -16 q12 -9 24 0" stroke-width="4"/></g>
-   <rect x="-16" y="-18" width="32" height="36" rx="15" fill="url(#kfh${id})"/>
-   <path class="kf-bl" stroke-linecap="round" stroke-width="1.7" fill="none"/><path class="kf-br" stroke-linecap="round" stroke-width="1.7" fill="none"/>
-   <g>${eye(-7,'l')}</g><g>${eye(7,'r')}</g>
-   <path class="kf-m" stroke-linecap="round" stroke-width="1.7" fill="none"/></svg>
-   <span class="kf-label" aria-live="polite" style="font:600 12px/1 Inter,system-ui,sans-serif;letter-spacing:.02em"></span>`;
-  this.$=q=>this.querySelector(q);this.$$=q=>this.querySelectorAll(q);this.apply();
-  if(!RM.matches){this._blink();this._glance()}}
- disconnectedCallback(){clearTimeout(this._tb);clearTimeout(this._tg)}
- attributeChangedCallback(){if(this.$)this.apply()}
+  const w=+this.getAttribute('size')||48,h=Math.round(w*.85);
+  this.style.display='inline-flex';this.style.alignItems='center';this.style.gap='8px';this.style.verticalAlign='middle';
+  this.innerHTML=`<span class="kf-box" role="img" aria-label="KAYO" style="position:relative;display:block;flex:none;width:${w}px;height:${h}px">
+    <img alt="" draggable="false" style="position:absolute;inset:0;width:100%;height:100%;object-fit:contain;pointer-events:none">
+    <canvas width="256" height="200" style="position:absolute;left:19.75%;top:35.6%;width:60.5%;height:55.3%;pointer-events:none"></canvas></span>
+   <span class="kf-label" aria-live="polite" style="font:600 12px/1 Inter,system-ui,sans-serif;letter-spacing:.02em;color:var(--ink,#17294a)"></span>`;
+  this.img=this.querySelector('img');this.cv=this.querySelector('canvas');this.g=this.cv.getContext('2d');
+  this.E=Object.assign({},this.st().E);this.blinkAt=0;this.look=[0,0];this.lookUntil=0;
+  this.apply();
+  const loop=t=>{if(!this.isConnected)return;this.step(t/1000);this.raf=requestAnimationFrame(loop)};this.raf=requestAnimationFrame(loop)}
+ disconnectedCallback(){cancelAnimationFrame(this.raf);this._built=0}
+ attributeChangedCallback(){if(this.img)this.apply()}
  st(){return S[this.getAttribute('state')]||S.rest}
- lids(h){const st=this.st();this.$$('.kf-lid').forEach((r,i)=>{r.setAttribute('height',.6+h*9.4);r.setAttribute('transform',st.slant?`rotate(${i?-14:14})`:'')})}
- gaze(g){this.$$('.kf-iris').forEach(e=>{e.style.transition=RM.matches?'none':'transform .35s ease';e.style.transform=`translate(${g[0]}px,${g[1]}px)`})}
- apply(){const st=this.st();
-  this.$$('.kf-ic').forEach(e=>e.setAttribute('fill',st.c));
-  ['.kf-bl','.kf-br','.kf-m'].forEach(q=>this.$(q).setAttribute('stroke',st.c));
-  this.$('.kf-bl').setAttribute('d',`M-11 ${-7+st.brow[0]} L-4 ${-7+st.brow[1]}`);
-  this.$('.kf-br').setAttribute('d',`M4 ${-7+st.brow[1]} L11 ${-7+st.brow[0]}`);
-  this.$('.kf-m').setAttribute('d',st.mouth);
-  this.lids(st.lid);this.gaze(st.gaze);
-  const lab=this.$('.kf-label');lab.textContent=this.hasAttribute('labelled')?st.l:'';lab.style.color='var(--ink,#17294a)';
-  this.$('svg').setAttribute('aria-label',st.l?'KAYO, '+st.l.toLowerCase():'KAYO')}
- _blink(){this._tb=setTimeout(()=>{if(!this.isConnected)return;this.lids(1);setTimeout(()=>this.lids(this.st().lid),120);this._blink()},3800+Math.random()*3400)}
- _glance(){this._tg=setTimeout(()=>{if(!this.isConnected)return;const b=this.st().gaze,d=[[1.4,0],[-1.4,0],[0,-1],[0,.9]][Math.floor(Math.random()*4)];
-   this.gaze([b[0]+d[0],b[1]+d[1]]);setTimeout(()=>this.gaze(this.st().gaze),1500);this._glance()},6000+Math.random()*6000)}
+ apply(){const st=this.st();this.img.src=BASE+'kayo-'+st.img+'.png';
+  const lab=this.querySelector('.kf-label');lab.textContent=this.hasAttribute('labelled')?st.l:'';
+  this.querySelector('.kf-box').setAttribute('aria-label',st.l?'KAYO, '+st.l.toLowerCase():'KAYO');
+  if(RM.matches){Object.assign(this.E,st.E);this.draw(1)}}
+ step(t){const st=this.st(),E=this.E,k=RM.matches?1:.12;
+  for(const key in st.E)E[key]+=(st.E[key]-E[key])*k;
+  let bl=1;if(!RM.matches){
+   if(t>this.blinkAt)this.blinkAt=t+2.2+Math.random()*3.8;const d=this.blinkAt-t;if(d<.14)bl=Math.abs(d-.07)/.07;
+   if(t>this.lookUntil){this.look=Math.random()<.5?[0,0]:[[.5,0],[-.5,0],[0,-.4],[0,.35]][Math.floor(Math.random()*4)];this.lookUntil=t+2+Math.random()*4}}
+  this.draw(bl)}
+ draw(bl){const g=this.g,W=256,H=200,E=this.E,lxT=E.lx+(RM.matches?0:this.look[0]),lyT=E.ly+(RM.matches?0:this.look[1]);
+  this._lx=(this._lx??lxT)+(lxT-(this._lx??lxT))*.15;this._ly=(this._ly??lyT)+(lyT-(this._ly??lyT))*.15;
+  g.clearRect(0,0,W,H);
+  const grd=g.createRadialGradient(W*.5,H*.42,10,W*.5,H*.5,W*.62);grd.addColorStop(0,'rgba(120,108,98,.62)');grd.addColorStop(.75,'rgba(70,62,56,.55)');grd.addColorStop(1,'rgba(50,44,40,0)');
+  g.fillStyle=grd;g.beginPath();g.ellipse(W/2,H/2,W/2-4,H/2-4,0,0,Math.PI*2);g.fill();
+  const open=E.open*bl,eyeY=H*.42+this._ly*10,ex=W*.21,lx=this._lx*12;
+  g.shadowColor='rgba(255,214,140,1)';g.shadowBlur=22;g.fillStyle='#fffaf0';g.strokeStyle='#fff3d6';g.lineCap='round';
+  for(const s of[-1,1]){const x=W/2+s*ex+lx;
+   if(E.happy>.75&&open>.5){g.lineWidth=9;g.beginPath();g.arc(x,eyeY+8,16,Math.PI*1.15,Math.PI*1.85);g.stroke()}
+   else{const h=Math.max(2,22*open);g.beginPath();g.ellipse(x,eyeY,20,h*1.1,s*E.concern*.25,0,Math.PI*2);g.fill()}
+   if(E.concern>.2){g.lineWidth=5;g.globalAlpha=E.concern;g.beginPath();g.moveTo(x-16,eyeY-32+s*-6);g.lineTo(x+16,eyeY-32+s*6);g.stroke();g.globalAlpha=1}}
+  const my=H*.73+this._ly*6,mw=40,cu=(E.smile-E.concern*1.2)*16;g.lineWidth=7;g.beginPath();
+  g.moveTo(W/2-mw+lx*.6,my-cu*.3);g.quadraticCurveTo(W/2+lx*.6,my+cu,W/2+mw+lx*.6,my-cu*.3);g.stroke();g.shadowBlur=0}
 }
 customElements.define('kayo-face',KayoFace);
 })();
